@@ -1,0 +1,36 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Node packages and build
+node_modules/
+dist/
+dist-ssr/
+package-lock.json
+
+# Python virtual environment & cache
+.UI/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# IDE, OS & Agent artifacts
+.agents/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.local
+skills-lock.json
+
+# Temporary & Draft Documents
+*.docx
+*.pdf
+idea_core.txt
+erd_diagram.drawio
+scripts/

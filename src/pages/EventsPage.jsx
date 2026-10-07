@@ -1,0 +1,150 @@
+import React, { useState } from 'react';
+import { Calendar, MapPin, Ticket, Clock, Newspaper, ArrowRight, ExternalLink } from 'lucide-react';
+import { useMuseum } from '../context/MuseumContext';
+
+export default function EventsPage({ navigate }) {
+  const { events, news } = useMuseum();
+  const [activeCategory, setActiveCategory] = useState('all');
+
+  const filteredEvents = events.filter(e => {
+    if (activeCategory === 'all') return true;
+    return e.category === activeCategory;
+  });
+
+  const categories = [
+    { id: 'all', label: 'Tất Cả Sự Kiện' },
+    { id: 'exhibition', label: 'Triển Lãm Chuyên Đề' },
+    { id: 'workshop', label: 'Workshop & Sáng Tạo' },
+    { id: 'talk', label: 'Tọa Đàm Lịch Sử' },
+    { id: 'tour', label: 'Tour Trải Nghiệm' },
+  ];
+
+  return (
+    <div className="pt-24 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      {/* Header */}
+      <div className="text-center max-w-2xl mx-auto">
+        <span className="text-xs font-bold text-[#034A7F] uppercase tracking-widest block mb-2">Hoạt Động & Tin Tức</span>
+        <h1 className="font-serif font-bold text-3xl sm:text-5xl text-[#034A7F]">Sự Kiện & Tin Tức Di Sản</h1>
+        <p className="text-sm sm:text-base text-[#555555] mt-3">
+          Cập nhật lịch triển lãm chuyên đề, các workshop nghệ thuật truyền thống và bản tin hoạt động bảo tàng trên cả nước.
+        </p>
+      </div>
+
+      {/* Events Section */}
+      <div className="space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+            {categories.map(c => (
+              <button
+                key={c.id}
+                onClick={() => setActiveCategory(c.id)}
+                className={`px-5 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
+                  activeCategory === c.id
+                    ? 'bg-[#034A7F] text-white font-semibold shadow-sm'
+                    : 'bg-white text-[#353535] border border-[#E2DED5] hover:bg-[#FAF8F5]'
+                }`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+          <span className="text-xs text-[#666666] self-start sm:self-auto font-medium">
+            {filteredEvents.length} sự kiện khả dụng
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filteredEvents.map(e => {
+            const evDate = new Date(e.startDate);
+            return (
+              <div
+                key={e.id}
+                className="rounded-3xl bg-white border border-[#E2DED5] hover:border-[#034A7F]/50 p-6 flex flex-col sm:flex-row gap-6 transition-all hover:shadow-lg group"
+              >
+                <div className="w-full sm:w-48 h-40 rounded-2xl overflow-hidden flex-shrink-0 bg-[#ECE7DE] relative">
+                  <img src={e.coverImage} alt={e.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="absolute top-2.5 right-2.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-[#E2DED5] text-center shadow-sm">
+                    <span className="text-xs font-bold text-[#034A7F] block leading-none">{evDate.getDate()}</span>
+                    <span className="text-[9px] uppercase tracking-wider text-[#666666]">Thg {evDate.getMonth() + 1}</span>
+                  </div>
+                </div>
+
+                <div className="flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="text-[10px] font-bold text-[#034A7F] uppercase tracking-wider">
+                        {e.categoryLabel}
+                      </span>
+                      <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                        e.status === 'ongoing' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-sky-50 text-sky-700 border border-sky-200'
+                      }`}>
+                        {e.status === 'ongoing' ? 'Đang diễn ra' : 'Sắp diễn ra'}
+                      </span>
+                    </div>
+
+                    <h3 className="font-serif font-bold text-lg text-[#242424] group-hover:text-[#034A7F] transition-colors mb-2">
+                      {e.title}
+                    </h3>
+
+                    <p className="text-xs text-[#555555] line-clamp-2 leading-relaxed mb-4">
+                      {e.shortDescription}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-[#E2DED5] flex items-center justify-between text-xs">
+                    <span className="text-[#666666] truncate max-w-[180px]">📍 {e.location}</span>
+                    <button
+                      onClick={() => navigate('booking')}
+                      className="text-[#034A7F] font-bold hover:underline flex items-center gap-1"
+                    >
+                      <span>Tham gia</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* News & Heritage Stories Section */}
+      <div className="space-y-8 pt-6 border-t border-[#E2DED5]">
+        <div className="flex items-center gap-2">
+          <Newspaper className="w-5 h-5 text-[#034A7F]" />
+          <h2 className="font-serif font-bold text-2xl text-[#034A7F]">Tin Tức & Tiêu Điểm Di Sản</h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {news.map(item => (
+            <div
+              key={item.id}
+              className="rounded-3xl bg-white border border-[#E2DED5] overflow-hidden flex flex-col transition-all hover:-translate-y-1 hover:shadow-lg"
+            >
+              <div className="h-44 overflow-hidden bg-[#ECE7DE]">
+                <img src={item.coverImage} alt={item.title} className="w-full h-full object-cover" />
+              </div>
+              <div className="p-6 flex flex-col flex-1">
+                <span className="text-[10px] font-bold text-[#034A7F] uppercase tracking-wider mb-1 block">
+                  {item.categoryLabel} • {new Date(item.publishedAt).toLocaleDateString('vi-VN')}
+                </span>
+                <h4 className="font-serif font-bold text-base text-[#242424] mb-2 line-clamp-2">
+                  {item.title}
+                </h4>
+                <p className="text-xs text-[#555555] line-clamp-3 leading-relaxed mb-4">
+                  {item.excerpt}
+                </p>
+                <div className="mt-auto text-[11px] text-[#888888] pt-3 border-t border-[#E2DED5] flex items-center justify-between">
+                  <span>Bởi: {item.author}</span>
+                  <span>{item.viewCount} lượt đọc</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  );
+}

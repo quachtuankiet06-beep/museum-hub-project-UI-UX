@@ -1,0 +1,654 @@
+{
+  "museums": [
+    {
+      "id": "my-thuat-viet-nam",
+      "slug": "my-thuat-viet-nam",
+      "name": "Bảo tàng Mỹ thuật Việt Nam",
+      "nameEn": "Vietnam National Fine Arts Museum",
+      "category": "art",
+      "categoryLabel": "Mỹ thuật & Điêu khắc",
+      "city": "Hà Nội",
+      "address": "Số 66 Nguyễn Thái Học, Phường Điện Biên, Quận Ba Đình, Hà Nội",
+      "phone": "(+84) 24 3733 2131",
+      "email": "info@vnfam.vn",
+      "website": "https://vnfam.vn",
+      "description": "Bảo tàng Mỹ thuật Việt Nam được thành lập năm 1966, là nơi nghiên cứu, sưu tầm, bảo quản và trưng bày các tài liệu, hiện vật tiêu biểu của nền mỹ thuật Việt Nam từ thời tiền sử đến nay. Tòa nhà bảo tàng vốn là một công trình kiến trúc kiểu Pháp được cải tạo lại, mang đậm nét giao thoa văn hóa. Nơi đây lưu giữ bộ sưu tập khổng lồ về hội họa, điêu khắc, mỹ thuật truyền thống và đồ gốm sứ, trong đó có 9 Bảo vật Quốc gia vô giá như Tượng Phật bà Quan Âm nghìn mắt nghìn tay, bức tranh 'Em Thúy', 'Hai thiếu nữ và em bé' của trường Mỹ thuật Đông Dương.",
+      "shortDescription": "Kho tàng lưu giữ và tôn vinh các giá trị di sản mỹ thuật đặc sắc của Việt Nam qua các thời kỳ lịch sử.",
+      "coverImage": "https://vnfam.vn/static/media/banner-web1-en.4e6e4ae9.jpg?auto=format&fit=crop&w=1920&q=80",
+      "galleryImages": [
+        "https://vnfam.vn/static/media/banner-web1-en.4e6e4ae9.jpg?auto=format&fit=crop&w=800&q=80",
+        "https://vnfam.vn/static/media/banner-web2-en.ee36c88b.jpg?auto=format&fit=crop&w=800&q=80",
+        "https://vnfam.vn/static/media/banner-web3-en.1fe56eab.jpg?auto=format&fit=crop&w=800&q=80",
+        "https://vnfam.vn/static/media/banner-web4.0cd93754.jpg?auto=format&fit=crop&w=800&q=80"
+      ],
+      "openingHours": {
+        "weekday": "08:30 - 17:00",
+        "weekend": "08:30 - 17:00",
+        "closed": "Mở cửa tất cả các ngày trong tuần, trừ ngày lễ Tết theo quy định"
+      },
+      "rating": 4.8,
+      "totalReviews": 2150,
+      "coordinates": {
+        "lat": 21.0315,
+        "lng": 105.8361
+      },
+      "highlights": [
+        "Bộ sưu tập 9 Bảo vật Quốc gia vô giá",
+        "Tranh sơn mài, lụa, sơn dầu của các danh họa trường Mỹ thuật Đông Dương",
+        "Không gian trải nghiệm Mỹ thuật dân gian và điêu khắc cổ"
+      ],
+      "totalArtifacts": 20000,
+      "floorMapSvg": "/maps/my-thuat-viet-nam.svg",
+      "featured": true
+    }
+  ],
+  "tickets": [
+    {
+      "id": "tkt-vnfam-adult",
+      "museumId": "my-thuat-viet-nam",
+      "name": "Vé Tiêu chuẩn (Người lớn)",
+      "nameEn": "Standard Adult Ticket",
+      "type": "adult",
+      "price": 40000,
+      "description": "Tham quan toàn bộ các gian trưng bày mỹ thuật thường xuyên và chuyên đề trong khuôn viên bảo tàng.",
+      "condition": "Áp dụng cho người lớn từ 16 tuổi trở lên.",
+      "isAvailable": true,
+      "order": 1
+    },
+    {
+      "id": "tkt-vnfam-student",
+      "museumId": "my-thuat-viet-nam",
+      "name": "Vé Học sinh & Sinh viên",
+      "nameEn": "Student Ticket",
+      "type": "student",
+      "price": 20000,
+      "description": "Giảm 50% vé tham quan toàn bộ các khu vực trưng bày tại Bảo tàng Mỹ thuật.",
+      "condition": "Xuất trình thẻ học sinh, sinh viên còn hạn sử dụng.",
+      "isAvailable": true,
+      "order": 2
+    },
+    {
+      "id": "tkt-vnfam-child",
+      "museumId": "my-thuat-viet-nam",
+      "name": "Vé Trẻ em",
+      "nameEn": "Child Ticket",
+      "type": "child",
+      "price": 10000,
+      "description": "Vé tham quan dành cho trẻ em từ 6 đến 16 tuổi.",
+      "condition": "Trẻ em dưới 6 tuổi được miễn phí vé.",
+      "isAvailable": true,
+      "order": 3
+    },
+    {
+      "id": "tkt-vnfam-senior",
+      "museumId": "my-thuat-viet-nam",
+      "name": "Vé Người cao tuổi & Ưu đãi",
+      "nameEn": "Senior & Concession Ticket",
+      "type": "senior",
+      "price": 20000,
+      "description": "Giảm 50% vé vào cửa cho người lớn tuổi hoặc đối tượng chính sách.",
+      "condition": "Công dân Việt Nam từ 60 tuổi trở lên (xuất trình CCCD) hoặc người khuyết tật.",
+      "isAvailable": true,
+      "order": 4
+    },
+    {
+      "id": "tkt-vnfam-combo",
+      "museumId": "my-thuat-viet-nam",
+      "name": "Combo Tham quan & Audio Guide",
+      "nameEn": "Combo Ticket + Audio Guide",
+      "type": "combo",
+      "price": 90000,
+      "description": "Vé người lớn kèm thiết bị nghe thuyết minh tự động (hỗ trợ 8 ngôn ngữ) trong suốt lộ trình tham quan.",
+      "condition": "Không giới hạn độ tuổi.",
+      "isAvailable": true,
+      "order": 5
+    }
+  ],
+  "exhibitions": [
+    {
+      "id": "vnfam-perm-tien-su",
+      "museumId": "my-thuat-viet-nam",
+      "type": "permanent",
+      "typeLabel": "Trưng bày Thường xuyên",
+      "topicBranch": "art_theme",
+      "topicBranchLabel": "Dòng chảy Mỹ thuật",
+      "name": "Mỹ thuật Tiền sử và Sơ sử",
+      "nameEn": "Prehistoric and Early Historic Art",
+      "timeScope": "Thời kỳ Đồ đá – Văn hóa Đông Sơn",
+      "startDate": null,
+      "endDate": null,
+      "locationRoom": "Tầng 1 - Tòa nhà B",
+      "description": "Khám phá buổi bình minh của mỹ thuật Việt Nam qua các hiện vật chế tác từ đá, gốm và đỉnh cao là nghệ thuật đúc đồng thau của văn hóa Đông Sơn (Trống đồng, thạp đồng, công cụ lao động có hoa văn tinh xảo).",
+      "coverImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRT5bhF62jVEHoDxdXFTGjU9YVvar4NuHWf5kWb14BNzg&s=10?auto=format&fit=crop&w=1200&q=80",
+      "totalArtifacts": 210,
+      "order": 1,
+      "featured": false
+    },
+    {
+      "id": "vnfam-perm-11-19",
+      "museumId": "my-thuat-viet-nam",
+      "type": "permanent",
+      "typeLabel": "Trưng bày Thường xuyên",
+      "topicBranch": "art_theme",
+      "topicBranchLabel": "Dòng chảy Mỹ thuật",
+      "name": "Mỹ thuật từ thế kỷ 11 đến thế kỷ 19",
+      "nameEn": "Vietnamese Fine Arts from 11th to 19th Century",
+      "timeScope": "Thế kỷ XI – Thế kỷ XIX",
+      "startDate": null,
+      "endDate": null,
+      "locationRoom": "Tầng 1 - Tòa nhà chính",
+      "description": "Trưng bày các tác phẩm nghệ thuật điêu khắc gỗ, đá, gốm men ngọc, men rạn qua các triều đại Lý, Trần, Lê, Mạc, Nguyễn. Không gian làm nổi bật sự phát triển của nghệ thuật Phật giáo và kiến trúc đình làng Việt Nam.",
+      "coverImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkfEPQut44IcHIFWI-3icsrjnTAft15eTtn2ezy_SxMQ&s=10?auto=format&fit=crop&w=1200&q=80",
+      "totalArtifacts": 450,
+      "order": 2,
+      "featured": true
+    },
+    {
+      "id": "vnfam-perm-20-nay",
+      "museumId": "my-thuat-viet-nam",
+      "type": "permanent",
+      "typeLabel": "Trưng bày Thường xuyên",
+      "topicBranch": "art_theme",
+      "topicBranchLabel": "Dòng chảy Mỹ thuật",
+      "name": "Mỹ thuật Việt Nam thế kỷ 20 đến nay",
+      "nameEn": "Vietnamese Fine Arts from 20th Century to Present",
+      "timeScope": "Thế kỷ XX – Hiện tại",
+      "startDate": null,
+      "endDate": null,
+      "locationRoom": "Tầng 2 - Tòa nhà chính",
+      "description": "Nơi hội tụ tinh hoa hội họa hiện đại Việt Nam với các tác phẩm sơn dầu, lụa, sơn mài kinh điển của các thế hệ họa sĩ xuất thân từ trường Cao đẳng Mỹ thuật Đông Dương và các thời kỳ kháng chiến.",
+      "coverImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRs-eN10ziYb_xrhh7IA2EtLBwn66otdAe4PP7fkEJfFA&s=10?auto=format&fit=crop&w=1200&q=80",
+      "totalArtifacts": 320,
+      "order": 3,
+      "featured": true
+    },
+    {
+      "id": "vnfam-perm-dan-gian",
+      "museumId": "my-thuat-viet-nam",
+      "type": "permanent",
+      "typeLabel": "Trưng bày Thường xuyên",
+      "topicBranch": "art_theme",
+      "topicBranchLabel": "Dòng chảy Mỹ thuật",
+      "name": "Mỹ thuật Ứng dụng & Mỹ thuật Dân gian",
+      "nameEn": "Applied Arts and Folk Arts",
+      "timeScope": "Nhiều thời kỳ",
+      "startDate": null,
+      "endDate": null,
+      "locationRoom": "Tầng 3 - Tòa nhà chính",
+      "description": "Không gian đa sắc màu tôn vinh các dòng tranh dân gian truyền thống (Đông Hồ, Hàng Trống, Kim Hoàng), tượng nhà mồ Tây Nguyên, và các sản phẩm thủ công mỹ nghệ chạm khảm đỉnh cao của các dân tộc Việt Nam.",
+      "coverImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSF-BPsiKfoal8ghkmxSTZvQ8eD15vVnfJ-pm7bNeU-vw&s=10?auto=format&fit=crop&w=1200&q=80",
+      "totalArtifacts": 500,
+      "order": 4,
+      "featured": false
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "art-vnfam-001",
+      "museumId": "my-thuat-viet-nam",
+      "exhibitionId": "vnfam-perm-11-19",
+      "exhibitionType": "permanent",
+      "topicBranch": "art_theme",
+      "name": "Tượng Phật bà Quan Âm nghìn mắt nghìn tay",
+      "nameEn": "Guanyin Statue with One Thousand Arms and Eyes",
+      "period": "Thế kỷ 17 (Năm 1656)",
+      "category": "sculpture",
+      "categoryLabel": "Mỹ thuật & Điêu khắc",
+      "material": "Gỗ phủ sơn son thếp vàng",
+      "dimensions": "Cao 3.7m x Rộng 2.1m",
+      "origin": "Chùa Bút Tháp, Bắc Ninh",
+      "description": "Tác phẩm điêu khắc gỗ cổ vĩ đại bậc nhất Việt Nam, do nghệ nhân Trương tiên sinh tạc năm 1656. Bức tượng thể hiện triết lý nhà Phật sâu sắc với hàng nghìn cánh tay xòe ra như hào quang, mỗi bàn tay có một con mắt, tượng trưng cho khả năng thấu hiểu và cứu độ chúng sinh.",
+      "shortDescription": "Kiệt tác điêu khắc gỗ thời Lê Trung Hưng, biểu tượng nghệ thuật Phật giáo Việt Nam.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxcYv_BlXF2JEYhtTKy3GTdpX_qRo72S8r9TWZEM8YLQ&s=10?auto=format&fit=crop&w=800&q=80"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxTPeaW_bPjO8CjhwIkmW9TMn9isonUH0lclkXdMRQvg&s=10?auto=format&fit=crop&w=400&q=80",
+      "audioGuideUrl": "/audio/art-vnfam-001.mp3",
+      "isNationalTreasure": true,
+      "tags": [
+        "tượng gỗ",
+        "Quan Âm",
+        "Bảo vật Quốc gia",
+        "chùa Bút Tháp"
+      ],
+      "viewCount": 5420,
+      "featured": true
+    },
+    {
+      "id": "art-vnfam-002",
+      "museumId": "my-thuat-viet-nam",
+      "exhibitionId": "vnfam-perm-20-nay",
+      "exhibitionType": "permanent",
+      "topicBranch": "art_theme",
+      "name": "Tranh 'Hai thiếu nữ và em bé'",
+      "nameEn": "'Two Young Women and a Baby' Painting",
+      "period": "1944",
+      "category": "painting",
+      "categoryLabel": "Hội họa",
+      "material": "Sơn dầu trên toan",
+      "dimensions": "Dài 101.5cm x Rộng 78.5cm",
+      "origin": "Họa sĩ Tô Ngọc Vân",
+      "description": "Tác phẩm sơn dầu kinh điển của danh họa Tô Ngọc Vân, khắc họa vẻ đẹp đài các, dịu dàng của thiếu nữ Hà Nội xưa trong tà áo dài. Bức tranh là đỉnh cao của nghệ thuật sử dụng ánh sáng và bố cục trong mỹ thuật Đông Dương.",
+      "shortDescription": "Kiệt tác sơn dầu của danh họa Tô Ngọc Vân, khắc họa vẻ đẹp thiếu nữ Hà Nội.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjYx0TjoAY2cUkL8j0t-F2HlMEX_AXDk5ogC6e13gJ3A&s=10?auto=format&fit=crop&w=800&q=80"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTNQQdN58KSqRHLZo1XIaZSKWwpXo1xuUawrZbKklrkA&s=10?auto=format&fit=crop&w=400&q=80",
+      "audioGuideUrl": "/audio/art-vnfam-002.mp3",
+      "isNationalTreasure": true,
+      "tags": [
+        "Tô Ngọc Vân",
+        "tranh sơn dầu",
+        "Bảo vật Quốc gia",
+        "Mỹ thuật Đông Dương"
+      ],
+      "viewCount": 6120,
+      "featured": true
+    },
+    {
+      "id": "art-vnfam-003",
+      "museumId": "my-thuat-viet-nam",
+      "exhibitionId": "vnfam-perm-20-nay",
+      "exhibitionType": "permanent",
+      "topicBranch": "art_theme",
+      "name": "Tranh 'Em Thúy'",
+      "nameEn": "'Little Thuy' Painting",
+      "period": "1943",
+      "category": "painting",
+      "categoryLabel": "Hội họa",
+      "material": "Sơn dầu trên toan",
+      "dimensions": "Dài 60cm x Rộng 45cm",
+      "origin": "Họa sĩ Trần Văn Cẩn",
+      "description": "Bức chân dung xuất sắc bậc nhất của mỹ thuật Việt Nam hiện đại. Họa sĩ Trần Văn Cẩn đã mượn hình ảnh người cháu gái 8 tuổi để lột tả một cách tinh tế nội tâm trong trẻo, ngây thơ nhưng phảng phất nỗi buồn man mác của người Việt Nam trong giai đoạn giao thời.",
+      "shortDescription": "Bức chân dung sơn dầu nổi tiếng của họa sĩ Trần Văn Cẩn, thể hiện vẻ đẹp trong trẻo phảng phất nét buồn.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRq7awuzKjGdWR-addZQfNHJjdPvWXzEGy6iFGqP8fCvQ&s=10?auto=format&fit=crop&w=800&q=80"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRq7awuzKjGdWR-addZQfNHJjdPvWXzEGy6iFGqP8fCvQ&s=10?auto=format&fit=crop&w=400&q=80",
+      "audioGuideUrl": "/audio/art-vnfam-003.mp3",
+      "isNationalTreasure": true,
+      "tags": [
+        "Em Thúy",
+        "Trần Văn Cẩn",
+        "chân dung",
+        "Bảo vật Quốc gia"
+      ],
+      "viewCount": 7890,
+      "featured": true
+    },
+    {
+      "id": "art-vnfam-004",
+      "museumId": "my-thuat-viet-nam",
+      "exhibitionId": "vnfam-perm-20-nay",
+      "exhibitionType": "permanent",
+      "topicBranch": "art_theme",
+      "name": "Tranh sơn mài 'Kết nạp Đảng ở Điện Biên Phủ'",
+      "nameEn": "'Party Admission in Dien Bien Phu' Lacquer Painting",
+      "period": "1956",
+      "category": "painting",
+      "categoryLabel": "Hội họa",
+      "material": "Sơn mài truyền thống",
+      "dimensions": "Dài 112.3cm x Rộng 180cm",
+      "origin": "Họa sĩ Nguyễn Sáng",
+      "description": "Một bản hùng ca bằng hội họa sơn mài. Tác phẩm tái hiện chân thực không khí căng thẳng nhưng hào hùng của một buổi lễ kết nạp Đảng ngay tại chiến hào Điện Biên Phủ, với các tông màu son, then, vàng, bạc rực rỡ đặc trưng của sơn mài Việt Nam.",
+      "shortDescription": "Bức tranh sơn mài khổ lớn, bản hùng ca về ý chí cách mạng tại chiến trường Điện Biên Phủ.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY3PlmXBQ1imDhWjSdDR1G23BpOcWGaNvm5SAbZU0tgQ&s=10?auto=format&fit=crop&w=800&q=80"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY3PlmXBQ1imDhWjSdDR1G23BpOcWGaNvm5SAbZU0tgQ&s=10?auto=format&fit=crop&w=400&q=80",
+      "audioGuideUrl": "/audio/art-vnfam-004.mp3",
+      "isNationalTreasure": true,
+      "tags": [
+        "sơn mài",
+        "Nguyễn Sáng",
+        "Điện Biên Phủ",
+        "Bảo vật Quốc gia"
+      ],
+      "viewCount": 4200,
+      "featured": false
+    },
+    {
+      "id": "art-vnfam-005",
+      "museumId": "my-thuat-viet-nam",
+      "exhibitionId": "vnfam-perm-tien-su",
+      "exhibitionType": "permanent",
+      "topicBranch": "art_theme",
+      "name": "Thạp đồng Đào Thịnh",
+      "nameEn": "Dao Thinh Bronze Jar",
+      "period": "2500 - 2000 năm cách ngày nay",
+      "category": "relic",
+      "categoryLabel": "Đồ đồng Đông Sơn",
+      "material": "Hợp kim đồng thau",
+      "dimensions": "Cao 98cm x Đường kính 61cm",
+      "origin": "Khai quật tại Đào Thịnh, Yên Bái",
+      "description": "Chiếc thạp đồng lớn nhất của Văn hóa Đông Sơn từng được phát hiện. Trên nắp thạp đúc nổi 4 cặp tượng nam nữ đang giao hoan, thể hiện tín ngưỡng phồn thực cầu mong sự sinh sôi nảy nở, mùa màng bội thu của cư dân nông nghiệp lúa nước.",
+      "shortDescription": "Di vật đồng thau đồ sộ của văn hóa Đông Sơn mang biểu tượng tín ngưỡng phồn thực.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrQnwQ4TqT7dF9ngGcXkRzY0O5vb0Q97HShCi4NCjYHg&s=10?auto=format&fit=crop&w=800&q=80"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrQnwQ4TqT7dF9ngGcXkRzY0O5vb0Q97HShCi4NCjYHg&s=10?auto=format&fit=crop&w=400&q=80",
+      "audioGuideUrl": null,
+      "isNationalTreasure": true,
+      "tags": [
+        "thạp đồng",
+        "Đông Sơn",
+        "phồn thực",
+        "Bảo vật Quốc gia"
+      ],
+      "viewCount": 3500,
+      "featured": false
+    },
+    {
+      "id": "art-vnfam-006",
+      "museumId": "my-thuat-viet-nam",
+      "exhibitionId": "vnfam-perm-dan-gian",
+      "exhibitionType": "permanent",
+      "topicBranch": "art_theme",
+      "name": "Tranh dân gian Đông Hồ 'Đám cưới chuột'",
+      "nameEn": "'Rat's Wedding' Dong Ho Folk Painting",
+      "period": "Thế kỷ 19 - 20",
+      "category": "painting",
+      "categoryLabel": "Mỹ thuật Dân gian",
+      "material": "Giấy điệp, màu tự nhiên in ván gỗ",
+      "dimensions": "Dài 35cm x Rộng 25cm",
+      "origin": "Làng Đông Hồ, Thuận Thành, Bắc Ninh",
+      "description": "Bức tranh khắc gỗ dân gian nổi tiếng nhất của dòng tranh Đông Hồ. Thông qua hình ảnh đàn chuột phải cống nạp chim, cá cho lão mèo già để được rước dâu yên ổn, bức tranh mang ý nghĩa trào phúng, châm biếm thói hư tật xấu và tầng lớp tham quan ô lại trong xã hội phong kiến.",
+      "shortDescription": "Tranh khắc gỗ dân gian mang ý nghĩa trào phúng xã hội sâu sắc.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_J-1nRbTvNk-sUnuD05JE4RjKuuYPL8wkdn8AjA_h-A&s=10?auto=format&fit=crop&w=800&q=80"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_J-1nRbTvNk-sUnuD05JE4RjKuuYPL8wkdn8AjA_h-A&s=10?auto=format&fit=crop&w=400&q=80",
+      "audioGuideUrl": "/audio/art-vnfam-006.mp3",
+      "isNationalTreasure": false,
+      "tags": [
+        "Đông Hồ",
+        "tranh dân gian",
+        "đám cưới chuột",
+        "trào phúng"
+      ],
+      "viewCount": 5100,
+      "featured": true
+    },
+    {
+      "id": "art-vnfam-007",
+      "museumId": "my-thuat-viet-nam",
+      "exhibitionId": "vnfam-perm-11-19",
+      "exhibitionType": "permanent",
+      "topicBranch": "art_theme",
+      "name": "Cánh cửa gỗ chạm rồng Chùa Keo",
+      "nameEn": "Dragon-carved Wooden Door of Keo Pagoda",
+      "period": "Thế kỷ 17",
+      "category": "sculpture",
+      "categoryLabel": "Điêu khắc Kiến trúc",
+      "material": "Gỗ lim",
+      "dimensions": "Mỗi cánh cao 2.2m x Rộng 1.1m",
+      "origin": "Chùa Keo, Thái Bình",
+      "description": "Hai cánh cửa nguyên bản được tháo dỡ từ Chùa Keo (Thái Bình) mang về lưu giữ, chạm nổi đề tài 'Long vân khánh hội' (Rồng gặp mây). Hình tượng rồng thời Lê Trung Hưng được khắc họa dữ dội, uy nghi, uốn lượn mạnh mẽ, minh chứng cho bàn tay tài hoa của thợ mộc Việt cổ.",
+      "shortDescription": "Cánh cửa gỗ chạm nổi hình rồng mây tinh xảo từ thế kỷ 17.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ238K38kiKyxLiAm3CbNnV4XjRV66E8m0oy_TLkq6-CQ&s=10?auto=format&fit=crop&w=800&q=80"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ238K38kiKyxLiAm3CbNnV4XjRV66E8m0oy_TLkq6-CQ&s=10?auto=format&fit=crop&w=400&q=80",
+      "audioGuideUrl": null,
+      "isNationalTreasure": true,
+      "tags": [
+        "điêu khắc gỗ",
+        "chùa Keo",
+        "rồng gỗ",
+        "Bảo vật Quốc gia"
+      ],
+      "viewCount": 2300,
+      "featured": false
+    },
+    {
+      "id": "art-vnfam-008",
+      "museumId": "my-thuat-viet-nam",
+      "exhibitionId": "vnfam-perm-20-nay",
+      "exhibitionType": "permanent",
+      "topicBranch": "art_theme",
+      "name": "Tranh lụa 'Bác Hồ đi công tác'",
+      "nameEn": "'Uncle Ho on a Business Trip' Silk Painting",
+      "period": "1971",
+      "category": "painting",
+      "categoryLabel": "Hội họa",
+      "material": "Lụa truyền thống nhuộm màu nước",
+      "dimensions": "Dài 85cm x Rộng 60cm",
+      "origin": "Họa sĩ Nguyễn Thụ",
+      "description": "Một trong những bức tranh lụa đẹp nhất vẽ về Chủ tịch Hồ Chí Minh. Họa sĩ Nguyễn Thụ dùng bút pháp mềm mại, mờ ảo của tranh lụa để miêu tả hình ảnh Bác Hồ đang cưỡi ngựa qua suối trên chiến khu Việt Bắc giữa khung cảnh sương sơm êm đềm.",
+      "shortDescription": "Tác phẩm tranh lụa mềm mại, thơ mộng khắc họa hình ảnh Chủ tịch Hồ Chí Minh tại Việt Bắc.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgXrTcOBxYM1ZL1U2jQ-BHAuBqI68KB6sAyREqEJm61g&s=10?auto=format&fit=crop&w=800&q=80"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgXrTcOBxYM1ZL1U2jQ-BHAuBqI68KB6sAyREqEJm61g&s=10?auto=format&fit=crop&w=400&q=80",
+      "audioGuideUrl": null,
+      "isNationalTreasure": false,
+      "tags": [
+        "tranh lụa",
+        "Nguyễn Thụ",
+        "Bác Hồ",
+        "Việt Bắc"
+      ],
+      "viewCount": 3100,
+      "featured": false
+    }
+  ],
+  "tours": [
+    {
+      "id": "tour-vnfam-60min",
+      "museumId": "my-thuat-viet-nam",
+      "title": "Lộ trình 60 phút: Tinh hoa Mỹ thuật Việt",
+      "titleEn": "60-Minute Tour: Essence of Vietnamese Art",
+      "slug": "tinh-hoa-my-thuat-viet",
+      "durationMinutes": 60,
+      "durationLabel": "Khoảng 60 phút",
+      "targetAudience": "Người yêu nghệ thuật, sinh viên, du khách quốc tế",
+      "description": "Lộ trình khám phá tinh hoa nghệ thuật từ những tuyệt tác điêu khắc Phật giáo cổ đại đến những bức tranh làm nên tên tuổi của nền mỹ thuật hiện đại Việt Nam.",
+      "coverImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSibr8b6-xnIs1eB3ORdmwMWAZSXJVXD64XhIeizOnWeg&s=10?auto=format&fit=crop&w=1200&q=80",
+      "totalStops": 3,
+      "highlights": [
+        "Tượng Phật bà Quan Âm nghìn mắt nghìn tay",
+        "Tranh sơn dầu 'Hai thiếu nữ và em bé'",
+        "Tranh lụa 'Bác Hồ đi công tác'"
+      ],
+      "stops": [
+        {
+          "stopNumber": 1,
+          "name": "Trạm 1: Đỉnh cao điêu khắc gỗ Phật giáo",
+          "exhibitionId": "vnfam-perm-11-19",
+          "artifactId": "art-vnfam-001",
+          "timeSpent": "15 phút",
+          "story": "Khám phá bức tượng Quan Âm nghìn mắt nghìn tay với kỹ thuật chạm khắc gỗ và thếp vàng tinh xảo đạt đỉnh cao ở thế kỷ 17.",
+          "tip": "Hãy chú ý đến từng con mắt nhỏ được điêu khắc tỉ mỉ trên lòng bàn tay của tượng."
+        },
+        {
+          "stopNumber": 2,
+          "name": "Trạm 2: Vẻ đẹp tân thời trong hội họa Đông Dương",
+          "exhibitionId": "vnfam-perm-20-nay",
+          "artifactId": "art-vnfam-002",
+          "timeSpent": "15 phút",
+          "story": "Dừng chân trước tác phẩm 'Hai thiếu nữ và em bé' của Tô Ngọc Vân để cảm nhận sự kết hợp hoàn hảo giữa kỹ thuật phương Tây và tâm hồn Á Đông.",
+          "tip": "Lùi lại 2 bước để thấy rõ cách họa sĩ xử lý mảng sáng tối trên nếp gấp áo dài."
+        },
+        {
+          "stopNumber": 3,
+          "name": "Trạm 3: Nét mơ màng của Tranh lụa Việt",
+          "exhibitionId": "vnfam-perm-20-nay",
+          "artifactId": "art-vnfam-008",
+          "timeSpent": "15 phút",
+          "story": "Khép lại lộ trình với kỹ thuật nhuộm màu nước trên nền lụa tơ tằm tinh tế, tạo ra độ xốp và êm ái đặc trưng.",
+          "tip": "So sánh sự khác biệt về độ bão hòa màu giữa tranh lụa và tranh sơn dầu bạn vừa xem."
+        }
+      ],
+      "featured": true,
+      "order": 1
+    },
+    {
+      "id": "tour-vnfam-90min",
+      "museumId": "my-thuat-viet-nam",
+      "title": "Lộ trình 90 phút: Hành trình 9 Bảo vật Quốc gia",
+      "titleEn": "90-Minute Tour: Journey of National Treasures",
+      "slug": "hanh-trinh-bao-vat-quoc-gia",
+      "durationMinutes": 90,
+      "durationLabel": "Khoảng 90 phút",
+      "targetAudience": "Nhà nghiên cứu, người say mê văn hóa lịch sử chuyên sâu",
+      "description": "Trải nghiệm chuyên sâu đưa bạn đi xuyên qua các kỷ nguyên nghệ thuật để tận mắt chiêm ngưỡng và hiểu rõ câu chuyện phía sau các tác phẩm được nhà nước công nhận là Bảo vật Quốc gia.",
+      "coverImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxuvs1e3utCr0KAp92faJiK0rGPxwzcJUzWfzj7wIStw&s=10?auto=format&fit=crop&w=1200&q=80",
+      "totalStops": 4,
+      "highlights": [
+        "Thạp đồng Đào Thịnh",
+        "Tượng Phật Quan Âm",
+        "Bức họa 'Em Thúy'",
+        "Sơn mài 'Kết nạp Đảng ở Điện Biên Phủ'"
+      ],
+      "stops": [
+        {
+          "stopNumber": 1,
+          "name": "Trạm 1: Bình minh nghệ thuật đúc đồng",
+          "exhibitionId": "vnfam-perm-tien-su",
+          "artifactId": "art-vnfam-005",
+          "timeSpent": "15 phút",
+          "story": "Mở đầu hành trình ở kỷ nguyên Đông Sơn với chiếc Thạp đồng Đào Thịnh khổng lồ, ngắm nhìn họa tiết hoa văn sinh động phản ánh đời sống người Việt cổ.",
+          "tip": "Nhìn kỹ lên mặt nắp thạp để thấy tượng 4 cặp đôi đúc nổi."
+        },
+        {
+          "stopNumber": 2,
+          "name": "Trạm 2: Trăm thế tay, nghìn con mắt",
+          "exhibitionId": "vnfam-perm-11-19",
+          "artifactId": "art-vnfam-001",
+          "timeSpent": "20 phút",
+          "story": "Bước lên tầng 1 sang thế kỷ 17 để chiêm ngưỡng kỹ thuật ghép nối hàng trăm khối gỗ vô hình trung của nghệ nhân xưa.",
+          "tip": "Tìm góc đứng chéo góc 45 độ để thấy rõ sự đối xứng và đồ sộ của vòng tay hào quang."
+        },
+        {
+          "stopNumber": 3,
+          "name": "Trạm 3: Đôi mắt của Em Thúy",
+          "exhibitionId": "vnfam-perm-20-nay",
+          "artifactId": "art-vnfam-003",
+          "timeSpent": "15 phút",
+          "story": "Tiến lên không gian mỹ thuật hiện đại, nhìn sâu vào đôi mắt của bức chân dung sơn dầu 'Em Thúy'.",
+          "tip": "Chú ý kỹ thuật vờn màu tinh tế trên đôi má hồng và ánh sáng trên mái tóc."
+        },
+        {
+          "stopNumber": 4,
+          "name": "Trạm 4: Nghệ thuật Sơn mài Hào hùng",
+          "exhibitionId": "vnfam-perm-20-nay",
+          "artifactId": "art-vnfam-004",
+          "timeSpent": "20 phút",
+          "story": "Điểm nhấn cuối cùng là bức sơn mài 'Kết nạp Đảng'. Lắng nghe câu chuyện nghệ nhân dùng vỏ trứng, vàng quỳ, bạc quỳ mài mịn để tạo ánh sáng.",
+          "tip": "Di chuyển nhẹ nhàng qua lại trước bức tranh để thấy ánh lấp lánh của vỏ trứng và vàng."
+        }
+      ],
+      "featured": false,
+      "order": 2
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-vnfam-001",
+      "museumId": "my-thuat-viet-nam",
+      "title": "Workshop: Trải nghiệm Nghệ thuật làm Tranh dân gian Đông Hồ",
+      "shortDescription": "Tự tay in ấn và tìm hiểu quy trình làm tranh dân gian truyền thống cùng các nghệ nhân.",
+      "description": "Một buổi workshop thực hành mang đến cho người tham dự cơ hội trực tiếp trải nghiệm các công đoạn làm nên một bức tranh Đông Hồ: từ việc quét điệp, pha màu tự nhiên đến kỹ thuật in ván gỗ.",
+      "coverImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ40bdBJRnM1BwRcm0T-3YTRmRHir_qKULuzfkD_LJssg&s=10?auto=format&fit=crop&w=1200&q=80",
+      "startDate": "2026-11-15T08:30:00Z",
+      "endDate": "2026-11-15T11:30:00Z",
+      "status": "upcoming",
+      "location": "Không gian Sáng tạo Mỹ thuật - Tầng 1",
+      "ticketRequired": true,
+      "ticketPrice": 150000,
+      "capacity": 30,
+      "registeredCount": 25,
+      "featured": true
+    },
+    {
+      "id": "ev-vnfam-002",
+      "museumId": "my-thuat-viet-nam",
+      "title": "Khai mạc Triển lãm Chuyên đề: 'Sắc màu Sơn mài Việt Nam - Hành trình thế kỷ'",
+      "shortDescription": "Sự kiện quy tụ hơn 100 tác phẩm sơn mài xuất sắc nhất từ bộ sưu tập cá nhân và bảo tàng.",
+      "description": "Lễ khai mạc triển lãm nhằm tôn vinh chất liệu sơn mài truyền thống độc đáo của Việt Nam. Công chúng sẽ được nghe các chuyên gia phân tích về kỹ thuật mài sơn, dán vàng quỳ và thưởng thức các tiết mục âm nhạc dân tộc đương đại.",
+      "coverImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlf13wlkjKtgbXRS2CmvgXBw3mZtPlxwCtAbO6yHMRFA&s=10?auto=format&fit=crop&w=1200&q=80",
+      "startDate": "2026-12-05T18:00:00Z",
+      "endDate": "2026-12-05T20:30:00Z",
+      "status": "upcoming",
+      "location": "Sảnh lớn Tòa nhà A - Bảo tàng Mỹ thuật Việt Nam",
+      "ticketRequired": false,
+      "ticketPrice": 0,
+      "capacity": 150,
+      "registeredCount": 110,
+      "featured": true
+    }
+  ],
+  "news": [
+    {
+      "id": "news-vnfam-001",
+      "title": "Bảo tàng Mỹ thuật Việt Nam ra mắt Không gian Triển lãm Số 3D",
+      "slug": "ra-mat-khong-gian-trien-lam-so-3d",
+      "excerpt": "Công chúng giờ đây có thể chiêm ngưỡng các Bảo vật Quốc gia và tác phẩm mỹ thuật với độ phân giải siêu cao qua nền tảng thực tế ảo.",
+      "content": "<p>Với mục tiêu số hóa di sản, Bảo tàng Mỹ thuật Việt Nam vừa chính thức giới thiệu không gian tham quan 3D Tour. Bằng ứng dụng công nghệ hình ảnh gigapixel, người xem có thể phóng to để quan sát từng đường cọ, vết rạn của các tác phẩm hội họa kinh điển.</p>",
+      "coverImage": "https://media.vov.vn/sites/default/files/styles/large/public/2023-10/khong-gian-tl2.jpeg?auto=format&fit=crop&w=1200&q=80",
+      "author": "Ban Truyền thông Bảo tàng",
+      "publishedAt": "2026-10-01T09:00:00Z",
+      "categoryLabel": "Tin tức bảo tàng",
+      "relatedMuseumIds": [
+        "my-thuat-viet-nam"
+      ],
+      "viewCount": 850
+    },
+    {
+      "id": "news-vnfam-002",
+      "title": "Tiếp nhận bộ sưu tập tranh quý của các họa sĩ Đông Dương từ nhà sưu tầm Pháp",
+      "slug": "tiep-nhan-bo-suu-tap-tranh-quy-tu-phap",
+      "excerpt": "Hơn 20 tác phẩm ký họa, phác thảo quý hiếm của các danh họa Đông Dương đã chính thức hồi hương và được hiến tặng cho Bảo tàng.",
+      "content": "<p>Sáng nay, tại đại sảnh Bảo tàng, lễ tiếp nhận bộ sưu tập nghệ thuật hiến tặng từ một nhà sưu tập ẩn danh người Pháp đã diễn ra trang trọng. Các tác phẩm bao gồm nhiều phác thảo than chì của Lê Phổ, Vũ Cao Đàm, hứa hẹn sẽ được bảo quản và trưng bày trong thời gian tới.</p>",
+      "coverImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQy0T2lhhRvmsoFsKzTnslivsg7pb1k03NZy1yAk1vGqwzsmdzjm9EXGUg&s=10?auto=format&fit=crop&w=1200&q=80",
+      "author": "Phòng Trưng bày & Sưu tầm",
+      "publishedAt": "2026-09-15T14:00:00Z",
+      "categoryLabel": "Di sản hồi hương",
+      "relatedMuseumIds": [
+        "my-thuat-viet-nam"
+      ],
+      "viewCount": 1240
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rv-vnfam-001",
+      "museumId": "my-thuat-viet-nam",
+      "authorName": "Trần Thanh Thủy",
+      "authorAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+      "rating": 5,
+      "title": "Tuyệt vời cho người yêu nghệ thuật",
+      "content": "Bảo tàng rất đẹp, không gian kiến trúc Pháp cổ kính yên tĩnh. Bộ sưu tập tranh sơn mài và điêu khắc gỗ cực kỳ đồ sộ. Mình đã dành cả buổi chiều ở đây mà vẫn muốn quay lại.",
+      "visitDate": "2026-09-22",
+      "createdAt": "2026-09-24T10:00:00Z",
+      "helpful": 45,
+      "images": []
+    },
+    {
+      "id": "rv-vnfam-002",
+      "museumId": "my-thuat-viet-nam",
+      "authorName": "David Robinson",
+      "authorAvatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&q=80",
+      "rating": 5,
+      "title": "A hidden gem in Hanoi",
+      "content": "Absolutely stunning collection of Vietnamese lacquer and silk paintings. The audio guide was very informative and helped me understand the historical context behind the Dong Duong fine arts school. Highly recommended!",
+      "visitDate": "2026-09-28",
+      "createdAt": "2026-09-29T08:15:00Z",
+      "helpful": 32,
+      "images": []
+    },
+    {
+      "id": "rv-vnfam-003",
+      "museumId": "my-thuat-viet-nam",
+      "authorName": "Nguyễn Hoàng Nam",
+      "authorAvatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
+      "rating": 4,
+      "title": "Giá vé sinh viên hợp lý, không gian yên tĩnh",
+      "content": "Mình là sinh viên Kiến trúc nên hay lên đây để sketch tĩnh vật. Ánh sáng trong bảo tàng khá tốt cho việc xem tranh. Giá vé 20k cho sinh viên là quá hời. Điểm trừ nhỏ là bãi gửi xe hơi chật vào cuối tuần.",
+      "visitDate": "2026-10-02",
+      "createdAt": "2026-10-03T20:30:00Z",
+      "helpful": 18,
+      "images": []
+    }
+  ]
+}

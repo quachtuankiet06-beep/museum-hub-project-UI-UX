@@ -1,0 +1,674 @@
+{
+  "museums": [
+    {
+      "id": "thanh-pho-ho-chi-minh",
+      "slug": "thanh-pho-ho-chi-minh",
+      "name": "Bảo tàng Thành phố Hồ Chí Minh",
+      "nameEn": "Ho Chi Minh City Museum",
+      "category": "history",
+      "categoryLabel": "Lịch sử & Văn hóa Đô thị",
+      "city": "TP. Hồ Chí Minh",
+      "address": "Số 65 Lý Tự Trọng, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+      "phone": "(+84) 28 3829 9741",
+      "email": "bt.svhtt@tphcm.gov.vn",
+      "website": "https://hcmc-museum.edu.vn",
+      "description": "Bảo tàng Thành phố Hồ Chí Minh được thành lập năm 1999 trên cơ sở nâng cấp từ Bảo tàng Cách mạng Thành phố Hồ Chí Minh. Tòa nhà bảo tàng vốn là dinh Thống đốc Nam Kỳ (xây dựng 1885-1890 theo thiết kế của kiến trúc sư Pháp Alfred Foulhoux), từng là trụ sở Tòa án Tối cao và được công nhận là Di tích kiến trúc nghệ thuật quốc gia năm 2012. Bảo tàng chuyên nghiên cứu, sưu tầm, bảo quản và trưng bày các tài liệu, hiện vật về lịch sử hình thành, phát triển tự nhiên, văn hóa, xã hội của cộng đồng cư dân Sài Gòn – Thành phố Hồ Chí Minh từ thuở khai phá đến nay.",
+      "shortDescription": "Nơi tái hiện ký ức Sài Gòn xưa và hành trình phát triển của Thành phố Hồ Chí Minh qua kiến trúc cổ kính và bộ sưu tập hiện vật phong phú.",
+      "coverImage": "https://statics.vinpearl.com/bao-tang-thanh-pho-ho-chi-minh-2_1679668947.jpg",
+      "galleryImages": [
+        "https://statics.vinpearl.com/bao-tang-thanh-pho-ho-chi-minh-2_1679668947.jpg",
+        "https://statics.vinpearl.com/bao-tang-thanh-pho-ho-chi-minh-3_1630123363.jpg",
+        "https://statics.vinpearl.com/bao-tang-thanh-pho-ho-chi-minh-8_1630123634.jpg",
+        "https://hcmc-museum.edu.vn/wp-content/uploads/2021/12/11-1363x800.jpg"
+      ],
+      "openingHours": {
+        "weekday": "08:00 - 17:00",
+        "weekend": "08:00 - 17:00",
+        "closed": "Mở cửa tất cả các ngày trong tuần, kể cả ngày lễ và Tết"
+      },
+      "rating": 4.6,
+      "totalReviews": 1850,
+      "coordinates": {
+        "lat": 10.7769,
+        "lng": 106.7009
+      },
+      "highlights": [
+        "Tòa nhà di tích kiến trúc nghệ thuật quốc gia (dinh Thống đốc Nam Kỳ)",
+        "Trưng bày lịch sử hình thành và phát triển Sài Gòn – TP.HCM",
+        "Bộ sưu tập hiện vật đời sống đô thị và kháng chiến cách mạng",
+        "Không gian trải nghiệm văn hóa Sài Gòn xưa"
+      ],
+      "totalArtifacts": 15000,
+      "floorMapSvg": "/maps/thanh-pho-ho-chi-minh.svg",
+      "featured": true
+    }
+  ],
+  "tickets": [
+    {
+      "id": "tkt-hcmc-adult",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "name": "Vé Tiêu chuẩn (Người lớn)",
+      "nameEn": "Standard Adult Ticket",
+      "type": "adult",
+      "price": 60000,
+      "description": "Tham quan toàn bộ các gian trưng bày thường xuyên và chuyên đề trong khuôn viên bảo tàng.",
+      "condition": "Áp dụng cho người lớn từ 16 tuổi trở lên (trong nước và quốc tế).",
+      "isAvailable": true,
+      "order": 1
+    },
+    {
+      "id": "tkt-hcmc-student",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "name": "Vé Học sinh & Sinh viên",
+      "nameEn": "Student Ticket",
+      "type": "student",
+      "price": 0,
+      "description": "Miễn phí 100% vé tham quan toàn bộ các khu vực trưng bày.",
+      "condition": "Xuất trình thẻ học sinh, sinh viên còn hạn sử dụng.",
+      "isAvailable": true,
+      "order": 2
+    },
+    {
+      "id": "tkt-hcmc-child",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "name": "Vé Trẻ em",
+      "nameEn": "Child Ticket",
+      "type": "child",
+      "price": 0,
+      "description": "Miễn phí vé vào cổng cho trẻ em dưới 16 tuổi.",
+      "condition": "Trẻ em dưới 16 tuổi (có thể yêu cầu giấy tờ chứng minh).",
+      "isAvailable": true,
+      "order": 3
+    },
+    {
+      "id": "tkt-hcmc-senior",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "name": "Vé Người cao tuổi & Ưu đãi",
+      "nameEn": "Senior & Concession Ticket",
+      "type": "senior",
+      "price": 30000,
+      "description": "Giảm 50% giá vé cho người cao tuổi, người có công với cách mạng, người khuyết tật nặng.",
+      "condition": "Công dân Việt Nam từ 60 tuổi trở lên (xuất trình CCCD) hoặc giấy tờ ưu đãi hợp lệ.",
+      "isAvailable": true,
+      "order": 4
+    },
+    {
+      "id": "tkt-hcmc-combo",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "name": "Combo Tham quan & Audio Guide",
+      "nameEn": "Combo Ticket + Audio Guide",
+      "type": "combo",
+      "price": 110000,
+      "description": "Vé người lớn kèm thiết bị nghe thuyết minh tự động hỗ trợ nhiều ngôn ngữ.",
+      "condition": "Áp dụng cho mọi đối tượng có nhu cầu nghe thuyết minh sâu.",
+      "isAvailable": true,
+      "order": 5
+    }
+  ],
+  "exhibitions": [
+    {
+      "id": "hcmc-perm-hinh-thanh",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "type": "permanent",
+      "typeLabel": "Trưng bày Thường xuyên",
+      "topicBranch": "urban_history",
+      "topicBranchLabel": "Lịch sử Đô thị",
+      "name": "Lịch sử hình thành Sài Gòn – Thành phố Hồ Chí Minh",
+      "nameEn": "History of the Formation of Saigon – Ho Chi Minh City",
+      "timeScope": "Từ thế kỷ XVII đến nay",
+      "startDate": null,
+      "endDate": null,
+      "locationRoom": "Tầng 1 - Tòa nhà chính",
+      "description": "Trưng bày tổng quan quá trình khai phá, mở mang và phát triển của vùng đất Sài Gòn từ thời các chúa Nguyễn, qua thời Pháp thuộc, đến giai đoạn kháng chiến và xây dựng thành phố sau 1975.",
+      "coverImage": "https://thanhnien.mediacdn.vn/Uploaded/maiha/2022_08_26/screen-shot-2022-08-26-at-90147-am-4394.png",
+      "totalArtifacts": 320,
+      "order": 1,
+      "featured": true
+    },
+    {
+      "id": "hcmc-perm-kien-truc",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "type": "permanent",
+      "typeLabel": "Trưng bày Thường xuyên",
+      "topicBranch": "urban_history",
+      "topicBranchLabel": "Lịch sử Đô thị",
+      "name": "Kiến trúc và Đời sống Đô thị Sài Gòn xưa",
+      "nameEn": "Architecture and Urban Life of Old Saigon",
+      "timeScope": "Cuối thế kỷ XIX – giữa thế kỷ XX",
+      "startDate": null,
+      "endDate": null,
+      "locationRoom": "Tầng 2 - Tòa nhà chính",
+      "description": "Không gian tái hiện kiến trúc Pháp – Việt giao thoa, đời sống cư dân, nghề thủ công và văn hóa đô thị đặc trưng của Sài Gòn thời thuộc địa và cộng hòa.",
+      "coverImage": "https://fedic.vn/wp-content/uploads/2021/10/So-day-thep-Sai-Gon.jpg",
+      "totalArtifacts": 280,
+      "order": 2,
+      "featured": true
+    },
+    {
+      "id": "hcmc-perm-cach-mang",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "type": "permanent",
+      "typeLabel": "Trưng bày Thường xuyên",
+      "topicBranch": "revolution",
+      "topicBranchLabel": "Cách mạng & Kháng chiến",
+      "name": "Sài Gòn – Gia Định trong hai cuộc kháng chiến",
+      "nameEn": "Saigon – Gia Dinh in the Two Resistance Wars",
+      "timeScope": "1945 – 1975",
+      "startDate": null,
+      "endDate": null,
+      "locationRoom": "Tầng 1 - Khu phụ",
+      "description": "Trưng bày các hiện vật, tư liệu về phong trào yêu nước, các phong trào đấu tranh chính trị, vũ trang và sự kiện giải phóng Sài Gòn ngày 30/4/1975.",
+      "coverImage": "https://cdcsnd1.bocongan.gov.vn/Uploads/2021/4/13/28.4NewFolder/2.jpg",
+      "totalArtifacts": 450,
+      "order": 3,
+      "featured": true
+    },
+    {
+      "id": "hcmc-perm-phat-trien",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "type": "permanent",
+      "typeLabel": "Trưng bày Thường xuyên",
+      "topicBranch": "urban_history",
+      "topicBranchLabel": "Lịch sử Đô thị",
+      "name": "Thành phố Hồ Chí Minh – Tầm vóc thời đại",
+      "nameEn": "Ho Chi Minh City – Stature of the Era",
+      "timeScope": "1975 – Hiện tại",
+      "startDate": null,
+      "endDate": null,
+      "locationRoom": "Tầng 2 - Khu trưng bày hiện đại",
+      "description": "Giới thiệu quá trình xây dựng và phát triển thành phố sau ngày thống nhất, các thành tựu kinh tế – xã hội, văn hóa và định hướng phát triển đến năm 2030 – 2045.",
+      "coverImage": "https://maisonoffice.vn/wp-content/uploads/2024/03/6-khu-do-thi-vinhomes-central-park.jpg",
+      "totalArtifacts": 210,
+      "order": 4,
+      "featured": false
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "art-hcmc-001",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "exhibitionId": "hcmc-perm-hinh-thanh",
+      "exhibitionType": "permanent",
+      "topicBranch": "urban_history",
+      "name": "Ấn tín của chúa Nguyễn trên đất Gia Định",
+      "nameEn": "Seal of the Nguyen Lords in Gia Dinh",
+      "period": "Thế kỷ XVIII",
+      "category": "relic",
+      "categoryLabel": "Di vật & Ấn tín",
+      "material": "Đồng thau",
+      "dimensions": "Đường kính 6.5cm",
+      "origin": "Sưu tầm tại vùng Gia Định xưa",
+      "description": "Ấn tín bằng đồng thau thời các chúa Nguyễn, phản ánh quyền lực hành chính trên vùng đất mới khai phá phương Nam. Hiện vật là minh chứng cho quá trình mở mang lãnh thổ và tổ chức quản lý của nhà Nguyễn tại Gia Định.",
+      "shortDescription": "Ấn tín đồng thau thời chúa Nguyễn gắn với lịch sử khai phá Sài Gòn – Gia Định.",
+      "images": [
+        "https://media-cdn-v2.laodong.vn/Storage/NewsPortal/2022/10/22/1108135/BV-1.jpg"
+      ],
+      "thumbnailImage": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=400&q=80",
+      "audioGuideUrl": "/audio/art-hcmc-001.mp3",
+      "isNationalTreasure": false,
+      "tags": [
+        "ấn tín",
+        "chúa Nguyễn",
+        "Gia Định",
+        "khai phá"
+      ],
+      "viewCount": 2450,
+      "featured": true
+    },
+    {
+      "id": "art-hcmc-002",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "exhibitionId": "hcmc-perm-kien-truc",
+      "exhibitionType": "permanent",
+      "topicBranch": "urban_history",
+      "name": "Mô hình Dinh Thống đốc Nam Kỳ",
+      "nameEn": "Model of the Governor's Palace of Cochinchina",
+      "period": "Cuối thế kỷ XIX",
+      "category": "model",
+      "categoryLabel": "Mô hình Kiến trúc",
+      "material": "Gỗ và composite",
+      "dimensions": "Tỷ lệ 1:50",
+      "origin": "Phục dựng theo bản vẽ gốc của Alfred Foulhoux",
+      "description": "Mô hình tỉ mỉ tái hiện tòa nhà dinh Thống đốc Nam Kỳ – công trình kiến trúc Gothic giao thoa Á – Âu do kiến trúc sư Pháp thiết kế, nay chính là trụ sở của Bảo tàng Thành phố Hồ Chí Minh.",
+      "shortDescription": "Mô hình trung thực của tòa nhà di tích kiến trúc nghệ thuật quốc gia.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSG7CoRBmpE6E7_gVwEOcFTfuLwHMTZSY35q75Bctvl2PcLJFzqRmFD0Gag&s=10"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSG7CoRBmpE6E7_gVwEOcFTfuLwHMTZSY35q75Bctvl2PcLJFzqRmFD0Gag&s=10",
+      "audioGuideUrl": "/audio/art-hcmc-002.mp3",
+      "isNationalTreasure": false,
+      "tags": [
+        "kiến trúc",
+        "dinh Thống đốc",
+        "Alfred Foulhoux",
+        "di tích"
+      ],
+      "viewCount": 3120,
+      "featured": true
+    },
+    {
+      "id": "art-hcmc-003",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "exhibitionId": "hcmc-perm-cach-mang",
+      "exhibitionType": "permanent",
+      "topicBranch": "revolution",
+      "name": "Tờ lịch ngày 30/4/1975",
+      "nameEn": "Calendar Page of April 30, 1975",
+      "period": "1975",
+      "category": "document",
+      "categoryLabel": "Tài liệu & Kỷ vật",
+      "material": "Giấy in",
+      "dimensions": "Khổ A4",
+      "origin": "Sưu tầm từ người dân Sài Gòn",
+      "description": "Tờ lịch ghi dấu ngày lịch sử giải phóng miền Nam, thống nhất đất nước. Đây là kỷ vật đời thường nhưng mang giá trị lịch sử đặc biệt, phản ánh không khí vui mừng của nhân dân Sài Gòn trong ngày 30 tháng 4 năm 1975.",
+      "shortDescription": "Kỷ vật đời thường ghi dấu ngày giải phóng Sài Gòn 30/4/1975.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT82_gtx-19KSTBvI2qdKf10tvuwaHSDEdhlPe3j4CnnA&s=10"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT82_gtx-19KSTBvI2qdKf10tvuwaHSDEdhlPe3j4CnnA&s=10",
+      "audioGuideUrl": "/audio/art-hcmc-003.mp3",
+      "isNationalTreasure": false,
+      "tags": [
+        "30/4/1975",
+        "giải phóng",
+        "kỷ vật",
+        "lịch sử"
+      ],
+      "viewCount": 4780,
+      "featured": true
+    },
+    {
+      "id": "art-hcmc-004",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "exhibitionId": "hcmc-perm-kien-truc",
+      "exhibitionType": "permanent",
+      "topicBranch": "urban_history",
+      "name": "Bộ sưu tập đồ sứ ký kiểu Sài Gòn xưa",
+      "nameEn": "Collection of Custom-Ordered Porcelain of Old Saigon",
+      "period": "Đầu thế kỷ XX",
+      "category": "ceramic",
+      "categoryLabel": "Gốm sứ",
+      "material": "Sứ men trắng hoa lam",
+      "dimensions": "Nhiều kích thước",
+      "origin": "Đặt hàng từ các lò gốm Trung Quốc và Nhật Bản",
+      "description": "Bộ sưu tập đồ sứ ký kiểu mang họa tiết đặc trưng của giới thượng lưu Sài Gòn đầu thế kỷ XX, phản ánh gu thẩm mỹ và đời sống vật chất của tầng lớp thị dân.",
+      "shortDescription": "Đồ sứ ký kiểu tinh xảo phản ánh đời sống thượng lưu Sài Gòn xưa.",
+      "images": [
+        "https://image.tinnhanhchungkhoan.vn/w660/Uploaded/2026/gtnwae/2019_02_09/NewFolder/zzzxlvanco-a_GJHE.jpg"
+      ],
+      "thumbnailImage": "https://image.tinnhanhchungkhoan.vn/w660/Uploaded/2026/gtnwae/2019_02_09/NewFolder/zzzxlvanco-a_GJHE.jpg",
+      "audioGuideUrl": null,
+      "isNationalTreasure": false,
+      "tags": [
+        "gốm sứ",
+        "ký kiểu",
+        "Sài Gòn xưa",
+        "thượng lưu"
+      ],
+      "viewCount": 1890,
+      "featured": false
+    },
+    {
+      "id": "art-hcmc-005",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "exhibitionId": "hcmc-perm-cach-mang",
+      "exhibitionType": "permanent",
+      "topicBranch": "revolution",
+      "name": "Cờ giải phóng Sài Gòn 30/4/1975",
+      "nameEn": "Liberation Flag of Saigon April 30, 1975",
+      "period": "1975",
+      "category": "relic",
+      "categoryLabel": "Kỷ vật Cách mạng",
+      "material": "Vải cotton nhuộm",
+      "dimensions": "Dài 1.5m x Rộng 1m",
+      "origin": "Trao tặng bởi đơn vị giải phóng quân",
+      "description": "Lá cờ giải phóng được treo tại một vị trí trọng yếu của Sài Gòn trong ngày 30/4/1975, biểu tượng cho chiến thắng hoàn toàn của quân và dân Việt Nam.",
+      "shortDescription": "Lá cờ lịch sử gắn liền với ngày giải phóng Sài Gòn.",
+      "images": [
+        "https://thinhvuongvietnam.com/Content/UploadFiles/EditorFiles/images/2025/Quy2/photo-1-1555927076974175836318001052025083826.jpg"
+      ],
+      "thumbnailImage": "https://thinhvuongvietnam.com/Content/UploadFiles/EditorFiles/images/2025/Quy2/photo-1-1555927076974175836318001052025083826.jpg",
+      "audioGuideUrl": "/audio/art-hcmc-005.mp3",
+      "isNationalTreasure": false,
+      "tags": [
+        "cờ giải phóng",
+        "30/4",
+        "Sài Gòn",
+        "chiến thắng"
+      ],
+      "viewCount": 3560,
+      "featured": true
+    },
+    {
+      "id": "art-hcmc-006",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "exhibitionId": "hcmc-perm-hinh-thanh",
+      "exhibitionType": "permanent",
+      "topicBranch": "urban_history",
+      "name": "Bản đồ Sài Gòn thời Pháp thuộc",
+      "nameEn": "Map of Saigon under French Colonial Rule",
+      "period": "Cuối thế kỷ XIX",
+      "category": "document",
+      "categoryLabel": "Bản đồ & Tài liệu",
+      "material": "Giấy in màu",
+      "dimensions": "Dài 80cm x Rộng 60cm",
+      "origin": "Lưu trữ từ kho tư liệu thuộc địa",
+      "description": "Bản đồ chi tiết thành phố Sài Gòn thời thuộc địa, thể hiện quy hoạch đường phố, các công trình công cộng và khu vực người Việt – người Hoa – người Pháp sinh sống.",
+      "shortDescription": "Bản đồ quý giá phản ánh quy hoạch đô thị Sài Gòn thời thuộc địa.",
+      "images": [
+        "https://upload.wikimedia.org/wikipedia/commons/d/da/B%E1%BA%A3n_%C4%91%E1%BB%93_S%C3%A0i_G%C3%B2n_1946.jpg?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=original"
+      ],
+      "thumbnailImage": "https://upload.wikimedia.org/wikipedia/commons/d/da/B%E1%BA%A3n_%C4%91%E1%BB%93_S%C3%A0i_G%C3%B2n_1946.jpg?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=original",
+      "audioGuideUrl": null,
+      "isNationalTreasure": false,
+      "tags": [
+        "bản đồ",
+        "Sài Gòn",
+        "Pháp thuộc",
+        "quy hoạch"
+      ],
+      "viewCount": 2210,
+      "featured": false
+    },
+    {
+      "id": "art-hcmc-007",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "exhibitionId": "hcmc-perm-phat-trien",
+      "exhibitionType": "permanent",
+      "topicBranch": "urban_history",
+      "name": "Mô hình quy hoạch Thành phố Hồ Chí Minh 2030",
+      "nameEn": "Ho Chi Minh City Master Plan Model 2030",
+      "period": "2020s",
+      "category": "model",
+      "categoryLabel": "Mô hình Quy hoạch",
+      "material": "Acrylic và LED",
+      "dimensions": "Tỷ lệ 1:5000",
+      "origin": "Phối hợp với Viện Quy hoạch Xây dựng",
+      "description": "Mô hình hiện đại thể hiện định hướng phát triển không gian đô thị, hệ thống giao thông và các khu vực chức năng của Thành phố Hồ Chí Minh đến năm 2030 – 2045.",
+      "shortDescription": "Mô hình quy hoạch định hướng phát triển TP.HCM đến năm 2030.",
+      "images": [
+        "https://cdn.thuvienphapluat.vn/uploads/nhadat/2025/NPL/181225/1.jpg"
+      ],
+      "thumbnailImage": "https://cdn.thuvienphapluat.vn/uploads/nhadat/2025/NPL/181225/1.jpg",
+      "audioGuideUrl": null,
+      "isNationalTreasure": false,
+      "tags": [
+        "quy hoạch",
+        "2030",
+        "đô thị",
+        "tương lai"
+      ],
+      "viewCount": 1670,
+      "featured": false
+    },
+    {
+      "id": "art-hcmc-008",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "exhibitionId": "hcmc-perm-cach-mang",
+      "exhibitionType": "permanent",
+      "topicBranch": "revolution",
+      "name": "Máy đánh chữ của cơ sở cách mạng nội thành",
+      "nameEn": "Typewriter of an Underground Revolutionary Base",
+      "period": "1960s – 1970s",
+      "category": "relic",
+      "categoryLabel": "Kỷ vật Cách mạng",
+      "material": "Kim loại và nhựa",
+      "dimensions": "Dài 35cm x Rộng 30cm x Cao 12cm",
+      "origin": "Cơ sở cách mạng nội thành Sài Gòn",
+      "description": "Chiếc máy đánh chữ được sử dụng để in ấn truyền đơn, tài liệu tuyên truyền của lực lượng cách mạng hoạt động bí mật trong lòng Sài Gòn thời chống Mỹ.",
+      "shortDescription": "Kỷ vật của phong trào đấu tranh chính trị nội thành Sài Gòn.",
+      "images": [
+        "https://media-cdn-v2.laodong.vn/Storage/NewsPortal/2019/8/25/751125/Xuc-Dong-2-4.jpg"
+      ],
+      "thumbnailImage": "https://media-cdn-v2.laodong.vn/Storage/NewsPortal/2019/8/25/751125/Xuc-Dong-2-4.jpg",
+      "audioGuideUrl": "/audio/art-hcmc-008.mp3",
+      "isNationalTreasure": false,
+      "tags": [
+        "máy đánh chữ",
+        "cách mạng",
+        "nội thành",
+        "truyền đơn"
+      ],
+      "viewCount": 1980,
+      "featured": false
+    }
+  ],
+  "tours": [
+    {
+      "id": "tour-hcmc-60min",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "title": "Lộ trình 60 phút: Hành trình Sài Gòn xưa – nay",
+      "titleEn": "60-Minute Tour: Journey of Saigon Past & Present",
+      "slug": "hanh-trinh-sai-gon-xua-nay",
+      "durationMinutes": 60,
+      "durationLabel": "Khoảng 60 phút",
+      "targetAudience": "Du khách lần đầu, học sinh, sinh viên, người yêu lịch sử đô thị",
+      "description": "Lộ trình tinh gọn giúp du khách nắm bắt nhanh lịch sử hình thành, kiến trúc đặc sắc và những sự kiện quan trọng của Sài Gòn – Thành phố Hồ Chí Minh.",
+      "coverImage": "https://file3.qdnd.vn/data/images/0/2025/05/04/upload_2265/9_hai%20ben%20song%20sai%20gon.jpg?dpi=150&quality=100&w=870",
+      "totalStops": 4,
+      "highlights": [
+        "Tòa nhà dinh Thống đốc Nam Kỳ",
+        "Tờ lịch ngày 30/4/1975",
+        "Không gian đời sống đô thị Sài Gòn xưa",
+        "Mô hình quy hoạch thành phố tương lai"
+      ],
+      "stops": [
+        {
+          "stopNumber": 1,
+          "name": "Trạm 1: Kiến trúc di sản quốc gia",
+          "exhibitionId": "hcmc-perm-kien-truc",
+          "artifactId": "art-hcmc-002",
+          "timeSpent": "15 phút",
+          "story": "Bắt đầu tại sảnh chính để chiêm ngưỡng kiến trúc Gothic giao thoa Á – Âu của tòa nhà từng là dinh Thống đốc Nam Kỳ.",
+          "tip": "Hãy ngước nhìn mặt tiền tam giác và các chi tiết trang trí mang biểu tượng Cộng hòa Pháp."
+        },
+        {
+          "stopNumber": 2,
+          "name": "Trạm 2: Khai phá và hình thành",
+          "exhibitionId": "hcmc-perm-hinh-thanh",
+          "artifactId": "art-hcmc-001",
+          "timeSpent": "15 phút",
+          "story": "Tìm hiểu quá trình mở mang đất phương Nam qua ấn tín và bản đồ cổ.",
+          "tip": "So sánh bản đồ thời thuộc địa với bản đồ hiện tại để thấy sự thay đổi quy mô đô thị."
+        },
+        {
+          "stopNumber": 3,
+          "name": "Trạm 3: Ngày lịch sử 30/4",
+          "exhibitionId": "hcmc-perm-cach-mang",
+          "artifactId": "art-hcmc-003",
+          "timeSpent": "15 phút",
+          "story": "Dừng chân trước tờ lịch và lá cờ giải phóng – những kỷ vật đời thường nhưng mang giá trị lịch sử to lớn.",
+          "tip": "Đọc kỹ chú thích về nguồn gốc của tờ lịch để cảm nhận câu chuyện cá nhân phía sau."
+        },
+        {
+          "stopNumber": 4,
+          "name": "Trạm 4: Thành phố hướng tới tương lai",
+          "exhibitionId": "hcmc-perm-phat-trien",
+          "artifactId": "art-hcmc-007",
+          "timeSpent": "15 phút",
+          "story": "Kết thúc bằng mô hình quy hoạch 2030, hình dung về một TP.HCM hiện đại, thông minh và bền vững.",
+          "tip": "Quan sát hệ thống giao thông và các khu vực phát triển mới trên mô hình."
+        }
+      ],
+      "featured": true,
+      "order": 1
+    },
+    {
+      "id": "tour-hcmc-90min",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "title": "Lộ trình 90 phút: Sài Gòn trong hai cuộc kháng chiến",
+      "titleEn": "90-Minute Tour: Saigon in the Two Resistance Wars",
+      "slug": "sai-gon-trong-hai-cuoc-khang-chien",
+      "durationMinutes": 90,
+      "durationLabel": "Khoảng 90 phút",
+      "targetAudience": "Người yêu lịch sử cách mạng, nhà nghiên cứu, đoàn học tập",
+      "description": "Hành trình chuyên sâu về phong trào yêu nước và kháng chiến của quân dân Sài Gòn – Gia Định qua hai cuộc kháng chiến chống thực dân và đế quốc.",
+      "coverImage": "https://cloud.tienlenquyetthang.com/thumbnail/CATP-480-2020-9-22/4b-4377_554_332_458.jpg",
+      "totalStops": 5,
+      "highlights": [
+        "Máy đánh chữ cơ sở cách mạng",
+        "Cờ giải phóng 30/4/1975",
+        "Tư liệu phong trào đô thị",
+        "Hiện vật đời sống kháng chiến"
+      ],
+      "stops": [
+        {
+          "stopNumber": 1,
+          "name": "Trạm 1: Phong trào yêu nước đầu thế kỷ XX",
+          "exhibitionId": "hcmc-perm-cach-mang",
+          "artifactId": "art-hcmc-008",
+          "timeSpent": "20 phút",
+          "story": "Khám phá các hiện vật về phong trào Đông Du, Duy Tân và hoạt động của các nhà yêu nước tại Sài Gòn.",
+          "tip": "Chú ý các tài liệu in ấn bí mật và công cụ tuyên truyền."
+        },
+        {
+          "stopNumber": 2,
+          "name": "Trạm 2: Kháng chiến chống Pháp",
+          "exhibitionId": "hcmc-perm-cach-mang",
+          "artifactId": "art-hcmc-005",
+          "timeSpent": "20 phút",
+          "story": "Tìm hiểu về các trận đánh và phong trào đấu tranh chính trị tại Sài Gòn – Chợ Lớn giai đoạn 1945-1954.",
+          "tip": "Xem kỹ bản đồ chiến sự và ảnh tư liệu lịch sử."
+        },
+        {
+          "stopNumber": 3,
+          "name": "Trạm 3: Đấu tranh nội thành chống Mỹ",
+          "exhibitionId": "hcmc-perm-cach-mang",
+          "artifactId": "art-hcmc-008",
+          "timeSpent": "20 phút",
+          "story": "Đi sâu vào hoạt động của cơ sở cách mạng nội thành qua máy đánh chữ và các kỷ vật bí mật.",
+          "tip": "Lắng nghe câu chuyện về sự hy sinh thầm lặng của lực lượng nội thành."
+        },
+        {
+          "stopNumber": 4,
+          "name": "Trạm 4: Ngày 30/4/1975",
+          "exhibitionId": "hcmc-perm-cach-mang",
+          "artifactId": "art-hcmc-003",
+          "timeSpent": "15 phút",
+          "story": "Chiêm ngưỡng những kỷ vật gắn liền với khoảnh khắc lịch sử giải phóng.",
+          "tip": "Dành thời gian đọc sổ cảm tưởng và chia sẻ cảm xúc."
+        },
+        {
+          "stopNumber": 5,
+          "name": "Trạm 5: Tổng kết và thông điệp hòa bình",
+          "exhibitionId": "hcmc-perm-phat-trien",
+          "artifactId": "art-hcmc-007",
+          "timeSpent": "15 phút",
+          "story": "Kết thúc hành trình với góc nhìn về thành phố hòa bình và phát triển.",
+          "tip": "Ghi lại những suy nghĩ của bạn về giá trị hòa bình."
+        }
+      ],
+      "featured": false,
+      "order": 2
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-hcmc-001",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "title": "Triển lãm chuyên đề: 'Thành phố Hồ Chí Minh – Tầm vóc thời đại, kiến tạo tương lai'",
+      "shortDescription": "Triển lãm quy mô lớn giới thiệu thành tựu phát triển và định hướng của TP.HCM.",
+      "description": "Sự kiện trưng bày các tư liệu, hiện vật và mô hình quy hoạch nhằm tôn vinh tầm vóc của Thành phố Hồ Chí Minh trong công cuộc đổi mới và hội nhập quốc tế.",
+      "coverImage": "https://images2.thanhnien.vn/528068263637045248/2025/6/18/photo-1750259901209-17502599015961632094233.jpeg",
+      "startDate": "2026-11-20T08:00:00Z",
+      "endDate": "2027-01-15T17:00:00Z",
+      "status": "upcoming",
+      "location": "Sảnh lớn và các phòng trưng bày tầng 2",
+      "ticketRequired": true,
+      "ticketPrice": 60000,
+      "capacity": 200,
+      "registeredCount": 85,
+      "featured": true
+    },
+    {
+      "id": "ev-hcmc-002",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "title": "Workshop: 'Khám phá kiến trúc Sài Gòn xưa qua kỹ thuật vẽ phác thảo'",
+      "shortDescription": "Buổi trải nghiệm vẽ phác thảo kiến trúc cổ dành cho học sinh, sinh viên và người yêu nghệ thuật.",
+      "description": "Người tham gia sẽ được hướng dẫn quan sát và phác thảo các chi tiết kiến trúc đặc sắc của tòa nhà bảo tàng dưới sự hướng dẫn của họa sĩ chuyên nghiệp.",
+      "coverImage": "https://i.pinimg.com/736x/c1/ea/44/c1ea442361ce9db9376d65a5053e7280.jpg",
+      "startDate": "2026-12-10T09:00:00Z",
+      "endDate": "2026-12-10T12:00:00Z",
+      "status": "upcoming",
+      "location": "Sân vườn và sảnh chính bảo tàng",
+      "ticketRequired": true,
+      "ticketPrice": 100000,
+      "capacity": 40,
+      "registeredCount": 28,
+      "featured": true
+    }
+  ],
+  "news": [
+    {
+      "id": "news-hcmc-001",
+      "title": "Bảo tàng Thành phố Hồ Chí Minh công bố quyết định công nhận Bảo vật Quốc gia mới",
+      "slug": "cong-bo-bao-vat-quoc-gia-moi",
+      "excerpt": "Hai hiện vật quý giá của bảo tàng chính thức được công nhận là Bảo vật Quốc gia.",
+      "content": "<p>Sáng nay, tại lễ công bố, Bảo tàng Thành phố Hồ Chí Minh đã chính thức tiếp nhận quyết định công nhận Bảo vật Quốc gia đối với hai hiện vật thuộc bộ sưu tập lịch sử đô thị. Đây là sự kiện quan trọng khẳng định giá trị di sản của bảo tàng.</p>",
+      "coverImage": "https://media-cdn-v2.laodong.vn/storage/newsportal/2026/3/6/1664695/1189145195441182182-.jpeg?w=800&h=496&crop=auto&scale=both",
+      "author": "Ban Truyền thông Bảo tàng",
+      "publishedAt": "2026-09-20T10:00:00Z",
+      "categoryLabel": "Tin tức bảo tàng",
+      "relatedMuseumIds": [
+        "thanh-pho-ho-chi-minh"
+      ],
+      "viewCount": 980
+    },
+    {
+      "id": "news-hcmc-002",
+      "title": "Không gian trải nghiệm số 3D chính thức ra mắt tại Bảo tàng Thành phố Hồ Chí Minh",
+      "slug": "ra-mat-khong-gian-trai-nghiem-so-3d",
+      "excerpt": "Du khách có thể tham quan ảo các không gian lịch sử Sài Gòn xưa với công nghệ thực tế ảo.",
+      "content": "<p>Bảo tàng vừa ra mắt không gian trải nghiệm số 3D, cho phép người xem 'bước vào' các không gian lịch sử của Sài Gòn đầu thế kỷ XX thông qua kính VR và màn hình tương tác.</p>",
+      "coverImage": "https://hcmc-museum.edu.vn/wp-content/uploads/2021/12/11-1363x800.jpg",
+      "author": "Phòng Công nghệ số",
+      "publishedAt": "2026-08-15T14:00:00Z",
+      "categoryLabel": "Công nghệ & Đổi mới",
+      "relatedMuseumIds": [
+        "thanh-pho-ho-chi-minh"
+      ],
+      "viewCount": 1450
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rv-hcmc-001",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "authorName": "Nguyễn Minh Anh",
+      "authorAvatar": "https://hcmc-museum.edu.vn/wp-content/uploads/2026/01/z7410048832908_64ef0db4916f424c534e3e36a8a3acd3-2048x1366.jpg",
+      "rating": 5,
+      "title": "Tòa nhà đẹp và nội dung phong phú",
+      "content": "Mình rất ấn tượng với kiến trúc của bảo tàng. Không gian trưng bày về Sài Gòn xưa rất chi tiết và dễ hiểu. Giá vé 60k cũng hợp lý, sinh viên được miễn phí nữa.",
+      "visitDate": "2026-09-15",
+      "createdAt": "2026-09-16T11:20:00Z",
+      "helpful": 38,
+      "images": []
+    },
+    {
+      "id": "rv-hcmc-002",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "authorName": "James Carter",
+      "authorAvatar": "https://media-cdn-v2.laodong.vn/storage/newsportal/2024/12/26/1441337/31.jpg",
+      "rating": 4,
+      "title": "Great insight into Saigon's history",
+      "content": "The building itself is a masterpiece. The permanent exhibitions give a solid overview of the city's development. Would recommend combining with a visit to the nearby sites.",
+      "visitDate": "2026-09-28",
+      "createdAt": "2026-09-29T09:45:00Z",
+      "helpful": 25,
+      "images": []
+    },
+    {
+      "id": "rv-hcmc-003",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "authorName": "Trần Hoàng Long",
+      "authorAvatar": "https://hcmc-museum.edu.vn/wp-content/uploads/2026/01/z7410049411937_3020e46881e0caffd3eb38aaaf257b9a-2048x1366.jpg",
+      "rating": 5,
+      "title": "Nơi lý tưởng để hiểu về Sài Gòn",
+      "content": "Mình đưa cả nhà đến và mọi người đều thích. Đặc biệt ấn tượng với tờ lịch 30/4 và mô hình quy hoạch. Nhân viên nhiệt tình, không gian sạch sẽ.",
+      "visitDate": "2026-10-02",
+      "createdAt": "2026-10-03T18:10:00Z",
+      "helpful": 19,
+      "images": []
+    }
+  ]
+}

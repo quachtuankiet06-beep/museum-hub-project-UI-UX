@@ -1,0 +1,693 @@
+{
+  "museums": [
+    {
+      "id": "lich-su-thanh-pho-ho-chi-minh",
+      "slug": "lich-su-thanh-pho-ho-chi-minh",
+      "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
+      "nameEn": "Ho Chi Minh City Museum of History",
+      "category": "history",
+      "categoryLabel": "Lịch sử & Văn hóa",
+      "city": "TP. Hồ Chí Minh",
+      "address": "Số 2 Nguyễn Bỉnh Khiêm, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+      "phone": "(+84) 28 3829 8146 - (+84) 28 3825 8783",
+      "email": "info@baotanglichsutphcm.com.vn",
+      "website": "https://www.baotanglichsutphcm.com.vn",
+      "description": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh (tiền thân là Musée Blanchard de la Brosse) được thành lập năm 1929, là bảo tàng lâu đời nhất tại miền Nam. Tòa nhà được thiết kế bởi kiến trúc sư Pháp Auguste Delaval theo phong cách Đông Dương. Bảo tàng hiện lưu giữ hơn 40.000 hiện vật, trong đó có 12 Bảo vật Quốc gia, giới thiệu lịch sử và văn hóa Việt Nam từ thời nguyên thủy đến 1945, cùng các nền văn hóa Óc Eo, Champa và đặc trưng văn hóa Nam Bộ.",
+      "shortDescription": "Bảo tàng lịch sử lâu đời nhất miền Nam, nơi lưu giữ hơn 40.000 hiện vật và 12 Bảo vật Quốc gia về lịch sử – văn hóa Việt Nam và châu Á.",
+      "coverImage": "https://static.vinwonders.com/production/lich-su-bao-tang-lich-su-tphcm.jpg",
+      "galleryImages": [
+        "https://www.baotanglichsutphcm.com.vn/Data/Sites/1/Banner/ooh-resize-01.png",
+        "https://www.baotanglichsutphcm.com.vn/Data/Sites/1/Banner/inauguration-nous-les-fleuves-du-sud---site-web-28.05.png",
+        "https://static.vinwonders.com/production/lich-su-bao-tang-lich-su-tphcm.jpg",
+        "https://static.vinwonders.com/production/toa-nha-sau-bao-tang-lich-su-thanh-pho-ho-chi-minh.jpg"
+      ],
+      "openingHours": {
+        "weekday": "08:00 - 11:30 | 13:00 - 17:00",
+        "weekend": "08:00 - 11:30 | 13:00 - 17:00",
+        "closed": "Đóng cửa vào Thứ Hai (trừ ngày lễ, Tết)"
+      },
+      "rating": 4.7,
+      "totalReviews": 2100,
+      "coordinates": {
+        "lat": 10.7878,
+        "lng": 106.705
+      },
+      "highlights": [
+        "12 Bảo vật Quốc gia và hơn 40.000 hiện vật",
+        "Kiến trúc Đông Dương với tháp bát giác trung tâm",
+        "Bộ sưu tập văn hóa Đông Sơn, Óc Eo, Champa",
+        "Nằm cạnh Thảo Cầm Viên và Đền tưởng niệm Vua Hùng"
+      ],
+      "totalArtifacts": 43000,
+      "floorMapSvg": "/maps/lich-su-thanh-pho-ho-chi-minh.svg",
+      "featured": true
+    }
+  ],
+  "tickets": [
+    {
+      "id": "tkt-history-adult",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "name": "Vé Tiêu chuẩn (Người lớn)",
+      "nameEn": "Standard Adult Ticket",
+      "type": "adult",
+      "price": 60000,
+      "description": "Tham quan toàn bộ các gian trưng bày thường xuyên và chuyên đề.",
+      "condition": "Áp dụng cho người lớn từ 16 tuổi trở lên (trong nước và quốc tế).",
+      "isAvailable": true,
+      "order": 1
+    },
+    {
+      "id": "tkt-history-student",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "name": "Vé Học sinh & Sinh viên",
+      "nameEn": "Student Ticket",
+      "type": "student",
+      "price": 0,
+      "description": "Miễn phí 100% vé tham quan.",
+      "condition": "Xuất trình thẻ học sinh, sinh viên còn hạn sử dụng.",
+      "isAvailable": true,
+      "order": 2
+    },
+    {
+      "id": "tkt-history-child",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "name": "Vé Trẻ em",
+      "nameEn": "Child Ticket",
+      "type": "child",
+      "price": 0,
+      "description": "Miễn phí vé cho trẻ em dưới 16 tuổi.",
+      "condition": "Trẻ em dưới 16 tuổi.",
+      "isAvailable": true,
+      "order": 3
+    },
+    {
+      "id": "tkt-history-senior",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "name": "Vé Người cao tuổi & Ưu đãi",
+      "nameEn": "Senior & Concession Ticket",
+      "type": "senior",
+      "price": 30000,
+      "description": "Giảm 50% giá vé cho người cao tuổi, người có công, người khuyết tật nặng.",
+      "condition": "Xuất trình CCCD (từ 60 tuổi) hoặc giấy tờ ưu đãi.",
+      "isAvailable": true,
+      "order": 4
+    },
+    {
+      "id": "tkt-history-combo",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "name": "Combo Tham quan & Audio Guide",
+      "nameEn": "Combo Ticket + Audio Guide",
+      "type": "combo",
+      "price": 110000,
+      "description": "Vé người lớn kèm thiết bị thuyết minh đa ngôn ngữ.",
+      "condition": "Áp dụng cho mọi đối tượng.",
+      "isAvailable": true,
+      "order": 5
+    }
+  ],
+  "exhibitions": [
+    {
+      "id": "hist-perm-tien-su",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "type": "permanent",
+      "typeLabel": "Trưng bày Thường xuyên",
+      "topicBranch": "prehistory",
+      "topicBranchLabel": "Tiền sử & Sơ sử",
+      "name": "Thời kỳ Tiền sử và Kim khí",
+      "nameEn": "Prehistoric and Metal Age",
+      "timeScope": "500.000 năm trước – 179 TCN",
+      "startDate": null,
+      "endDate": null,
+      "locationRoom": "Phòng 1-3 - Tầng 1",
+      "description": "Trưng bày các hiện vật đá, gốm và đỉnh cao nghệ thuật đúc đồng Đông Sơn, cùng văn hóa Sa Huỳnh – minh chứng cho sự phát triển của cư dân Việt cổ.",
+      "coverImage": "https://nghiencuulichsu.com/wp-content/uploads/2013/03/20141119095316-1.jpg?w=500",
+      "totalArtifacts": 380,
+      "order": 1,
+      "featured": true
+    },
+    {
+      "id": "hist-perm-oc-eo-champa",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "type": "permanent",
+      "typeLabel": "Trưng bày Thường xuyên",
+      "topicBranch": "ancient_culture",
+      "topicBranchLabel": "Văn hóa Cổ",
+      "name": "Văn hóa Óc Eo và Champa",
+      "nameEn": "Oc Eo and Champa Cultures",
+      "timeScope": "Thế kỷ I – XV",
+      "startDate": null,
+      "endDate": null,
+      "locationRoom": "Phòng 4-7 - Tầng 1",
+      "description": "Bộ sưu tập điêu khắc đá, tượng thờ và đồ trang sức của văn hóa Óc Eo (Đồng bằng sông Cửu Long) và vương quốc Champa (miền Trung).",
+      "coverImage": "https://images.baoangiang.com.vn/image/fckeditor/upload/2023/20231207/images/Untitled-1.jpg",
+      "totalArtifacts": 520,
+      "order": 2,
+      "featured": true
+    },
+    {
+      "id": "hist-perm-phong-kien",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "type": "permanent",
+      "typeLabel": "Trưng bày Thường xuyên",
+      "topicBranch": "feudal",
+      "topicBranchLabel": "Thời phong kiến",
+      "name": "Việt Nam thời phong kiến (thế kỷ X – XIX)",
+      "nameEn": "Vietnam in the Feudal Period (10th–19th Century)",
+      "timeScope": "Thế kỷ X – XIX",
+      "startDate": null,
+      "endDate": null,
+      "locationRoom": "Phòng 8-12 - Tầng 2",
+      "description": "Trưng bày hiện vật từ các triều đại Lý, Trần, Lê, Nguyễn: ấn tín, vũ khí, đồ gốm men ngọc, trang phục cung đình và đời sống dân gian.",
+      "coverImage": "https://img.lsvn.vn/vne-news/February2024/021.jpg",
+      "totalArtifacts": 680,
+      "order": 3,
+      "featured": true
+    },
+    {
+      "id": "hist-perm-nam-bo",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "type": "permanent",
+      "typeLabel": "Trưng bày Thường xuyên",
+      "topicBranch": "southern_culture",
+      "topicBranchLabel": "Văn hóa Nam Bộ",
+      "name": "Văn hóa các dân tộc Nam Bộ",
+      "nameEn": "Cultures of Southern Ethnic Groups",
+      "timeScope": "Nhiều thời kỳ",
+      "startDate": null,
+      "endDate": null,
+      "locationRoom": "Phòng 13-16 - Tầng 2",
+      "description": "Giới thiệu trang phục, công cụ lao động, tín ngưỡng và nghệ thuật của các dân tộc sinh sống tại Nam Bộ, phản ánh sự đa dạng văn hóa vùng đất phương Nam.",
+      "coverImage": "https://zoomtravel.vn/upload/images/dan-toc-cham2.jpg",
+      "totalArtifacts": 410,
+      "order": 4,
+      "featured": false
+    },
+    {
+      "id": "hist-perm-bao-vat",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "type": "permanent",
+      "typeLabel": "Trưng bày Thường xuyên",
+      "topicBranch": "national_treasure",
+      "topicBranchLabel": "Bảo vật Quốc gia",
+      "name": "Không gian Bảo vật Quốc gia",
+      "nameEn": "National Treasures Gallery",
+      "timeScope": "Nhiều thời kỳ",
+      "startDate": null,
+      "endDate": null,
+      "locationRoom": "Phòng Bát giác - Trung tâm",
+      "description": "Không gian trung tâm trưng bày 12 Bảo vật Quốc gia của bảo tàng, bao gồm tượng Phật Đồng Dương, tượng nữ thần Devi, ấn tín và các hiện vật Đông Sơn tiêu biểu.",
+      "coverImage": "https://www.baotanglichsutphcm.com.vn/Data/Sites/1/News/416/bvqg-12.png",
+      "totalArtifacts": 12,
+      "order": 5,
+      "featured": true
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "art-hist-001",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "exhibitionId": "hist-perm-bao-vat",
+      "exhibitionType": "permanent",
+      "topicBranch": "national_treasure",
+      "name": "Tượng Phật Đồng Dương",
+      "nameEn": "Dong Duong Buddha Statue",
+      "period": "Thế kỷ VIII – IX",
+      "category": "sculpture",
+      "categoryLabel": "Điêu khắc",
+      "material": "Đá sa thạch",
+      "dimensions": "Cao khoảng 1.2m",
+      "origin": "Thánh địa Đồng Dương, Quảng Nam",
+      "description": "Tượng Phật thuộc văn hóa Champa, được công nhận Bảo vật Quốc gia. Tác phẩm thể hiện phong cách nghệ thuật Phật giáo Champa với nét mặt từ bi và tư thế thiền định trang nghiêm.",
+      "shortDescription": "Bảo vật Quốc gia – kiệt tác điêu khắc Phật giáo Champa thế kỷ VIII-IX.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9y-npPKf_tM_7BEr2zTnjkRpqYEF2Vnl9AC15r6NvhQ&s=10"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9y-npPKf_tM_7BEr2zTnjkRpqYEF2Vnl9AC15r6NvhQ&s=10",
+      "audioGuideUrl": "/audio/art-hist-001.mp3",
+      "isNationalTreasure": true,
+      "tags": [
+        "Bảo vật Quốc gia",
+        "Champa",
+        "Phật giáo",
+        "Đồng Dương"
+      ],
+      "viewCount": 6850,
+      "featured": true
+    },
+    {
+      "id": "art-hist-002",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "exhibitionId": "hist-perm-bao-vat",
+      "exhibitionType": "permanent",
+      "topicBranch": "national_treasure",
+      "name": "Tượng nữ thần Devi",
+      "nameEn": "Devi Goddess Statue",
+      "period": "Thế kỷ IX – X",
+      "category": "sculpture",
+      "categoryLabel": "Điêu khắc",
+      "material": "Đá",
+      "dimensions": "Cao khoảng 90cm",
+      "origin": "Văn hóa Champa",
+      "description": "Tượng nữ thần Devi (hóa thân của Parvati) thuộc nghệ thuật Champa, thể hiện vẻ đẹp uy nghi và quyền năng nữ thần trong tín ngưỡng Ấn Độ giáo.",
+      "shortDescription": "Bảo vật Quốc gia – tượng nữ thần Devi văn hóa Champa.",
+      "images": [
+        "https://www.baotanglichsutphcm.com.vn/Data/Sites/1/News/129/bvqg-9okk.jpg"
+      ],
+      "thumbnailImage": "https://www.baotanglichsutphcm.com.vn/Data/Sites/1/News/129/bvqg-9okk.jpg",
+      "audioGuideUrl": "/audio/art-hist-002.mp3",
+      "isNationalTreasure": true,
+      "tags": [
+        "Bảo vật Quốc gia",
+        "Devi",
+        "Champa",
+        "Ấn Độ giáo"
+      ],
+      "viewCount": 5420,
+      "featured": true
+    },
+    {
+      "id": "art-hist-003",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "exhibitionId": "hist-perm-tien-su",
+      "exhibitionType": "permanent",
+      "topicBranch": "prehistory",
+      "name": "Trống đồng Đông Sơn",
+      "nameEn": "Dong Son Bronze Drum",
+      "period": "2500 – 2000 năm cách ngày nay",
+      "category": "relic",
+      "categoryLabel": "Đồ đồng Đông Sơn",
+      "material": "Hợp kim đồng thau",
+      "dimensions": "Đường kính mặt khoảng 70cm",
+      "origin": "Văn hóa Đông Sơn",
+      "description": "Trống đồng Đông Sơn với họa tiết mặt trời, chim lạc và hình người đang nhảy múa – biểu tượng văn hóa tiêu biểu của cư dân Việt cổ thời đại kim khí.",
+      "shortDescription": "Biểu tượng văn hóa Đông Sơn – đỉnh cao nghệ thuật đúc đồng Việt cổ.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT56vKxeuJ7d133Cvnx39VgxQ6Pa_-SATJbw1UH7shd37F6JzYLmTP3DPX2&s=10"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT56vKxeuJ7d133Cvnx39VgxQ6Pa_-SATJbw1UH7shd37F6JzYLmTP3DPX2&s=10",
+      "audioGuideUrl": "/audio/art-hist-003.mp3",
+      "isNationalTreasure": false,
+      "tags": [
+        "trống đồng",
+        "Đông Sơn",
+        "kim khí",
+        "Việt cổ"
+      ],
+      "viewCount": 4980,
+      "featured": true
+    },
+    {
+      "id": "art-hist-004",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "exhibitionId": "hist-perm-oc-eo-champa",
+      "exhibitionType": "permanent",
+      "topicBranch": "ancient_culture",
+      "name": "Tượng thần Vishnu văn hóa Óc Eo",
+      "nameEn": "Vishnu Statue of Oc Eo Culture",
+      "period": "Thế kỷ IV – VI",
+      "category": "sculpture",
+      "categoryLabel": "Điêu khắc",
+      "material": "Đá",
+      "dimensions": "Cao khoảng 85cm",
+      "origin": "Vùng Óc Eo, An Giang",
+      "description": "Tượng thần Vishnu thuộc văn hóa Óc Eo – nền văn hóa biển phát triển rực rỡ ở Đồng bằng sông Cửu Long, thể hiện sự giao thương với Ấn Độ cổ đại.",
+      "shortDescription": "Tượng thần Vishnu – minh chứng giao lưu văn hóa Óc Eo với Ấn Độ.",
+      "images": [
+        "https://www.baotanglichsutphcm.com.vn/Data/Sites/1/News/126/9.jpg"
+      ],
+      "thumbnailImage": "https://www.baotanglichsutphcm.com.vn/Data/Sites/1/News/126/9.jpg",
+      "audioGuideUrl": null,
+      "isNationalTreasure": false,
+      "tags": [
+        "Óc Eo",
+        "Vishnu",
+        "Ấn Độ giáo",
+        "Đồng bằng sông Cửu Long"
+      ],
+      "viewCount": 3210,
+      "featured": false
+    },
+    {
+      "id": "art-hist-005",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "exhibitionId": "hist-perm-phong-kien",
+      "exhibitionType": "permanent",
+      "topicBranch": "feudal",
+      "name": "Ấn vàng triều Nguyễn",
+      "nameEn": "Golden Seal of the Nguyen Dynasty",
+      "period": "Thế kỷ XIX",
+      "category": "relic",
+      "categoryLabel": "Ấn tín",
+      "material": "Vàng",
+      "dimensions": "Đường kính khoảng 8cm",
+      "origin": "Triều đình nhà Nguyễn",
+      "description": "Ấn vàng dùng trong nghi lễ triều đình nhà Nguyễn, phản ánh quyền lực và nghi thức hành chính cấp cao thời phong kiến cuối cùng của Việt Nam.",
+      "shortDescription": "Ấn vàng triều Nguyễn – biểu tượng quyền lực phong kiến.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9-iNx8ycdGaULCOmJHykCEz2_XxwF9b-Et6jtsbw2QTwBME8Ee5Rrt-Q&s=10"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9-iNx8ycdGaULCOmJHykCEz2_XxwF9b-Et6jtsbw2QTwBME8Ee5Rrt-Q&s=10",
+      "audioGuideUrl": "/audio/art-hist-005.mp3",
+      "isNationalTreasure": false,
+      "tags": [
+        "ấn vàng",
+        "triều Nguyễn",
+        "phong kiến",
+        "quyền lực"
+      ],
+      "viewCount": 2760,
+      "featured": false
+    },
+    {
+      "id": "art-hist-006",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "exhibitionId": "hist-perm-nam-bo",
+      "exhibitionType": "permanent",
+      "topicBranch": "southern_culture",
+      "name": "Bộ trang phục truyền thống người Khmer Nam Bộ",
+      "nameEn": "Traditional Costume of Southern Khmer People",
+      "period": "Thế kỷ XX",
+      "category": "textile",
+      "categoryLabel": "Trang phục",
+      "material": "Vải dệt thủ công, thổ cẩm",
+      "dimensions": "Bộ trang phục đầy đủ",
+      "origin": "Đồng bằng sông Cửu Long",
+      "description": "Bộ trang phục truyền thống của người Khmer Nam Bộ với họa tiết thổ cẩm đặc trưng, phản ánh bản sắc văn hóa và tín ngưỡng Phật giáo Theravada.",
+      "shortDescription": "Trang phục truyền thống người Khmer – nét đẹp văn hóa Nam Bộ.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc2QK8373zpJQkgEuEjRl9Mflsh1PGlh66PY3nYsO4bBJpdKxr4oqaA1eZ&s=10"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc2QK8373zpJQkgEuEjRl9Mflsh1PGlh66PY3nYsO4bBJpdKxr4oqaA1eZ&s=10",
+      "audioGuideUrl": null,
+      "isNationalTreasure": false,
+      "tags": [
+        "Khmer",
+        "trang phục",
+        "thổ cẩm",
+        "Nam Bộ"
+      ],
+      "viewCount": 1890,
+      "featured": false
+    },
+    {
+      "id": "art-hist-007",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "exhibitionId": "hist-perm-tien-su",
+      "exhibitionType": "permanent",
+      "topicBranch": "prehistory",
+      "name": "Rìu đồng văn hóa Đông Sơn",
+      "nameEn": "Dong Son Bronze Axe",
+      "period": "2500 – 2000 năm cách ngày nay",
+      "category": "tool",
+      "categoryLabel": "Công cụ",
+      "material": "Đồng thau",
+      "dimensions": "Dài 15cm",
+      "origin": "Văn hóa Đông Sơn",
+      "description": "Rìu đồng có họa tiết trang trí tinh xảo, vừa là công cụ lao động vừa là vật phẩm nghi lễ của cư dân Đông Sơn.",
+      "shortDescription": "Rìu đồng Đông Sơn – công cụ và vật phẩm nghi lễ của người Việt cổ.",
+      "images": [
+        "https://baotanglichsu.vn/DataFiles/2025/07/News/Tieng%20Viet/31.7.2025/Van%20hoa%20Dong%20Son%20Chien%20tranh%20va%20hoa%20binh%20ky%2011/2.png"
+      ],
+      "thumbnailImage": "https://baotanglichsu.vn/DataFiles/2025/07/News/Tieng%20Viet/31.7.2025/Van%20hoa%20Dong%20Son%20Chien%20tranh%20va%20hoa%20binh%20ky%2011/2.png",
+      "audioGuideUrl": null,
+      "isNationalTreasure": false,
+      "tags": [
+        "rìu đồng",
+        "Đông Sơn",
+        "công cụ",
+        "nghi lễ"
+      ],
+      "viewCount": 1540,
+      "featured": false
+    },
+    {
+      "id": "art-hist-008",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "exhibitionId": "hist-perm-phong-kien",
+      "exhibitionType": "permanent",
+      "topicBranch": "feudal",
+      "name": "Bình gốm men ngọc thời Lý – Trần",
+      "nameEn": "Celadon Vase of Ly – Tran Dynasties",
+      "period": "Thế kỷ XI – XIV",
+      "category": "ceramic",
+      "categoryLabel": "Gốm sứ",
+      "material": "Gốm men ngọc",
+      "dimensions": "Cao 25cm",
+      "origin": "Lò gốm Bắc Bộ",
+      "description": "Bình gốm men ngọc với màu xanh ngọc đặc trưng, thể hiện kỹ thuật nung và thẩm mỹ đỉnh cao của nghề gốm Việt Nam thời Lý – Trần.",
+      "shortDescription": "Bình gốm men ngọc – tinh hoa nghề gốm thời Lý – Trần.",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTT5S1I5N0J0hK4H4k-JY8sjBKm-1e6ItseexFPAD-GSQ&s=10"
+      ],
+      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9-iNx8ycdGaULCOmJHykCEz2_XxwF9b-Et6jtsbw2QTwBME8Ee5Rrt-Q&s=10",
+      "audioGuideUrl": null,
+      "isNationalTreasure": false,
+      "tags": [
+        "men ngọc",
+        "Lý Trần",
+        "gốm sứ",
+        "thẩm mỹ"
+      ],
+      "viewCount": 2120,
+      "featured": false
+    }
+  ],
+  "tours": [
+    {
+      "id": "tour-hist-60min",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "title": "Lộ trình 60 phút: Hành trình 12 Bảo vật Quốc gia",
+      "titleEn": "60-Minute Tour: Journey of 12 National Treasures",
+      "slug": "hanh-trinh-12-bao-vat-quoc-gia",
+      "durationMinutes": 60,
+      "durationLabel": "Khoảng 60 phút",
+      "targetAudience": "Du khách lần đầu, học sinh, sinh viên, người yêu di sản",
+      "description": "Lộ trình tinh gọn tập trung vào không gian Bảo vật Quốc gia và các hiện vật tiêu biểu nhất của bảo tàng.",
+      "coverImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHnAEwlFAvCfCsfaioRTBGTvxPE_218VYMPbfwqZCM13FpwnUp-t7y-k0&s=10",
+      "totalStops": 4,
+      "highlights": [
+        "Tượng Phật Đồng Dương",
+        "Tượng nữ thần Devi",
+        "Trống đồng Đông Sơn",
+        "Không gian Bát giác trung tâm"
+      ],
+      "stops": [
+        {
+          "stopNumber": 1,
+          "name": "Trạm 1: Không gian Bảo vật Quốc gia",
+          "exhibitionId": "hist-perm-bao-vat",
+          "artifactId": "art-hist-001",
+          "timeSpent": "15 phút",
+          "story": "Bắt đầu tại Phòng Bát giác để chiêm ngưỡng Tượng Phật Đồng Dương – Bảo vật Quốc gia tiêu biểu.",
+          "tip": "Quan sát kỹ nét mặt và tư thế thiền định của tượng."
+        },
+        {
+          "stopNumber": 2,
+          "name": "Trạm 2: Nữ thần Devi",
+          "exhibitionId": "hist-perm-bao-vat",
+          "artifactId": "art-hist-002",
+          "timeSpent": "15 phút",
+          "story": "Tiếp tục với tượng nữ thần Devi – biểu tượng quyền năng nữ trong nghệ thuật Champa.",
+          "tip": "So sánh phong cách điêu khắc với tượng Phật để thấy sự đa dạng tôn giáo."
+        },
+        {
+          "stopNumber": 3,
+          "name": "Trạm 3: Bình minh Đông Sơn",
+          "exhibitionId": "hist-perm-tien-su",
+          "artifactId": "art-hist-003",
+          "timeSpent": "15 phút",
+          "story": "Khám phá trống đồng Đông Sơn – biểu tượng văn hóa Việt cổ.",
+          "tip": "Nhìn kỹ họa tiết mặt trời và chim lạc trên mặt trống."
+        },
+        {
+          "stopNumber": 4,
+          "name": "Trạm 4: Tổng kết hành trình",
+          "exhibitionId": "hist-perm-bao-vat",
+          "artifactId": "art-hist-001",
+          "timeSpent": "15 phút",
+          "story": "Quay lại không gian trung tâm để nhìn toàn cảnh các Bảo vật Quốc gia.",
+          "tip": "Dành thời gian đọc bảng chú thích chi tiết từng hiện vật."
+        }
+      ],
+      "featured": true,
+      "order": 1
+    },
+    {
+      "id": "tour-hist-90min",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "title": "Lộ trình 90 phút: Từ Đông Sơn đến Nam Bộ",
+      "titleEn": "90-Minute Tour: From Dong Son to the South",
+      "slug": "tu-dong-son-den-nam-bo",
+      "durationMinutes": 90,
+      "durationLabel": "Khoảng 90 phút",
+      "targetAudience": "Nhà nghiên cứu, người yêu lịch sử chuyên sâu",
+      "description": "Hành trình xuyên suốt lịch sử Việt Nam từ thời kim khí đến văn hóa các dân tộc Nam Bộ.",
+      "coverImage": "https://dulichviet.net.vn/wp-content/uploads/2018/11/van-hoa-nam-bo.jpg",
+      "totalStops": 5,
+      "highlights": [
+        "Văn hóa Đông Sơn",
+        "Óc Eo & Champa",
+        "Thời phong kiến",
+        "Văn hóa Nam Bộ"
+      ],
+      "stops": [
+        {
+          "stopNumber": 1,
+          "name": "Trạm 1: Thời đại kim khí",
+          "exhibitionId": "hist-perm-tien-su",
+          "artifactId": "art-hist-003",
+          "timeSpent": "20 phút",
+          "story": "Khám phá đỉnh cao nghệ thuật đúc đồng Đông Sơn.",
+          "tip": "Chú ý các họa tiết phản ánh đời sống nông nghiệp lúa nước."
+        },
+        {
+          "stopNumber": 2,
+          "name": "Trạm 2: Óc Eo – Cửa ngõ giao thương",
+          "exhibitionId": "hist-perm-oc-eo-champa",
+          "artifactId": "art-hist-004",
+          "timeSpent": "20 phút",
+          "story": "Tìm hiểu nền văn hóa biển Óc Eo và sự giao lưu với Ấn Độ.",
+          "tip": "Quan sát kỹ thuật điêu khắc đá của tượng Vishnu."
+        },
+        {
+          "stopNumber": 3,
+          "name": "Trạm 3: Nghệ thuật Champa",
+          "exhibitionId": "hist-perm-oc-eo-champa",
+          "artifactId": "art-hist-001",
+          "timeSpent": "15 phút",
+          "story": "Chiêm ngưỡng các kiệt tác điêu khắc Champa.",
+          "tip": "So sánh phong cách Phật giáo và Ấn Độ giáo."
+        },
+        {
+          "stopNumber": 4,
+          "name": "Trạm 4: Triều đại phong kiến",
+          "exhibitionId": "hist-perm-phong-kien",
+          "artifactId": "art-hist-005",
+          "timeSpent": "20 phút",
+          "story": "Đi qua các triều Lý – Trần – Lê – Nguyễn qua ấn tín và gốm sứ.",
+          "tip": "Chú ý sự thay đổi thẩm mỹ qua từng triều đại."
+        },
+        {
+          "stopNumber": 5,
+          "name": "Trạm 5: Bản sắc Nam Bộ",
+          "exhibitionId": "hist-perm-nam-bo",
+          "artifactId": "art-hist-006",
+          "timeSpent": "15 phút",
+          "story": "Kết thúc với văn hóa các dân tộc Nam Bộ.",
+          "tip": "Quan sát họa tiết thổ cẩm và trang phục truyền thống."
+        }
+      ],
+      "featured": false,
+      "order": 2
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-hist-001",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "title": "Trưng bày chuyên đề: 'Đồng vọng' – Văn hóa Đông Sơn",
+      "shortDescription": "Triển lãm hơn 150 hiện vật về văn hóa Đông Sơn nhân dịp Xuân Bính Ngọ.",
+      "description": "Trưng bày chuyên đề giới thiệu mặt cắt tiêu biểu về văn hóa Đông Sơn – đỉnh cao rực rỡ của thời đại kim khí, với sự phối hợp của Bảo tàng Gốm thời Dựng nước và các sưu tập tư nhân.",
+      "coverImage": "https://vanhoavaphattrien.vn/uploads/images/2021/08/29/van-hoa-dong-son-1630250170.jpg",
+      "startDate": "2026-01-27T08:00:00Z",
+      "endDate": "2026-05-04T17:00:00Z",
+      "status": "upcoming",
+      "location": "Các phòng trưng bày chuyên đề",
+      "ticketRequired": true,
+      "ticketPrice": 60000,
+      "capacity": 150,
+      "registeredCount": 95,
+      "featured": true
+    },
+    {
+      "id": "ev-hist-002",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "title": "Workshop: 'Khám phá họa tiết trống đồng Đông Sơn'",
+      "shortDescription": "Buổi trải nghiệm vẽ và tìm hiểu họa tiết trống đồng dành cho học sinh, sinh viên.",
+      "description": "Người tham gia được hướng dẫn quan sát, phân tích và tái hiện các họa tiết đặc trưng trên trống đồng Đông Sơn.",
+      "coverImage": "https://file.hstatic.net/200000283705/file/mat-trong-dong-hien-dai-chat-lieu-dong-do_8b6c45f4726a493fa6b38bf7bf179c0d.jpg",
+      "startDate": "2026-11-08T09:00:00Z",
+      "endDate": "2026-11-08T11:30:00Z",
+      "status": "upcoming",
+      "location": "Phòng giáo dục bảo tàng",
+      "ticketRequired": true,
+      "ticketPrice": 80000,
+      "capacity": 35,
+      "registeredCount": 22,
+      "featured": true
+    }
+  ],
+  "news": [
+    {
+      "id": "news-hist-001",
+      "title": "Bảo tàng Lịch sử TP.HCM lần đầu trưng bày 17 Bảo vật Quốc gia",
+      "slug": "lan-dau-trung-bay-17-bao-vat-quoc-gia",
+      "excerpt": "Sự kiện quy tụ 17 Bảo vật Quốc gia từ các bảo tàng và sưu tập tư nhân trên địa bàn TP.HCM.",
+      "content": "<p>Sáng 29/6/2025, Sở VHTT TP.HCM đã tổ chức lễ công bố và trưng bày chuyên đề 'Bảo vật Quốc gia – Những kiệt tác di sản tại TP.HCM' tại Bảo tàng Lịch sử. Đây là lần đầu tiên 17 Bảo vật Quốc gia được hội tụ tại một không gian.</p>",
+      "coverImage": "https://hnm.1cdn.vn/2025/06/29/bdfc13aba3/5.baovatquocgia29-6.jpg",
+      "author": "Ban Truyền thông Bảo tàng",
+      "publishedAt": "2025-06-29T10:00:00Z",
+      "categoryLabel": "Tin tức bảo tàng",
+      "relatedMuseumIds": [
+        "lich-su-thanh-pho-ho-chi-minh"
+      ],
+      "viewCount": 2100
+    },
+    {
+      "id": "news-hist-002",
+      "title": "Gia hạn trưng bày chuyên đề 'Đồng vọng' đến tháng 5/2026",
+      "slug": "gia-han-trung-bay-dong-vong",
+      "excerpt": "Công chúng có thêm thời gian để khám phá hơn 150 hiện vật văn hóa Đông Sơn.",
+      "content": "<p>Do nhu cầu tham quan cao, Bảo tàng Lịch sử TP.HCM quyết định gia hạn trưng bày chuyên đề 'Đồng vọng' đến hết ngày 04/5/2026.</p>",
+      "coverImage": "https://images2.thanhnien.vn/528068263637045248/2026/1/26/anh-182-17694396305501768079370.jpg",
+      "author": "Phòng Trưng bày",
+      "publishedAt": "2026-03-15T09:00:00Z",
+      "categoryLabel": "Triển lãm",
+      "relatedMuseumIds": [
+        "lich-su-thanh-pho-ho-chi-minh"
+      ],
+      "viewCount": 980
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rv-hist-001",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "authorName": "Lê Thị Hương",
+      "authorAvatar": "https://img.cnt.traveloka.com/tvlk/blog/2022/08/bao-tang-lich-su-viet-nam-13.jpeg",
+      "rating": 5,
+      "title": "Bảo tàng lịch sử đẳng cấp với nhiều Bảo vật Quốc gia",
+      "content": "Mình rất ấn tượng với không gian Bát giác và 12 Bảo vật Quốc gia. Tượng Phật Đồng Dương và trống đồng Đông Sơn đẹp xuất sắc. Giá vé 60k nhưng sinh viên được miễn phí.",
+      "visitDate": "2026-09-10",
+      "createdAt": "2026-09-11T14:30:00Z",
+      "helpful": 52,
+      "images": []
+    },
+    {
+      "id": "rv-hist-002",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "authorName": "Michael Brown",
+      "authorAvatar": "https://media.baovanhoa.vn/zoom/1000/Uploaded/nguyenthithutrang/2024_08_29/10_ZQVE.jpg",
+      "rating": 5,
+      "title": "One of the best history museums in Vietnam",
+      "content": "The architecture is beautiful and the collection of Champa and Oc Eo artifacts is outstanding. Highly recommend the National Treasures gallery.",
+      "visitDate": "2026-09-22",
+      "createdAt": "2026-09-23T08:20:00Z",
+      "helpful": 41,
+      "images": []
+    },
+    {
+      "id": "rv-hist-003",
+      "museumId": "lich-su-thanh-pho-ho-chi-minh",
+      "authorName": "Phạm Quốc Bảo",
+      "authorAvatar": "https://static1.cafeland.vn/cafelandnew/hinh-anh/2023/06/14/thao-cam-vien-o-dau-768x512.jpg",
+      "rating": 4,
+      "title": "Nội dung phong phú, nằm cạnh Thảo Cầm Viên rất tiện",
+      "content": "Mình kết hợp tham quan bảo tàng và Thảo Cầm Viên trong một buổi sáng. Hiện vật rất đa dạng, từ Đông Sơn đến Champa. Điểm trừ nhỏ là đóng cửa thứ Hai.",
+      "visitDate": "2026-10-01",
+      "createdAt": "2026-10-02T19:00:00Z",
+      "helpful": 27,
+      "images": []
+    }
+  ]
+}

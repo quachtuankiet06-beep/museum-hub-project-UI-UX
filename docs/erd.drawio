@@ -457,8 +457,60 @@
         </mxCell>
 
         <!-- ========================================== -->
+        <!-- 11. ENTITY: EDUCATION_PROGRAMS             -->
+        <!-- ========================================== -->
+        <mxCell id="ent_education" value="EDUCATION_PROGRAMS (Giáo dục di sản)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#047857;strokeColor=#064E3B;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="780" y="1150" width="300" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="edu_f1" value="+ id: string [PK] (edu-hcmc-001...)" style="text;strokeColor=none;fillColor=#FFFBEB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;fontColor=#B45309;" vertex="1" parent="ent_education">
+          <mxGeometry y="30" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="edu_f2" value="# museumId: string [FK]" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#1D4ED8;" vertex="1" parent="ent_education">
+          <mxGeometry y="54" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="edu_f3" value="  title: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_education">
+          <mxGeometry y="78" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="edu_f4" value="  category: enum (school_tour, workshop...)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_education">
+          <mxGeometry y="100" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="edu_f5" value="  targetAudience: string (Tiểu học, THCS...)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_education">
+          <mxGeometry y="122" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="edu_f_date" value="  date: string (YYYY-MM-DD / Lịch định kỳ)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_education">
+          <mxGeometry y="144" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="edu_f6" value="  duration: string (90 phút, Nửa ngày)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_education">
+          <mxGeometry y="166" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="edu_f7" value="  fee: int (VNĐ, 0 = Miễn phí)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="ent_education">
+          <mxGeometry y="188" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="edu_f8" value="  maxParticipants: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_education">
+          <mxGeometry y="210" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="edu_f9" value="  bookingAdvanceDays: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_education">
+          <mxGeometry y="210" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="edu_f10" value="  isAvailable: boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_education">
+          <mxGeometry y="232" width="300" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
         <!-- ĐƯỜNG NỐI & QUAN HỆ (RELATIONSHIPS)        -->
         <!-- ========================================== -->
+
+        <!-- MUSEUMS 1 : N EDUCATION_PROGRAMS -->
+        <mxCell id="rel_m_edu" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;strokeColor=#047857;strokeWidth=2;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_museums" target="ent_education">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="855" y="750" />
+              <mxPoint x="740" y="750" />
+              <mxPoint x="740" y="1120" />
+              <mxPoint x="930" y="1120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
 
         <!-- MUSEUMS 1 : N EXHIBITIONS -->
         <mxCell id="rel_m_ex" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.25;entryDx=0;entryDy=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;strokeColor=#034A7F;strokeWidth=2;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_museums" target="ent_exhibitions">

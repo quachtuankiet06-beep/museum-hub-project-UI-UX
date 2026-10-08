@@ -24,8 +24,9 @@
 9. [news — Tin tức](#9-news--tin-tức)
 10. [team_members — Thành viên nhóm](#10-team_members--thành-viên-nhóm)
 11. [faq — Câu hỏi thường gặp](#11-faq--câu-hỏi-thường-gặp)
-12. [Quan hệ giữa các bảng](#12-quan-hệ-giữa-các-bảng)
-13. [Quy mô dữ liệu cần tạo](#13-quy-mô-dữ-liệu-cần-tạo)
+12. [education — Hoạt động giáo dục di sản & học đường](#12-education--hoạt-động-giáo-dục-di-sản--học-đường)
+13. [Quan hệ giữa các bảng](#13-quan-hệ-giữa-các-bảng--sơ-đồ-erd)
+14. [Quy mô dữ liệu cần tạo](#14-quy-mô-dữ-liệu-cần-tạo)
 
 ---
 
@@ -325,7 +326,42 @@
 
 ---
 
-## 12. Quan Hệ Giữa Các Bảng & Sơ Đồ ERD
+## 12. `education` — Hoạt động giáo dục di sản & học đường
+
+> **Số lượng**: 16–20 records (~4–5 chương trình cho mỗi bảo tàng)  
+> **Ý nghĩa**: Quản lý các chương trình học tập di sản, tiết học ngoại khóa, workshop trải nghiệm và hoạt động tương tác văn hóa dành cho học sinh, sinh viên và gia đình.
+
+| # | Tên Trường | Kiểu Dữ Liệu | Bắt Buộc | Mô Tả / Ý Nghĩa | Ví Dụ |
+|---|---|---|---|---|---|
+| 1 | `id` | `string` (PK) | ✅ | Mã định danh chương trình giáo dục | `"edu-hcmc-001"`, `"edu-wrm-001"` |
+| 2 | `museumId` | `string` (FK → `museums.id`) | ✅ | Thuộc bảo tàng nào | `"thanh-pho-ho-chi-minh"`, `"chung-tich-chien-tranh"` |
+| 3 | `title` | `string` | ✅ | Tên đầy đủ chương trình / tiết học | `"Hành trình Di sản — Em yêu Lịch sử Thành phố"` |
+| 4 | `titleEn` | `string` | ❌ | Tên tiếng Anh | `"Heritage Journey — Loving City History"` |
+| 5 | `category` | `string` (enum) | ✅ | Phân loại: `'school_tour'`, `'workshop'`, `'historical_talk'`, `'heritage_game'` | `"school_tour"` |
+| 6 | `categoryLabel` | `string` | ✅ | Nhãn tiếng Việt tương ứng | `"Tiết học di sản ngoại khóa"` |
+| 7 | `targetAudience` | `string` | ✅ | Đối tượng tham gia phù hợp | `"Học sinh Tiểu học & THCS"` |
+| 8 | `gradeLevel` | `string` (enum) | ✅ | Cấp học: `'primary'`, `'secondary'`, `'highschool'`, `'university'`, `'all'` | `"primary"` |
+| 9 | `date` | `string` (YYYY-MM-DD) | ✅ | Ngày tổ chức hoặc khung ngày triển khai hoạt động | `"2026-10-25"` |
+| 10 | `duration` | `string` | ✅ | Thời lượng hiển thị trên thẻ | `"90 phút"` hoặc `"Nửa ngày (buổi sáng)"` |
+| 11 | `durationMinutes` | `number` | ✅ | Thời lượng quy đổi ra phút | `90` |
+| 12 | `shortDescription` | `string` | ✅ | Tóm tắt ngắn 1-2 câu hiển thị trên Card | `"Hành trình trải nghiệm thực tế khám phá cổ vật kết hợp trò chơi giải mã lịch sử."` |
+| 13 | `description` | `string` (text) | ✅ | Mô tả chi tiết mục tiêu, nội dung chương trình | _Đoạn văn chi tiết về giáo án hoạt động_ |
+| 14 | `objectives` | `array` of `string` | ✅ | Danh sách mục tiêu & kỹ năng học sinh đạt được | `["Hiểu về nguồn gốc Sài Gòn", "Kỹ năng quan sát hiện vật"]` |
+| 15 | `activities` | `array` of `object` | ✅ | Lịch trình các hoạt động chi tiết trong buổi | `[{"step": 1, "name": "Nghe thuyết minh", "time": "30p"}]` |
+| 16 | `coverImage` | `string` (URL) | ✅ | Ảnh chụp hoạt động thực tế chất lượng cao | `"/images/education/edu-hcmc-001.jpg"` |
+| 17 | `galleryImages` | `array` of `string` | ❌ | Danh sách ảnh tư liệu buổi học | `["/images/education/1.jpg", "/images/education/2.jpg"]` |
+| 18 | `fee` | `number` (VNĐ) | ✅ | Lệ phí tham gia (0 = Miễn phí theo chính sách trường học) | `0` |
+| 19 | `feeDescription` | `string` | ✅ | Mô tả biểu phí & chính sách ưu đãi | `"Miễn phí 100% cho các đoàn trường học đăng ký trước"` |
+| 20 | `maxParticipants` | `number` | ✅ | Số lượng học sinh tối đa mỗi đoàn | `80` |
+| 21 | `minParticipants` | `number` | ✅ | Số lượng tối thiểu để mở đoàn | `15` |
+| 22 | `bookingAdvanceDays` | `number` | ✅ | Số ngày cần liên hệ đăng ký trước | `3` |
+| 23 | `contactPhone` | `string` | ✅ | Số điện thoại bộ phận giáo dục tiếp nhận | `"(028) 3829 9741"` |
+| 24 | `isAvailable` | `boolean` | ✅ | Đang mở nhận đăng ký trong năm học | `true` |
+| 25 | `featured` | `boolean` | ✅ | Chương trình tiêu biểu hiển thị nổi bật | `true` |
+
+---
+
+## 13. Quan Hệ Giữa Các Bảng & Sơ Đồ ERD
 
 > 📘 **Tài liệu đặc tả chi tiết và hoàn chỉnh**: Xem toàn bộ cấu trúc trường, kiểu dữ liệu, ràng buộc khóa chính/khóa ngoại và mã DDL PostgreSQL tại [docs/database_erd.md](file:///d:/project_tkgd/docs/database_erd.md).
 
@@ -342,6 +378,7 @@ erDiagram
     TICKETS ||--o{ BOOKING_ITEMS : "được chọn mua trong vé"
     BOOKINGS ||--|{ BOOKING_ITEMS : "chứa chi tiết các loại vé"
     MUSEUMS ||--o{ EVENTS : "tổ chức sự kiện"
+    MUSEUMS ||--o{ EDUCATION : "tổ chức hoạt động giáo dục di sản"
     MUSEUMS ||--o{ REVIEWS : "nhận đánh giá"
     MUSEUMS ||--o{ BOOKINGS : "tiếp nhận đơn đặt vé"
     MUSEUMS }o--o{ NEWS : "được nhắc đến"

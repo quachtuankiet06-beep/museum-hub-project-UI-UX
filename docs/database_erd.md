@@ -16,6 +16,7 @@ erDiagram
     MUSEUMS ||--o{ TICKETS : "phát hành biểu giá vé"
     MUSEUMS ||--o{ TOURS : "cung cấp lộ trình tham quan"
     MUSEUMS ||--o{ EVENTS : "tổ chức sự kiện & tọa đàm"
+    MUSEUMS ||--o{ EDUCATION_PROGRAMS : "tổ chức chương trình giáo dục & học đường"
     MUSEUMS ||--o{ REVIEWS : "nhận phản hồi du khách"
     MUSEUMS ||--o{ BOOKINGS : "tiếp nhận đơn đặt vé"
     MUSEUMS }o--o{ NEWS : "được liên kết / nhắc đến"
@@ -173,6 +174,34 @@ erDiagram
         string status "Trạng thái: upcoming | ongoing | past"
     }
 
+    EDUCATION_PROGRAMS {
+        string id PK "Mã chương trình giáo dục (edu-hcmc-001...)"
+        string museumId FK "Bảo tàng tổ chức"
+        string title "Tên chương trình / tiết học di sản"
+        string titleEn "Tên tiếng Anh"
+        string category "Phân loại: school_tour | workshop | historical_talk | heritage_game"
+        string categoryLabel "Nhãn: Tiết học di sản | Workshop | Giao lưu nhân chứng"
+        string targetAudience "Đối tượng: Học sinh Tiểu học | THCS & THPT | Sinh viên"
+        string gradeLevel "Cấp học: primary | secondary | highschool | university | all"
+        date date "Ngày tổ chức / Lịch hoạt động cụ thể (YYYY-MM-DD)"
+        string duration "Thời lượng hiển thị (VD: 90 phút, Nửa ngày)"
+        int durationMinutes "Thời lượng số (phút)"
+        string shortDescription "Tóm tắt ngắn gọn hiển thị trên card"
+        text description "Nội dung chi tiết chương trình giáo dục"
+        json objectives "Mảng mục tiêu & kỹ năng đạt được"
+        json activities "Lộ trình các hoạt động trải nghiệm trong buổi"
+        string coverImage "Ảnh hoạt động thực tế"
+        json galleryImages "Danh sách ảnh trải nghiệm"
+        int fee "Lệ phí tham gia VNĐ (0 = Miễn phí)"
+        string feeDescription "Mô tả biểu phí / chính sách ưu đãi trường học"
+        int maxParticipants "Số lượng học sinh tối đa / đoàn"
+        int minParticipants "Số lượng học sinh tối thiểu / đoàn"
+        int bookingAdvanceDays "Số ngày cần đăng ký trước"
+        string contactPhone "Số điện thoại tiếp nhận đăng ký"
+        boolean isAvailable "Đang mở nhận đăng ký"
+        boolean featured "Chương trình tiêu biểu trang chủ"
+    }
+
     REVIEWS {
         string id PK "Mã đánh giá du khách"
         string museumId FK "Bảo tàng được đánh giá"
@@ -259,6 +288,7 @@ erDiagram
 | `ARTIFACTS` | `TOUR_STOPS` | **1 : N** | `stops.artifactId` $\rightarrow$ `artifacts.id` | Mỗi trạm dừng chọn 1 hiện vật làm tâm điểm câu chuyện thuyết minh. |
 | `EXHIBITIONS` | `TOUR_STOPS` | **1 : N** | `stops.exhibitionId` $\rightarrow$ `exhibitions.id` | Xác định trạm dừng thuộc phòng/khu trưng bày nào. |
 | `MUSEUMS` | `EVENTS` | **1 : N** | `events.museumId` $\rightarrow$ `museums.id` | Sự kiện, tọa đàm, triển lãm lưu động do bảo tàng tổ chức. |
+| `MUSEUMS` | `EDUCATION_PROGRAMS` | **1 : N** | `education.museumId` $\rightarrow$ `museums.id` | Chương trình giáo dục di sản, tiết học ngoại khóa, workshop học đường. |
 | `MUSEUMS` | `REVIEWS` | **1 : N** | `reviews.museumId` $\rightarrow$ `museums.id` | Du khách gửi nhận xét, đánh giá số sao cho bảo tàng. |
 | `MUSEUMS` | `BOOKINGS` | **1 : N** | `bookings.museumId` $\rightarrow$ `museums.id` | Đơn đặt vé trực tuyến thuộc về bảo tàng mà du khách dự định đến. |
 | `BOOKINGS` | `BOOKING_ITEMS` | **1 : N** | `booking_items.bookingId` $\rightarrow$ `bookings.id` | Một đơn đặt vé có thể mua đồng thời nhiều loại vé (VD: 2 vé người lớn + 1 vé HSSV). |
@@ -404,6 +434,36 @@ CREATE TABLE booking_items (
     quantity INT NOT NULL CHECK (quantity > 0),
     unit_price INT NOT NULL,
     subtotal INT NOT NULL
+);
+
+-- 6. Bảng Hoạt Động Giáo Dục & Trải Nghiệm Học Đường
+CREATE TABLE education_programs (
+    id VARCHAR(100) PRIMARY KEY,
+    museum_id VARCHAR(100) NOT NULL REFERENCES museums(id) ON DELETE CASCADE,
+    title VARCHAR(255) NOT NULL,
+    title_en VARCHAR(255),
+    category VARCHAR(50) NOT NULL, -- school_tour | workshop | historical_talk | heritage_game
+    category_label VARCHAR(100),
+    target_audience VARCHAR(150) NOT NULL, -- Học sinh Tiểu học | THCS & THPT | Sinh viên
+    grade_level VARCHAR(50), -- primary | secondary | highschool | university | all
+    event_date DATE, -- Ngày diễn ra hoạt động
+    duration VARCHAR(50) NOT NULL, -- 90 phút | Nửa ngày
+    duration_minutes INT DEFAULT 90,
+    short_description VARCHAR(500),
+    description TEXT,
+    objectives JSONB DEFAULT '[]'::jsonb,
+    activities JSONB DEFAULT '[]'::jsonb,
+    cover_image VARCHAR(500),
+    gallery_images JSONB DEFAULT '[]'::jsonb,
+    fee INT DEFAULT 0, -- 0 = Miễn phí
+    fee_description VARCHAR(255),
+    max_participants INT DEFAULT 80,
+    min_participants INT DEFAULT 15,
+    booking_advance_days INT DEFAULT 3,
+    contact_phone VARCHAR(50),
+    is_available BOOLEAN DEFAULT true,
+    featured BOOLEAN DEFAULT false,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 ```
 

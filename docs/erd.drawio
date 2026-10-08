@@ -1,0 +1,569 @@
+<mxfile host="Electron" modified="2026-10-08T10:40:00.000Z" agent="Mozilla/5.0" version="21.6.8" type="device">
+  <diagram id="museum_hub_erd_diagram" name="ERD - Museum Hub Vietnam">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ========================================== -->
+        <!-- TIÊU ĐỀ SƠ ĐỒ                              -->
+        <!-- ========================================== -->
+        <mxCell id="title_banner" value="SƠ ĐỒ THỰC THỂ LIÊN KẾT (ERD) — MUSEUM HUB VIETNAM&#xa;Hệ thống số hóa 4 bảo tàng di sản &amp; Trục thời gian lịch sử" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#034A7F;strokeColor=#022D4F;fontColor=#ffffff;fontStyle=1;fontSize=18;align=center;" vertex="1" parent="1">
+          <mxGeometry x="700" y="40" width="700" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- 1. ENTITY: MUSEUMS                         -->
+        <!-- ========================================== -->
+        <mxCell id="ent_museums" value="MUSEUMS (Bảo tàng)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#034A7F;strokeColor=#022D4F;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="780" y="240" width="300" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f1" value="+ id: string [PK]" style="text;strokeColor=none;fillColor=#FFFBEB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;fontColor=#B45309;" vertex="1" parent="ent_museums">
+          <mxGeometry y="30" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f2" value="  slug: string [UNIQUE]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="54" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f3" value="  name: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="76" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f4" value="  nameEn: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="98" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f5" value="  category: enum (war, art, history)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="120" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f6" value="  categoryLabel: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="142" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f7" value="  city: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="164" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f8" value="  address: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="186" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f9" value="  phone: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="208" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f10" value="  email: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="230" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f11" value="  website: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="252" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f12" value="  description: text" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="274" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f13" value="  openingHours: json" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="296" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f14" value="  rating: float (1.0 - 5.0)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="318" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f15" value="  totalReviews: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="340" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f16" value="  coordinates: json (lat, lng)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="362" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f17" value="  totalArtifacts: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="384" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f18" value="  featured: boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="406" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f19" value="  stats: json (visitors, established)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_museums">
+          <mxGeometry y="428" width="300" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- 2. ENTITY: EXHIBITIONS                     -->
+        <!-- ========================================== -->
+        <mxCell id="ent_exhibitions" value="EXHIBITIONS (Chuyên đề trưng bày)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#1E3A8A;strokeColor=#172554;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="400" y="240" width="280" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_f1" value="+ id: string [PK]" style="text;strokeColor=none;fillColor=#FFFBEB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;fontColor=#B45309;" vertex="1" parent="ent_exhibitions">
+          <mxGeometry y="30" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_f2" value="# museumId: string [FK]" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#1D4ED8;" vertex="1" parent="ent_exhibitions">
+          <mxGeometry y="54" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_f3" value="  type: enum (permanent, temporary)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_exhibitions">
+          <mxGeometry y="78" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_f4" value="  typeLabel: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_exhibitions">
+          <mxGeometry y="100" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_f5" value="  topicBranch: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_exhibitions">
+          <mxGeometry y="122" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_f6" value="  name: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_exhibitions">
+          <mxGeometry y="144" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_f7" value="  nameEn: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_exhibitions">
+          <mxGeometry y="166" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_f8" value="  timeScope: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_exhibitions">
+          <mxGeometry y="188" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_f9" value="  locationRoom: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_exhibitions">
+          <mxGeometry y="210" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_f10" value="  description: text" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_exhibitions">
+          <mxGeometry y="232" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_f11" value="  coverImage: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_exhibitions">
+          <mxGeometry y="254" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_f12" value="  totalArtifacts: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_exhibitions">
+          <mxGeometry y="276" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_f13" value="  featured: boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_exhibitions">
+          <mxGeometry y="298" width="280" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- 3. ENTITY: ARTIFACTS                       -->
+        <!-- ========================================== -->
+        <mxCell id="ent_artifacts" value="ARTIFACTS (Hiện vật / Bảo vật)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#0F766E;strokeColor=#115E59;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="50" y="240" width="280" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f1" value="+ id: string [PK]" style="text;strokeColor=none;fillColor=#FFFBEB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;fontColor=#B45309;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="30" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f2" value="# museumId: string [FK]" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#1D4ED8;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="54" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f3" value="# exhibitionId: string [FK]" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#1D4ED8;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="78" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f4" value="  name: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="102" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f5" value="  nameEn: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="124" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f6" value="  period: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="146" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f7" value="  category: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="168" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f8" value="  material: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="190" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f9" value="  dimensions: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="212" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f10" value="  origin: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="234" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f11" value="  description: text" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="256" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f12" value="  thumbnailImage: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="278" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f13" value="  audioGuideUrl: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="300" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f14" value="  isNationalTreasure: boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;fontColor=#0F766E;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="322" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f15" value="  tags: json" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="344" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f16" value="  viewCount: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="366" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f17" value="  featured: boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="388" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="art_f18" value="# masterEraId: string [FK - Timeline]" style="text;strokeColor=none;fillColor=#FEF3C7;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#92400E;" vertex="1" parent="ent_artifacts">
+          <mxGeometry y="410" width="280" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- 4. ENTITY: TICKETS                         -->
+        <!-- ========================================== -->
+        <mxCell id="ent_tickets" value="TICKETS (Biểu giá vé)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B45309;strokeColor=#78350F;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="240" width="260" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="tkt_f1" value="+ id: string [PK]" style="text;strokeColor=none;fillColor=#FFFBEB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;fontColor=#B45309;" vertex="1" parent="ent_tickets">
+          <mxGeometry y="30" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tkt_f2" value="# museumId: string [FK]" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#1D4ED8;" vertex="1" parent="ent_tickets">
+          <mxGeometry y="54" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tkt_f3" value="  name: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_tickets">
+          <mxGeometry y="78" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tkt_f4" value="  type: enum (adult, student, free...)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_tickets">
+          <mxGeometry y="100" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tkt_f5" value="  price: int (VNĐ)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="ent_tickets">
+          <mxGeometry y="122" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tkt_f6" value="  description: text" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_tickets">
+          <mxGeometry y="144" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tkt_f7" value="  condition: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_tickets">
+          <mxGeometry y="166" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tkt_f8" value="  isAvailable: boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_tickets">
+          <mxGeometry y="188" width="260" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- 5. ENTITY: BOOKINGS & ITEMS                -->
+        <!-- ========================================== -->
+        <mxCell id="ent_bookings" value="BOOKINGS (Đơn đặt vé trực tuyến)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#15803D;strokeColor=#14532D;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="240" width="280" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="bk_f1" value="+ id: string [PK]" style="text;strokeColor=none;fillColor=#FFFBEB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;fontColor=#B45309;" vertex="1" parent="ent_bookings">
+          <mxGeometry y="30" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="bk_f2" value="  bookingCode: string [UNIQUE]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="ent_bookings">
+          <mxGeometry y="54" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bk_f3" value="# museumId: string [FK]" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#1D4ED8;" vertex="1" parent="ent_bookings">
+          <mxGeometry y="76" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="bk_f4" value="  visitDate: date" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_bookings">
+          <mxGeometry y="100" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bk_f5" value="  visitTimeSlot: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_bookings">
+          <mxGeometry y="122" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bk_f6" value="  fullName: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_bookings">
+          <mxGeometry y="144" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bk_f7" value="  email: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_bookings">
+          <mxGeometry y="166" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bk_f8" value="  phone: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_bookings">
+          <mxGeometry y="188" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bk_f9" value="  totalAmount: int (VNĐ)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="ent_bookings">
+          <mxGeometry y="210" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bk_f10" value="  paymentMethod: enum (momo, qr...)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_bookings">
+          <mxGeometry y="232" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bk_f11" value="  paymentStatus: enum (paid, pending)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_bookings">
+          <mxGeometry y="254" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bk_f12" value="  qrCodeUrl: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_bookings">
+          <mxGeometry y="276" width="280" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ent_booking_items" value="BOOKING_ITEMS (Chi tiết dòng vé)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#15803D;strokeColor=#14532D;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="600" width="280" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="bki_f1" value="+ id: string [PK]" style="text;strokeColor=none;fillColor=#FFFBEB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;fontColor=#B45309;" vertex="1" parent="ent_booking_items">
+          <mxGeometry y="30" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="bki_f2" value="# bookingId: string [FK]" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#1D4ED8;" vertex="1" parent="ent_booking_items">
+          <mxGeometry y="54" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="bki_f3" value="# ticketId: string [FK]" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#1D4ED8;" vertex="1" parent="ent_booking_items">
+          <mxGeometry y="78" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="bki_f4" value="  quantity: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_booking_items">
+          <mxGeometry y="102" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bki_f5" value="  unitPrice: int (VNĐ)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_booking_items">
+          <mxGeometry y="124" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bki_f6" value="  subtotal: int (VNĐ)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="ent_booking_items">
+          <mxGeometry y="146" width="280" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- 6. ENTITY: TOURS & TOUR_STOPS              -->
+        <!-- ========================================== -->
+        <mxCell id="ent_tours" value="TOURS (Lộ trình tham quan)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#4338CA;strokeColor=#312E81;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="400" y="660" width="280" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="tr_f1" value="+ id: string [PK]" style="text;strokeColor=none;fillColor=#FFFBEB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;fontColor=#B45309;" vertex="1" parent="ent_tours">
+          <mxGeometry y="30" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tr_f2" value="# museumId: string [FK]" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#1D4ED8;" vertex="1" parent="ent_tours">
+          <mxGeometry y="54" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tr_f3" value="  title: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_tours">
+          <mxGeometry y="78" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tr_f4" value="  durationMinutes: int (45, 60, 90)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_tours">
+          <mxGeometry y="100" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tr_f5" value="  durationLabel: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_tours">
+          <mxGeometry y="122" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tr_f6" value="  targetAudience: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_tours">
+          <mxGeometry y="144" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tr_f7" value="  totalStops: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_tours">
+          <mxGeometry y="166" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tr_f8" value="  featured: boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_tours">
+          <mxGeometry y="188" width="280" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ent_tour_stops" value="TOUR_STOPS (Trạm dừng lộ trình)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#4338CA;strokeColor=#312E81;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="400" y="980" width="280" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="ts_f1" value="+ id: string [PK]" style="text;strokeColor=none;fillColor=#FFFBEB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;fontColor=#B45309;" vertex="1" parent="ent_tour_stops">
+          <mxGeometry y="30" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ts_f2" value="# tourId: string [FK]" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#1D4ED8;" vertex="1" parent="ent_tour_stops">
+          <mxGeometry y="54" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ts_f3" value="  stopNumber: int (1, 2, 3...)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="ent_tour_stops">
+          <mxGeometry y="78" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ts_f4" value="  name: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_tour_stops">
+          <mxGeometry y="100" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ts_f5" value="# exhibitionId: string [FK]" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#1D4ED8;" vertex="1" parent="ent_tour_stops">
+          <mxGeometry y="122" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ts_f6" value="# artifactId: string [FK]" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#1D4ED8;" vertex="1" parent="ent_tour_stops">
+          <mxGeometry y="146" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ts_f7" value="  timeSpent: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_tour_stops">
+          <mxGeometry y="170" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ts_f8" value="  story: text" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_tour_stops">
+          <mxGeometry y="192" width="280" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- 7. ENTITY: MASTER_ERAS (Timeline Module)  -->
+        <!-- ========================================== -->
+        <mxCell id="ent_eras" value="MASTER_ERAS (Kỷ nguyên Lịch sử)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#78350F;strokeColor=#451A03;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="50" y="800" width="280" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="era_f1" value="+ id: string [PK] (era-prehistoric...)" style="text;strokeColor=none;fillColor=#FFFBEB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;fontColor=#B45309;" vertex="1" parent="ent_eras">
+          <mxGeometry y="30" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="era_f2" value="  name: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_eras">
+          <mxGeometry y="54" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="era_f3" value="  nameEn: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_eras">
+          <mxGeometry y="76" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="era_f4" value="  timeRange: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_eras">
+          <mxGeometry y="98" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="era_f5" value="  startYearNumeric: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_eras">
+          <mxGeometry y="120" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="era_f6" value="  endYearNumeric: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_eras">
+          <mxGeometry y="142" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="era_f7" value="  order: int (1 - 5)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_eras">
+          <mxGeometry y="164" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="era_f8" value="  keywords: json" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_eras">
+          <mxGeometry y="186" width="280" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- 8. ENTITY: EVENTS                          -->
+        <!-- ========================================== -->
+        <mxCell id="ent_events" value="EVENTS (Sự kiện &amp; Tọa đàm)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#C2410C;strokeColor=#7C2D12;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="780" y="800" width="300" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_f1" value="+ id: string [PK]" style="text;strokeColor=none;fillColor=#FFFBEB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;fontColor=#B45309;" vertex="1" parent="ent_events">
+          <mxGeometry y="30" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_f2" value="# museumId: string [FK]" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#1D4ED8;" vertex="1" parent="ent_events">
+          <mxGeometry y="54" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_f3" value="  title: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_events">
+          <mxGeometry y="78" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_f4" value="  startDate: date" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_events">
+          <mxGeometry y="100" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_f5" value="  endDate: date" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_events">
+          <mxGeometry y="122" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_f6" value="  time: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_events">
+          <mxGeometry y="144" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_f7" value="  location: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_events">
+          <mxGeometry y="166" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_f8" value="  ticketPrice: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_events">
+          <mxGeometry y="188" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_f9" value="  status: enum (upcoming, ongoing)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_events">
+          <mxGeometry y="210" width="300" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- 9. ENTITY: REVIEWS                         -->
+        <!-- ========================================== -->
+        <mxCell id="ent_reviews" value="REVIEWS (Đánh giá du khách)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#6B7280;strokeColor=#374151;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="540" width="260" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_f1" value="+ id: string [PK]" style="text;strokeColor=none;fillColor=#FFFBEB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;fontColor=#B45309;" vertex="1" parent="ent_reviews">
+          <mxGeometry y="30" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_f2" value="# museumId: string [FK]" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=2;fontColor=#1D4ED8;" vertex="1" parent="ent_reviews">
+          <mxGeometry y="54" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_f3" value="  authorName: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_reviews">
+          <mxGeometry y="78" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_f4" value="  rating: int (1 - 5 sao)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_reviews">
+          <mxGeometry y="100" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_f5" value="  title: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_reviews">
+          <mxGeometry y="122" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_f6" value="  content: text" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_reviews">
+          <mxGeometry y="144" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_f7" value="  visitDate: date" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_reviews">
+          <mxGeometry y="166" width="260" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- 10. ENTITY: NEWS & RELATION                -->
+        <!-- ========================================== -->
+        <mxCell id="ent_news" value="NEWS (Tin tức di sản)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#0284C7;strokeColor=#0369A1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="840" width="260" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="nw_f1" value="+ id: string [PK]" style="text;strokeColor=none;fillColor=#FFFBEB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;fontStyle=1;fontColor=#B45309;" vertex="1" parent="ent_news">
+          <mxGeometry y="30" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="nw_f2" value="  title: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_news">
+          <mxGeometry y="54" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="nw_f3" value="  slug: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_news">
+          <mxGeometry y="76" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="nw_f4" value="  author: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_news">
+          <mxGeometry y="98" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="nw_f5" value="  publishedAt: datetime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_news">
+          <mxGeometry y="120" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="nw_f6" value="  categoryLabel: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_news">
+          <mxGeometry y="142" width="260" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- ĐƯỜNG NỐI & QUAN HỆ (RELATIONSHIPS)        -->
+        <!-- ========================================== -->
+
+        <!-- MUSEUMS 1 : N EXHIBITIONS -->
+        <mxCell id="rel_m_ex" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.25;entryDx=0;entryDy=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;strokeColor=#034A7F;strokeWidth=2;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_museums" target="ent_exhibitions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- EXHIBITIONS 1 : N ARTIFACTS -->
+        <mxCell id="rel_ex_art" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.2;entryDx=0;entryDy=0;exitX=0;exitY=0.2;exitDx=0;exitDy=0;strokeColor=#1E3A8A;strokeWidth=2;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_exhibitions" target="ent_artifacts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- MUSEUMS 1 : N ARTIFACTS -->
+        <mxCell id="rel_m_art" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;strokeColor=#0F766E;strokeWidth=1.5;dashed=1;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_museums" target="ent_artifacts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="855" y="180" />
+              <mxPoint x="190" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- MUSEUMS 1 : N TICKETS -->
+        <mxCell id="rel_m_tkt" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.3;entryDx=0;entryDy=0;exitX=1;exitY=0.2;exitDx=0;exitDy=0;strokeColor=#B45309;strokeWidth=2;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_museums" target="ent_tickets">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- MUSEUMS 1 : N BOOKINGS -->
+        <mxCell id="rel_m_bk" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;strokeColor=#15803D;strokeWidth=2;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_museums" target="ent_bookings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1005" y="170" />
+              <mxPoint x="1640" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- BOOKINGS 1 : N BOOKING_ITEMS -->
+        <mxCell id="rel_bk_bki" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;strokeColor=#15803D;strokeWidth=2;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_bookings" target="ent_booking_items">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- TICKETS 1 : N BOOKING_ITEMS -->
+        <mxCell id="rel_tkt_bki" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;strokeColor=#B45309;strokeWidth=2;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_tickets" target="ent_booking_items">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1300" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- MUSEUMS 1 : N TOURS -->
+        <mxCell id="rel_m_tr" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.3;entryDx=0;entryDy=0;exitX=0;exitY=0.8;exitDx=0;exitDy=0;strokeColor=#4338CA;strokeWidth=2;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_museums" target="ent_tours">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="616" />
+              <mxPoint x="740" y="738" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- TOURS 1 : N TOUR_STOPS -->
+        <mxCell id="rel_tr_ts" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;strokeColor=#4338CA;strokeWidth=2;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_tours" target="ent_tour_stops">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ARTIFACTS 1 : N TOUR_STOPS -->
+        <mxCell id="rel_art_ts" value="1 : N (Thuyết minh)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;strokeColor=#0F766E;strokeWidth=1.5;dashed=1;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_artifacts" target="ent_tour_stops">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="1105" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- MUSEUMS 1 : N EVENTS -->
+        <mxCell id="rel_m_ev" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;strokeColor=#C2410C;strokeWidth=2;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_museums" target="ent_events">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- MUSEUMS 1 : N REVIEWS -->
+        <mxCell id="rel_m_rv" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.3;entryDx=0;entryDy=0;exitX=1;exitY=0.8;exitDx=0;exitDy=0;strokeColor=#6B7280;strokeWidth=2;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_museums" target="ent_reviews">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="616" />
+              <mxPoint x="1120" y="612" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- MASTER_ERAS 1 : N ARTIFACTS (Timeline Module) -->
+        <mxCell id="rel_era_art" value="1 : N (Timeline Era)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.3;entryY=1;entryDx=0;entryDy=0;exitX=0.3;exitY=0;exitDx=0;exitDy=0;strokeColor=#78350F;strokeWidth=2;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="ent_eras" target="ent_artifacts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- MUSEUMS N : N NEWS -->
+        <mxCell id="rel_m_nw" value="N : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.4;entryDx=0;entryDy=0;exitX=1;exitY=0.95;exitDx=0;exitDy=0;strokeColor=#0284C7;strokeWidth=2;endArrow=ERmany;startArrow=ERmany;" edge="1" parent="1" source="ent_museums" target="ent_news">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="687" />
+              <mxPoint x="1120" y="936" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

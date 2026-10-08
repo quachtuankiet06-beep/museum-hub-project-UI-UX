@@ -24,7 +24,6 @@ export default function Navbar({ currentRoute, navigate }) {
     { id: 'booking', label: 'Đặt vé' },
     { id: 'education', label: 'Học tập' },
     { id: 'events', label: 'Sự kiện' },
-    { id: 'about', label: 'Giới thiệu' },
   ];
 
   const handleNav = (id) => {

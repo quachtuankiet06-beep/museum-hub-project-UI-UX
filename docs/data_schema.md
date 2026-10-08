@@ -325,29 +325,38 @@
 
 ---
 
-## 12. Quan Hệ Giữa Các Bảng
+## 12. Quan Hệ Giữa Các Bảng & Sơ Đồ ERD
+
+> 📘 **Tài liệu đặc tả chi tiết và hoàn chỉnh**: Xem toàn bộ cấu trúc trường, kiểu dữ liệu, ràng buộc khóa chính/khóa ngoại và mã DDL PostgreSQL tại [docs/database_erd.md](file:///d:/project_tkgd/docs/database_erd.md).
 
 ```mermaid
 erDiagram
     MUSEUMS ||--o{ EXHIBITIONS : "có nhiều chủ đề trưng bày (thường xuyên & chuyên đề)"
     EXHIBITIONS ||--o{ ARTIFACTS : "chứa các hiện vật thuộc chủ đề"
-    MUSEUMS ||--o{ ARTIFACTS : "sở hữu"
+    MUSEUMS ||--o{ ARTIFACTS : "lưu giữ hiện vật"
     MUSEUMS ||--o{ TOURS : "gợi ý nhiều lộ trình"
-    TOURS }o--o{ ARTIFACTS : "dẫn qua các hiện vật trọng tâm"
+    TOURS ||--|{ TOUR_STOPS : "bao gồm danh sách trạm dừng"
+    TOUR_STOPS }o--|| ARTIFACTS : "thuyết minh hiện vật trọng tâm"
+    TOUR_STOPS }o--|| EXHIBITIONS : "thuộc không gian trưng bày"
     MUSEUMS ||--o{ TICKETS : "phát hành nhiều loại vé"
-    TICKETS ||--o{ BOOKINGS : "được đặt trong đơn qua items"
+    TICKETS ||--o{ BOOKING_ITEMS : "được chọn mua trong vé"
+    BOOKINGS ||--|{ BOOKING_ITEMS : "chứa chi tiết các loại vé"
     MUSEUMS ||--o{ EVENTS : "tổ chức sự kiện"
     MUSEUMS ||--o{ REVIEWS : "nhận đánh giá"
-    MUSEUMS ||--o{ BOOKINGS : "nhận đặt vé"
+    MUSEUMS ||--o{ BOOKINGS : "tiếp nhận đơn đặt vé"
     MUSEUMS }o--o{ NEWS : "được nhắc đến"
+    ARTIFACTS }o--|| MASTER_ERAS : "thuộc kỷ nguyên lịch sử (Timeline Module)"
 ```
 
 > **Giải thích liên kết:**
 > - `museumId` trong `exhibitions`, `artifacts`, `tours`, `tickets`, `events`, `reviews`, `bookings` $\rightarrow$ trỏ về `museums.id`
 > - `exhibitionId` trong `artifacts` $\rightarrow$ trỏ về `exhibitions.id` (xác định hiện vật thuộc phòng/chủ đề nào của bảo tàng)
 > - `stops[].artifactId` trong `tours` $\rightarrow$ trỏ về `artifacts.id` (hiện vật tâm điểm của trạm dừng)
+> - `stops[].exhibitionId` trong `tours` $\rightarrow$ trỏ về `exhibitions.id` (không gian tại trạm dừng)
 > - `items[].ticketId` trong `bookings` $\rightarrow$ trỏ về `tickets.id` (loại vé được khách chọn mua)
 > - `relatedMuseumIds` trong `news` $\rightarrow$ mảng ID trỏ về `museums.id`
+> - `masterEraId` trong `artifacts` $\rightarrow$ trỏ về `eras.id` trong Module Trục Thời Gian Lịch Sử (`era-prehistoric`, `era-feudal`, `era-colonial`, `era-resistance`, `era-contemporary`)
+
 
 ---
 

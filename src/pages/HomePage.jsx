@@ -3,6 +3,7 @@ import { Compass, Sparkles, ArrowRight, ShieldCheck, Ticket, Calendar, Clock, St
 import { useMuseum } from '../context/MuseumContext';
 import ArtifactCard from '../components/ArtifactCard';
 import SafeImage from '../components/SafeImage';
+import backgroundHomepage from '../assets/background_homepage.jpg';
 
 export default function HomePage({ navigate }) {
   const { museums, artifacts, events, exhibitions, getTicketsByMuseum, setSelectedArtifact, playAudio } = useMuseum();
@@ -29,9 +30,12 @@ export default function HomePage({ navigate }) {
       <section className="relative min-h-[85vh] sm:min-h-[90vh] flex items-center justify-center overflow-hidden">
         {/* Background Image: Không gian bảo tàng & chứng tích */}
         <img
-          src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1920&q=80"
+          src={backgroundHomepage}
           alt="Không gian bảo tàng di sản và hòa bình"
           className="absolute inset-0 w-full h-full object-cover"
+          onError={(e) => {
+            e.target.src = '/background_homepage.jpg';
+          }}
         />
 
         {/* Dark overlay tinh tế để nổi bật tiêu đề */}

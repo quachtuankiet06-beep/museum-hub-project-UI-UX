@@ -44,20 +44,33 @@
 
 ---
 
-## 3. KHO SKILLS UI/UX CHUYÊN SÂU TRONG THƯ MỤC `.agents/skills/`
+## 3. KHO SKILLS UI/UX CHUYÊN SÂU (HƯỚNG DẪN CÀI ĐẶT SKILL)
 
-Dự án đã tích hợp sẵn kho skill thiết kế mạnh mẽ ngay trong thư mục [`.agents/skills/`](file:///d:/project_tkgd/.agents/skills) của repository để mọi thành viên đều có thể sử dụng.
+Để tránh làm nặng mã nguồn khi đẩy lên Git, thư mục `.agents/skills/` sẽ được quản lý ở môi trường local của mỗi người. Mỗi thành viên sẽ tự clone skill thiết kế về máy của mình theo hướng dẫn dưới đây.
 
 ### 3.1 Skill Trọng Tâm: `ui-ux-pro-max` (Trí tuệ thiết kế UI/UX)
-- **Vị trí trong repo:** [`.agents/skills/ui-ux-pro-max/`](file:///d:/project_tkgd/.agents/skills/ui-ux-pro-max)
-- **Tài nguyên tích hợp:**
+- **Kho lưu trữ GitHub chính thức:**  
+  👉 [https://github.com/nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
+- **Hướng dẫn thành viên tự Clone về Agent của mình:**
+  Mở terminal tại thư mục gốc của dự án (`project_tkgd`) và chạy lệnh sau:
+  ```bash
+  # 1. Tạo thư mục skills nếu chưa có
+  mkdir -p .agents/skills
+
+  # 2. Clone trực tiếp skill ui-ux-pro-max về thư mục .agents/skills/
+  git clone https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git .agents/skills/ui-ux-pro-max
+  ```
+  *(Lưu ý: Nếu sử dụng Windows PowerShell, bạn có thể chạy: `git clone https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git .agents/skills/ui-ux-pro-max`)*
+
+- **Tài nguyên tích hợp trong Skill:**
   - **79 Styles thiết kế** (Editorial, Minimalist, Classic Museum, Glassmorphism, Dark Elegance...).
-  - **192 Bảng màu sản phẩm** (Product Palettes) kèm lý luận phối màu theo từng ngành hàng.
+  - **192 Bảng màu sản phẩm** (Product Palettes) kèm lý luận phối màu theo từng ngành hàng di sản/văn hóa.
   - **74 Bộ ghép font (Font Pairings)** chuẩn typography quốc tế từ [Google Fonts](https://github.com/google/fonts).
   - **119 Hướng dẫn UX & Accessibility (WCAG 2.2)**.
   - **105 Bộ Icon vector** chuẩn hóa từ [Phosphor Icons](https://github.com/phosphor-icons/core).
-- **Cách các thành viên tra cứu bằng Python CLI:**
-  Mở terminal tại thư mục dự án và chạy các lệnh tra cứu nhanh:
+
+- **Cách các thành viên tra cứu bằng Python CLI (Local Offline):**
+  Sau khi clone về, các bạn có thể mở terminal và tra cứu nhanh bằng Python:
   ```bash
   # 1. Tìm bảng màu chuẩn phong cách bảo tàng / lịch sử / văn hóa:
   python .agents/skills/ui-ux-pro-max/scripts/search.py "museum heritage culture history" --domain color
@@ -71,6 +84,7 @@ Dự án đã tích hợp sẵn kho skill thiết kế mạnh mẽ ngay trong th
   # 4. Tra cứu quy tắc giao diện thân thiện di động (Mobile Touch Targets):
   python .agents/skills/ui-ux-pro-max/scripts/search.py "touch targets mobile responsive" --domain ux
   ```
+
 
 ### 3.2 Các Skill Thiết Kế Bổ Trợ Khác Trong `.agents/skills/`:
 - **`taste-design`**: Quy chuẩn thiết kế giao diện "chống đại trà" (Anti-Generic), ưu tiên bố cục bất đối xứng, nhịp điệu typography chặt chẽ và chuyển động mượt mà.

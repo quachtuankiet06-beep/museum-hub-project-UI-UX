@@ -591,12 +591,12 @@
       "coverImage": "https://vanhoavaphattrien.vn/uploads/images/2021/08/29/van-hoa-dong-son-1630250170.jpg",
       "startDate": "2026-01-27T08:00:00Z",
       "endDate": "2026-05-04T17:00:00Z",
-      "status": "upcoming",
+      "status": "ended",
       "location": "Các phòng trưng bày chuyên đề",
       "ticketRequired": true,
       "ticketPrice": 60000,
       "capacity": 150,
-      "registeredCount": 95,
+      "registeredCount": 150,
       "featured": true
     },
     {

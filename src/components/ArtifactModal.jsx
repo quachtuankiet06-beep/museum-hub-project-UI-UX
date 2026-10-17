@@ -140,27 +140,25 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
 
           {/* CỘT TRÁI: KHÔNG GIAN HÌNH ẢNH TRƯNG BÀY & 3D/VR (Visual Showcase - 6 cột trên LG) */}
           <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
-            
+
             {/* View Mode Toggle (Ảnh chụp Giám tuyển / 3D-VR Teaser) */}
             <div className="flex items-center justify-between pb-1">
               <div className="flex items-center gap-1.5 p-1 rounded-full bg-stone-200/70 border border-stone-300/60">
                 <button
                   onClick={() => setViewMode('gallery')}
-                  className={`px-3.5 py-1 rounded-full text-xs font-sans font-medium transition-all ${
-                    viewMode === 'gallery'
+                  className={`px-3.5 py-1 rounded-full text-xs font-sans font-medium transition-all ${viewMode === 'gallery'
                       ? 'bg-stone-900 text-stone-100 shadow-xs'
                       : 'text-stone-600 hover:text-stone-900'
-                  }`}
+                    }`}
                 >
                   Ảnh Giám Tuyển
                 </button>
                 <button
                   onClick={() => setViewMode('3d_vr')}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-sans font-medium transition-all ${
-                    viewMode === '3d_vr'
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-sans font-medium transition-all ${viewMode === '3d_vr'
                       ? 'bg-amber-500 text-stone-950 shadow-xs font-semibold'
                       : 'text-stone-600 hover:text-stone-900'
-                  }`}
+                    }`}
                 >
                   <Glasses className="w-3.5 h-3.5" />
                   <span>Không Gian 3D / VR</span>
@@ -211,7 +209,7 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
               <div className="relative w-full aspect-[4/5] sm:h-[460px] rounded-2xl overflow-hidden bg-stone-950 border border-stone-800 flex flex-col items-center justify-center p-6 shadow-2xl relative select-none">
                 {/* Spotlight ánh sáng vàng kim bảo tàng */}
                 <div className="absolute top-0 inset-x-0 h-44 bg-gradient-to-b from-amber-500/15 via-amber-500/5 to-transparent pointer-events-none" />
-                
+
                 {/* Bệ trưng bày tròn 3D */}
                 <div className="relative z-10 flex flex-col items-center">
                   <div
@@ -270,11 +268,10 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                         setActiveImageIndex(idx);
                         if (viewMode === '3d_vr') setViewMode('gallery');
                       }}
-                      className={`relative w-20 h-20 sm:w-22 sm:h-22 rounded-xl overflow-hidden flex-shrink-0 transition-all duration-300 bg-[#EAE6DE] border ${
-                        isActive
+                      className={`relative w-20 h-20 sm:w-22 sm:h-22 rounded-xl overflow-hidden flex-shrink-0 transition-all duration-300 bg-[#EAE6DE] border ${isActive
                           ? 'ring-2 ring-stone-900 ring-offset-2 ring-offset-[#FAF8F5] opacity-100 scale-102 border-transparent shadow-md'
                           : 'opacity-50 hover:opacity-90 border-stone-200/80 hover:border-stone-400'
-                      }`}
+                        }`}
                       title={`Xem góc nhìn ${idx + 1}`}
                     >
                       <img
@@ -293,7 +290,7 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
 
             {/* THIẾT BỊ TAI NGHE THUYẾT MINH AUDIO GUIDE PLAYER (Pebblelife / Headset Interface) */}
             <div className="rounded-2xl bg-stone-900 text-stone-100 p-5 border border-stone-800 shadow-xl space-y-4">
-              
+
               {/* Audio Header */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -348,11 +345,10 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                   {[4, 9, 14, 8, 16, 11, 6, 13, 7].map((height, i) => (
                     <span
                       key={i}
-                      className={`w-1 bg-amber-400/80 rounded-full transition-all duration-300 ${
-                        isPlayingThisAudio
+                      className={`w-1 bg-amber-400/80 rounded-full transition-all duration-300 ${isPlayingThisAudio
                           ? 'animate-pulse'
                           : 'opacity-30'
-                      }`}
+                        }`}
                       style={{
                         height: isPlayingThisAudio ? `${(height / 16) * 100}%` : '20%',
                         animationDelay: `${i * 120}ms`,
@@ -515,11 +511,10 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
               {/* Nút Lưu Bảo Vật */}
               <button
                 onClick={() => toggleFavorite(artifact.id)}
-                className={`w-full sm:w-auto py-3 px-6 rounded-full border text-xs font-sans font-medium tracking-wide flex items-center justify-center gap-2 transition-all ${
-                  isFav
+                className={`w-full sm:w-auto py-3 px-6 rounded-full border text-xs font-sans font-medium tracking-wide flex items-center justify-center gap-2 transition-all ${isFav
                     ? 'bg-rose-50 border-rose-300 text-rose-700'
                     : 'bg-white hover:bg-stone-100 border-stone-300 text-stone-700'
-                }`}
+                  }`}
               >
                 <Heart className={`w-4 h-4 ${isFav ? 'fill-rose-500 text-rose-500' : 'text-stone-500'}`} />
                 <span>{isFav ? 'Đã Lưu Vào Bộ Sưu Tập' : 'Lưu Vào Bộ Sưu Tập'}</span>

@@ -68,11 +68,10 @@ export default function ArtifactCard({ artifact, onClick }) {
               e.stopPropagation();
               toggleFavorite(artifact.id);
             }}
-            className={`w-8 h-8 rounded-full backdrop-blur-md border flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm ${
-              isFav
+            className={`w-8 h-8 rounded-full backdrop-blur-md border flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm ${isFav
                 ? 'bg-rose-500 text-white border-rose-500 shadow-rose-500/20'
                 : 'bg-stone-900/50 border-white/20 text-stone-100 hover:bg-stone-900 hover:text-rose-300'
-            }`}
+              }`}
             title={isFav ? 'Bỏ lưu' : 'Lưu bảo vật'}
             aria-label={isFav ? 'Bỏ lưu' : 'Lưu bảo vật'}
           >

@@ -30,11 +30,11 @@ export default function ArtifactCard({ artifact, onClick }) {
         {/* Lớp gradient mờ nhẹ tạo chiều sâu cho ảnh */}
         <div className="absolute inset-0 bg-gradient-to-t from-stone-950/40 via-transparent to-transparent opacity-30 group-hover:opacity-20 transition-opacity duration-500 pointer-events-none" />
 
-        {/* Huy hiệu Bảo vật Quốc gia - Đẳng cấp, Glassmorphism viền vàng kim tinh tế */}
+        {/* Huy hiệu Bảo vật Quốc gia - High-visibility Gold Badge */}
         {artifact.isNationalTreasure && (
-          <div className="absolute top-3.5 left-3.5 z-10 pointer-events-none">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full backdrop-blur-md bg-stone-950/75 border border-amber-300/40 text-amber-200/95 font-sans font-medium text-[10px] tracking-[0.18em] uppercase shadow-md">
-              <Sparkles className="w-3 h-3 text-amber-300 animate-pulse" />
+          <div className="absolute top-2 right-2 z-20 pointer-events-none">
+            <span className="inline-flex items-center gap-1 bg-yellow-500 text-white px-2 py-1 text-xs font-bold rounded shadow-md">
+              <Sparkles className="w-3 h-3 text-white shrink-0" />
               <span>Bảo vật Quốc gia</span>
             </span>
           </div>

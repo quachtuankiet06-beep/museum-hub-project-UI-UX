@@ -17,6 +17,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useMuseum } from '../../context/MuseumContext';
 import ArtifactCard from '../ArtifactCard';
 import {
+  EXPLORE_MUSEUMS,
   MATERIAL_GROUPS,
   PERIOD_GROUPS,
   CURATED_ALLIANCES,
@@ -719,53 +720,106 @@ export default function CollectionsContent({
             {sortedArtifacts.length} {t.artifactsCount}
           </span>
 
-          {/* Active Chips */}
+          {/* Filter Groups: By Museum and By Topic */}
+          <div className="flex items-center gap-2 flex-wrap">
+            {/* By Museum Selector */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-[11px] font-sans font-medium text-[#6F6B64] uppercase tracking-wider">
+                Bảo tàng:
+              </span>
+              <select
+                value={museumFilter}
+                onChange={(e) => {
+                  setMuseumFilter(e.target.value);
+                  triggerLoading();
+                }}
+                className={`px-3 py-1.5 rounded-full text-xs font-sans font-medium outline-none cursor-pointer transition-all border ${
+                  museumFilter
+                    ? 'bg-[#034A7F] text-white border-[#034A7F] font-semibold shadow-xs'
+                    : 'bg-white border-[#E2DED5] text-[#353535] hover:border-[#034A7F]'
+                }`}
+              >
+                <option value="" className="bg-white text-[#353535]">Tất cả bảo tàng</option>
+                {EXPLORE_MUSEUMS.map((m) => (
+                  <option key={m.id} value={m.id} className="bg-white text-[#353535]">
+                    {lang === 'VI' ? m.name : m.nameEn}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* By Topic Selector (War, Fine Arts, History) */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-[11px] font-sans font-medium text-[#6F6B64] uppercase tracking-wider">
+                Chủ đề:
+              </span>
+              <select
+                value={selectedTheme}
+                onChange={(e) => {
+                  setSelectedTheme(e.target.value);
+                  triggerLoading();
+                }}
+                className={`px-3 py-1.5 rounded-full text-xs font-sans font-medium outline-none cursor-pointer transition-all border ${
+                  selectedTheme !== 'all'
+                    ? 'bg-[#034A7F] text-white border-[#034A7F] font-semibold shadow-xs'
+                    : 'bg-white border-[#E2DED5] text-[#353535] hover:border-[#034A7F]'
+                }`}
+              >
+                <option value="all" className="bg-white text-[#353535]">Tất cả chủ đề</option>
+                <option value="war" className="bg-white text-[#353535]">Chiến tranh (War)</option>
+                <option value="art" className="bg-white text-[#353535]">Mỹ thuật (Fine Arts)</option>
+                <option value="history" className="bg-white text-[#353535]">Lịch sử (History)</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Active Chips (High Visibility Solid Fill) */}
           {selectedTheme !== 'all' && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3F8] text-[#034A7F] text-[11px] font-medium border border-[#AED2E8]">
-              <span>{themePortals.find((t) => t.id === selectedTheme)?.title}</span>
-              <button onClick={() => setSelectedTheme('all')}><X className="w-3 h-3" /></button>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#034A7F] text-white text-[11px] font-semibold shadow-xs">
+              <span>Chủ đề: {themePortals.find((t) => t.id === selectedTheme)?.title}</span>
+              <button onClick={() => setSelectedTheme('all')} className="hover:opacity-80"><X className="w-3.5 h-3.5" /></button>
             </span>
           )}
 
           {selectedPeriod && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3F8] text-[#034A7F] text-[11px] font-medium border border-[#AED2E8]">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#034A7F] text-white text-[11px] font-semibold shadow-xs">
               <span>{PERIOD_GROUPS.find((p) => p.id === selectedPeriod)?.bigTypography}</span>
-              <button onClick={() => setSelectedPeriod(null)}><X className="w-3 h-3" /></button>
+              <button onClick={() => setSelectedPeriod(null)} className="hover:opacity-80"><X className="w-3.5 h-3.5" /></button>
             </span>
           )}
 
           {selectedMaterial && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3F8] text-[#034A7F] text-[11px] font-medium border border-[#AED2E8]">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#034A7F] text-white text-[11px] font-semibold shadow-xs">
               <span>{MATERIAL_GROUPS.find((m) => m.id === selectedMaterial)?.label}</span>
-              <button onClick={() => setSelectedMaterial(null)}><X className="w-3 h-3" /></button>
+              <button onClick={() => setSelectedMaterial(null)} className="hover:opacity-80"><X className="w-3.5 h-3.5" /></button>
             </span>
           )}
 
           {selectedAlliance && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3F8] text-[#034A7F] text-[11px] font-medium border border-[#AED2E8]">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#034A7F] text-white text-[11px] font-semibold shadow-xs">
               <span>{CURATED_ALLIANCES.find((c) => c.id === selectedAlliance)?.title}</span>
-              <button onClick={() => setSelectedAlliance(null)}><X className="w-3 h-3" /></button>
+              <button onClick={() => setSelectedAlliance(null)} className="hover:opacity-80"><X className="w-3.5 h-3.5" /></button>
             </span>
           )}
 
           {keyword && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-stone-200 text-stone-800 text-[11px] font-medium border border-stone-300">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-900 text-stone-100 text-[11px] font-semibold shadow-xs">
               <span>"{keyword}"</span>
-              <button onClick={() => setKeyword('')}><X className="w-3 h-3" /></button>
+              <button onClick={() => setKeyword('')} className="hover:opacity-80"><X className="w-3.5 h-3.5" /></button>
             </span>
           )}
 
           {museumFilter && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3F8] text-[#034A7F] text-[11px] font-medium border border-[#AED2E8]">
-              <span>Bảo tàng: {museumFilter}</span>
-              <button onClick={() => setMuseumFilter('')}><X className="w-3 h-3" /></button>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#034A7F] text-white text-[11px] font-semibold shadow-xs">
+              <span>Bảo tàng: {EXPLORE_MUSEUMS.find(m => m.id === museumFilter)?.name || museumFilter}</span>
+              <button onClick={() => setMuseumFilter('')} className="hover:opacity-80"><X className="w-3.5 h-3.5" /></button>
             </span>
           )}
 
           {hasActiveFilter && (
             <button
               onClick={clearAllFilters}
-              className="text-[#6F6B64] hover:text-[#034A7F] underline text-[11px] pl-1 font-medium"
+              className="text-[#034A7F] hover:underline text-xs pl-1 font-semibold"
             >
               {t.clearAllFilters}
             </button>

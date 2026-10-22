@@ -73,12 +73,12 @@ export default function EventsStage({
   // Handle CTA action based on slat type
   const handleSlatAction = (slat, e) => {
     e?.stopPropagation();
-    if (slat.actionType === 'open_artifact') {
+    if (slat.actionType === 'open_artifact' || slat.actionPayload?.startsWith('art-')) {
       const art = artifacts?.find((a) => a.id === slat.actionPayload || a.name?.toLowerCase().includes('em thúy'));
       if (art) {
         setSelectedArtifact(art);
       } else if (onOpenPanel) {
-        onOpenPanel('collections', { lens: 'keyword', q: 'Em Thúy' });
+        onOpenPanel('collections', { lens: 'keyword', q: slat.title });
       }
     } else if (slat.actionType === 'open_theme') {
       if (onOpenPanel) {
@@ -101,7 +101,17 @@ export default function EventsStage({
     }
   };
 
-  // Slat interaction: clicking an inactive slat expands it; clicking an already active slat triggers its CTA action
+  // Secondary CTA: More from this museum (opens Collections filtered by this museum)
+  const handleMoreFromMuseum = (slat, e) => {
+    e?.stopPropagation();
+    if (onOpenPanel) {
+      onOpenPanel('collections', { museum: slat.museumId });
+    } else {
+      navigate(`explore?panel=collections&museum=${slat.museumId}`);
+    }
+  };
+
+  // Slat interaction: clicking an inactive slat expands it; clicking an already active slat opens Artifact Modal
   const handleSlatInteraction = (index, event) => {
     if (activeSlat !== index) {
       setActiveSlat(index);
@@ -290,14 +300,25 @@ export default function EventsStage({
                       </span>
                     </div>
 
-                    {/* CTA Button với hành động chuyên biệt */}
-                    <button
-                      onClick={(e) => handleSlatAction(event, e)}
-                      className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#034A7F] hover:bg-[#023359] border border-[#AED2E8]/40 active:scale-95 text-white font-sans font-semibold text-xs tracking-wider uppercase transition-all shadow-xl hover:shadow-[#034A7F]/40 shrink-0"
-                    >
-                      <span>{lang === 'VI' ? (event.ctaText || t.viewEvent) : (event.ctaTextEn || t.viewEvent)}</span>
-                      <ArrowRight className="w-4 h-4 text-[#AED2E8]" />
-                    </button>
+                    {/* Action buttons: Primary (View Artifact Modal) + Secondary (More from this museum) */}
+                    <div className="flex items-center gap-2.5 flex-wrap shrink-0">
+                      <button
+                        onClick={(e) => handleSlatAction(event, e)}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#034A7F] hover:bg-[#023359] border border-[#AED2E8]/40 active:scale-95 text-white font-sans font-semibold text-xs tracking-wider uppercase transition-all shadow-xl hover:shadow-[#034A7F]/40"
+                      >
+                        <span>{lang === 'VI' ? (event.ctaText || 'Xem hiện vật') : (event.ctaTextEn || 'View Artifact')}</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#AED2E8]" />
+                      </button>
+
+                      <button
+                        onClick={(e) => handleMoreFromMuseum(event, e)}
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 active:scale-95 text-white font-sans font-medium text-xs tracking-wide transition-all backdrop-blur-sm"
+                        title={lang === 'VI' ? 'Xem thêm hiện vật từ bảo tàng này' : 'View more artifacts from this museum'}
+                      >
+                        <Compass className="w-3.5 h-3.5 text-[#AED2E8]" />
+                        <span>{lang === 'VI' ? (event.secondaryCtaText || 'Xem thêm từ bảo tàng này') : (event.secondaryCtaTextEn || 'More from this museum')}</span>
+                      </button>
+                    </div>
                   </div>
 
                 </div>
@@ -370,13 +391,21 @@ export default function EventsStage({
                   <span className="truncate">{event.museumName}</span>
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-2 flex flex-col gap-2">
                   <button
                     onClick={(e) => handleSlatAction(event, e)}
-                    className="w-full py-3 rounded-full bg-[#034A7F] hover:bg-[#023359] border border-[#AED2E8]/40 text-white font-sans font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg"
+                    className="w-full py-2.5 rounded-full bg-[#034A7F] hover:bg-[#023359] border border-[#AED2E8]/40 text-white font-sans font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg"
                   >
-                    <span>{lang === 'VI' ? (event.ctaText || t.viewEvent) : (event.ctaTextEn || t.viewEvent)}</span>
+                    <span>{lang === 'VI' ? (event.ctaText || 'Xem hiện vật') : (event.ctaTextEn || 'View Artifact')}</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#AED2E8]" />
+                  </button>
+
+                  <button
+                    onClick={(e) => handleMoreFromMuseum(event, e)}
+                    className="w-full py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white font-sans font-medium text-xs tracking-wide flex items-center justify-center gap-1.5 backdrop-blur-sm"
+                  >
+                    <Compass className="w-3.5 h-3.5 text-[#AED2E8]" />
+                    <span>{lang === 'VI' ? (event.secondaryCtaText || 'Xem thêm từ bảo tàng này') : (event.secondaryCtaTextEn || 'More from this museum')}</span>
                   </button>
                 </div>
               </div>

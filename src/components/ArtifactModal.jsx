@@ -9,13 +9,8 @@ import {
   Clock,
   RotateCcw,
   RotateCw,
-  Compass,
   Landmark,
-  Maximize2,
-  Info,
-  Box,
-  Glasses,
-  Eye
+  Info
 } from 'lucide-react';
 import { useMuseum } from '../context/MuseumContext';
 import SafeImage from './SafeImage';
@@ -28,9 +23,6 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
   const [playbackSpeed, setPlaybackSpeed] = useState(1);
   const [audioCurrentTime, setAudioCurrentTime] = useState(74); // 01:14
   const audioTotalDuration = 210; // 03:30
-  const [viewMode, setViewMode] = useState('gallery'); // 'gallery' | '3d_vr'
-  const [rotationAngle, setRotationAngle] = useState(0);
-  const [isAutoRotating, setIsAutoRotating] = useState(true);
 
   const isFav = favorites.includes(artifact.id);
   const isPlayingThisAudio = audioState.artifact?.id === artifact.id && audioState.isPlaying;
@@ -53,19 +45,6 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
   }, [artifact]);
 
   const currentImage = galleryImages[activeImageIndex] || artifact.thumbnailImage;
-
-  // Giả lập xoay 360 độ mượt mà khi bật chế độ 3D/VR Teaser
-  useEffect(() => {
-    let animFrame;
-    if (viewMode === '3d_vr' && isAutoRotating) {
-      const step = () => {
-        setRotationAngle(prev => (prev + 0.8) % 360);
-        animFrame = requestAnimationFrame(step);
-      };
-      animFrame = requestAnimationFrame(step);
-    }
-    return () => cancelAnimationFrame(animFrame);
-  }, [viewMode, isAutoRotating]);
 
   // Giả lập thời gian chạy mượt mà khi bấm phát audio
   useEffect(() => {
@@ -138,114 +117,36 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
         {/* Layout 2 Cột Rộng Rãi (Generous Two-Column Layout) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-6 sm:p-10">
 
-          {/* CỘT TRÁI: KHÔNG GIAN HÌNH ẢNH TRƯNG BÀY & 3D/VR (Visual Showcase - 6 cột trên LG) */}
+          {/* CỘT TRÁI: KHÔNG GIAN HÌNH ẢNH TRƯNG BÀY (Visual Showcase - 6 cột trên LG) */}
           <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
 
-            {/* View Mode Toggle (Ảnh chụp Giám tuyển / 3D-VR Teaser) */}
-            <div className="flex items-center justify-between pb-1">
-              <div className="flex items-center gap-1.5 p-1 rounded-full bg-stone-200/70 border border-stone-300/60">
-                <button
-                  onClick={() => setViewMode('gallery')}
-                  className={`px-3.5 py-1 rounded-full text-xs font-sans font-medium transition-all ${viewMode === 'gallery'
-                      ? 'bg-stone-900 text-stone-100 shadow-xs'
-                      : 'text-stone-600 hover:text-stone-900'
-                    }`}
-                >
-                  Ảnh Giám Tuyển
-                </button>
-                <button
-                  onClick={() => setViewMode('3d_vr')}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-sans font-medium transition-all ${viewMode === '3d_vr'
-                      ? 'bg-amber-500 text-stone-950 shadow-xs font-semibold'
-                      : 'text-stone-600 hover:text-stone-900'
-                    }`}
-                >
-                  <Glasses className="w-3.5 h-3.5" />
-                  <span>Không Gian 3D / VR</span>
-                </button>
-              </div>
+            {/* Khung ảnh chính sắc nét (High-res main image) */}
+            <div className="relative w-full aspect-[4/5] sm:h-[460px] rounded-2xl overflow-hidden bg-[#F2EFE9] border border-stone-200/90 flex items-center justify-center p-3 sm:p-4 group shadow-sm">
+              <SafeImage
+                src={currentImage}
+                alt={artifact.name}
+                className="w-full h-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                aspectRatio="h-full w-full"
+                category={artifact.category || 'artifact'}
+              />
 
-              {viewMode === '3d_vr' && (
-                <button
-                  onClick={() => setIsAutoRotating(!isAutoRotating)}
-                  className="text-[11px] text-stone-500 hover:text-stone-900 flex items-center gap-1 font-mono"
-                >
-                  <RotateCw className={`w-3 h-3 ${isAutoRotating ? 'animate-spin' : ''}`} />
-                  <span>{isAutoRotating ? 'Dừng xoay' : 'Tự xoay 360°'}</span>
-                </button>
+              {/* Huy hiệu Bảo vật Quốc gia */}
+              {artifact.isNationalTreasure && (
+                <div className="absolute top-4 left-4 z-10 pointer-events-none">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-md bg-stone-950/80 border border-amber-300/50 text-amber-200 text-[10px] font-medium tracking-[0.2em] uppercase shadow-lg">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                    <span>Bảo vật Quốc gia</span>
+                  </span>
+                </div>
               )}
+
+              {/* Nhãn góc nhìn ảnh hiện tại */}
+              <div className="absolute bottom-3 left-4 z-10">
+                <span className="px-2.5 py-1 rounded-full backdrop-blur-md bg-stone-900/60 text-stone-200 text-[10px] font-sans font-light tracking-wider">
+                  Góc nhìn #{activeImageIndex + 1}
+                </span>
+              </div>
             </div>
-
-            {/* Khung ảnh chính hoặc Không gian 3D/VR Teaser */}
-            {viewMode === 'gallery' ? (
-              <div className="relative w-full aspect-[4/5] sm:h-[460px] rounded-2xl overflow-hidden bg-[#F2EFE9] border border-stone-200/90 flex items-center justify-center p-3 sm:p-4 group shadow-sm">
-                <SafeImage
-                  src={currentImage}
-                  alt={artifact.name}
-                  className="w-full h-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  aspectRatio="h-full w-full"
-                  category={artifact.category || 'artifact'}
-                />
-
-                {/* Huy hiệu Bảo vật Quốc gia */}
-                {artifact.isNationalTreasure && (
-                  <div className="absolute top-4 left-4 z-10 pointer-events-none">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-md bg-stone-950/80 border border-amber-300/50 text-amber-200 text-[10px] font-medium tracking-[0.2em] uppercase shadow-lg">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                      <span>Bảo vật Quốc gia</span>
-                    </span>
-                  </div>
-                )}
-
-                {/* Nhãn góc nhìn ảnh hiện tại */}
-                <div className="absolute bottom-3 left-4 z-10">
-                  <span className="px-2.5 py-1 rounded-full backdrop-blur-md bg-stone-900/60 text-stone-200 text-[10px] font-sans font-light tracking-wider">
-                    Góc nhìn #{activeImageIndex + 1}
-                  </span>
-                </div>
-              </div>
-            ) : (
-              /* Chế độ 3D/VR Room Teaser */
-              <div className="relative w-full aspect-[4/5] sm:h-[460px] rounded-2xl overflow-hidden bg-stone-950 border border-stone-800 flex flex-col items-center justify-center p-6 shadow-2xl relative select-none">
-                {/* Spotlight ánh sáng vàng kim bảo tàng */}
-                <div className="absolute top-0 inset-x-0 h-44 bg-gradient-to-b from-amber-500/15 via-amber-500/5 to-transparent pointer-events-none" />
-
-                {/* Bệ trưng bày tròn 3D */}
-                <div className="relative z-10 flex flex-col items-center">
-                  <div
-                    className="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center transition-transform"
-                    style={{
-                      transform: `perspective(800px) rotateY(${rotationAngle}deg)`,
-                      transformStyle: 'preserve-3d',
-                    }}
-                  >
-                    <img
-                      src={currentImage}
-                      alt={artifact.name}
-                      className="max-w-full max-h-full object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.8)] filter brightness-105"
-                      onError={(e) => {
-                        e.target.src = artifact.thumbnailImage || '';
-                      }}
-                    />
-                  </div>
-
-                  {/* Bục pedestal ánh kim mờ */}
-                  <div className="w-56 h-8 rounded-[100%] bg-gradient-to-r from-stone-800 via-amber-500/30 to-stone-800 border-t border-amber-400/40 shadow-[0_15px_30px_rgba(212,175,55,0.15)] -mt-4" />
-                </div>
-
-                {/* VR Teaser Overlay Badge */}
-                <div className="absolute top-4 right-4 z-20">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[10px] font-mono tracking-widest uppercase backdrop-blur-md">
-                    <Box className="w-3.5 h-3.5" />
-                    <span>3D DIGITAL TWIN • 360°</span>
-                  </span>
-                </div>
-
-                <div className="absolute bottom-4 inset-x-6 text-center text-[11px] text-stone-400 font-sans">
-                  Góc xoay: <span className="font-mono text-amber-300">{Math.round(rotationAngle)}°</span> • Đang quét dữ liệu đo đạc đa chiều Photogrammetry
-                </div>
-              </div>
-            )}
 
             {/* DẢI ẢNH THUMBNAIL NGANG (Horizontal Thumbnail Strip) */}
             <div>
@@ -266,7 +167,6 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                       key={idx}
                       onClick={() => {
                         setActiveImageIndex(idx);
-                        if (viewMode === '3d_vr') setViewMode('gallery');
                       }}
                       className={`relative w-20 h-20 sm:w-22 sm:h-22 rounded-xl overflow-hidden flex-shrink-0 transition-all duration-300 bg-[#EAE6DE] border ${isActive
                           ? 'ring-2 ring-stone-900 ring-offset-2 ring-offset-[#FAF8F5] opacity-100 scale-102 border-transparent shadow-md'

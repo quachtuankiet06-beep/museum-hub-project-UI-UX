@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Search, Sparkles, Filter, RotateCcw, Heart } from 'lucide-react';
 import { useMuseum } from '../context/MuseumContext';
 import ArtifactCard from '../components/ArtifactCard';
+import MasonryGrid from '../components/MasonryGrid';
 
 export default function ExplorePage({ filterMode = 'all', navigate }) {
   const { artifacts, museums, historicalPeriods, favorites, setSelectedArtifact } = useMuseum();
@@ -189,15 +190,19 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredArtifacts.map(artifact => (
+        <MasonryGrid
+          items={filteredArtifacts}
+          gap="gap-6"
+          columns={{ sm: 1, md: 2, default: 3 }}
+          renderItem={(artifact) => (
             <ArtifactCard
               key={artifact.id}
               artifact={artifact}
+              aspectRatio="auto"
               onClick={(art) => setSelectedArtifact(art)}
             />
-          ))}
-        </div>
+          )}
+        />
       )}
 
     </div>

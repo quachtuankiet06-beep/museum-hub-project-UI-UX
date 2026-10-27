@@ -147,7 +147,7 @@ function AppContent() {
   const isExplore = path === 'explore';
 
   return (
-    <div className={`min-h-screen flex flex-col bg-[#FAF8F5] text-[#242424] font-sans selection:bg-[#034A7F] selection:text-white ${isExplore ? 'h-screen overflow-hidden' : ''}`}>
+    <div className={`min-h-screen flex flex-col bg-[#FAF8F5] text-[#242424] font-sans selection:bg-[#1C2024] selection:text-white ${isExplore ? 'h-screen overflow-hidden' : ''}`}>
       {/* Sticky Navbar (Hiển thị đồng bộ trên toàn bộ các trang) */}
       <Navbar currentRoute={path} navigate={navigate} />
 

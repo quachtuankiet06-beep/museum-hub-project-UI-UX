@@ -348,10 +348,10 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
           style={{ opacity: 0, pointerEvents: 'none' }}
         >
           <div className="text-center space-y-3">
-            <div className="w-16 h-16 mx-auto rounded-full border border-[#034A7F]/30 bg-white shadow-xl flex items-center justify-center">
-              <Compass className="w-8 h-8 text-[#034A7F] animate-spin" style={{ animationDuration: '12s' }} />
+            <div className="w-16 h-16 mx-auto rounded-full border border-[#1C2024]/30 bg-white shadow-xl flex items-center justify-center">
+              <Compass className="w-8 h-8 text-[#1C2024] animate-spin" style={{ animationDuration: '12s' }} />
             </div>
-            <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#034A7F] tracking-wide uppercase">
+            <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#1C2024] tracking-wide uppercase">
               Chào Mừng Đến Với Không Gian Di Sản
             </h2>
             <p className="text-xs sm:text-sm text-[#666666] tracking-widest uppercase">

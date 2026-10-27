@@ -57,7 +57,7 @@ export default function MuseumsContent({
       filteredMuseums.forEach((m) => {
         const isHovered = hoveredMuseumId === m.id;
         const iconHtml = `
-          <div style="background: ${isHovered ? '#D97706' : '#034A7F'}; color: white; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; border: 2.5px solid white; box-shadow: 0 4px 14px rgba(0,0,0,0.3); transition: all 0.3s ease; cursor: pointer; transform: ${isHovered ? 'scale(1.25)' : 'scale(1)'};">
+          <div style="background: ${isHovered ? '#D97706' : '#1C2024'}; color: white; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; border: 2.5px solid white; box-shadow: 0 4px 14px rgba(0,0,0,0.3); transition: all 0.3s ease; cursor: pointer; transform: ${isHovered ? 'scale(1.25)' : 'scale(1)'};">
             🏛️
           </div>
         `;
@@ -81,7 +81,7 @@ export default function MuseumsContent({
 
         marker.bindPopup(`
           <div style="font-family: inherit; font-size: 13px; max-width: 220px;">
-            <strong style="color: #034A7F; font-size: 14px; display: block; margin-bottom: 4px;">${m.name}</strong>
+            <strong style="color: #1C2024; font-size: 14px; display: block; margin-bottom: 4px;">${m.name}</strong>
             <p style="margin: 0; color: #666; font-size: 12px;">${m.city} • ${m.totalArtifacts.toLocaleString()} hiện vật</p>
           </div>
         `);
@@ -117,7 +117,7 @@ export default function MuseumsContent({
         <button
           onClick={() => setMobileTab('list')}
           className={`flex-1 py-1.5 rounded-full text-xs font-sans font-semibold flex items-center justify-center gap-1.5 transition-all ${
-            mobileTab === 'list' ? 'bg-[#034A7F] text-white shadow-xs' : 'text-[#353535]'
+            mobileTab === 'list' ? 'bg-[#1C2024] text-white shadow-xs' : 'text-[#353535]'
           }`}
         >
           <List className="w-3.5 h-3.5" />
@@ -127,7 +127,7 @@ export default function MuseumsContent({
         <button
           onClick={() => setMobileTab('map')}
           className={`flex-1 py-1.5 rounded-full text-xs font-sans font-semibold flex items-center justify-center gap-1.5 transition-all ${
-            mobileTab === 'map' ? 'bg-[#034A7F] text-white shadow-xs' : 'text-[#353535]'
+            mobileTab === 'map' ? 'bg-[#1C2024] text-white shadow-xs' : 'text-[#353535]'
           }`}
         >
           <MapIcon className="w-3.5 h-3.5" />
@@ -158,8 +158,8 @@ export default function MuseumsContent({
                   onMouseLeave={() => setHoveredMuseumId(null)}
                   className={`p-4 sm:p-5 rounded-2xl bg-white border transition-all duration-300 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between shadow-xs ${
                     isHovered
-                      ? 'border-[#034A7F] ring-2 ring-[#034A7F]/25 shadow-md bg-[#EBF3F8]/30'
-                      : 'border-[#E2DED5] hover:border-[#034A7F]/40'
+                      ? 'border-[#1C2024] ring-2 ring-[#1C2024]/25 shadow-md bg-[#EFECE6]/50'
+                      : 'border-[#E2DED5] hover:border-[#1C2024]/40'
                   }`}
                 >
                   {/* Photo & Info */}
@@ -174,7 +174,7 @@ export default function MuseumsContent({
 
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono uppercase tracking-widest text-[#034A7F] font-bold">
+                        <span className="text-[10px] font-mono uppercase tracking-widest text-[#1C2024] font-bold">
                           {museum.regionLabel}
                         </span>
                         {museum.ongoingEvents > 0 && (
@@ -190,7 +190,7 @@ export default function MuseumsContent({
                       </h4>
 
                       <div className="flex items-center gap-2 text-xs text-[#6F6B64] font-sans">
-                        <MapPin className="w-3.5 h-3.5 text-[#034A7F] shrink-0" />
+                        <MapPin className="w-3.5 h-3.5 text-[#1C2024] shrink-0" />
                         <span className="truncate">{museum.city}</span>
                         <span>•</span>
                         <span className="font-mono text-[11px]">{museum.totalArtifacts.toLocaleString()} hiện vật</span>
@@ -208,7 +208,7 @@ export default function MuseumsContent({
                   <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center w-full sm:w-auto gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E2DED5] shrink-0">
                     <button
                       onClick={() => navigate(`museum-detail?slug=${museum.slug}`)}
-                      className="px-4 py-2 rounded-full bg-[#034A7F] hover:bg-[#023359] text-white font-sans text-xs font-semibold tracking-wide transition-all shadow-xs"
+                      className="px-4 py-2 rounded-full bg-[#1C2024] hover:bg-[#0C1014] text-white font-sans text-xs font-semibold tracking-wide transition-all shadow-xs"
                     >
                       {t.viewMuseumDetail}
                     </button>
@@ -217,7 +217,7 @@ export default function MuseumsContent({
                     {museum.hasArtifactsInDb ? (
                       <button
                         onClick={() => onSelectMuseumArtifacts(museum.id)}
-                        className="text-[11px] font-sans text-[#034A7F] hover:underline font-medium text-right"
+                        className="text-[11px] font-sans text-[#1C2024] hover:underline font-medium text-right"
                       >
                         {t.viewMuseumArtifacts}
                       </button>
@@ -240,7 +240,7 @@ export default function MuseumsContent({
 
           {/* Map Overlay Badge */}
           <div className="absolute top-4 left-4 z-20 pointer-events-none">
-            <span className="px-3.5 py-1.5 rounded-full bg-[#034A7F]/90 backdrop-blur-md text-[#AED2E8] text-[10px] font-mono tracking-wider uppercase border border-[#AED2E8]/30 shadow-md">
+            <span className="px-3.5 py-1.5 rounded-full bg-[#1C2024]/90 backdrop-blur-md text-[#D8D5CD] text-[10px] font-mono tracking-wider uppercase border border-[#D8D5CD]/30 shadow-md">
               {lang === 'VI' ? `MẠNG LƯỚI BẢO TÀNG TRỌNG ĐIỂM (${filteredMuseums.length} ĐIỂM ĐẾN)` : `KEY MUSEUM NETWORK (${filteredMuseums.length} DESTINATIONS)`}
             </span>
           </div>

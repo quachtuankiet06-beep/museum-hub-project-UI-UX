@@ -53,11 +53,11 @@ export default function TimelinePage({ navigate }) {
   const currentArtifact = displayIndex >= 0 ? eraArtifacts[displayIndex] : null;
 
   const eraBackgrounds = {
-    1: "bg-[#0B1F3A]",
-    2: "bg-[#123A5C]",
-    3: "bg-[#1A527A]",
-    4: "bg-[#2471A3]",
-    5: "bg-[#5DADE2]",
+    1: "bg-[#0F1215]",
+    2: "bg-[#181C21]",
+    3: "bg-[#242930]",
+    4: "bg-[#333A44]",
+    5: "bg-[#48505D]",
   };
 
   const eraTextColors = {
@@ -65,7 +65,7 @@ export default function TimelinePage({ navigate }) {
     2: "text-white",
     3: "text-white",
     4: "text-white",
-    5: "text-[#0B1F3A]",
+    5: "text-white",
   };
 
   const clearAllTimers = () => {
@@ -203,10 +203,10 @@ export default function TimelinePage({ navigate }) {
           className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl shadow-lg border transition-all duration-300 text-sm font-bold
             ${
               isEraPopupOpen
-                ? "bg-[#034A7F] text-white border-[#034A7F]"
+                ? "bg-[#1C2024] text-white border-[#1C2024]"
                 : activeEraId
-                  ? "bg-white/90 backdrop-blur text-[#034A7F] border-white/70"
-                  : "bg-white/95 backdrop-blur text-[#034A7F] border-white/60 hover:bg-white"
+                  ? "bg-white/90 backdrop-blur text-[#1C2024] border-white/70"
+                  : "bg-white/95 backdrop-blur text-[#1C2024] border-white/60 hover:bg-white"
             }
           `}
         >
@@ -228,7 +228,7 @@ export default function TimelinePage({ navigate }) {
           `}
         >
           <div className="p-3.5 border-b border-slate-100 bg-slate-50">
-            <p className="text-xs font-bold text-[#034A7F] uppercase tracking-wider">
+            <p className="text-xs font-bold text-[#1C2024] uppercase tracking-wider">
               Chọn kỷ nguyên khám phá
             </p>
           </div>
@@ -241,25 +241,25 @@ export default function TimelinePage({ navigate }) {
                   key={era.id}
                   onClick={() => handleSelectEra(era.id)}
                   className={`w-full p-3.5 rounded-xl text-left transition-all duration-150
-                    ${isActive ? "bg-blue-50 border border-[#034A7F]/40" : "hover:bg-slate-50 border border-transparent"}
+                    ${isActive ? "bg-[#EFECE6] border border-[#1C2024]/40" : "hover:bg-slate-50 border border-transparent"}
                   `}
                 >
                   <div className="flex items-center justify-between mb-1.5">
                     <span
                       className={`w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center
-                      ${isActive ? "bg-[#034A7F] text-white" : "bg-slate-100 text-slate-600"}`}
+                      ${isActive ? "bg-[#1C2024] text-white" : "bg-slate-100 text-slate-600"}`}
                     >
                       0{era.order}
                     </span>
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-bold
-                      ${isActive ? "bg-amber-400 text-[#034A7F]" : "bg-slate-100 text-slate-500"}`}
+                      ${isActive ? "bg-amber-400 text-[#1C2024]" : "bg-slate-100 text-slate-500"}`}
                     >
                       {count} hiện vật
                     </span>
                   </div>
                   <h4
-                    className={`text-sm font-bold ${isActive ? "text-[#034A7F]" : "text-[#242424]"}`}
+                    className={`text-sm font-bold ${isActive ? "text-[#1C2024]" : "text-[#242424]"}`}
                   >
                     {era.name}
                   </h4>
@@ -310,24 +310,22 @@ export default function TimelinePage({ navigate }) {
       {/* NỘI DUNG KỶ NGUYÊN */}
       {activeEraId && activeEra && (
         <div
-          className={`h-screen flex flex-col ${eraBackgrounds[activeEra.order] || "bg-[#0B1F3A]"}`}
+          className={`h-screen flex flex-col ${eraBackgrounds[activeEra.order] || "bg-[#0F1215]"}`}
         >
           <div className="flex-1 relative flex items-center justify-center px-4 sm:px-8 overflow-hidden">
             {/* TÓM TẮT */}
             {displayIndex === -1 && (
               <div
-                className={`max-w-2xl w-full text-center ${eraTextColors[activeEra.order]} animate-soft-in`}
+                className={`max-w-2xl w-full text-center text-white animate-soft-in`}
               >
                 <div className="flex flex-wrap items-center justify-center gap-3 mb-5">
                   <span
-                    className={`px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border
-                    ${activeEra.order <= 4 ? "border-white/40 text-white" : "border-[#0B1F3A]/40 text-[#0B1F3A]"}`}
+                    className="px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border border-white/40 text-white"
                   >
                     KỶ NGUYÊN 0{activeEra.order} / 05
                   </span>
                   <span
-                    className={`px-3.5 py-1 rounded-full text-[11px] font-bold
-                    ${activeEra.order <= 4 ? "bg-white/20 text-white" : "bg-[#0B1F3A]/10 text-[#0B1F3A]"}`}
+                    className="px-3.5 py-1 rounded-full text-[11px] font-bold bg-white/20 text-white"
                   >
                     {activeEra.timeRange}
                   </span>
@@ -337,16 +335,14 @@ export default function TimelinePage({ navigate }) {
                 </h1>
                 {activeEra.nameEn && (
                   <p
-                    className={`text-base sm:text-lg italic font-serif mb-6
-                    ${activeEra.order <= 4 ? "text-white/75" : "text-[#0B1F3A]/70"}`}
+                    className="text-base sm:text-lg italic font-serif mb-6 text-white/75"
                   >
                     {activeEra.nameEn}
                   </p>
                 )}
                 {activeEra.quote && (
                   <div
-                    className={`p-4 sm:p-5 rounded-2xl mb-6 border-l-4 text-left
-                    ${activeEra.order <= 4 ? "bg-white/10 border-white/50 text-white" : "bg-[#0B1F3A]/5 border-[#0B1F3A]/30 text-[#0B1F3A]"}`}
+                    className="p-4 sm:p-5 rounded-2xl mb-6 border-l-4 border-white/50 bg-white/10 text-left text-white"
                   >
                     <p className="text-sm sm:text-base italic font-serif leading-relaxed">
                       “{activeEra.quote}”
@@ -354,7 +350,7 @@ export default function TimelinePage({ navigate }) {
                   </div>
                 )}
                 <p
-                  className={`text-sm leading-relaxed ${activeEra.order <= 4 ? "text-white/80" : "text-[#0B1F3A]/80"}`}
+                  className="text-sm leading-relaxed text-white/85"
                 >
                   {activeEra.summary}
                 </p>
@@ -391,11 +387,11 @@ export default function TimelinePage({ navigate }) {
                   <div className="lg:w-[58%] p-5 sm:p-7 flex flex-col justify-center overflow-hidden">
                     <div className="space-y-4">
                       <div>
-                        <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#1a2a4a] leading-tight min-h-[2.5rem]">
+                        <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#1C2024] leading-tight min-h-[2.5rem]">
                           {typedName}
                           {typedName.length <
                             (currentArtifact.name || "").length && (
-                            <span className="inline-block w-[2px] h-5 bg-[#034A7F] ml-0.5 animate-pulse" />
+                            <span className="inline-block w-[2px] h-5 bg-[#1C2024] ml-0.5 animate-pulse" />
                           )}
                         </h2>
                         {currentArtifact.nameEn &&
@@ -412,7 +408,7 @@ export default function TimelinePage({ navigate }) {
                           <p className="text-slate-500 text-xs mb-0.5">
                             Niên đại
                           </p>
-                          <p className="font-medium text-[#1a2a4a]">
+                          <p className="font-medium text-[#1C2024]">
                             {typedSpecs.period || " "}
                           </p>
                         </div>
@@ -420,7 +416,7 @@ export default function TimelinePage({ navigate }) {
                           <p className="text-slate-500 text-xs mb-0.5">
                             Chất liệu
                           </p>
-                          <p className="font-medium text-[#1a2a4a] line-clamp-2">
+                          <p className="font-medium text-[#1C2024] line-clamp-2">
                             {typedSpecs.material || " "}
                           </p>
                         </div>
@@ -428,7 +424,7 @@ export default function TimelinePage({ navigate }) {
                           <p className="text-slate-500 text-xs mb-0.5">
                             Kích thước
                           </p>
-                          <p className="font-medium text-[#1a2a4a]">
+                          <p className="font-medium text-[#1C2024]">
                             {typedSpecs.size || " "}
                           </p>
                         </div>
@@ -436,20 +432,20 @@ export default function TimelinePage({ navigate }) {
                           <p className="text-slate-500 text-xs mb-0.5">
                             Nơi phát hiện / Bảo tàng
                           </p>
-                          <p className="font-medium text-[#1a2a4a] line-clamp-2">
+                          <p className="font-medium text-[#1C2024] line-clamp-2">
                             {typedSpecs.place || " "}
                           </p>
                         </div>
                       </div>
 
                       <div>
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-[#034A7F] mb-1.5">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-[#1C2024] mb-1.5">
                           Ý nghĩa lịch sử & Giá trị văn hóa
                         </h3>
                         <p className="text-sm leading-relaxed text-slate-700 min-h-[90px]">
                           {typedDesc}
                           {typedDesc.length > 0 && (
-                            <span className="inline-block w-[2px] h-4 bg-[#034A7F] ml-0.5 animate-pulse" />
+                            <span className="inline-block w-[2px] h-4 bg-[#1C2024] ml-0.5 animate-pulse" />
                           )}
                         </p>
                       </div>
@@ -463,7 +459,7 @@ export default function TimelinePage({ navigate }) {
             {displayIndex > -1 && (
               <button
                 onClick={goPrev}
-                className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-[#034A7F] shadow-lg flex items-center justify-center text-xl font-bold transition-all duration-200 hover:scale-105 active:scale-95 z-20"
+                className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-[#1C2024] shadow-lg flex items-center justify-center text-xl font-bold transition-all duration-200 hover:scale-105 active:scale-95 z-20"
               >
                 ‹
               </button>
@@ -473,7 +469,7 @@ export default function TimelinePage({ navigate }) {
             {displayIndex < eraArtifacts.length - 1 && (
               <button
                 onClick={goNext}
-                className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-[#034A7F] shadow-lg flex items-center justify-center text-xl font-bold transition-all duration-200 hover:scale-105 active:scale-95 z-20"
+                className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-[#1C2024] shadow-lg flex items-center justify-center text-xl font-bold transition-all duration-200 hover:scale-105 active:scale-95 z-20"
               >
                 ›
               </button>
@@ -486,7 +482,7 @@ export default function TimelinePage({ navigate }) {
               <button
                 onClick={() => selectFromBar(-1)}
                 className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200
-                  ${displayIndex === -1 ? "bg-white text-[#034A7F] shadow scale-105" : "bg-white/20 text-white hover:bg-white/35"}`}
+                  ${displayIndex === -1 ? "bg-white text-[#1C2024] shadow scale-105" : "bg-white/20 text-white hover:bg-white/35"}`}
               >
                 Tóm tắt
               </button>
@@ -496,7 +492,7 @@ export default function TimelinePage({ navigate }) {
                   key={artifact.id}
                   onClick={() => selectFromBar(idx)}
                   className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 max-w-[180px] truncate
-                    ${displayIndex === idx ? "bg-white text-[#034A7F] shadow scale-105" : "bg-white/20 text-white hover:bg-white/35"}`}
+                    ${displayIndex === idx ? "bg-white text-[#1C2024] shadow scale-105" : "bg-white/20 text-white hover:bg-white/35"}`}
                   title={artifact.name}
                 >
                   {idx + 1}. {artifact.name}

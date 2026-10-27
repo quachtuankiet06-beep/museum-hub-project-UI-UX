@@ -83,7 +83,7 @@ export default function Navbar({ currentRoute, navigate }) {
                 className="w-12 h-12 object-contain"
               />
             ) : (
-              <div className="w-12 h-12 bg-[#034A7F] flex items-center justify-center text-white">
+              <div className="w-12 h-12 bg-[#1C2024] flex items-center justify-center text-white">
                 <Landmark className="w-7 h-7" />
               </div>
             )}

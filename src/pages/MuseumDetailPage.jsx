@@ -1,32 +1,127 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { 
-  MapPin, Star, Ticket, Clock, Phone, Globe, ExternalLink, Calendar, 
-  CheckCircle2, ChevronRight, Layers, MessageSquare, Compass, Volume2, 
-  Info, Sparkles, Plus, Minus, ArrowRight, Share2, Heart, Award
+  MapPin, 
+  Clock, 
+  Phone, 
+  Globe, 
+  ArrowRight, 
+  ArrowLeft, 
+  Calendar, 
+  CheckCircle2, 
+  Volume2, 
+  Sparkles, 
+  Compass, 
+  Share2, 
+  ExternalLink, 
+  Layers, 
+  Ticket, 
+  X,
+  Lightbulb,
+  Maximize2
 } from 'lucide-react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { useMuseum } from '../context/MuseumContext';
-import ArtifactCard from '../components/ArtifactCard';
 import SafeImage from '../components/SafeImage';
+
+// Component hiển thị frame trưng bày dạng Asymmetric Overlapping Parallax như Qatar Museums Stories
+function ExhibitionStoryCard({ exhibition, index, layoutType = 'landscape', museumName, onOpenArtifacts }) {
+  const cardRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"]
+  });
+
+  // Tốc độ di chuyển Parallax khác nhau theo vị trí để tạo chiều sâu 3D lướt qua nhau khi cuộn trang
+  const yOffset = useMemo(() => {
+    if (layoutType === 'portrait') {
+      return [30, -30]; // Portrait trôi êm đềm ở tầng giữa
+    } else if (index % 2 === 0) {
+      return [80, -80]; // Landscape bên trái trôi biên độ lớn
+    } else {
+      return [50, -50]; // Landscape bên phải trôi biên độ vừa
+    }
+  }, [layoutType, index]);
+
+  const y = useTransform(scrollYProgress, [0, 1], yOffset);
+
+  const isPortrait = layoutType === 'portrait';
+
+  return (
+    <motion.div
+      ref={cardRef}
+      style={{ y }}
+      className={`relative group ${isPortrait ? 'z-20' : 'z-10'}`}
+    >
+      {/* 1. Lớp Ảnh hình chữ nhật viền đen mỏng, góc vuông sắc nét chuẩn Qatar Museums Stories */}
+      <div 
+        onClick={() => onOpenArtifacts(exhibition)}
+        className={`relative overflow-hidden border border-black bg-neutral-100 cursor-pointer ${
+          isPortrait ? 'aspect-[3/4] w-full max-w-[390px] mx-auto shadow-sm' : 'aspect-[16/10] w-full shadow-xs'
+        }`}
+      >
+        <SafeImage
+          src={exhibition.coverImage}
+          alt={exhibition.name}
+          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          aspectRatio="h-full w-full"
+          category="exhibition"
+        />
+      </div>
+
+      {/* 2. Hộp thông tin màu trắng viền đen đè lên (Overlap) góc dưới của ảnh */}
+      <div 
+        className={`relative -mt-12 sm:-mt-16 ml-3 sm:ml-6 mr-3 sm:mr-6 bg-white border border-black shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] transition-transform duration-300 group-hover:-translate-y-1 z-30`}
+      >
+        {/* Phần nội dung text */}
+        <div className="p-4 sm:p-5">
+          <h3 
+            onClick={() => onOpenArtifacts(exhibition)}
+            className="font-serif font-black uppercase text-sm sm:text-base lg:text-lg text-black tracking-tight leading-snug hover:text-[#1C2024] transition-colors cursor-pointer"
+          >
+            {exhibition.name}
+          </h3>
+
+          <p className="text-xs text-neutral-600 mt-1.5 font-sans line-clamp-1">
+            {exhibition.locationRoom ? `${exhibition.locationRoom} • ` : ''}
+            {exhibition.timeScope ? `Niên đại: ${exhibition.timeScope}` : (exhibition.nameEn || 'Chuyên đề đặc sắc')}
+          </p>
+        </div>
+
+        {/* Thanh chân hộp thông tin: Cột trái chứa Tag, Cột phải là Nút ☰ READ / XEM HIỆN VẬT */}
+        <div className="border-t border-black flex items-center justify-between text-xs font-bold divide-x divide-black bg-[#FAF8F5]">
+          <div className="px-3 sm:px-4 py-2.5 flex items-center gap-2 truncate text-neutral-800">
+            <span className="w-2 h-2 rounded-full bg-[#1C2024]" />
+            <span className="truncate uppercase text-[11px] tracking-wider font-semibold">
+              {exhibition.topicBranchLabel || museumName}
+            </span>
+          </div>
+
+          <button
+            onClick={() => onOpenArtifacts(exhibition)}
+            className="px-3.5 sm:px-4 py-2.5 flex items-center gap-1.5 hover:bg-black hover:text-white transition-colors cursor-pointer uppercase text-[11px] tracking-wider font-mono whitespace-nowrap"
+          >
+            <span className="text-sm leading-none">☰</span>
+            <span>XEM HIỆN VẬT</span>
+          </button>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
 
 export default function MuseumDetailPage({ slug, navigate }) {
   const { 
     museums, 
-    artifacts, 
-    events, 
-    reviews, 
     getMuseumBySlug,
     getExhibitionsByMuseum,
     getArtifactsByMuseum,
     getArtifactsByExhibition,
     getToursByMuseum,
-    getTicketsByMuseum,
     getEventsByMuseum,
-    getReviewsByMuseum,
     setSelectedArtifact, 
+    selectedArtifact,
     playAudio,
-    showToast,
-    favorites,
-    toggleFavorite
+    showToast
   } = useMuseum();
 
   // Tìm bảo tàng hiện tại
@@ -34,829 +129,1057 @@ export default function MuseumDetailPage({ slug, navigate }) {
     return getMuseumBySlug(slug) || museums[0];
   }, [slug, museums, getMuseumBySlug]);
 
-  // Lấy dữ liệu nhánh của bảo tàng này
+  // Lấy dữ liệu của bảo tàng này
   const museumExhibitions = useMemo(() => getExhibitionsByMuseum(museum.id), [museum.id, getExhibitionsByMuseum]);
   const museumArtifacts = useMemo(() => getArtifactsByMuseum(museum.id), [museum.id, getArtifactsByMuseum]);
   const museumTours = useMemo(() => getToursByMuseum(museum.id), [museum.id, getToursByMuseum]);
-  const museumTickets = useMemo(() => getTicketsByMuseum(museum.id), [museum.id, getTicketsByMuseum]);
   const museumEvents = useMemo(() => getEventsByMuseum(museum.id), [museum.id, getEventsByMuseum]);
-  const museumReviews = useMemo(() => getReviewsByMuseum(museum.id), [museum.id, getReviewsByMuseum]);
 
-  // Tab State
-  const [activeTab, setActiveTab] = useState('exhibitions'); // 'exhibitions' | 'tours' | 'tickets' | 'events' | 'reviews'
+  // ---------------------------------------------------------------------------
+  // SECTION 1: KHÔNG GIAN TRƯNG BÀY (Stories Scrolling Frames)
+  // ---------------------------------------------------------------------------
+  const [selectedExhibitionForModal, setSelectedExhibitionForModal] = useState(null);
+  const [showAllExhibitionsModal, setShowAllExhibitionsModal] = useState(false);
 
-  // Sub-filter cho Tab Trưng bày
-  const [exhFilter, setExhFilter] = useState('all'); // 'all' | 'permanent' | 'temporary'
-  const [selectedExhibitionId, setSelectedExhibitionId] = useState(null);
+  // Phân nhóm trưng bày thường xuyên & không thường xuyên
+  const permanentExhibitions = useMemo(() => {
+    return museumExhibitions.filter(e => e.type === 'permanent' || e.typeLabel?.toLowerCase().includes('thường'));
+  }, [museumExhibitions]);
 
-  // Sub-filter cho Tab Tour
-  const [selectedTourId, setSelectedTourId] = useState(null);
+  const temporaryExhibitions = useMemo(() => {
+    return museumExhibitions.filter(e => e.type !== 'permanent' && !e.typeLabel?.toLowerCase().includes('thường'));
+  }, [museumExhibitions]);
 
-  // State cho Widget Đặt Vé Nhanh (Tab Tickets)
-  const [ticketQuantities, setTicketQuantities] = useState({});
-  const [visitDate, setVisitDate] = useState(() => {
-    const today = new Date();
-    today.setDate(today.getDate() + 1);
-    return today.toISOString().split('T')[0];
-  });
-
-  // Lọc exhibitions theo tab
-  const filteredExhibitions = useMemo(() => {
-    if (exhFilter === 'all') return museumExhibitions;
-    return museumExhibitions.filter(e => e.type === exhFilter);
-  }, [museumExhibitions, exhFilter]);
-
-  // Hiện vật hiển thị trong Tab Trưng bày
-  const displayedArtifacts = useMemo(() => {
-    if (selectedExhibitionId) {
-      return getArtifactsByExhibition(selectedExhibitionId);
-    }
-    return museumArtifacts;
-  }, [selectedExhibitionId, museumArtifacts, getArtifactsByExhibition]);
-
-  // Active Tour được chọn
+  // ---------------------------------------------------------------------------
+  // SECTION 2: LỘ TRÌNH THAM QUAN (Timeline Slider + Progress Bar)
+  // ---------------------------------------------------------------------------
+  const [activeTourIndex, setActiveTourIndex] = useState(0);
   const activeTour = useMemo(() => {
-    if (selectedTourId) {
-      return museumTours.find(t => t.id === selectedTourId) || museumTours[0];
-    }
-    return museumTours[0];
-  }, [selectedTourId, museumTours]);
+    return museumTours[activeTourIndex] || museumTours[0];
+  }, [museumTours, activeTourIndex]);
 
-  // Tính tổng tiền đặt vé nhanh
-  const calculateTotal = useMemo(() => {
-    let total = 0;
-    museumTickets.forEach(t => {
-      const q = ticketQuantities[t.id] || 0;
-      total += q * (t.price || 0);
-    });
-    return total;
-  }, [museumTickets, ticketQuantities]);
+  const tourSliderRef = useRef(null);
+  const [tourCanScrollLeft, setTourCanScrollLeft] = useState(false);
+  const [tourCanScrollRight, setTourCanScrollRight] = useState(true);
 
-  const updateQuantity = (tId, delta) => {
-    setTicketQuantities(prev => {
-      const cur = prev[tId] || 0;
-      const next = Math.max(0, cur + delta);
-      return { ...prev, [tId]: next };
-    });
+  // Mouse drag states cho tour slider
+  const isDraggingTour = useRef(false);
+  const startXTour = useRef(0);
+  const scrollLeftPosTour = useRef(0);
+
+  const checkTourScroll = () => {
+    const el = tourSliderRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setTourCanScrollLeft(scrollLeft > 10);
+    setTourCanScrollRight(scrollLeft + clientWidth < scrollWidth - 10);
   };
 
-  const tabs = [
-    { id: 'exhibitions', label: `🏺 Không Gian Trưng Bày (${museumExhibitions.length})` },
-    { id: 'tours', label: `🧭 Lộ Trình Tham Quan (${museumTours.length})` },
-    { id: 'tickets', label: `🎟️ Biểu Giá Vé & Đặt Vé (${museumTickets.length})` },
-    { id: 'events', label: `📅 Sự Kiện (${museumEvents.length})` },
-    { id: 'reviews', label: `💬 Đánh Giá (${museumReviews.length})` },
-  ];
+  useEffect(() => {
+    const el = tourSliderRef.current;
+    if (!el) return;
+    checkTourScroll();
+    el.addEventListener('scroll', checkTourScroll);
+    window.addEventListener('resize', checkTourScroll);
+    return () => {
+      el.removeEventListener('scroll', checkTourScroll);
+      window.removeEventListener('resize', checkTourScroll);
+    };
+  }, [activeTour]);
+
+  const scrollTour = (direction) => {
+    const el = tourSliderRef.current;
+    if (!el) return;
+    const scrollAmount = direction === 'left' ? -380 : 380;
+    el.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    setTimeout(checkTourScroll, 350);
+  };
+
+  const handleTourMouseDown = (e) => {
+    isDraggingTour.current = true;
+    startXTour.current = e.pageX - (tourSliderRef.current?.offsetLeft || 0);
+    scrollLeftPosTour.current = tourSliderRef.current?.scrollLeft || 0;
+  };
+
+  const handleTourMouseLeaveOrUp = () => {
+    isDraggingTour.current = false;
+  };
+
+  const handleTourMouseMove = (e) => {
+    if (!isDraggingTour.current || !tourSliderRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - tourSliderRef.current.offsetLeft;
+    const walk = (x - startXTour.current) * 1.5;
+    tourSliderRef.current.scrollLeft = scrollLeftPosTour.current - walk;
+  };
+
+  // ---------------------------------------------------------------------------
+  // SECTION 3: SỰ KIỆN (OUR HIGHLIGHTS style Slider)
+  // ---------------------------------------------------------------------------
+  const eventSliderRef = useRef(null);
+  const [eventCanScrollLeft, setEventCanScrollLeft] = useState(false);
+  const [eventCanScrollRight, setEventCanScrollRight] = useState(true);
+
+  const isDraggingEvent = useRef(false);
+  const startXEvent = useRef(0);
+  const scrollLeftPosEvent = useRef(0);
+
+  const checkEventScroll = () => {
+    const el = eventSliderRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setEventCanScrollLeft(scrollLeft > 10);
+    setEventCanScrollRight(scrollLeft + clientWidth < scrollWidth - 10);
+  };
+
+  useEffect(() => {
+    const el = eventSliderRef.current;
+    if (!el) return;
+    checkEventScroll();
+    el.addEventListener('scroll', checkEventScroll);
+    window.addEventListener('resize', checkEventScroll);
+    return () => {
+      el.removeEventListener('scroll', checkEventScroll);
+      window.removeEventListener('resize', checkEventScroll);
+    };
+  }, [museumEvents]);
+
+  const scrollEvent = (direction) => {
+    const el = eventSliderRef.current;
+    if (!el) return;
+    const scrollAmount = direction === 'left' ? -340 : 340;
+    el.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    setTimeout(checkEventScroll, 350);
+  };
+
+  const handleEventMouseDown = (e) => {
+    isDraggingEvent.current = true;
+    startXEvent.current = e.pageX - (eventSliderRef.current?.offsetLeft || 0);
+    scrollLeftPosEvent.current = eventSliderRef.current?.scrollLeft || 0;
+  };
+
+  const handleEventMouseLeaveOrUp = () => {
+    isDraggingEvent.current = false;
+  };
+
+  const handleEventMouseMove = (e) => {
+    if (!isDraggingEvent.current || !eventSliderRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - eventSliderRef.current.offsetLeft;
+    const walk = (x - startXEvent.current) * 1.5;
+    eventSliderRef.current.scrollLeft = scrollLeftPosEvent.current - walk;
+  };
+
+  // Sao chép link chia sẻ
+  const handleShare = () => {
+    navigator.clipboard?.writeText(window.location.href);
+    showToast('Đã sao chép liên kết bảo tàng vào bộ nhớ tạm! 📋');
+  };
 
   return (
-    <div className="space-y-10 pb-24 bg-[#FAF9F6] text-[#213547]">
-
-      {/* ========================================================================= */}
-      {/* 1. HERO BANNER BẢO TÀNG (Ảnh nền toàn cảnh bao trọn toàn bộ Header)       */}
-      {/* ========================================================================= */}
-      <div className="relative min-h-[420px] sm:min-h-[500px] overflow-hidden flex items-end">
-        {/* Cover Image Background Phủ kín 100% toàn bộ Header */}
-        <div className="absolute inset-0 w-full h-full">
-          <SafeImage
-            src={museum.coverImage}
-            alt={museum.name}
-            className="w-full h-full object-cover"
-            aspectRatio="h-full w-full"
-            category="museum"
-            priority={true}
-          />
-        </div>
-
-        {/* Lớp Overlay điện ảnh: Tối vừa đủ để nổi bật chữ & fade mượt đáy vào nền trang */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FAF9F6] via-black/60 to-black/40 pointer-events-none" />
-
-        {/* Content Inside Banner */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 w-full">
+    <div className="min-h-screen bg-[#FAF8F5] pb-28 text-[#242424]">
+      
+      {/* ===================================================================== */}
+      {/* HEADER: BỐ CỤC THEO QUATAR MUSEUMS (Ảnh bên phải tràn viền, Tên & Giới thiệu bên trái) */}
+      {/* ===================================================================== */}
+      <header className="relative bg-white border-b border-[#E2DED5] overflow-hidden">
+        <div className="w-full flex flex-col-reverse lg:flex-row items-stretch min-h-[540px] lg:min-h-[620px]">
           
-          {/* Breadcrumb & Actions */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div className="flex items-center gap-2 text-xs text-white/90">
-              <button onClick={() => navigate('home')} className="hover:underline">Trang chủ</button>
-              <span>/</span>
-              <button onClick={() => navigate('museums')} className="hover:underline">Bảo tàng</button>
-              <span>/</span>
-              <span className="font-semibold text-white line-clamp-1">{museum.name}</span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => {
-                  navigator.clipboard.writeText(window.location.href);
-                  showToast('Đã sao chép liên kết bảo tàng!');
-                }}
-                className="p-2 rounded-full bg-white/80 hover:bg-white text-[#213547] backdrop-blur-md shadow-sm transition-all"
-                title="Chia sẻ"
-              >
-                <Share2 className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Badges */}
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#034A7F] text-white shadow-sm border border-white/20">
-              {museum.categoryLabel}
-            </span>
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-[#E2DED5] text-amber-500 text-xs font-bold shadow-sm">
-              <Star className="w-3.5 h-3.5 fill-amber-400" />
-              <span className="text-[#242424]">{museum.rating}</span>
-              <span className="text-[#666666] text-[10px]">({museum.totalReviews} đánh giá)</span>
-            </div>
-            <span className="px-3.5 py-1 rounded-full text-xs font-medium bg-white/90 text-[#353535] backdrop-blur-md border border-[#E2DED5] shadow-sm flex items-center gap-1">
-              <MapPin className="w-3 h-3 text-[#034A7F]" />
-              {museum.city}
-            </span>
-          </div>
-
-          {/* Title */}
-          <h1 className="font-serif font-bold text-3xl sm:text-5xl text-white drop-shadow-md mb-2 leading-tight">
-            {museum.name}
-          </h1>
-
-          <div className="text-sm sm:text-base italic text-white/90 font-serif mb-3 drop-shadow">
-            {museum.nameEn}
-          </div>
-
-          <p className="max-w-3xl text-xs sm:text-sm text-white/95 font-normal line-clamp-2 leading-relaxed drop-shadow">
-            {museum.shortDescription || museum.description}
-          </p>
-        </div>
-      </div>
-
-      {/* ========================================================================= */}
-      {/* 2. SUB-NAVIGATION STICKY TAB BAR (5 NHÁNH CỐT LÕI)                        */}
-      {/* ========================================================================= */}
-      <div className="sticky top-[64px] z-30 bg-white/95 backdrop-blur-md border-y border-[#E2DED5] shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 overflow-x-auto py-2.5 no-scrollbar">
-            {tabs.map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => {
-                  setActiveTab(tab.id);
-                  setSelectedExhibitionId(null);
-                }}
-                className={`px-5 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
-                  activeTab === tab.id
-                    ? 'bg-[#034A7F] text-white font-semibold shadow-sm'
-                    : 'bg-[#FAF9F6] hover:bg-[#EBF3F8] text-[#353535] border border-[#E2DED5]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ========================================================================= */}
-      {/* 3. NỘI DUNG CHÍNH THEO TỪNG TAB                                           */}
-      {/* ========================================================================= */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* ----------------------------------------------------------------------- */}
-        {/* TAB 1: KHÔNG GIAN TRƯNG BÀY & HIỆN VẬT (EXHIBITIONS & ARTIFACTS)        */}
-        {/* ----------------------------------------------------------------------- */}
-        {activeTab === 'exhibitions' && (
-          <div className="space-y-10 animate-fade-in">
+          {/* Cột Bên Trái (w-full lg:w-1/2): Tên bảo tàng & Phần giới thiệu chi tiết */}
+          <div className="w-full lg:w-1/2 flex flex-col justify-center py-10 lg:py-16 px-6 sm:px-10 lg:pl-16 lg:pr-12 xl:pl-24 xl:pr-16 space-y-6">
             
-            {/* Header tab & Filter pills */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2DED5]">
-              <div>
-                <h2 className="font-serif font-bold text-2xl text-[#034A7F]">
-                  Không Gian & Chủ Đề Trưng Bày
-                </h2>
-                <p className="text-xs sm:text-sm text-[#666666] mt-1">
-                  Chọn một chủ đề để xem các hiện vật tương ứng hoặc duyệt toàn bộ kho sưu tập.
+            {/* Breadcrumb nhỏ */}
+            <div className="flex items-center gap-2 text-xs text-[#6F6B64]">
+              <button 
+                onClick={() => navigate('museums')} 
+                className="hover:text-[#1C2024] font-medium transition-colors cursor-pointer"
+              >
+                Hệ thống bảo tàng
+              </button>
+              <span>/</span>
+              <span className="text-[#1C2024] font-bold line-clamp-1">{museum.name}</span>
+            </div>
+
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFECE6] text-[#1C2024] text-xs font-bold uppercase tracking-wider border border-[#1C2024]/20 w-fit">
+                <Compass className="w-3.5 h-3.5" />
+                <span>{museum.categoryLabel || 'Bảo tàng quốc gia'} • {museum.city}</span>
+              </div>
+
+              <h1 className="font-serif font-black text-3xl sm:text-4xl lg:text-5xl text-[#1C2024] leading-[1.15] tracking-tight">
+                {museum.name}
+              </h1>
+              
+              {museum.nameEn && (
+                <p className="text-sm font-semibold uppercase tracking-wider text-[#6F6B64]">
+                  {museum.nameEn}
                 </p>
-              </div>
-
-              {/* Filter Types */}
-              <div className="flex items-center gap-2">
-                {[
-                  { id: 'all', label: 'Tất cả chủ đề' },
-                  { id: 'permanent', label: 'Thường xuyên' },
-                  { id: 'temporary', label: 'Chuyên đề' },
-                ].map(f => (
-                  <button
-                    key={f.id}
-                    onClick={() => {
-                      setExhFilter(f.id);
-                      setSelectedExhibitionId(null);
-                    }}
-                    className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all ${
-                      exhFilter === f.id
-                        ? 'bg-[#034A7F] text-white shadow-sm'
-                        : 'bg-white hover:bg-slate-100 text-[#4A4A4A] border border-[#E2DED5]'
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
+              )}
             </div>
 
-            {/* Danh sách Thẻ Chủ Đề Trưng Bày (Exhibitions Grid) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredExhibitions.map(exh => {
-                const isSelected = selectedExhibitionId === exh.id;
-                const exhArtifactsCount = getArtifactsByExhibition(exh.id).length;
-
-                return (
-                  <div
-                    key={exh.id}
-                    onClick={() => navigate(`exhibition-detail?id=${exh.id}&museum=${museum.slug || museum.id}`)}
-                    className="cursor-pointer rounded-2xl overflow-hidden border border-[#E2DED5] hover:border-[#034A7F] bg-white transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:-translate-y-1.5 group"
-                  >
-                    {/* Cover Image */}
-                    <div className="relative h-52 overflow-hidden bg-slate-100">
-                      <SafeImage
-                        src={exh.coverImage}
-                        alt={exh.name}
-                        className="w-full h-full transition-transform duration-700 group-hover:scale-105"
-                        aspectRatio="h-full w-full"
-                        category="artifact"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                      
-                      <div className="absolute top-3 left-3 z-10">
-                        <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#034A7F] text-[10px] font-bold uppercase tracking-wider shadow-sm transition-all duration-300 group-hover:bg-black/60 group-hover:text-white group-hover:border group-hover:border-white/40">
-                          {exh.typeLabel || (exh.type === 'permanent' ? 'Trưng bày thường xuyên' : 'Chuyên đề')}
-                        </span>
-                      </div>
-
-                      <div className="absolute bottom-2.5 left-3 right-3 text-white z-10">
-                        {exh.topicBranchLabel && (
-                          <span className="text-[10px] text-amber-300 font-medium block">
-                            Phân nhánh: {exh.topicBranchLabel || exh.topicBranch}
-                          </span>
-                        )}
-                        <div className="text-xs text-white/90 line-clamp-1 flex items-center gap-1 mt-0.5">
-                          <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                          <span>{exh.locationRoom || museum.name}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Content Body: Chuyển màu nền sang Xanh Bảo Tàng #034A7F khi Hover/Blur chuẩn web gốc */}
-                    <div className="p-5 flex flex-col flex-1 justify-between space-y-3.5 bg-white group-hover:bg-[#034A7F] group-focus-within:bg-[#034A7F] transition-colors duration-300">
-                      <div>
-                        {/* Tag Thường Xuyên / Chuyên Đề (Pill viền mỏng bo tròn) */}
-                        <div className="mb-2.5">
-                          <span className="inline-block px-3.5 py-1 rounded-full text-xs font-medium border transition-all duration-300 border-[#034A7F]/30 text-[#034A7F] bg-blue-50/70 group-hover:border-white/80 group-hover:text-white group-hover:bg-transparent group-focus-within:border-white/80 group-focus-within:text-white group-focus-within:bg-transparent">
-                            {exh.type === 'permanent' ? 'Thường xuyên' : 'Chuyên đề'}
-                          </span>
-                        </div>
-
-                        {/* Tiêu đề Chuyên đề */}
-                        <h4 className="font-serif font-bold text-lg sm:text-xl text-[#213547] group-hover:text-white group-focus-within:text-white transition-colors duration-300 leading-snug line-clamp-2 mb-2">
-                          {exh.name}
-                        </h4>
-
-                        {/* Tên bảo tàng & Địa điểm */}
-                        <div className="flex items-center gap-1.5 text-xs text-[#034A7F] group-hover:text-white/95 group-focus-within:text-white/95 transition-colors duration-300 font-medium mb-3">
-                          <MapPin className="w-3.5 h-3.5 shrink-0 text-[#034A7F] group-hover:text-white group-focus-within:text-white transition-colors duration-300" />
-                          <span className="line-clamp-1">{museum.name}</span>
-                        </div>
-
-                        {/* Mô tả tóm tắt */}
-                        <p className="text-xs sm:text-sm text-slate-600 group-hover:text-white/90 group-focus-within:text-white/90 transition-colors duration-300 line-clamp-3 leading-relaxed">
-                          {exh.description}
-                        </p>
-                      </div>
-
-                      {/* Footer thẻ */}
-                      <div className="pt-3.5 border-t border-slate-100 group-hover:border-white/20 group-focus-within:border-white/20 transition-colors duration-300 flex items-center justify-between text-xs">
-                        <span className="text-slate-500 group-hover:text-white/85 group-focus-within:text-white/85 transition-colors duration-300 font-medium flex items-center gap-1.5">
-                          <Layers className="w-3.5 h-3.5 text-[#034A7F] group-hover:text-white group-focus-within:text-white transition-colors duration-300" />
-                          {exhArtifactsCount} hiện vật số hóa
-                        </span>
-                        <span className="font-semibold text-[#034A7F] group-hover:text-white group-focus-within:text-white transition-colors duration-300 group-hover:translate-x-1 transition-transform flex items-center gap-1">
-                          Vào phòng trưng bày &rarr;
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+            {/* Phần giới thiệu chi tiết về bảo tàng */}
+            <div className="text-sm sm:text-base text-[#4A4A4A] leading-relaxed space-y-3 text-justify">
+              <p>
+                {museum.description || museum.shortDescription}
+              </p>
             </div>
 
-            {/* Danh sách Hiện vật tương ứng */}
-            <div className="pt-6 space-y-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="font-serif font-bold text-xl text-[#034A7F] flex items-center gap-2">
-                    <span>Bộ Sưu Tập Hiện Vật</span>
-                    {selectedExhibitionId && (
-                      <span className="text-xs font-normal px-2.5 py-0.5 rounded-full bg-[#034A7F] text-white">
-                        Lọc theo chủ đề đã chọn
-                      </span>
-                    )}
-                  </h3>
-                  <p className="text-xs text-[#666666] mt-0.5">
-                    Hiển thị {displayedArtifacts.length} hiện vật được lưu giữ và số hóa.
-                  </p>
-                </div>
-
-                {selectedExhibitionId && (
-                  <button
-                    onClick={() => setSelectedExhibitionId(null)}
-                    className="text-xs text-[#034A7F] hover:underline font-semibold"
-                  >
-                    Xem toàn bộ hiện vật của bảo tàng &rarr;
-                  </button>
-                )}
+            {/* Thông tin nhanh thiết yếu (Essential Visitor Info) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 text-xs text-[#4A4A4A] border-t border-[#E2DED5]">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#C93B2B] flex-shrink-0 mt-0.5" />
+                <span className="line-clamp-2">{museum.address}</span>
               </div>
 
-              {displayedArtifacts.length === 0 ? (
-                <div className="p-12 text-center bg-white rounded-3xl border border-[#E2DED5] text-[#666666] space-y-2">
-                  <Info className="w-8 h-8 text-[#42729A] mx-auto" />
-                  <p>Hiện vật của chủ đề này đang được cập nhật thêm tư liệu số hóa.</p>
+              <div className="flex items-center gap-2.5">
+                <Clock className="w-4 h-4 text-[#1C2024] flex-shrink-0" />
+                <span>{museum.openingHours?.weekday || '08:00 – 17:00 (Mở cửa hàng ngày)'}</span>
+              </div>
+
+              {museum.phone && (
+                <div className="flex items-center gap-2.5">
+                  <Phone className="w-4 h-4 text-[#1C2024] flex-shrink-0" />
+                  <span>{museum.phone}</span>
                 </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                  {displayedArtifacts.map(art => (
-                    <ArtifactCard
-                      key={art.id}
-                      artifact={art}
-                      onDetail={() => setSelectedArtifact(art)}
-                      onPlayAudio={() => playAudio(art)}
-                    />
-                  ))}
+              )}
+
+              {museum.website && (
+                <div className="flex items-center gap-2.5">
+                  <Globe className="w-4 h-4 text-[#1C2024] flex-shrink-0" />
+                  <a 
+                    href={museum.website} 
+                    target="_blank" 
+                    rel="noreferrer"
+                    className="hover:text-[#1C2024] hover:underline flex items-center gap-1 line-clamp-1"
+                  >
+                    <span>Website chính thức</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
                 </div>
               )}
             </div>
 
+            {/* Action Buttons: Đã bỏ cơ chế lưu yêu thích */}
+            <div className="flex items-center gap-3 pt-2 flex-wrap">
+              <button
+                onClick={() => navigate(`booking?museum=${museum.slug || museum.id}`)}
+                className="px-7 py-3 rounded-full bg-[#1C2024] hover:bg-[#0C1014] text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer"
+              >
+                <Ticket className="w-4 h-4" />
+                <span>Đặt vé tham quan</span>
+              </button>
+
+              <button
+                onClick={handleShare}
+                className="p-3 rounded-full bg-white border border-[#D3CFC2] text-[#4A4A4A] hover:bg-slate-50 transition-all cursor-pointer"
+                title="Chia sẻ liên kết"
+              >
+                <Share2 className="w-4 h-4" />
+              </button>
+            </div>
+
           </div>
-        )}
 
-        {/* ----------------------------------------------------------------------- */}
-        {/* TAB 2: LỘ TRÌNH THAM QUAN THEO CHỦ ĐỀ (CURATED THEMED TOURS)            */}
-        {/* ----------------------------------------------------------------------- */}
-        {activeTab === 'tours' && (
-          <div className="space-y-10 animate-fade-in">
-            <div className="pb-4 border-b border-[#E2DED5]">
-              <h2 className="font-serif font-bold text-2xl text-[#034A7F]">
-                Lộ Trình Tham Quan Theo Chủ Đề (Curated Themed Tours)
-              </h2>
-              <p className="text-xs sm:text-sm text-[#666666] mt-1">
-                Gợi ý lộ trình được thiết kế tối ưu theo thời lượng, giúp bạn không bỏ lỡ các hiện vật và câu chuyện lịch sử quan trọng nhất.
-              </p>
-            </div>
+          {/* Cột Bên Phải (w-full lg:w-1/2): Ảnh bảo tàng chiếm trọn 50% tràn viền không bo góc, không frame nhỏ */}
+          <div className="w-full lg:w-1/2 min-h-[360px] lg:min-h-full relative overflow-hidden bg-slate-100 flex-shrink-0">
+            <SafeImage
+              src={museum.coverImage}
+              alt={museum.name}
+              className="w-full h-full object-cover"
+              aspectRatio="h-full w-full"
+              category="museum"
+              priority={true}
+            />
+          </div>
 
-            {/* Tour Selection Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {museumTours.map(t => {
-                const isSelected = activeTour?.id === t.id;
+        </div>
+      </header>
 
-                return (
-                  <div
-                    key={t.id}
-                    onClick={() => setSelectedTourId(t.id)}
-                    className={`cursor-pointer rounded-2xl p-6 border transition-all duration-300 flex flex-col justify-between ${
-                      isSelected
-                        ? 'bg-white border-[#034A7F] ring-2 ring-[#034A7F]/30 shadow-md'
-                        : 'bg-white border-[#E2DED5] hover:border-[#034A7F] shadow-sm'
-                    }`}
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="px-3 py-1 rounded-full bg-[#EBF3F8] text-[#034A7F] font-bold text-xs">
-                          ⏱️ {t.durationLabel || `${t.durationMinutes} phút`}
-                        </span>
-                        <span className="text-xs text-[#666666]">
-                          {t.stops?.length || 0} trạm dừng chân
-                        </span>
-                      </div>
+      {/* ===================================================================== */}
+      {/* SECTION 1: KHÔNG GIAN TRƯNG BÀY                                       */}
+      {/* (Frame phi đối xứng & Hoạt động kéo cuộn Parallax như Qatar Museums Stories) */}
+      {/* ===================================================================== */}
+      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 overflow-hidden">
+        
+        {/* Section 1 Header */}
+        <div className="pb-6 border-b border-black">
+          <div>
+            <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#1C2024] block mb-1">
+              EXHIBITIONS & STORIES
+            </span>
+            <h2 className="font-serif font-black text-3xl sm:text-4xl text-black uppercase tracking-tight">
+              Không Gian Trưng Bày
+            </h2>
+          </div>
+        </div>
 
-                      <h3 className="font-serif font-bold text-lg text-[#213547]">
-                        {t.title}
-                      </h3>
-
-                      <p className="text-xs text-[#555555] leading-relaxed line-clamp-2">
-                        {t.description}
-                      </p>
-
-                      <div className="text-[11px] text-[#42729A] italic">
-                        Phù hợp: {t.targetAudience}
-                      </div>
-                    </div>
-
-                    <div className="pt-4 border-t border-[#F1EFEA] flex items-center justify-between text-xs mt-4">
-                      <span className="text-[#034A7F] font-semibold">
-                        {isSelected ? '✓ Đang xem lộ trình này' : 'Chọn xem lộ trình này'}
-                      </span>
-                      <ArrowRight className="w-4 h-4 text-[#034A7F]" />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Tour Interactive Timeline Details */}
-            {activeTour && (
-              <div className="bg-white rounded-3xl border border-[#E2DED5] p-6 sm:p-10 shadow-sm space-y-8">
-                
-                {/* Active Tour Header */}
-                <div className="space-y-2 border-b border-[#F1EFEA] pb-6">
-                  <div className="flex items-center gap-2">
-                    <Compass className="w-5 h-5 text-[#034A7F]" />
-                    <span className="text-xs font-bold text-[#034A7F] uppercase tracking-wider">
-                      Chi Tiết Các Trạm Dừng Lộ Trình
-                    </span>
-                  </div>
-                  <h3 className="font-serif font-bold text-2xl text-[#213547]">
-                    {activeTour.title}
-                  </h3>
-                  <p className="text-sm text-[#555555] leading-relaxed max-w-4xl">
-                    {activeTour.description}
-                  </p>
-                </div>
-
-                {/* Stops Timeline */}
-                <div className="relative pl-6 sm:pl-8 space-y-8 before:absolute before:left-3 sm:before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#CBD5E1]">
-                  {(activeTour.stops || []).map((stop, sIdx) => {
-                    const stopArtifact = museumArtifacts.find(a => a.id === stop.artifactId);
-
-                    return (
-                      <div key={sIdx} className="relative group">
-                        {/* Dot marker */}
-                        <div className="absolute -left-6 sm:-left-8 top-1.5 w-6 h-6 rounded-full bg-[#034A7F] text-white text-xs font-bold flex items-center justify-center ring-4 ring-white shadow-sm">
-                          {stop.stopNumber || sIdx + 1}
-                        </div>
-
-                        {/* Stop Card */}
-                        <div className="rounded-2xl p-5 bg-[#FAF9F6] border border-[#E2DED5] hover:border-[#034A7F]/50 transition-all space-y-3">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h4 className="font-serif font-bold text-base text-[#034A7F]">
-                              {stop.name}
-                            </h4>
-                            <span className="px-2.5 py-0.5 rounded-full bg-white text-xs font-medium text-[#666666] border border-[#E2DED5]">
-                              ⏱️ {stop.timeSpent || '10 - 15 phút'}
-                            </span>
-                          </div>
-
-                          <p className="text-xs sm:text-sm text-[#444444] leading-relaxed">
-                            {stop.story}
-                          </p>
-
-                          {stop.tip && (
-                            <div className="p-3 rounded-xl bg-[#FEF3C7] border border-[#FDE68A] text-xs text-[#92400E] flex items-start gap-2">
-                              <Sparkles className="w-4 h-4 flex-shrink-0 text-[#D97706] mt-0.5" />
-                              <span><strong>Mẹo quan sát:</strong> {stop.tip}</span>
-                            </div>
-                          )}
-
-                          {/* Artifact highlight at this stop */}
-                          {stopArtifact && (
-                            <div className="pt-3 border-t border-[#E2DED5]/60 flex items-center justify-between gap-3">
-                              <div className="flex items-center gap-3">
-                                <SafeImage
-                                  src={stopArtifact.thumbnailImage || stopArtifact.images?.[0]}
-                                  alt={stopArtifact.name}
-                                  className="w-12 h-12 rounded-lg border border-[#E2DED5]"
-                                  aspectRatio="w-12 h-12"
-                                  category="artifact"
-                                />
-                                <div>
-                                  <span className="text-[10px] text-[#666666] uppercase block">Hiện vật tâm điểm</span>
-                                  <span className="font-semibold text-xs text-[#213547] line-clamp-1">{stopArtifact.name}</span>
-                                </div>
-                              </div>
-
-                              <div className="flex items-center gap-2">
-                                <button
-                                  onClick={() => playAudio(stopArtifact)}
-                                  className="px-3 py-1.5 rounded-full bg-[#EBF3F8] hover:bg-[#D5E8F3] text-[#034A7F] text-xs font-medium flex items-center gap-1.5 transition-all"
-                                >
-                                  <Volume2 className="w-3.5 h-3.5" />
-                                  <span>Nghe kể chuyện</span>
-                                </button>
-                                <button
-                                  onClick={() => setSelectedArtifact(stopArtifact)}
-                                  className="px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-[#213547] border border-[#CBD5E1] text-xs font-medium transition-all"
-                                >
-                                  Xem hiện vật
-                                </button>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-
-                      </div>
-                    );
-                  })}
-                </div>
-
+        {/* Nhóm Frame 1 (3 card đầu tiên theo đúng bố cục Qatar Museums Stories) */}
+        {museumExhibitions.length > 0 && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start pt-6">
+            {/* Frame 1: Landscape bên trái */}
+            {museumExhibitions[0] && (
+              <div className="lg:col-span-6 xl:col-span-5">
+                <ExhibitionStoryCard
+                  exhibition={museumExhibitions[0]}
+                  index={0}
+                  layoutType="landscape"
+                  museumName={museum.name}
+                  onOpenArtifacts={(exh) => setSelectedExhibitionForModal(exh)}
+                />
               </div>
             )}
 
+            {/* Frame 2: Portrait ở giữa, vươn cao và đè nhẹ tầng */}
+            {museumExhibitions[1] && (
+              <div className="lg:col-span-6 xl:col-span-4 lg:-mt-8 xl:-mt-12">
+                <ExhibitionStoryCard
+                  exhibition={museumExhibitions[1]}
+                  index={1}
+                  layoutType="portrait"
+                  museumName={museum.name}
+                  onOpenArtifacts={(exh) => setSelectedExhibitionForModal(exh)}
+                />
+              </div>
+            )}
+
+            {/* Frame 3: Landscape bên phải */}
+            {museumExhibitions[2] && (
+              <div className="lg:col-span-12 xl:col-span-3 lg:col-start-1 xl:col-start-auto">
+                <ExhibitionStoryCard
+                  exhibition={museumExhibitions[2]}
+                  index={2}
+                  layoutType="landscape"
+                  museumName={museum.name}
+                  onOpenArtifacts={(exh) => setSelectedExhibitionForModal(exh)}
+                />
+              </div>
+            )}
           </div>
         )}
 
-        {/* ----------------------------------------------------------------------- */}
-        {/* TAB 3: BIỂU GIÁ VÉ & ĐẶT VÉ (STANDALONE TICKETING PORTAL)                */}
-        {/* ----------------------------------------------------------------------- */}
-        {activeTab === 'tickets' && (
-          <div className="space-y-10 animate-fade-in">
-            <div className="pb-4 border-b border-[#E2DED5]">
-              <h2 className="font-serif font-bold text-2xl text-[#034A7F]">
-                Biểu Giá Vé Tham Quan & Đặt Vé Trực Tuyến
-              </h2>
-              <p className="text-xs sm:text-sm text-[#666666] mt-1">
-                Bảo tàng áp dụng chính sách giá vé minh bạch cho từng nhóm đối tượng du khách, hỗ trợ miễn phí chính sách theo quy định.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-              
-              {/* Left Column (2 Cols): Bảng Danh Mục Vé Độc Lập */}
-              <div className="lg:col-span-2 space-y-4">
-                <h3 className="font-serif font-bold text-lg text-[#213547]">
-                  Danh Mục Các Loại Vé Đang Mở Bán
-                </h3>
-
-                <div className="space-y-3">
-                  {museumTickets.map(tkt => (
-                    <div
-                      key={tkt.id}
-                      className="p-5 rounded-2xl bg-white border border-[#E2DED5] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                    >
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <h4 className="font-bold text-base text-[#034A7F]">
-                            {tkt.name}
-                          </h4>
-                          {tkt.type === 'combo' && (
-                            <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
-                              Ưu đãi Combo
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs text-[#555555]">
-                          {tkt.description}
-                        </p>
-                        {tkt.condition && (
-                          <span className="text-[11px] text-[#8B2500] italic block">
-                            * Điều kiện: {tkt.condition}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center border-t sm:border-t-0 pt-3 sm:pt-0 border-[#F1EFEA]">
-                        <span className="font-serif font-bold text-lg text-[#034A7F]">
-                          {tkt.price === 0 ? 'Miễn phí' : `${tkt.price.toLocaleString('vi-VN')} đ`}
-                        </span>
-                        <div className="flex items-center gap-2 mt-1">
-                          <button
-                            onClick={() => updateQuantity(tkt.id, -1)}
-                            className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-[#213547] flex items-center justify-center font-bold text-xs"
-                          >
-                            <Minus className="w-3 h-3" />
-                          </button>
-                          <span className="w-6 text-center font-bold text-sm">
-                            {ticketQuantities[tkt.id] || 0}
-                          </span>
-                          <button
-                            onClick={() => updateQuantity(tkt.id, 1)}
-                            className="w-7 h-7 rounded-full bg-[#034A7F] hover:bg-[#023359] text-white flex items-center justify-center font-bold text-xs"
-                          >
-                            <Plus className="w-3 h-3" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Thông tin quy định tham quan */}
-                <div className="p-5 rounded-2xl bg-[#FAF9F6] border border-[#E2DED5] text-xs text-[#555555] space-y-2">
-                  <h5 className="font-bold text-[#034A7F]">Lưu Ý Khi Tham Quan Bảo Tàng:</h5>
-                  <ul className="list-disc pl-4 space-y-1">
-                    <li>Vui lòng xuất trình thẻ Học sinh/Sinh viên hoặc CCCD đối với các loại vé ưu đãi khi qua cổng soát vé.</li>
-                    <li>Không mang vũ khí, chất cháy nổ và hành lý cồng kềnh vào khu vực trưng bày hiện vật.</li>
-                    <li>Giữ gìn trật tự và không sờ chạm vào các hiện vật gốc có biển báo nhắc nhở.</li>
-                  </ul>
-                </div>
+        {/* Các frame tiếp theo nếu bảo tàng có nhiều hơn 3 exhibitions */}
+        {museumExhibitions.length > 3 && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start pt-8">
+            {museumExhibitions.slice(3).map((exh, idx) => (
+              <div
+                key={exh.id}
+                className={idx % 2 === 0 ? "lg:col-span-7" : "lg:col-span-5 lg:-mt-6"}
+              >
+                <ExhibitionStoryCard
+                  exhibition={exh}
+                  index={idx + 3}
+                  layoutType={idx % 2 === 0 ? "landscape" : "portrait"}
+                  museumName={museum.name}
+                  onOpenArtifacts={(e) => setSelectedExhibitionForModal(e)}
+                />
               </div>
-
-              {/* Right Column (1 Col): Widget Tính Tiền & Đặt Vé Nhanh */}
-              <div className="p-6 rounded-3xl bg-white border border-[#E2DED5] shadow-lg space-y-6 sticky top-24">
-                <div className="space-y-1 border-b border-[#F1EFEA] pb-4">
-                  <div className="flex items-center gap-2 text-[#034A7F]">
-                    <Ticket className="w-5 h-5" />
-                    <h4 className="font-serif font-bold text-lg">Đơn Đặt Vé Của Bạn</h4>
-                  </div>
-                  <p className="text-xs text-[#666666]">
-                    Bảo tàng: <strong>{museum.name}</strong>
-                  </p>
-                </div>
-
-                {/* Chọn ngày tham quan */}
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold text-[#213547] block">
-                    Ngày Tham Quan Dự Kiến
-                  </label>
-                  <input
-                    type="date"
-                    value={visitDate}
-                    onChange={(e) => setVisitDate(e.target.value)}
-                    min={new Date().toISOString().split('T')[0]}
-                    className="w-full px-3.5 py-2 rounded-xl border border-[#CBD5E1] text-xs focus:outline-none focus:ring-2 focus:ring-[#034A7F]"
-                  />
-                </div>
-
-                {/* Tóm tắt vé đã chọn */}
-                <div className="space-y-2 pt-2 border-t border-[#F1EFEA]">
-                  <span className="text-xs font-semibold text-[#666666] block">Vé Đã Chọn:</span>
-                  {Object.entries(ticketQuantities).filter(([_, q]) => q > 0).length === 0 ? (
-                    <div className="text-xs text-[#888888] italic py-2">
-                      Chưa chọn loại vé nào. Vui lòng bấm (+) ở danh sách bên trái.
-                    </div>
-                  ) : (
-                    <div className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
-                      {Object.entries(ticketQuantities)
-                        .filter(([_, q]) => q > 0)
-                        .map(([tId, qty]) => {
-                          const tkt = museumTickets.find(t => t.id === tId);
-                          if (!tkt) return null;
-                          return (
-                            <div key={tId} className="flex justify-between text-xs text-[#444444]">
-                              <span className="line-clamp-1">{tkt.name} x{qty}</span>
-                              <span className="font-semibold text-[#034A7F]">
-                                {(qty * tkt.price).toLocaleString('vi-VN')} đ
-                              </span>
-                            </div>
-                          );
-                        })}
-                    </div>
-                  )}
-                </div>
-
-                {/* Tổng thanh toán */}
-                <div className="pt-4 border-t border-[#E2DED5] flex items-center justify-between">
-                  <span className="font-bold text-sm text-[#213547]">Tổng Thanh Toán:</span>
-                  <span className="font-serif font-bold text-xl text-[#034A7F]">
-                    {calculateTotal.toLocaleString('vi-VN')} đ
-                  </span>
-                </div>
-
-                {/* CTA Button */}
-                <button
-                  onClick={() => {
-                    navigate(`booking?museum=${museum.slug}`);
-                    showToast('Đang chuyển sang cổng thanh toán vé...');
-                  }}
-                  className="w-full py-3.5 rounded-full bg-[#034A7F] hover:bg-[#023359] text-white font-semibold text-xs tracking-wider uppercase shadow-md transition-all flex items-center justify-center gap-2"
-                >
-                  <Ticket className="w-4 h-4" />
-                  <span>Tiến Hành Đặt Vé Trực Tuyến</span>
-                </button>
-
-                <p className="text-[11px] text-[#666666] text-center">
-                  Xác nhận vé điện tử tức thì qua mã QR
-                </p>
-              </div>
-
-            </div>
+            ))}
           </div>
         )}
 
-        {/* ----------------------------------------------------------------------- */}
-        {/* TAB 4: HOẠT ĐỘNG & SỰ KIỆN (EVENTS & ACTIVITIES)                         */}
-        {/* ----------------------------------------------------------------------- */}
-        {activeTab === 'events' && (
-          <div className="space-y-8 animate-fade-in">
-            <div className="pb-4 border-b border-[#E2DED5]">
-              <h2 className="font-serif font-bold text-2xl text-[#034A7F]">
-                Sự Kiện & Hoạt Động Văn Hóa
+        {/* Nút Xem Tất Cả Không Gian Trưng Bày góc dưới bên trái như mẫu Stories */}
+        <div className="pt-6">
+          <button
+            onClick={() => setShowAllExhibitionsModal(true)}
+            className="px-8 py-3.5 border border-black uppercase text-xs font-mono font-bold tracking-widest text-black hover:bg-black hover:text-white transition-all cursor-pointer shadow-xs inline-flex items-center gap-2.5"
+          >
+            <span>XEM TẤT CẢ KHÔNG GIAN</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+      </section>
+
+      {/* ===================================================================== */}
+      {/* SECTION 2: LỘ TRÌNH THAM QUAN (Timeline Slider Full Width - Frans Hals Style) */}
+      {/* ===================================================================== */}
+      <section className="w-full bg-[#434343] py-20 text-white overflow-hidden space-y-8">
+        
+        {/* Header của Lộ trình tham quan: Căn lề chuẩn container trang */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/20">
+            <div>
+              <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#38bdf8] block mb-1">
+                CURATED TIMELINE TOURS
+              </span>
+              <h2 className="font-serif font-black text-3xl sm:text-4xl lg:text-5xl text-white uppercase tracking-tight">
+                Lộ Trình Tham Quan
               </h2>
-              <p className="text-xs sm:text-sm text-[#666666] mt-1">
-                Các chương trình tọa đàm, giao lưu nhân chứng lịch sử và workshop trải nghiệm diễn ra tại bảo tàng.
+              <p className="text-xs sm:text-sm text-neutral-200 mt-2 max-w-xl font-sans">
+                {activeTour?.title || 'Hành trình khám phá theo dòng chảy thời gian và các trạm dừng chân nổi bật.'}
               </p>
             </div>
 
-            {museumEvents.length === 0 ? (
-              <div className="p-12 text-center bg-white rounded-3xl border border-[#E2DED5] text-[#666666]">
-                Hiện tại bảo tàng chưa có sự kiện mới sắp diễn ra.
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {museumEvents.map(ev => (
-                  <div
-                    key={ev.id}
-                    className="rounded-2xl bg-white border border-[#E2DED5] overflow-hidden shadow-sm flex flex-col justify-between"
+            {/* Các tùy chọn lộ trình nếu có nhiều tour */}
+            {museumTours.length > 1 && (
+              <div className="flex items-center gap-2 flex-wrap">
+                {museumTours.map((t, idx) => (
+                  <button
+                    key={t.id}
+                    onClick={() => {
+                      setActiveTourIndex(idx);
+                      if (tourSliderRef.current) tourSliderRef.current.scrollLeft = 0;
+                    }}
+                    className={`px-5 py-2 rounded-full text-xs font-bold font-mono uppercase tracking-wider transition-all cursor-pointer ${
+                      activeTourIndex === idx
+                        ? 'bg-white text-[#434343] shadow-md'
+                        : 'bg-white/10 hover:bg-white/20 text-neutral-200 border border-white/25'
+                    }`}
                   >
-                    <div className="relative h-48 overflow-hidden bg-slate-100">
-                      <SafeImage
-                        src={ev.coverImage}
-                        alt={ev.title}
-                        className="w-full h-full"
-                        aspectRatio="h-full w-full"
-                        category="event"
-                      />
-                      <div className="absolute top-3 left-3 z-10">
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#034A7F] text-white text-[10px] font-bold uppercase tracking-wider">
-                          {ev.status === 'upcoming' ? 'Sắp diễn ra' : 'Đang diễn ra'}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="p-5 flex flex-col flex-1 justify-between space-y-3">
-                      <div>
-                        <h4 className="font-serif font-bold text-base text-[#213547] leading-snug">
-                          {ev.title}
-                        </h4>
-                        <p className="text-xs text-[#555555] line-clamp-3 mt-1.5 leading-relaxed">
-                          {ev.description}
-                        </p>
-                      </div>
-
-                      <div className="pt-3 border-t border-[#F1EFEA] space-y-1.5 text-xs text-[#666666]">
-                        <div className="flex items-center gap-1.5">
-                          <Calendar className="w-3.5 h-3.5 text-[#034A7F]" />
-                          <span>{new Date(ev.startDate).toLocaleDateString('vi-VN')}</span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <MapPin className="w-3.5 h-3.5 text-[#034A7F]" />
-                          <span className="line-clamp-1">{ev.location}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                    {t.durationLabel || `Lộ trình ${idx + 1}`}
+                  </button>
                 ))}
               </div>
             )}
           </div>
-        )}
+        </div>
 
-        {/* ----------------------------------------------------------------------- */}
-        {/* TAB 5: ĐÁNH GIÁ & CẢM NHẬN (REVIEWS & TESTIMONIALS)                      */}
-        {/* ----------------------------------------------------------------------- */}
-        {activeTab === 'reviews' && (
-          <div className="space-y-8 animate-fade-in">
-            <div className="pb-4 border-b border-[#E2DED5]">
-              <h2 className="font-serif font-bold text-2xl text-[#034A7F]">
-                Đánh Giá & Cảm Nhận Của Du Khách
+        {/* Slide trượt đi hết sang hai bên (Full Width Screen Slider - Frans Hals style) */}
+        <div className="relative w-full">
+          <div
+            ref={tourSliderRef}
+            onMouseDown={handleTourMouseDown}
+            onMouseLeave={handleTourMouseLeaveOrUp}
+            onMouseUp={handleTourMouseLeaveOrUp}
+            onMouseMove={handleTourMouseMove}
+            className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pt-2 pb-6 select-none cursor-grab active:cursor-grabbing no-scrollbar px-4 sm:px-8 lg:px-16 xl:px-24"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          >
+            {(activeTour?.stops || []).map((stop, sIdx) => {
+              const stopArtifact = museumArtifacts.find(a => a.id === stop.artifactId);
+
+              return (
+                <div
+                  key={sIdx}
+                  className="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 snap-start rounded-[28px] bg-[#242424] border border-white/15 hover:border-white/35 overflow-hidden shadow-2xl transition-all duration-300 flex flex-col justify-between group"
+                >
+                  {/* Top Media Frame */}
+                  <div className="relative aspect-[16/11] bg-neutral-900 overflow-hidden">
+                    <SafeImage
+                      src={stopArtifact?.thumbnailImage || stopArtifact?.images?.[0] || activeTour.coverImage}
+                      alt={stop.name}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      aspectRatio="h-full w-full"
+                      category="tour"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#242424] via-transparent to-transparent opacity-80" />
+
+                    {/* Badge số trạm tối giản chuẩn Frans Hals */}
+                    <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-white text-[#242424] text-xs font-black tracking-widest uppercase font-mono shadow-md">
+                      TRẠM {String(stop.stopNumber || sIdx + 1).padStart(2, '0')}
+                    </div>
+                  </div>
+
+                  {/* Body Information */}
+                  <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                    <div className="space-y-3">
+                      <h4 className="font-serif font-black text-xl text-white leading-snug group-hover:text-[#38bdf8] transition-colors">
+                        {stop.name}
+                      </h4>
+
+                      <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-sans">
+                        {stop.story}
+                      </p>
+                    </div>
+
+                    {/* Bottom Stop CTA */}
+                    <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs gap-3">
+                      {stopArtifact ? (
+                        <button
+                          onClick={() => setSelectedArtifact(stopArtifact)}
+                          className="text-white hover:text-[#38bdf8] font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                        >
+                          <span>Xem hiện vật trạm</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      ) : (
+                        <span className="text-neutral-500 font-mono text-[11px] uppercase">Trạm không gian</span>
+                      )}
+
+                      {stopArtifact?.audioGuideUrl && (
+                        <button
+                          onClick={() => playAudio(stopArtifact)}
+                          className="px-3.5 py-1.5 rounded-full bg-white text-black font-bold flex items-center gap-1.5 hover:bg-[#38bdf8] hover:text-black transition-all cursor-pointer font-mono text-xs shadow-sm"
+                        >
+                          <Volume2 className="w-3.5 h-3.5" />
+                          <span>Nghe thuyết minh</span>
+                        </button>
+                      )}
+                    </div>
+
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Mũi Tên Điều Hướng Slider Ở Dưới Chuẩn Frans Hals */}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-end pt-2">
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => scrollTour('left')}
+                disabled={!tourCanScrollLeft}
+                aria-label="Lướt sang trái"
+                className={`p-2.5 rounded-full border border-white/20 transition-all duration-200 cursor-pointer flex items-center justify-center text-white hover:bg-white hover:text-black ${
+                  tourCanScrollLeft ? 'opacity-100 hover:-translate-x-1' : 'opacity-20 cursor-not-allowed border-white/10'
+                }`}
+                title="Trạm trước"
+              >
+                <ArrowLeft className="w-5 h-5 stroke-[2]" />
+              </button>
+
+              <button
+                onClick={() => scrollTour('right')}
+                disabled={!tourCanScrollRight}
+                aria-label="Lướt sang phải"
+                className={`p-2.5 rounded-full border border-white/20 transition-all duration-200 cursor-pointer flex items-center justify-center text-white hover:bg-white hover:text-black ${
+                  tourCanScrollRight ? 'opacity-100 hover:translate-x-1' : 'opacity-20 cursor-not-allowed border-white/10'
+                }`}
+                title="Trạm tiếp theo"
+              >
+                <ArrowRight className="w-5 h-5 stroke-[2]" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      {/* ===================================================================== */}
+      {/* SECTION 3: SỰ KIỆN (Thanh trượt slide phong cách OUR HIGHLIGHTS)        */}
+      {/* ===================================================================== */}
+      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Khối Container Nền Ấm Phong Cách Nghệ Thuật */}
+        <div className="rounded-[32px] bg-[#ECE7DE]/60 border border-[#E2DED5] p-6 sm:p-10 lg:p-12 shadow-xs space-y-8">
+          
+          {/* Header Bố Cục Chuẩn Frans Hals: Tiêu Đề Lớn In Hoa & Nút Pill Bo Tròn Viền Đậm */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-2 border-b border-[#D3CFC2]/60">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1C2024] block mb-1">
+                HOẠT ĐỘNG BẢO TÀNG
+              </span>
+              <h2 className="font-sans font-black text-3xl sm:text-4xl lg:text-5xl text-[#242424] uppercase tracking-tight">
+                MUSEUM EVENTS
               </h2>
-              <p className="text-xs sm:text-sm text-[#666666] mt-1">
-                Những chia sẻ xúc động và chân thực từ du khách trong nước và quốc tế sau chuyến tham quan.
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => navigate('events')}
+                className="px-6 py-2.5 rounded-full border-2 border-[#242424] hover:bg-[#242424] hover:text-white text-[#242424] font-black text-xs uppercase tracking-wider transition-all duration-200 shadow-xs cursor-pointer"
+              >
+                TẤT CẢ SỰ KIỆN & TRIỂN LÃM
+              </button>
+            </div>
+          </div>
+
+          {/* Dãy Poster Card Sự Kiện Tràn Viền Full-bleed bo góc 28px */}
+          {museumEvents.length === 0 ? (
+            <div className="text-center py-12 p-6 rounded-2xl bg-white/80 border border-[#D3CFC2] max-w-md mx-auto space-y-2">
+              <Calendar className="w-10 h-10 text-[#1C2024] mx-auto opacity-60" />
+              <h4 className="font-serif font-bold text-base text-[#242424]">Chưa có sự kiện mới</h4>
+              <p className="text-xs text-[#6F6B64]">Bảo tàng đang lên kế hoạch cho các chương trình chuyên đề tiếp theo.</p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div
+                ref={eventSliderRef}
+                onMouseDown={handleEventMouseDown}
+                onMouseLeave={handleEventMouseLeaveOrUp}
+                onMouseUp={handleEventMouseLeaveOrUp}
+                onMouseMove={handleEventMouseMove}
+                className="flex gap-5 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 pt-1 select-none cursor-grab active:cursor-grabbing no-scrollbar"
+                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+              >
+                {museumEvents.map((ev) => {
+                  const dateStr = ev.startDate ? new Date(ev.startDate).toLocaleDateString('vi-VN') : 'Sắp diễn ra';
+
+                  return (
+                    <div
+                      key={ev.id}
+                      className="group relative w-[280px] sm:w-[320px] md:w-[340px] h-[450px] sm:h-[480px] flex-shrink-0 snap-start rounded-[28px] overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500 ease-out border border-black/10 bg-black"
+                    >
+                      {/* Full-bleed Portrait Background Image */}
+                      <div className="absolute inset-0 w-full h-full">
+                        <SafeImage
+                          src={ev.coverImage}
+                          alt={ev.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[800ms] ease-out"
+                          aspectRatio="h-full w-full"
+                          category="event"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 via-45% to-black/25 group-hover:from-black/90 transition-all duration-500" />
+                      </div>
+
+                      {/* Top floating badge */}
+                      <div className="absolute top-4 left-4 z-10">
+                        <span className="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider border border-white/20">
+                          {ev.status === 'upcoming' ? 'SẮP DIỄN RA' : 'ĐANG MỞ CỬA'}
+                        </span>
+                      </div>
+
+                      {/* Bottom Typography Layout Chuẩn Phong Cách Frans Hals */}
+                      <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-7 text-white z-10 space-y-1.5 flex flex-col justify-end">
+                        
+                        {/* Dòng 1: Tên sự kiện in hoa đậm */}
+                        <h3 className="font-sans font-black text-lg sm:text-xl text-white uppercase tracking-tight leading-snug line-clamp-2 drop-shadow-sm group-hover:text-amber-200 transition-colors">
+                          {ev.title}
+                        </h3>
+
+                        {/* Dòng 2: Ngày tổ chức trong ngoặc đơn */}
+                        <div className="text-xs sm:text-sm font-semibold text-white/80 tracking-wide flex items-center gap-1.5">
+                          <Calendar className="w-3.5 h-3.5 text-amber-300" />
+                          <span>({dateStr})</span>
+                        </div>
+
+                        {/* Dòng 3: Địa điểm tổ chức */}
+                        <div className="text-xs text-white/90 font-medium line-clamp-1 pt-0.5 flex items-center gap-1">
+                          <MapPin className="w-3.5 h-3.5 text-rose-300" />
+                          <span>{ev.location || museum.name}</span>
+                        </div>
+
+                        {/* Dòng 4: Nút chi tiết sự kiện */}
+                        <div className="pt-3 flex items-center justify-between text-xs">
+                          <span className="inline-flex items-center gap-1.5 text-white/90 group-hover:text-white font-bold text-xs uppercase tracking-wider group-hover:translate-x-1 transition-all">
+                            <span>Chi tiết sự kiện</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </span>
+                        </div>
+
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Minimalist Arrow Buttons (← →) ở góc dưới bên phải */}
+              <div className="flex items-center justify-end pt-2 px-1">
+                <div className="flex items-center gap-5">
+                  <button
+                    onClick={() => scrollEvent('left')}
+                    disabled={!eventCanScrollLeft}
+                    aria-label="Lướt sang trái"
+                    className={`transition-all duration-200 cursor-pointer flex items-center gap-1 text-[#242424] hover:text-black ${
+                      eventCanScrollLeft ? 'opacity-100 hover:-translate-x-1' : 'opacity-25 cursor-not-allowed'
+                    }`}
+                    title="Lướt sang trái"
+                  >
+                    <ArrowLeft className="w-6 h-6 stroke-[2]" />
+                  </button>
+
+                  <button
+                    onClick={() => scrollEvent('right')}
+                    disabled={!eventCanScrollRight}
+                    aria-label="Lướt sang phải"
+                    className={`transition-all duration-200 cursor-pointer flex items-center gap-1 text-[#242424] hover:text-black ${
+                      eventCanScrollRight ? 'opacity-100 hover:translate-x-1' : 'opacity-25 cursor-not-allowed'
+                    }`}
+                    title="Lướt sang phải"
+                  >
+                    <ArrowRight className="w-6 h-6 stroke-[2]" />
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          )}
+
+        </div>
+
+      </section>
+
+      {/* ===================================================================== */}
+      {/* MODAL DANH SÁCH HIỆN VẬT CỦA GIAN TRƯNG BÀY KHI NHẤP VÀO FRAME         */}
+      {/* ===================================================================== */}
+      <AnimatePresence>
+        {selectedExhibitionForModal && (
+          <div 
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs"
+            onClick={() => setSelectedExhibitionForModal(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative bg-white border border-black shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden"
+            >
+              {/* Modal Header */}
+              <div className="p-5 sm:p-6 border-b border-black flex items-start justify-between bg-[#FAF8F5]">
+                <div>
+                  <div className="inline-flex items-center gap-2 text-xs font-mono uppercase text-[#1C2024] font-bold mb-1">
+                    <span>{selectedExhibitionForModal.locationRoom || 'Phòng trưng bày'}</span>
+                    <span>•</span>
+                    <span>{selectedExhibitionForModal.timeScope || 'Di sản lịch sử'}</span>
+                  </div>
+                  <h3 className="font-serif font-black uppercase text-xl sm:text-2xl text-black">
+                    {selectedExhibitionForModal.name}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 mt-1 max-w-xl">
+                    {selectedExhibitionForModal.description}
+                  </p>
+                </div>
+                <button
+                  onClick={() => setSelectedExhibitionForModal(null)}
+                  className="p-2 border border-black hover:bg-black hover:text-white transition-colors cursor-pointer text-black"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Modal Body: Danh Sách Hiện Vật */}
+              <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
+                <div className="flex items-center justify-between pb-2 border-b border-neutral-200">
+                  <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
+                    Hiện vật số hóa ({getArtifactsByExhibition(selectedExhibitionForModal.id).length})
+                  </span>
+                </div>
+
+                {getArtifactsByExhibition(selectedExhibitionForModal.id).length === 0 ? (
+                  <p className="text-center py-10 text-neutral-500 text-sm italic">
+                    Hiện vật tại không gian này đang được đồng bộ hóa dữ liệu số hóa.
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                    {getArtifactsByExhibition(selectedExhibitionForModal.id).map(art => (
+                      <div
+                        key={art.id}
+                        onClick={() => setSelectedArtifact(art)}
+                        className="group border border-black bg-white hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-3 transition-all cursor-pointer"
+                      >
+                        <div className="relative aspect-square overflow-hidden bg-neutral-100 mb-2 border border-black/10">
+                          <SafeImage
+                            src={art.thumbnailImage || art.images?.[0]}
+                            alt={art.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            aspectRatio="h-full w-full"
+                            category="artifact"
+                          />
+                          {art.isNationalTreasure && (
+                            <span className="absolute top-1.5 left-1.5 px-2 py-0.5 bg-black text-white text-[9px] font-mono uppercase font-bold tracking-wider">
+                              ★ Bảo vật QG
+                            </span>
+                          )}
+                        </div>
+                        <h5 className="font-serif font-bold text-xs text-black group-hover:text-[#1C2024] transition-colors line-clamp-1">
+                          {art.name}
+                        </h5>
+                        <p className="text-[11px] text-neutral-500 line-clamp-1 mt-0.5">
+                          {art.period || art.categoryLabel}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Modal Footer */}
+              <div className="p-4 border-t border-black bg-[#FAF8F5] flex justify-end">
+                <button
+                  onClick={() => setSelectedExhibitionForModal(null)}
+                  className="px-6 py-2 border border-black text-xs font-mono uppercase font-bold hover:bg-black hover:text-white transition-colors cursor-pointer"
+                >
+                  Đóng
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* ===================================================================== */}
+      {/* MODAL TẤT CẢ KHÔNG GIAN TRƯNG BÀY (Phân 2 mục: Thường xuyên & Không thường xuyên) */}
+      {/* ===================================================================== */}
+      <AnimatePresence>
+        {showAllExhibitionsModal && (
+          <div 
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs"
+            onClick={() => setShowAllExhibitionsModal(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative bg-white border border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden"
+            >
+              {/* Modal Header */}
+              <div className="p-5 sm:p-6 border-b border-black flex items-start justify-between bg-[#FAF8F5]">
+                <div>
+                  <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#1C2024] block mb-1">
+                    {museum.name}
+                  </span>
+                  <h3 className="font-serif font-black uppercase text-2xl sm:text-3xl text-black">
+                    Tất Cả Không Gian Trưng Bày
+                  </h3>
+                </div>
+                <button
+                  onClick={() => setShowAllExhibitionsModal(false)}
+                  className="p-2 border border-black hover:bg-black hover:text-white transition-colors cursor-pointer text-black"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Modal Body: Phân thành 2 mục Thường xuyên & Không thường xuyên */}
+              <div className="p-6 sm:p-8 overflow-y-auto space-y-10">
+                
+                {/* Mục 1: Trưng Bày Thường Xuyên */}
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3 pb-2 border-b-2 border-black">
+                    <span className="w-3 h-3 bg-[#1C2024]" />
+                    <h4 className="font-serif font-black uppercase text-lg sm:text-xl text-black tracking-tight">
+                      1. Trưng Bày Thường Xuyên ({permanentExhibitions.length})
+                    </h4>
+                    <span className="ml-auto px-3 py-1 bg-black text-white text-[10px] font-mono uppercase font-bold tracking-wider">
+                      Thường trực
+                    </span>
+                  </div>
+
+                  {permanentExhibitions.length === 0 ? (
+                    <p className="text-xs text-neutral-500 italic py-4">Hiện không có dữ liệu trưng bày thường xuyên.</p>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                      {permanentExhibitions.map((exh, idx) => (
+                        <div
+                          key={exh.id}
+                          className="border border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all flex flex-col justify-between overflow-hidden"
+                        >
+                          <div>
+                            <div className="relative aspect-[16/10] overflow-hidden border-b border-black bg-neutral-100">
+                              <SafeImage
+                                src={exh.coverImage}
+                                alt={exh.name}
+                                className="w-full h-full object-cover"
+                                aspectRatio="h-full w-full"
+                                category="exhibition"
+                              />
+                              <div className="absolute top-3 left-3 px-2.5 py-1 bg-black text-white text-[10px] font-mono tracking-widest uppercase">
+                                Không gian {String(idx + 1).padStart(2, '0')}
+                              </div>
+                            </div>
+
+                            <div className="p-4 sm:p-5 space-y-2">
+                              <h5 className="font-serif font-black uppercase text-base text-black leading-snug">
+                                {exh.name}
+                              </h5>
+                              <p className="text-xs text-neutral-500 font-sans">
+                                {exh.locationRoom && <span className="font-semibold text-black">{exh.locationRoom} • </span>}
+                                {exh.timeScope && <span>Niên đại: {exh.timeScope}</span>}
+                              </p>
+                              <p className="text-xs text-neutral-600 line-clamp-2 leading-relaxed pt-1">
+                                {exh.description}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="p-4 border-t border-black bg-[#FAF8F5] flex items-center justify-between">
+                            <span className="text-[11px] font-mono text-neutral-500 uppercase">
+                              {getArtifactsByExhibition(exh.id).length} hiện vật
+                            </span>
+                            <button
+                              onClick={() => {
+                                setShowAllExhibitionsModal(false);
+                                setSelectedExhibitionForModal(exh);
+                              }}
+                              className="px-4 py-2 border border-black font-mono font-bold text-xs uppercase hover:bg-black hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+                            >
+                              <span>☰</span>
+                              <span>Xem hiện vật</span>
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Mục 2: Trưng Bày Không Thường Xuyên */}
+                <div className="space-y-4 pt-4">
+                  <div className="flex items-center gap-3 pb-2 border-b-2 border-black">
+                    <span className="w-3 h-3 bg-amber-500" />
+                    <h4 className="font-serif font-black uppercase text-lg sm:text-xl text-black tracking-tight">
+                      2. Trưng Bày Không Thường Xuyên ({temporaryExhibitions.length})
+                    </h4>
+                    <span className="ml-auto px-3 py-1 bg-amber-500 text-black text-[10px] font-mono uppercase font-black tracking-wider">
+                      Chuyên đề & Tạm thời
+                    </span>
+                  </div>
+
+                  {temporaryExhibitions.length === 0 ? (
+                    <div className="p-6 border border-dashed border-neutral-300 bg-[#FAF8F5] text-center space-y-1 rounded-none">
+                      <p className="font-serif font-bold text-sm text-neutral-800">
+                        Hiện tại chưa có triển lãm không thường xuyên nào đang diễn ra
+                      </p>
+                      <p className="text-xs text-neutral-500">
+                        Bảo tàng đang tập trung giới thiệu các không gian trưng bày thường trực. Các triển lãm chuyên đề và lưu động mới sẽ sớm được mở cửa trong thời gian tới.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                      {temporaryExhibitions.map((exh, idx) => (
+                        <div
+                          key={exh.id}
+                          className="border border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all flex flex-col justify-between overflow-hidden"
+                        >
+                          <div>
+                            <div className="relative aspect-[16/10] overflow-hidden border-b border-black bg-neutral-100">
+                              <SafeImage
+                                src={exh.coverImage}
+                                alt={exh.name}
+                                className="w-full h-full object-cover"
+                                aspectRatio="h-full w-full"
+                                category="exhibition"
+                              />
+                              <div className="absolute top-3 left-3 px-2.5 py-1 bg-amber-500 text-black text-[10px] font-mono tracking-widest uppercase font-bold">
+                                Chuyên đề {String(idx + 1).padStart(2, '0')}
+                              </div>
+                            </div>
+
+                            <div className="p-4 sm:p-5 space-y-2">
+                              <h5 className="font-serif font-black uppercase text-base text-black leading-snug">
+                                {exh.name}
+                              </h5>
+                              <p className="text-xs text-neutral-500 font-sans">
+                                {exh.locationRoom && <span className="font-semibold text-black">{exh.locationRoom} • </span>}
+                                {exh.timeScope && <span>Thời gian: {exh.timeScope}</span>}
+                              </p>
+                              <p className="text-xs text-neutral-600 line-clamp-2 leading-relaxed pt-1">
+                                {exh.description}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="p-4 border-t border-black bg-[#FAF8F5] flex items-center justify-between">
+                            <span className="text-[11px] font-mono text-neutral-500 uppercase">
+                              {getArtifactsByExhibition(exh.id).length} hiện vật
+                            </span>
+                            <button
+                              onClick={() => {
+                                setShowAllExhibitionsModal(false);
+                                setSelectedExhibitionForModal(exh);
+                              }}
+                              className="px-4 py-2 border border-black font-mono font-bold text-xs uppercase hover:bg-black hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+                            >
+                              <span>☰</span>
+                              <span>Xem hiện vật</span>
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+              </div>
+
+              {/* Modal Footer */}
+              <div className="p-4 border-t border-black bg-[#FAF8F5] flex justify-end">
+                <button
+                  onClick={() => setShowAllExhibitionsModal(false)}
+                  className="px-6 py-2.5 border border-black text-xs font-mono uppercase font-bold hover:bg-black hover:text-white transition-colors cursor-pointer"
+                >
+                  Đóng danh sách
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* ===================================================================== */}
+      {/* MODAL CHI TIẾT HIỆN VẬT KHI NHẤP CHỌN (Artifact Detail Modal)         */}
+      {/* ===================================================================== */}
+      {selectedArtifact && (
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn"
+          onClick={() => setSelectedArtifact(null)}
+        >
+          <div 
+            className="relative bg-white rounded-[28px] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setSelectedArtifact(null)}
+              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-[#4A4A4A] cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100">
+              <SafeImage
+                src={selectedArtifact.thumbnailImage || selectedArtifact.images?.[0]}
+                alt={selectedArtifact.name}
+                className="w-full h-full object-cover"
+                aspectRatio="h-full w-full"
+                category="artifact"
+              />
+              {selectedArtifact.isNationalTreasure && (
+                <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-black uppercase tracking-wider shadow-md">
+                  ★ Bảo vật Quốc gia
+                </div>
+              )}
+            </div>
+
+            <div className="space-y-3">
+              <h3 className="font-serif font-black text-2xl text-[#1C2024]">
+                {selectedArtifact.name}
+              </h3>
+
+              {selectedArtifact.nameEn && (
+                <p className="text-xs uppercase font-bold text-[#6F6B64] tracking-wider">
+                  {selectedArtifact.nameEn}
+                </p>
+              )}
+
+              <div className="flex flex-wrap gap-2 text-xs">
+                {selectedArtifact.period && (
+                  <span className="px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#D3CFC2] text-[#4A4A4A]">
+                    Niên đại: <strong>{selectedArtifact.period}</strong>
+                  </span>
+                )}
+                {selectedArtifact.material && (
+                  <span className="px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#D3CFC2] text-[#4A4A4A]">
+                    Chất liệu: <strong>{selectedArtifact.material}</strong>
+                  </span>
+                )}
+                {selectedArtifact.origin && (
+                  <span className="px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#D3CFC2] text-[#4A4A4A]">
+                    Xuất xứ: <strong>{selectedArtifact.origin}</strong>
+                  </span>
+                )}
+              </div>
+
+              <p className="text-xs sm:text-sm text-[#4A4A4A] leading-relaxed pt-2">
+                {selectedArtifact.description || selectedArtifact.shortDescription}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {museumReviews.map(rv => (
-                <div
-                  key={rv.id}
-                  className="p-6 rounded-2xl bg-white border border-[#E2DED5] shadow-sm flex flex-col justify-between space-y-4"
+            <div className="pt-4 border-t border-[#E2DED5] flex items-center justify-between">
+              {selectedArtifact.audioGuideUrl ? (
+                <button
+                  onClick={() => playAudio(selectedArtifact)}
+                  className="px-5 py-2.5 rounded-full bg-[#1C2024] hover:bg-[#0C1014] text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-sm"
                 >
-                  <div className="space-y-3">
-                    {/* Author & Star */}
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2.5">
-                        <img
-                          src={rv.authorAvatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}
-                          alt={rv.authorName}
-                          className="w-9 h-9 rounded-full object-cover border border-[#E2DED5]"
-                        />
-                        <div>
-                          <h5 className="font-bold text-xs text-[#213547]">{rv.authorName}</h5>
-                          <span className="text-[10px] text-[#888888]">{rv.visitDate}</span>
-                        </div>
-                      </div>
+                  <Volume2 className="w-4 h-4" />
+                  <span>Phát thuyết minh giọng nói</span>
+                </button>
+              ) : (
+                <span className="text-xs text-[#8C8880] italic">Chưa có bản ghi âm thuyết minh</span>
+              )}
 
-                      <div className="flex items-center gap-0.5 text-amber-400">
-                        {Array.from({ length: rv.rating || 5 }).map((_, i) => (
-                          <Star key={i} className="w-3.5 h-3.5 fill-amber-400" />
-                        ))}
-                      </div>
-                    </div>
-
-                    <h4 className="font-serif font-bold text-sm text-[#034A7F]">
-                      "{rv.title}"
-                    </h4>
-
-                    <p className="text-xs text-[#4A4A4A] leading-relaxed italic">
-                      "{rv.content}"
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-[#F1EFEA] flex items-center justify-between text-[11px] text-[#666666]">
-                    <span>Đã tham quan thực tế</span>
-                    <span>👍 {rv.helpful || 20} hữu ích</span>
-                  </div>
-                </div>
-              ))}
+              <button
+                onClick={() => setSelectedArtifact(null)}
+                className="px-5 py-2 rounded-full border border-[#D3CFC2] text-xs font-bold text-[#4A4A4A] hover:bg-slate-50 cursor-pointer"
+              >
+                Đóng
+              </button>
             </div>
-          </div>
-        )}
 
-      </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );

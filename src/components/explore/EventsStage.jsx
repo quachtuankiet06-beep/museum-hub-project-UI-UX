@@ -127,12 +127,12 @@ export default function EventsStage({
   return (
     <div
       onMouseMove={handleMouseMove}
-      className="relative w-full h-full overflow-hidden bg-[#022846] select-none"
+      className="relative w-full h-full overflow-hidden bg-[#111417] select-none"
     >
       {/* Autoplay Progress Line (Top Bar) */}
       <div className="absolute top-0 inset-x-0 z-40 h-[2px] bg-white/10">
         <div
-          className="h-full bg-[#AED2E8] transition-all duration-75 ease-linear shadow-[0_0_8px_#AED2E8]"
+          className="h-full bg-[#D8D5CD] transition-all duration-75 ease-linear shadow-[0_0_8px_#D8D5CD]"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -141,13 +141,13 @@ export default function EventsStage({
       {!shouldPauseAmbient && (
         <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden">
           {/* Sweeping gradient light ray (~12s loop) */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#AED2E8]/10 to-transparent -translate-x-full animate-[sweep_12s_ease-in-out_infinite]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#D8D5CD]/10 to-transparent -translate-x-full animate-[sweep_12s_ease-in-out_infinite]" />
 
           {/* Floating dust particles */}
           {particles.map((p) => (
             <span
               key={p.id}
-              className="absolute rounded-full bg-[#AED2E8]/40 blur-[0.5px] animate-pulse"
+              className="absolute rounded-full bg-[#D8D5CD]/40 blur-[0.5px] animate-pulse"
               style={{
                 left: p.left,
                 top: p.top,
@@ -210,12 +210,12 @@ export default function EventsStage({
                 />
               </div>
 
-              {/* Heritage Navy Gradient Overlay */}
+              {/* Natural Scrim Gradient Overlay (Tự nhiên như module bảo tàng, không ám xanh) */}
               <div
                 className={`absolute inset-0 transition-opacity duration-500 ${
                   isActive
-                    ? 'bg-gradient-to-t from-[#021f38]/95 via-[#022846]/60 to-[#022846]/20'
-                    : 'bg-[#022846]/70 hover:bg-[#022846]/50'
+                    ? 'bg-gradient-to-t from-black/95 via-black/40 to-transparent'
+                    : 'bg-black/55 hover:bg-black/35'
                 }`}
               />
 
@@ -223,7 +223,7 @@ export default function EventsStage({
               {!isActive && (
                 <div className="absolute inset-0 pt-20 pb-28 px-4 flex flex-col justify-between items-center text-white/80 z-20 pointer-events-none">
                   {/* Top: Decimal Index */}
-                  <span className="font-mono text-xs tracking-widest text-[#AED2E8] font-bold">
+                  <span className="font-mono text-xs tracking-widest text-[#D8D5CD] font-bold">
                     0{index + 1}
                   </span>
 
@@ -234,7 +234,7 @@ export default function EventsStage({
 
                   {/* Bottom: Tag / Code */}
                   <div className="flex flex-col items-center gap-1.5">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#AED2E8] font-semibold text-center max-w-[80px] leading-tight">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#D8D5CD] font-semibold text-center max-w-[80px] leading-tight">
                       {event.museumCode}
                     </span>
                   </div>
@@ -247,8 +247,8 @@ export default function EventsStage({
                   
                   {/* Badge & Subtitle Row */}
                   <div className="flex items-center gap-3 mb-3 flex-wrap">
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-sans font-semibold uppercase tracking-wider backdrop-blur-md shadow-sm bg-[#034A7F]/80 text-[#AED2E8] border border-[#AED2E8]/40">
-                      <Sparkles className="w-3.5 h-3.5 text-[#AED2E8]" />
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-sans font-semibold uppercase tracking-wider backdrop-blur-md shadow-sm bg-[#1C2024]/80 text-[#D8D5CD] border border-[#D8D5CD]/40">
+                      <Sparkles className="w-3.5 h-3.5 text-[#D8D5CD]" />
                       <span>{lang === 'VI' ? event.tag : event.tagEn}</span>
                     </span>
 
@@ -264,8 +264,8 @@ export default function EventsStage({
 
                   {/* Optional Quote / Highlight Box (Đặc biệt cho Tranh Em Thúy & Giám tuyển) */}
                   {event.quote && (
-                    <div className="relative my-2 pl-4 border-l-2 border-[#AED2E8] bg-white/5 backdrop-blur-xs py-2 pr-3 rounded-r-lg max-w-2xl">
-                      <p className="font-serif italic text-xs sm:text-sm text-[#AED2E8] leading-relaxed">
+                    <div className="relative my-2 pl-4 border-l-2 border-[#D8D5CD] bg-white/5 backdrop-blur-xs py-2 pr-3 rounded-r-lg max-w-2xl">
+                      <p className="font-serif italic text-xs sm:text-sm text-[#D8D5CD] leading-relaxed">
                         {event.quote}
                       </p>
                       {event.quoteAuthor && (
@@ -284,7 +284,7 @@ export default function EventsStage({
                   {/* Museum & Location Meta + EXACTLY ONE CTA BUTTON */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-white/20">
                     <div className="flex items-center gap-2 text-xs font-sans text-stone-200">
-                      <MapPin className="w-4 h-4 text-[#AED2E8] shrink-0" />
+                      <MapPin className="w-4 h-4 text-[#D8D5CD] shrink-0" />
                       <span>
                         <strong className="text-white font-medium">{event.museumName}</strong> — {event.location}
                       </span>
@@ -293,10 +293,10 @@ export default function EventsStage({
                     {/* CTA Button với hành động chuyên biệt */}
                     <button
                       onClick={(e) => handleSlatAction(event, e)}
-                      className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#034A7F] hover:bg-[#023359] border border-[#AED2E8]/40 active:scale-95 text-white font-sans font-semibold text-xs tracking-wider uppercase transition-all shadow-xl hover:shadow-[#034A7F]/40 shrink-0"
+                      className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#1C2024] hover:bg-[#0C1014] border border-[#D8D5CD]/40 active:scale-95 text-white font-sans font-semibold text-xs tracking-wider uppercase transition-all shadow-xl hover:shadow-[#1C2024]/40 shrink-0"
                     >
                       <span>{lang === 'VI' ? (event.ctaText || t.viewEvent) : (event.ctaTextEn || t.viewEvent)}</span>
-                      <ArrowRight className="w-4 h-4 text-[#AED2E8]" />
+                      <ArrowRight className="w-4 h-4 text-[#D8D5CD]" />
                     </button>
                   </div>
 
@@ -336,14 +336,14 @@ export default function EventsStage({
                   alt={lang === 'VI' ? event.title : event.titleEn}
                   className="w-full h-full object-cover object-center brightness-70"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#021f38] via-[#022846]/70 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent" />
               </div>
 
               {/* Content */}
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-sans font-semibold uppercase tracking-wider backdrop-blur-md bg-[#034A7F]/80 text-[#AED2E8] border border-[#AED2E8]/40">
-                    <Sparkles className="w-3 h-3 text-[#AED2E8]" />
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-sans font-semibold uppercase tracking-wider backdrop-blur-md bg-[#1C2024]/80 text-[#D8D5CD] border border-[#D8D5CD]/40">
+                    <Sparkles className="w-3 h-3 text-[#D8D5CD]" />
                     <span>{lang === 'VI' ? event.tag : event.tagEn}</span>
                   </span>
                   <span className="text-[11px] font-sans text-stone-300">
@@ -356,7 +356,7 @@ export default function EventsStage({
                 </h2>
 
                 {event.quote && (
-                  <p className="font-serif italic text-xs text-[#AED2E8] border-l-2 border-[#AED2E8] pl-2.5 py-0.5 line-clamp-2">
+                  <p className="font-serif italic text-xs text-[#D8D5CD] border-l-2 border-[#D8D5CD] pl-2.5 py-0.5 line-clamp-2">
                     {event.quote}
                   </p>
                 )}
@@ -366,17 +366,17 @@ export default function EventsStage({
                 </p>
 
                 <div className="text-[11px] font-sans text-stone-300 flex items-center gap-1.5 pt-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#AED2E8] shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-[#D8D5CD] shrink-0" />
                   <span className="truncate">{event.museumName}</span>
                 </div>
 
                 <div className="pt-2">
                   <button
                     onClick={(e) => handleSlatAction(event, e)}
-                    className="w-full py-3 rounded-full bg-[#034A7F] hover:bg-[#023359] border border-[#AED2E8]/40 text-white font-sans font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg"
+                    className="w-full py-3 rounded-full bg-[#1C2024] hover:bg-[#0C1014] border border-[#D8D5CD]/40 text-white font-sans font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg"
                   >
                     <span>{lang === 'VI' ? (event.ctaText || t.viewEvent) : (event.ctaTextEn || t.viewEvent)}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#AED2E8]" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#D8D5CD]" />
                   </button>
                 </div>
               </div>
@@ -391,7 +391,7 @@ export default function EventsStage({
           <span
             key={i}
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              activeSlat === i ? 'w-6 bg-[#AED2E8]' : 'w-1.5 bg-white/40'
+              activeSlat === i ? 'w-6 bg-[#D8D5CD]' : 'w-1.5 bg-white/40'
             }`}
           />
         ))}

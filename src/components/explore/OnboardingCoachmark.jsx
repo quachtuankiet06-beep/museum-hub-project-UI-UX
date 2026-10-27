@@ -61,11 +61,11 @@ export default function OnboardingCoachmark({
             setCurrentStep(0);
             setIsOpen(true);
           }}
-          className="inline-flex items-center gap-2 p-2 sm:px-3.5 sm:py-2 rounded-full bg-white/95 hover:bg-[#FAF8F5] text-[#034A7F] backdrop-blur-md border border-[#E2DED5] shadow-md hover:scale-105 active:scale-95 transition-all text-xs font-sans font-medium"
+          className="inline-flex items-center gap-2 p-2 sm:px-3.5 sm:py-2 rounded-full bg-white/95 hover:bg-[#FAF8F5] text-[#1C2024] backdrop-blur-md border border-[#E2DED5] shadow-md hover:scale-105 active:scale-95 transition-all text-xs font-sans font-medium"
           title={t.howToExplore}
           aria-label={t.howToExplore}
         >
-          <HelpCircle className="w-4 h-4 text-[#034A7F]" />
+          <HelpCircle className="w-4 h-4 text-[#1C2024]" />
           <span className="hidden sm:inline">{t.howToExplore}</span>
         </button>
       ) : (
@@ -77,7 +77,7 @@ export default function OnboardingCoachmark({
           className="w-72 sm:w-80 p-4 rounded-2xl bg-white/95 backdrop-blur-xl border border-[#E2DED5] text-[#242424] shadow-2xl space-y-3"
         >
           <div className="flex items-center justify-between pb-2 border-b border-[#E2DED5]">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#034A7F] font-semibold">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#1C2024] font-semibold">
               {steps[currentStep].icon}
               <span>BƯỚC {currentStep + 1} / {steps.length}</span>
             </div>
@@ -91,7 +91,7 @@ export default function OnboardingCoachmark({
           </div>
 
           <div>
-            <h4 className="font-serif font-bold text-sm text-[#034A7F] mb-1">
+            <h4 className="font-serif font-bold text-sm text-[#1C2024] mb-1">
               {steps[currentStep].title}
             </h4>
             <p className="font-sans font-normal text-xs text-[#6F6B64] leading-relaxed">
@@ -105,7 +105,7 @@ export default function OnboardingCoachmark({
                 <span
                   key={i}
                   className={`h-1 rounded-full transition-all ${
-                    currentStep === i ? 'w-4 bg-[#034A7F]' : 'w-1 bg-[#E2DED5]'
+                    currentStep === i ? 'w-4 bg-[#1C2024]' : 'w-1 bg-[#E2DED5]'
                   }`}
                 />
               ))}
@@ -113,10 +113,10 @@ export default function OnboardingCoachmark({
 
             <button
               onClick={handleNext}
-              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#034A7F] text-white font-sans font-semibold text-[11px] hover:bg-[#023359] transition-colors shadow-xs"
+              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#1C2024] text-white font-sans font-semibold text-[11px] hover:bg-[#0C1014] transition-colors shadow-xs"
             >
               <span>{currentStep === steps.length - 1 ? 'Hoàn tất' : 'Tiếp theo'}</span>
-              <ChevronRight className="w-3 h-3 text-[#AED2E8]" />
+              <ChevronRight className="w-3 h-3 text-[#D8D5CD]" />
             </button>
           </div>
         </motion.div>

@@ -338,11 +338,11 @@ export default function CollectionsContent({
                         isDisabled
                           ? 'opacity-40 cursor-not-allowed bg-stone-100 border border-[#E2DED5]'
                           : isSelected
-                          ? 'bg-[#EBF3F8] border-2 border-[#034A7F] shadow-sm ring-1 ring-[#034A7F]/30'
-                          : 'bg-white hover:bg-[#FAF8F5] border border-[#E2DED5] hover:border-[#034A7F]/40 shadow-xs hover:shadow-sm'
+                          ? 'bg-[#EFECE6] border-2 border-[#1C2024] shadow-sm ring-1 ring-[#1C2024]/30'
+                          : 'bg-white hover:bg-[#FAF8F5] border border-[#E2DED5] hover:border-[#1C2024]/40 shadow-xs hover:shadow-sm'
                       }`}
                     >
-                      <div className={`p-2 rounded-full ${isSelected ? 'text-[#034A7F]' : 'text-[#353535]'}`}>
+                      <div className={`p-2 rounded-full ${isSelected ? 'text-[#1C2024]' : 'text-[#353535]'}`}>
                         {item.iconSvg}
                       </div>
 
@@ -376,8 +376,8 @@ export default function CollectionsContent({
                         }}
                         className={`px-3 py-1 rounded-full text-xs font-sans whitespace-nowrap transition-all ${
                           isSelected
-                            ? 'bg-[#034A7F] text-white font-semibold shadow-xs'
-                            : 'bg-[#FAF8F5] text-[#353535] border border-[#E2DED5] hover:bg-[#EBF3F8]'
+                            ? 'bg-[#1C2024] text-white font-semibold shadow-xs'
+                            : 'bg-[#FAF8F5] text-[#353535] border border-[#E2DED5] hover:bg-[#EFECE6]'
                         }`}
                       >
                         {lang === 'VI' ? item.title : item.titleEn}
@@ -421,11 +421,11 @@ export default function CollectionsContent({
                         isDisabled
                           ? 'opacity-40 cursor-not-allowed bg-stone-100 border border-[#E2DED5]'
                           : isSelected
-                          ? 'bg-[#EBF3F8] border-2 border-[#034A7F] shadow-sm ring-1 ring-[#034A7F]/30'
-                          : 'bg-white hover:bg-[#FAF8F5] border border-[#E2DED5] hover:border-[#034A7F]/40 shadow-xs'
+                          ? 'bg-[#EFECE6] border-2 border-[#1C2024] shadow-sm ring-1 ring-[#1C2024]/30'
+                          : 'bg-white hover:bg-[#FAF8F5] border border-[#E2DED5] hover:border-[#1C2024]/40 shadow-xs'
                       }`}
                     >
-                      <span className="font-mono text-xs text-[#034A7F] font-bold tracking-widest block">
+                      <span className="font-mono text-xs text-[#1C2024] font-bold tracking-widest block">
                         KỶ NGUYÊN {item.code}
                       </span>
 
@@ -441,7 +441,7 @@ export default function CollectionsContent({
 
                       <div className="flex items-center justify-between text-[10px] text-[#6F6B64] font-mono pt-2 border-t border-[#E2DED5]">
                         <span>{count} {t.artifactsCount}</span>
-                        {isSelected && <span className="text-[#034A7F] font-bold">✓ Đang chọn</span>}
+                        {isSelected && <span className="text-[#1C2024] font-bold">✓ Đang chọn</span>}
                       </div>
                     </button>
                   );
@@ -460,7 +460,7 @@ export default function CollectionsContent({
                       triggerLoading();
                     }}
                     className={`px-3 py-1 rounded-full text-xs font-sans whitespace-nowrap ${
-                      selectedPeriod === null ? 'bg-[#034A7F] text-white font-semibold' : 'bg-[#FAF8F5] text-[#353535] border border-[#E2DED5]'
+                      selectedPeriod === null ? 'bg-[#1C2024] text-white font-semibold' : 'bg-[#FAF8F5] text-[#353535] border border-[#E2DED5]'
                     }`}
                   >
                     Tất cả niên đại
@@ -476,8 +476,8 @@ export default function CollectionsContent({
                         }}
                         className={`px-3 py-1 rounded-full text-xs font-sans whitespace-nowrap transition-all ${
                           isSelected
-                            ? 'bg-[#034A7F] text-white font-semibold shadow-xs'
-                            : 'bg-[#FAF8F5] text-[#353535] border border-[#E2DED5] hover:bg-[#EBF3F8]'
+                            ? 'bg-[#1C2024] text-white font-semibold shadow-xs'
+                            : 'bg-[#FAF8F5] text-[#353535] border border-[#E2DED5] hover:bg-[#EFECE6]'
                         }`}
                       >
                         {item.bigTypography}
@@ -520,8 +520,8 @@ export default function CollectionsContent({
                         isDisabled
                           ? 'opacity-40 cursor-not-allowed bg-stone-100 border border-[#E2DED5]'
                           : isSelected
-                          ? 'bg-[#EBF3F8] border-2 border-[#034A7F] shadow-sm ring-1 ring-[#034A7F]/30'
-                          : 'bg-white hover:bg-[#FAF8F5] border border-[#E2DED5] hover:border-[#034A7F]/40 shadow-xs'
+                          ? 'bg-[#EFECE6] border-2 border-[#1C2024] shadow-sm ring-1 ring-[#1C2024]/30'
+                          : 'bg-white hover:bg-[#FAF8F5] border border-[#E2DED5] hover:border-[#1C2024]/40 shadow-xs'
                       }`}
                     >
                       {/* Round Color / Texture Swatch */}
@@ -560,7 +560,7 @@ export default function CollectionsContent({
                       triggerLoading();
                     }}
                     className={`px-3 py-1 rounded-full text-xs font-sans whitespace-nowrap ${
-                      selectedMaterial === null ? 'bg-[#034A7F] text-white font-semibold' : 'bg-[#FAF8F5] text-[#353535] border border-[#E2DED5]'
+                      selectedMaterial === null ? 'bg-[#1C2024] text-white font-semibold' : 'bg-[#FAF8F5] text-[#353535] border border-[#E2DED5]'
                     }`}
                   >
                     Tất cả chất liệu
@@ -576,8 +576,8 @@ export default function CollectionsContent({
                         }}
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-sans whitespace-nowrap transition-all ${
                           isSelected
-                            ? 'bg-[#034A7F] text-white font-semibold shadow-xs'
-                            : 'bg-[#FAF8F5] text-[#353535] border border-[#E2DED5] hover:bg-[#EBF3F8]'
+                            ? 'bg-[#1C2024] text-white font-semibold shadow-xs'
+                            : 'bg-[#FAF8F5] text-[#353535] border border-[#E2DED5] hover:bg-[#EFECE6]'
                         }`}
                       >
                         <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: item.pattern }} />
@@ -619,7 +619,7 @@ export default function CollectionsContent({
                       isDisabled
                         ? 'opacity-40 cursor-not-allowed'
                         : isSelected
-                        ? 'ring-4 ring-[#034A7F] ring-offset-2 scale-102 shadow-xl'
+                        ? 'ring-4 ring-[#1C2024] ring-offset-2 scale-102 shadow-xl'
                         : 'hover:scale-[1.02] hover:shadow-lg'
                     }`}
                   >
@@ -628,16 +628,16 @@ export default function CollectionsContent({
                       alt={item.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#021f38] via-[#022846]/60 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
 
                     <div className="absolute inset-0 p-5 flex flex-col justify-between text-white z-10">
-                      <div className="flex items-center justify-between text-[10px] font-mono tracking-widest text-[#AED2E8] uppercase font-bold">
+                      <div className="flex items-center justify-between text-[10px] font-mono tracking-widest text-[#D8D5CD] uppercase font-bold">
                         <span>LIÊN MINH #{item.allianceCode}</span>
                         <span>{count} {t.artifactsCount}</span>
                       </div>
 
                       <div>
-                        <div className="text-[10px] font-sans font-medium text-[#AED2E8] line-clamp-1 mb-1">
+                        <div className="text-[10px] font-sans font-medium text-[#D8D5CD] line-clamp-1 mb-1">
                           {item.museumPartnership}
                         </div>
                         <h4 className="font-serif font-bold text-xl sm:text-2xl text-white">
@@ -669,7 +669,7 @@ export default function CollectionsContent({
                   triggerLoading();
                 }}
                 placeholder={t.searchPlaceholder}
-                className="w-full pl-12 pr-10 py-3.5 rounded-xl bg-[#FAF8F5] border border-[#E2DED5] focus:border-[#034A7F] focus:bg-white text-sm font-sans tracking-wide text-[#242424] placeholder:text-[#8C8880] outline-none transition-all"
+                className="w-full pl-12 pr-10 py-3.5 rounded-xl bg-[#FAF8F5] border border-[#E2DED5] focus:border-[#1C2024] focus:bg-white text-sm font-sans tracking-wide text-[#242424] placeholder:text-[#8C8880] outline-none transition-all"
               />
               {keyword && (
                 <button
@@ -695,8 +695,8 @@ export default function CollectionsContent({
                   }}
                   className={`px-3 py-1 rounded-full text-xs font-sans transition-all ${
                     keyword.toLowerCase() === item.tag.toLowerCase()
-                      ? 'bg-[#034A7F] text-white font-semibold shadow-xs'
-                      : 'bg-[#FAF8F5] hover:bg-[#EBF3F8] text-[#353535] border border-[#E2DED5]'
+                      ? 'bg-[#1C2024] text-white font-semibold shadow-xs'
+                      : 'bg-[#FAF8F5] hover:bg-[#EFECE6] text-[#353535] border border-[#E2DED5]'
                   }`}
                 >
                   #{lang === 'VI' ? item.tag : item.tagEn}
@@ -715,34 +715,34 @@ export default function CollectionsContent({
         
         {/* Count & Active Filter Chips */}
         <div className="flex items-center gap-2 flex-wrap text-xs font-sans">
-          <span className="font-serif font-bold text-sm sm:text-base text-[#034A7F]">
+          <span className="font-serif font-bold text-sm sm:text-base text-[#1C2024]">
             {sortedArtifacts.length} {t.artifactsCount}
           </span>
 
           {/* Active Chips */}
           {selectedTheme !== 'all' && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3F8] text-[#034A7F] text-[11px] font-medium border border-[#AED2E8]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#1C2024] text-[11px] font-medium border border-[#D8D5CD]">
               <span>{themePortals.find((t) => t.id === selectedTheme)?.title}</span>
               <button onClick={() => setSelectedTheme('all')}><X className="w-3 h-3" /></button>
             </span>
           )}
 
           {selectedPeriod && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3F8] text-[#034A7F] text-[11px] font-medium border border-[#AED2E8]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#1C2024] text-[11px] font-medium border border-[#D8D5CD]">
               <span>{PERIOD_GROUPS.find((p) => p.id === selectedPeriod)?.bigTypography}</span>
               <button onClick={() => setSelectedPeriod(null)}><X className="w-3 h-3" /></button>
             </span>
           )}
 
           {selectedMaterial && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3F8] text-[#034A7F] text-[11px] font-medium border border-[#AED2E8]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#1C2024] text-[11px] font-medium border border-[#D8D5CD]">
               <span>{MATERIAL_GROUPS.find((m) => m.id === selectedMaterial)?.label}</span>
               <button onClick={() => setSelectedMaterial(null)}><X className="w-3 h-3" /></button>
             </span>
           )}
 
           {selectedAlliance && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3F8] text-[#034A7F] text-[11px] font-medium border border-[#AED2E8]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#1C2024] text-[11px] font-medium border border-[#D8D5CD]">
               <span>{CURATED_ALLIANCES.find((c) => c.id === selectedAlliance)?.title}</span>
               <button onClick={() => setSelectedAlliance(null)}><X className="w-3 h-3" /></button>
             </span>
@@ -756,7 +756,7 @@ export default function CollectionsContent({
           )}
 
           {museumFilter && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3F8] text-[#034A7F] text-[11px] font-medium border border-[#AED2E8]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#1C2024] text-[11px] font-medium border border-[#D8D5CD]">
               <span>Bảo tàng: {museumFilter}</span>
               <button onClick={() => setMuseumFilter('')}><X className="w-3 h-3" /></button>
             </span>
@@ -765,7 +765,7 @@ export default function CollectionsContent({
           {hasActiveFilter && (
             <button
               onClick={clearAllFilters}
-              className="text-[#6F6B64] hover:text-[#034A7F] underline text-[11px] pl-1 font-medium"
+              className="text-[#6F6B64] hover:text-[#1C2024] underline text-[11px] pl-1 font-medium"
             >
               {t.clearAllFilters}
             </button>
@@ -782,11 +782,11 @@ export default function CollectionsContent({
             }}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium tracking-wide border transition-all ${
               onlyTreasure
-                ? 'bg-[#034A7F] border-[#034A7F] text-white shadow-xs'
+                ? 'bg-[#1C2024] border-[#1C2024] text-white shadow-xs'
                 : 'bg-white border-[#E2DED5] text-[#353535] hover:bg-[#FAF8F5]'
             }`}
           >
-            <Sparkles className={`w-3.5 h-3.5 ${onlyTreasure ? 'text-[#AED2E8]' : 'text-[#6F6B64]'}`} />
+            <Sparkles className={`w-3.5 h-3.5 ${onlyTreasure ? 'text-[#D8D5CD]' : 'text-[#6F6B64]'}`} />
             <span>{t.nationalTreasureBadge}</span>
           </button>
 
@@ -810,7 +810,7 @@ export default function CollectionsContent({
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="px-3 py-1.5 rounded-full bg-white border border-[#E2DED5] text-xs font-sans text-[#353535] outline-none cursor-pointer hover:border-[#034A7F]"
+            className="px-3 py-1.5 rounded-full bg-white border border-[#E2DED5] text-xs font-sans text-[#353535] outline-none cursor-pointer hover:border-[#1C2024]"
           >
             <option value="default">Sắp xếp: Mặc định</option>
             <option value="name">Tên (A – Z)</option>
@@ -822,19 +822,19 @@ export default function CollectionsContent({
 
       {/* Alliance Banner if selected */}
       {selectedAlliance && (
-        <div className="p-4 rounded-2xl bg-[#EBF3F8] border border-[#AED2E8] text-[#034A7F] flex items-center justify-between gap-4">
+        <div className="p-4 rounded-2xl bg-[#EFECE6] border border-[#D8D5CD] text-[#1C2024] flex items-center justify-between gap-4">
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#034A7F] font-bold block mb-0.5">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#1C2024] font-bold block mb-0.5">
               CHUYÊN ĐỀ LIÊN MINH BẢO TÀNG
             </span>
-            <h4 className="font-serif font-bold text-lg text-[#034A7F]">
+            <h4 className="font-serif font-bold text-lg text-[#1C2024]">
               {CURATED_ALLIANCES.find((c) => c.id === selectedAlliance)?.title}
             </h4>
             <p className="text-xs text-[#6F6B64] mt-0.5">
               {CURATED_ALLIANCES.find((c) => c.id === selectedAlliance)?.subtitle}
             </p>
           </div>
-          <span className="text-xs font-mono px-3 py-1 rounded-full bg-white border border-[#AED2E8] font-semibold shrink-0 text-[#034A7F]">
+          <span className="text-xs font-mono px-3 py-1 rounded-full bg-white border border-[#D8D5CD] font-semibold shrink-0 text-[#1C2024]">
             {CURATED_ALLIANCES.find((c) => c.id === selectedAlliance)?.museumPartnership}
           </span>
         </div>

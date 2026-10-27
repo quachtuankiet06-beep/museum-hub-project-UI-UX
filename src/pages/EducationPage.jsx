@@ -11,8 +11,8 @@ export default function EducationPage({ navigate }) {
 
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto">
-        <span className="text-xs font-bold text-[#034A7F] uppercase tracking-widest block mb-2">Học Tập & Nghiên Cứu</span>
-        <h1 className="font-serif font-bold text-3xl sm:text-5xl text-[#034A7F]">Trung Tâm Học Tập Di Sản</h1>
+        <span className="text-xs font-bold text-[#1C2024] uppercase tracking-widest block mb-2">Học Tập & Nghiên Cứu</span>
+        <h1 className="font-serif font-bold text-3xl sm:text-5xl text-[#1C2024]">Trung Tâm Học Tập Di Sản</h1>
         <p className="text-sm sm:text-base text-[#555555] mt-3">
           Tài liệu giáo dục lịch sử, các bài giảng trực tuyến và bộ câu hỏi trắc nghiệm tương tác dành cho học sinh, sinh viên và người yêu văn hóa.
         </p>
@@ -21,10 +21,10 @@ export default function EducationPage({ navigate }) {
       {/* Featured Quizzes Banner */}
       <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E2DED5] shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-left">
-          <span className="px-3.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#FAF8F5] text-[#034A7F] border border-[#E2DED5] inline-block shadow-sm">
+          <span className="px-3.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#FAF8F5] text-[#1C2024] border border-[#E2DED5] inline-block shadow-sm">
             🎮 Trắc Nghiệm Tương Tác
           </span>
-          <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#034A7F]">
+          <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#1C2024]">
             Thử Thách Kiến Thức Lịch Sử & Nghệ Thuật
           </h2>
           <p className="text-xs sm:text-sm text-[#555555] max-w-xl">
@@ -39,7 +39,7 @@ export default function EducationPage({ navigate }) {
               onClick={() => navigate(`quiz?id=${q.id}`)}
               className="px-5 py-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#EAE5DC] border border-[#E2DED5] text-left space-y-1 transition-all hover:scale-105 shadow-sm"
             >
-              <div className="text-xs font-bold text-[#034A7F] truncate max-w-[200px]">{q.title}</div>
+              <div className="text-xs font-bold text-[#1C2024] truncate max-w-[200px]">{q.title}</div>
               <div className="text-[10px] text-[#666666]">{q.totalQuestions} câu hỏi • {q.timeLimit / 60} phút</div>
             </button>
           ))}
@@ -49,7 +49,7 @@ export default function EducationPage({ navigate }) {
       {/* Lessons Grid */}
       <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <h2 className="font-serif font-bold text-2xl text-[#034A7F]">Các Bài Giảng Chuyên Đề</h2>
+          <h2 className="font-serif font-bold text-2xl text-[#1C2024]">Các Bài Giảng Chuyên Đề</h2>
           <span className="text-xs text-[#666666]">{lessons.length} bài học tiêu biểu</span>
         </div>
 
@@ -57,12 +57,12 @@ export default function EducationPage({ navigate }) {
           {lessons.map(lesson => (
             <div
               key={lesson.id}
-              className="rounded-3xl bg-white border border-[#E2DED5] hover:border-[#034A7F]/50 overflow-hidden flex flex-col transition-all hover:-translate-y-1 hover:shadow-lg"
+              className="rounded-3xl bg-white border border-[#E2DED5] hover:border-[#1C2024]/50 overflow-hidden flex flex-col transition-all hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="relative h-48 overflow-hidden bg-[#ECE7DE]">
                 <img src={lesson.coverImage} alt={lesson.title} className="w-full h-full object-cover" />
                 <div className="absolute top-3 left-3 flex gap-2">
-                  <span className="px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/90 backdrop-blur-md text-[#034A7F] border border-[#E2DED5] shadow-sm">
+                  <span className="px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/90 backdrop-blur-md text-[#1C2024] border border-[#E2DED5] shadow-sm">
                     {lesson.levelLabel}
                   </span>
                 </div>
@@ -70,7 +70,7 @@ export default function EducationPage({ navigate }) {
 
               <div className="p-6 flex flex-col flex-1">
                 <div className="flex items-center gap-2 text-[11px] text-[#666666] mb-2">
-                  <Clock className="w-3.5 h-3.5 text-[#034A7F]" />
+                  <Clock className="w-3.5 h-3.5 text-[#1C2024]" />
                   <span>{lesson.duration}</span>
                   <span>•</span>
                   <span>{lesson.viewCount} lượt xem</span>
@@ -87,7 +87,7 @@ export default function EducationPage({ navigate }) {
                 <div className="mt-auto pt-3 border-t border-[#E2DED5] flex items-center justify-between">
                   <button
                     onClick={() => setSelectedLesson(lesson)}
-                    className="text-xs font-bold text-[#034A7F] hover:underline flex items-center gap-1"
+                    className="text-xs font-bold text-[#1C2024] hover:underline flex items-center gap-1"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
                     <span>Đọc bài giảng</span>
@@ -96,7 +96,7 @@ export default function EducationPage({ navigate }) {
                   {lesson.quizId && (
                     <button
                       onClick={() => navigate(`quiz?id=${lesson.quizId}`)}
-                      className="px-4 py-1.5 rounded-full bg-[#FAF8F5] border border-[#034A7F] text-[#034A7F] hover:bg-[#034A7F] hover:text-white text-xs font-semibold transition-all"
+                      className="px-4 py-1.5 rounded-full bg-[#FAF8F5] border border-[#1C2024] text-[#1C2024] hover:bg-[#1C2024] hover:text-white text-xs font-semibold transition-all"
                     >
                       Làm Quiz &rarr;
                     </button>
@@ -122,10 +122,10 @@ export default function EducationPage({ navigate }) {
             </button>
 
             <div>
-              <span className="text-xs font-bold text-[#034A7F] uppercase tracking-wider block mb-1">
+              <span className="text-xs font-bold text-[#1C2024] uppercase tracking-wider block mb-1">
                 {selectedLesson.categoryLabel} • {selectedLesson.levelLabel}
               </span>
-              <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#034A7F]">
+              <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#1C2024]">
                 {selectedLesson.title}
               </h2>
             </div>

@@ -129,14 +129,14 @@ export default function HomePage({ navigate }) {
             <div className="relative z-10 max-w-4xl text-left space-y-4">
               
               {/* Left-aligned pill */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#034A7F]/20 bg-[#034A7F]/5 text-[#034A7F] text-xs uppercase tracking-[0.2em] font-semibold">
-                <span className="w-1.5 h-1.5 rotate-45 bg-[#034A7F]" />
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#1C2024]/20 bg-[#1C2024]/5 text-[#1C2024] text-xs uppercase tracking-[0.2em] font-semibold">
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#1C2024]" />
                 <span>Không Gian Di Sản & Lịch Sử Quốc Gia</span>
-                <span className="w-1.5 h-1.5 rotate-45 bg-[#034A7F]" />
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#1C2024]" />
               </div>
 
               {/* Left-aligned Dignified Heading */}
-              <h2 className="font-serif font-black text-3xl sm:text-4xl md:text-5xl text-[#034A7F] tracking-[0.03em] uppercase leading-tight text-left">
+              <h2 className="font-serif font-black text-3xl sm:text-4xl md:text-5xl text-[#1C2024] tracking-[0.03em] uppercase leading-tight text-left">
                 BẢO TÀNG VÌ HÒA BÌNH & KÝ ỨC DÂN TỘC
               </h2>
 
@@ -154,7 +154,7 @@ export default function HomePage({ navigate }) {
               {/* 3 Quick solemn feature cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 text-left">
                 <div className="p-4 rounded-xl bg-white border border-[#EAE6DD] shadow-2xs space-y-2">
-                  <div className="flex items-center gap-2 text-[#034A7F] font-bold text-xs uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-[#1C2024] font-bold text-xs uppercase tracking-wider">
                     <Landmark className="w-4 h-4 text-amber-600" />
                     <span>Hệ Thống Đa Bảo Tàng</span>
                   </div>
@@ -164,7 +164,7 @@ export default function HomePage({ navigate }) {
                 </div>
 
                 <div className="p-4 rounded-xl bg-white border border-[#EAE6DD] shadow-2xs space-y-2">
-                  <div className="flex items-center gap-2 text-[#034A7F] font-bold text-xs uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-[#1C2024] font-bold text-xs uppercase tracking-wider">
                     <Award className="w-4 h-4 text-amber-600" />
                     <span>Bảo Vật Quốc Gia</span>
                   </div>
@@ -174,7 +174,7 @@ export default function HomePage({ navigate }) {
                 </div>
 
                 <div className="p-4 rounded-xl bg-white border border-[#EAE6DD] shadow-2xs space-y-2">
-                  <div className="flex items-center gap-2 text-[#034A7F] font-bold text-xs uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-[#1C2024] font-bold text-xs uppercase tracking-wider">
                     <Headphones className="w-4 h-4 text-amber-600" />
                     <span>Audio Guide Đa Ngữ</span>
                   </div>
@@ -292,10 +292,10 @@ export default function HomePage({ navigate }) {
             
             {/* Header Giới thiệu — Căn lề trái */}
             <div className="max-w-3xl space-y-3 text-left">
-              <div className="inline-block px-3.5 py-1 rounded-md bg-[#034A7F]/10 text-[#034A7F] text-xs font-bold uppercase tracking-widest">
+              <div className="inline-block px-3.5 py-1 rounded-md bg-[#1C2024]/10 text-[#1C2024] text-xs font-bold uppercase tracking-widest">
                 Về Hệ Thống Bảo Tàng Di Sản
               </div>
-              <h2 className="font-serif font-bold text-2xl sm:text-4xl text-[#034A7F] leading-tight text-left">
+              <h2 className="font-serif font-bold text-2xl sm:text-4xl text-[#1C2024] leading-tight text-left">
                 Bảo Tồn Ký Ức Lịch Sử & Lan Tỏa Thông Điệp Vì Hòa Bình
               </h2>
               <p className="text-sm sm:text-base text-[#555555] leading-relaxed text-left">
@@ -308,7 +308,7 @@ export default function HomePage({ navigate }) {
               
               {/* Cột trái: Thông điệp và Chỉ số bảo chứng */}
               <div className="lg:col-span-7 space-y-6 text-left">
-                <div className="p-6 rounded-xl bg-[#FAF9F6] border-l-4 border-l-[#034A7F] border border-[#E2DED5] space-y-2.5 text-left">
+                <div className="p-6 rounded-xl bg-[#FAF9F6] border-l-4 border-l-[#1C2024] border border-[#E2DED5] space-y-2.5 text-left">
                   <div className="text-amber-800 font-semibold text-xs uppercase tracking-wider">
                     Điểm đến văn hóa & lịch sử hàng đầu
                   </div>
@@ -323,19 +323,19 @@ export default function HomePage({ navigate }) {
                 {/* 4 Thống kê ấn tượng */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-1 text-left">
                   <div className="p-4 rounded-xl bg-white border border-[#E2DED5] text-left shadow-2xs">
-                    <div className="text-2xl sm:text-3xl font-bold font-serif text-[#034A7F] tracking-tight">1.4M+</div>
+                    <div className="text-2xl sm:text-3xl font-bold font-serif text-[#1C2024] tracking-tight">1.4M+</div>
                     <div className="text-[11px] sm:text-xs text-[#666666] font-medium mt-1 leading-tight">Lượt khách / năm</div>
                   </div>
                   <div className="p-4 rounded-xl bg-white border border-[#E2DED5] text-left shadow-2xs">
-                    <div className="text-2xl sm:text-3xl font-bold font-serif text-[#034A7F] tracking-tight">#1 Châu Á</div>
+                    <div className="text-2xl sm:text-3xl font-bold font-serif text-[#1C2024] tracking-tight">#1 Châu Á</div>
                     <div className="text-[11px] sm:text-xs text-[#666666] font-medium mt-1 leading-tight">Tripadvisor Choice</div>
                   </div>
                   <div className="p-4 rounded-xl bg-white border border-[#E2DED5] text-left shadow-2xs">
-                    <div className="text-2xl sm:text-3xl font-bold font-serif text-[#034A7F] tracking-tight">20.000+</div>
+                    <div className="text-2xl sm:text-3xl font-bold font-serif text-[#1C2024] tracking-tight">20.000+</div>
                     <div className="text-[11px] sm:text-xs text-[#666666] font-medium mt-1 leading-tight">Hiện vật & tư liệu</div>
                   </div>
                   <div className="p-4 rounded-xl bg-white border border-[#E2DED5] text-left shadow-2xs">
-                    <div className="text-2xl sm:text-3xl font-bold font-serif text-[#034A7F] tracking-tight">100%</div>
+                    <div className="text-2xl sm:text-3xl font-bold font-serif text-[#1C2024] tracking-tight">100%</div>
                     <div className="text-[11px] sm:text-xs text-[#666666] font-medium mt-1 leading-tight">Audio Guide số</div>
                   </div>
                 </div>
@@ -344,48 +344,48 @@ export default function HomePage({ navigate }) {
               {/* Cột phải: 4 Trụ cột hoạt động */}
               <div className="lg:col-span-5 flex flex-col gap-3.5 text-left">
                 
-                <div className="p-4 rounded-xl bg-[#FAF9F6] hover:bg-white border border-[#E2DED5] hover:border-[#034A7F]/40 shadow-xs transition-colors flex items-start gap-3.5 group">
-                  <div className="w-10 h-10 rounded-lg bg-[#034A7F]/10 flex items-center justify-center text-[#034A7F] flex-shrink-0">
+                <div className="p-4 rounded-xl bg-[#FAF9F6] hover:bg-white border border-[#E2DED5] hover:border-[#1C2024]/40 shadow-xs transition-colors flex items-start gap-3.5 group">
+                  <div className="w-10 h-10 rounded-lg bg-[#1C2024]/10 flex items-center justify-center text-[#1C2024] flex-shrink-0">
                     <BookOpen className="w-5 h-5" />
                   </div>
                   <div className="space-y-0.5">
-                    <h4 className="font-serif font-bold text-sm text-[#1E293B] group-hover:text-[#034A7F] transition-colors">Sưu tầm & Bảo quản Di sản</h4>
+                    <h4 className="font-serif font-bold text-sm text-[#1E293B] group-hover:text-[#1C2024] transition-colors">Sưu tầm & Bảo quản Di sản</h4>
                     <p className="text-xs text-[#666666] leading-relaxed">
                       Nghiên cứu khoa học, lưu trữ và bảo quản nghiêm ngặt hàng vạn chứng tích chiến tranh và bảo vật quốc gia.
                     </p>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#FAF9F6] hover:bg-white border border-[#E2DED5] hover:border-[#034A7F]/40 shadow-xs transition-colors flex items-start gap-3.5 group">
-                  <div className="w-10 h-10 rounded-lg bg-[#034A7F]/10 flex items-center justify-center text-[#034A7F] flex-shrink-0">
+                <div className="p-4 rounded-xl bg-[#FAF9F6] hover:bg-white border border-[#E2DED5] hover:border-[#1C2024]/40 shadow-xs transition-colors flex items-start gap-3.5 group">
+                  <div className="w-10 h-10 rounded-lg bg-[#1C2024]/10 flex items-center justify-center text-[#1C2024] flex-shrink-0">
                     <HeartHandshake className="w-5 h-5" />
                   </div>
                   <div className="space-y-0.5">
-                    <h4 className="font-serif font-bold text-sm text-[#1E293B] group-hover:text-[#034A7F] transition-colors">Giáo dục Truyền thống & Hòa bình</h4>
+                    <h4 className="font-serif font-bold text-sm text-[#1E293B] group-hover:text-[#1C2024] transition-colors">Giáo dục Truyền thống & Hòa bình</h4>
                     <p className="text-xs text-[#666666] leading-relaxed">
                       Tổ chức tọa đàm nhân chứng, chuyên đề học đường và lan tỏa tinh thần chống chiến tranh phi nghĩa.
                     </p>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#FAF9F6] hover:bg-white border border-[#E2DED5] hover:border-[#034A7F]/40 shadow-xs transition-colors flex items-start gap-3.5 group">
-                  <div className="w-10 h-10 rounded-lg bg-[#034A7F]/10 flex items-center justify-center text-[#034A7F] flex-shrink-0">
+                <div className="p-4 rounded-xl bg-[#FAF9F6] hover:bg-white border border-[#E2DED5] hover:border-[#1C2024]/40 shadow-xs transition-colors flex items-start gap-3.5 group">
+                  <div className="w-10 h-10 rounded-lg bg-[#1C2024]/10 flex items-center justify-center text-[#1C2024] flex-shrink-0">
                     <Headphones className="w-5 h-5" />
                   </div>
                   <div className="space-y-0.5">
-                    <h4 className="font-serif font-bold text-sm text-[#1E293B] group-hover:text-[#034A7F] transition-colors">Thuyết minh Đa ngữ thông minh</h4>
+                    <h4 className="font-serif font-bold text-sm text-[#1E293B] group-hover:text-[#1C2024] transition-colors">Thuyết minh Đa ngữ thông minh</h4>
                     <p className="text-xs text-[#666666] leading-relaxed">
                       Dịch vụ Audio Guide cá nhân hóa bằng 8 ngôn ngữ, mang đến trải nghiệm tiếp cận sâu rộng cho khách quốc tế.
                     </p>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#FAF9F6] hover:bg-white border border-[#E2DED5] hover:border-[#034A7F]/40 shadow-xs transition-colors flex items-start gap-3.5 group">
-                  <div className="w-10 h-10 rounded-lg bg-[#034A7F]/10 flex items-center justify-center text-[#034A7F] flex-shrink-0">
+                <div className="p-4 rounded-xl bg-[#FAF9F6] hover:bg-white border border-[#E2DED5] hover:border-[#1C2024]/40 shadow-xs transition-colors flex items-start gap-3.5 group">
+                  <div className="w-10 h-10 rounded-lg bg-[#1C2024]/10 flex items-center justify-center text-[#1C2024] flex-shrink-0">
                     <Globe2 className="w-5 h-5" />
                   </div>
                   <div className="space-y-0.5">
-                    <h4 className="font-serif font-bold text-sm text-[#1E293B] group-hover:text-[#034A7F] transition-colors">Chuyển đổi số & Dịch vụ Công chúng</h4>
+                    <h4 className="font-serif font-bold text-sm text-[#1E293B] group-hover:text-[#1C2024] transition-colors">Chuyển đổi số & Dịch vụ Công chúng</h4>
                     <p className="text-xs text-[#666666] leading-relaxed">
                       Số hóa 3D không gian trưng bày, đăng ký tham quan tiện lợi và kiểm soát vào cửa tự động bằng mã QR.
                     </p>
@@ -502,10 +502,10 @@ export default function HomePage({ navigate }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-left">
           
           <div className="space-y-2 text-left max-w-3xl">
-            <div className="inline-block px-3.5 py-1 rounded-md bg-[#034A7F]/10 text-[#034A7F] text-xs font-bold uppercase tracking-widest">
+            <div className="inline-block px-3.5 py-1 rounded-md bg-[#1C2024]/10 text-[#1C2024] text-xs font-bold uppercase tracking-widest">
               Tư Liệu Điện Ảnh
             </div>
-            <h2 className="font-serif font-bold text-3xl sm:text-4xl text-[#034A7F]">
+            <h2 className="font-serif font-bold text-3xl sm:text-4xl text-[#1C2024]">
               Thước Phim Di Sản & Ký Ức Vì Hòa Bình
             </h2>
             <p className="text-xs sm:text-sm text-[#555555]">

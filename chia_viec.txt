@@ -1,0 +1,68 @@
+# BẢNG PHÂN CHIA NHIỆM VỤ DECOR GIAO DIỆN & PHÁT TRIỂN MODULE GIÁO DỤC
+# Dự án: Museum Hub Vietnam — Đồ án Thiết Kế Giao Diện (TKGD)
+
+========================================================================================
+1. LÂM: DECOR GIAO DIỆN TRANG CHỦ (HOMEPAGE)
+========================================================================================
+- Mục tiêu: Nâng tầm thẩm mỹ trang chủ, tạo cảm giác sang trọng, trang nghiêm và sống động ngay từ cái nhìn đầu tiên.
+- Các đầu việc cụ thể:
+  + Header / Hero Banner: 
+    * Thu thập ảnh độ phân giải cao hoặc edit 1 video ngắn (mp4/webm lặp vòng không tiếng) về không gian bảo tàng để làm background động.
+    * Tinh chỉnh độ tương phản, lớp phủ gradient sao cho chữ nổi bật, dễ đọc.
+  + Section "Về Bảo Tàng & Sứ Mệnh":
+    * Căn chỉnh lại khoảng cách (spacing), bo góc (rounded) và đổ bóng nhẹ (shadow) cho các khối thống kê và 4 thẻ trụ cột hoạt động.
+  + Section "Showcase 4 Bảo Tàng":
+    * Kiểm tra ảnh bìa của từng bảo tàng (Bảo tàng Chứng tích Chiến tranh, Mỹ thuật, Lịch sử TP.HCM, TP.HCM), thay thế ảnh nào bị mờ/vỡ nét bằng ảnh chụp thực tế chất lượng cao.
+    * Tinh chỉnh hiệu ứng hover card (phóng to ảnh nhẹ, đổi màu viền tinh tế).
+  + Section "FAQ" & Footer:
+    * Căn chỉnh icon đóng/mở mượt mà, rà soát màu sắc tương phản để tổng thể trang liền mạch từ đầu đến cuối.
+
+========================================================================================
+2. VŨ: DECOR GIAO DIỆN TRANG KHÁM PHÁ (EXPLORE PAGE & CATALOG)
+========================================================================================
+- Mục tiêu: Tối ưu trải nghiệm duyệt tìm, lọc bảo tàng và hiện vật sao cho trực quan, tự nhiên và tiện dụng nhất.
+- Các đầu việc cụ thể:
+  + Thanh công cụ lọc & tìm kiếm (Filter Bar):
+    * Decor lại các nút tab/dropdown lọc theo loại hình bảo tàng (Chiến tranh, Mỹ thuật, Lịch sử) và thành phố.
+    * Thiết kế trạng thái active rõ ràng, tự nhiên, không bị rối mắt.
+  + Grid Card Hiện vật & Bảo tàng:
+    * Rà soát ảnh thumbnail của tất cả hiện vật: Bổ sung ảnh chụp rõ nét, góc chụp đẹp đối với những hiện vật thiếu ảnh hoặc ảnh mờ.
+    * Gắn huy hiệu "Bảo vật Quốc gia" nổi bật và tinh tế trên góc thẻ hiện vật.
+  + Modal Chi tiết Hiện vật:
+    * Decor lại bố cục hiển thị hình ảnh (ảnh lớn + dải ảnh nhỏ bên dưới).
+    * Canh chỉnh thanh nghe thuyết minh Audio Guide (nút Play/Pause, thanh thời gian) cho hiện đại, dễ thao tác.
+
+========================================================================================
+3. MẪN DUY: DECOR GIAO DIỆN TRANG TRỤC THỜI GIAN (TIMELINE PAGE)
+========================================================================================
+- Mục tiêu: Biến trục thời gian thành trải nghiệm "du hành lịch sử" sinh động, kết nối xuyên suốt 4 bảo tàng trên 5 kỷ nguyên.
+- Các đầu việc cụ thể:
+  + Trục thời gian (Timeline Track):
+    * Decor lại đường kẻ trục mốc năm và các chấm mốc sự kiện (dots/nodes) với hiệu ứng phát sáng nhẹ khi cuộn tới.
+    * Sắp xếp bố cục thẻ hiện vật so le (zig-zag) hoặc thẻ cuộn dọc sao cho thoáng đãng, dễ theo dõi mạch lịch sử.
+  + Thanh chọn Kỷ nguyên (Era Navigator):
+    * Decor thanh chuyển nhanh 5 Kỷ nguyên (Tiền sử -> Phong kiến -> Đô thị Sài Gòn -> Kháng chiến -> Đương đại) thành các pill/tab bắt mắt, badge màu nhận diện riêng biệt cho từng thời kỳ.
+  + Bổ sung ảnh & tư liệu:
+    * Kiểm tra từng mốc thời gian, bổ sung ảnh tư liệu lịch sử hoặc ảnh chụp hiện vật thực tế của bảo tàng cho những mốc còn trống ảnh.
+    * Thêm hiệu ứng trượt nhẹ (smooth transition / fade-in) khi cuộn đến từng hiện vật.
+
+========================================================================================
+4. MINH: PHÁT TRIỂN & DECOR MODULE HOẠT ĐỘNG GIÁO DỤC (EDUCATION HUB)
+========================================================================================
+- Mục tiêu: Xây dựng mới trang giao diện "Hoạt động Giáo dục & Trải nghiệm Di sản" phục vụ học sinh, sinh viên và gia đình.
+- Các đầu việc cụ thể:
+  + Thu thập tư liệu & hình ảnh:
+    * Thu thập data và hình ảnh hoạt động thực tế từ các bảo tàng (mỗi bảo tàng ít nhất 4 - 5 chủ đề giáo dục).
+    * Tham khảo nguồn: 
+      - https://hcmc-museum.edu.vn/hoat-dong-giao-duc/cac-chuong-trinh-giao-duc
+      - http://baotangmythuattphcm.com.vn/giao-duc
+      - https://baotangchungtichchientranh.vn/
+  + Xây dựng & Decor Giao diện Trang Giáo dục:
+    * Hero Banner: Bố cục banner trang trọng, truyền cảm hứng giáo dục di sản và tình yêu lịch sử.
+    * Bộ lọc phân loại: Tab lọc chương trình theo cấp học (Tiểu học, THCS/THPT, Đại học/Sinh viên, Gia đình) hoặc theo bảo tàng.
+    * Danh sách Thẻ Chương trình Giáo dục (Education Cards):
+      - Hiển thị ảnh hoạt động thực tế, tên chuyên đề, thời lượng (VD: 90 phút), đối tượng phù hợp, học phí (hoặc Miễn phí).
+      - Tag bảo tàng tổ chức và nút xem chi tiết.
+    * Modal xem chi tiết & Form đăng ký trải nghiệm:
+      - Popup mô tả mục tiêu học tập, lịch trình hoạt động thực tế tại bảo tàng.
+      - Form đăng ký tham quan theo đoàn (họ tên người phụ trách, trường/lớp, số lượng học sinh, ngày dự kiến).

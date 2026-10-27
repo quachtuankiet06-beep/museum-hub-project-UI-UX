@@ -54,7 +54,7 @@ export default function SafeImage({
       ) : (
         /* Fallback Placeholder khi không có ảnh hoặc ảnh lỗi: Hiển thị Alt trang nhã */
         <div className={`w-full ${isAuto ? 'min-h-[220px] py-8' : 'h-full'} flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50/40 border border-slate-200/60 select-none`}>
-          <div className="w-12 h-12 rounded-full bg-[#034a7f]/10 text-[#034a7f] flex items-center justify-center mb-2.5 shadow-xs">
+          <div className="w-12 h-12 rounded-full bg-[#1C2024]/10 text-[#1C2024] flex items-center justify-center mb-2.5 shadow-xs">
             {category === 'museum' ? (
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -72,7 +72,7 @@ export default function SafeImage({
           <p className="text-xs font-semibold text-[#213547] line-clamp-2 max-w-[220px]">
             {alt}
           </p>
-          <span className="mt-1.5 inline-block px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-[#034a7f] bg-[#034a7f]/10 rounded-full border border-[#034a7f]/20">
+          <span className="mt-1.5 inline-block px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-[#1C2024] bg-[#1C2024]/10 rounded-full border border-[#1C2024]/20">
             Tư liệu đang cập nhật
           </span>
         </div>

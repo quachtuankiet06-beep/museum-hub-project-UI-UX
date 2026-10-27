@@ -20,12 +20,12 @@ export default function MuseumCard({ museum, onDetail, onBooking }) {
       case 'art':
         return 'bg-purple-50 text-purple-700 border-purple-200';
       default:
-        return 'bg-blue-50 text-[#034A7F] border-blue-200';
+        return 'bg-blue-50 text-[#1C2024] border-blue-200';
     }
   };
 
   return (
-    <div className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#034A7F] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#034A7F]/10">
+    <div className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#1C2024] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#1C2024]/10">
       
       {/* Cover Image với SafeImage */}
       <div className="relative h-56 overflow-hidden bg-slate-100">
@@ -55,12 +55,12 @@ export default function MuseumCard({ museum, onDetail, onBooking }) {
 
       {/* Body */}
       <div className="p-5 flex flex-col flex-1 bg-white">
-        <div className="flex items-center gap-1.5 text-xs text-[#034A7F] font-semibold mb-1">
-          <MapPin className="w-3.5 h-3.5 text-[#034A7F]" />
+        <div className="flex items-center gap-1.5 text-xs text-[#1C2024] font-semibold mb-1">
+          <MapPin className="w-3.5 h-3.5 text-[#1C2024]" />
           <span>{museum.city}</span>
         </div>
 
-        <h3 className="font-serif font-bold text-[#213547] text-lg group-hover:text-[#034A7F] transition-colors line-clamp-1 mb-1.5">
+        <h3 className="font-serif font-bold text-[#213547] text-lg group-hover:text-[#1C2024] transition-colors line-clamp-1 mb-1.5">
           {museum.name}
         </h3>
 
@@ -73,7 +73,7 @@ export default function MuseumCard({ museum, onDetail, onBooking }) {
           <div className="space-y-1 mb-4 flex-1">
             {museum.highlights.slice(0, 2).map((hl, idx) => (
               <div key={idx} className="text-[11px] text-slate-600 flex items-start gap-1.5">
-                <span className="text-[#034A7F] font-bold">✓</span>
+                <span className="text-[#1C2024] font-bold">✓</span>
                 <span className="line-clamp-1">{hl}</span>
               </div>
             ))}
@@ -96,13 +96,13 @@ export default function MuseumCard({ museum, onDetail, onBooking }) {
           <div className="flex items-center gap-2">
             <button
               onClick={() => onDetail(museum.slug || museum.id)}
-              className="px-4 py-1.5 rounded-full bg-white hover:bg-[#034A7F]/10 text-[#034A7F] border border-[#034A7F] text-xs font-semibold transition-all cursor-pointer"
+              className="px-4 py-1.5 rounded-full bg-white hover:bg-[#1C2024]/10 text-[#1C2024] border border-[#1C2024] text-xs font-semibold transition-all cursor-pointer"
             >
               Chi tiết
             </button>
             <button
               onClick={() => onBooking(museum.slug || museum.id)}
-              className="px-4 py-1.5 rounded-full bg-[#034A7F] hover:bg-[#02345a] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
+              className="px-4 py-1.5 rounded-full bg-[#1C2024] hover:bg-[#0C1014] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
             >
               Đặt vé
             </button>

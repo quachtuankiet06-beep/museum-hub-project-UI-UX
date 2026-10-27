@@ -61,11 +61,11 @@ export default function DiscoverPanel({
       {/* 1. TOP PEEK ZONE (clamp(140px, 22vh, 240px)) WITH SCRIM OVER STAGE */}
       <div
         onClick={onClose}
-        className="h-[clamp(140px,22vh,240px)] w-full relative bg-[#021f38]/75 backdrop-blur-xs cursor-pointer flex flex-col justify-end p-4 sm:p-6 lg:p-8 select-none"
+        className="h-[clamp(140px,22vh,240px)] w-full relative bg-[#0C1014]/80 backdrop-blur-xs cursor-pointer flex flex-col justify-end p-4 sm:p-6 lg:p-8 select-none"
         title="Bấm vào đây để đóng bảng khám phá"
       >
         {/* Scrim click hint on top */}
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 text-[#AED2E8] text-[10px] uppercase font-mono tracking-widest pointer-events-none">
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 text-[#D8D5CD] text-[10px] uppercase font-mono tracking-widest pointer-events-none">
           <span>BẤM NGOÀI ĐỂ ĐÓNG</span>
         </div>
 
@@ -91,7 +91,7 @@ export default function DiscoverPanel({
                       onClick={() => onTabChange(tab.id)}
                       className={`px-4 sm:px-5 py-1.5 rounded-full text-xs font-sans font-medium tracking-wide transition-all duration-300 whitespace-nowrap shrink-0 snap-start ${
                         isActive
-                          ? 'bg-[#034A7F] text-white font-semibold shadow-md border border-[#AED2E8]'
+                          ? 'bg-[#1C2024] text-white font-semibold shadow-md border border-[#D8D5CD]'
                           : 'text-white/85 hover:text-white hover:bg-white/15'
                       }`}
                     >
@@ -119,7 +119,7 @@ export default function DiscoverPanel({
       </div>
 
       {/* 2. 12PX ACCENT HERITAGE STRIPE SEPARATOR */}
-      <div className="h-2.5 w-full bg-gradient-to-r from-[#034A7F] via-[#AED2E8] to-[#034A7F] shadow-sm z-20 shrink-0" />
+      <div className="h-2.5 w-full bg-gradient-to-r from-[#1C2024] via-[#D8D5CD] to-[#1C2024] shadow-sm z-20 shrink-0" />
 
       {/* 3. CONTENT ZONE: Cream Background (#FAF8F5) with Internal Scrolling */}
       <motion.div

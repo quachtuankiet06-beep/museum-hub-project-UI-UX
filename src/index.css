@@ -2,11 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+/* Lenis Smooth Scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
 
+@layer base {
   body {
     background-color: #FAF8F5;
     color: #242424;
@@ -30,25 +37,25 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #034A7F;
+    background: #1C2024;
   }
 }
 
 @layer utilities {
   .text-gradient-heritage {
-    background: linear-gradient(135deg, #034A7F 0%, #1e40af 100%);
+    background: linear-gradient(135deg, #1C2024 0%, #4B5563 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .text-gradient-gold {
-    background: linear-gradient(135deg, #034A7F 0%, #0284c7 100%);
+    background: linear-gradient(135deg, #1C2024 0%, #6B7280 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .text-gradient-cyan {
-    background: linear-gradient(135deg, #034A7F 0%, #38bdf8 100%);
+    background: linear-gradient(135deg, #1C2024 0%, #374151 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -65,12 +72,12 @@
     background: #FFFFFF;
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid #034A7F;
+    border: 1px solid #1C2024;
     box-shadow: 0 10px 30px -4px rgba(3, 74, 127, 0.12);
   }
 
   .btn-war-gradient {
-    background: linear-gradient(to right, #AED2E8, #034A7F);
+    background: linear-gradient(to right, #D8D5CD, #1C2024);
     color: #ffffff;
     transition: all 0.3s ease;
   }

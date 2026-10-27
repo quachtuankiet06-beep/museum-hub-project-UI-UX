@@ -83,11 +83,11 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
   if (!currentExhibition) {
     return (
       <div className="pt-28 pb-20 max-w-4xl mx-auto px-4 text-center space-y-4">
-        <h2 className="text-2xl font-serif font-bold text-[#034A7F]">Không tìm thấy phòng trưng bày</h2>
+        <h2 className="text-2xl font-serif font-bold text-[#1C2024]">Không tìm thấy phòng trưng bày</h2>
         <p className="text-sm text-slate-500">Chuyên đề này không tồn tại hoặc đã được chuyển dời.</p>
         <button
           onClick={() => navigate('museums')}
-          className="px-6 py-2.5 rounded-full bg-[#034A7F] text-white text-xs font-semibold shadow-sm"
+          className="px-6 py-2.5 rounded-full bg-[#1C2024] text-white text-xs font-semibold shadow-sm"
         >
           Quay lại danh sách bảo tàng
         </button>
@@ -150,7 +150,7 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
             
             {/* Exhibition Badges */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#034A7F] text-white shadow-md border border-blue-300/40">
+              <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#1C2024] text-white shadow-md border border-blue-300/40">
                 {currentExhibition.typeLabel || (currentExhibition.type === 'permanent' ? 'Trưng bày thường xuyên' : 'Triển lãm chuyên đề')}
               </span>
 
@@ -225,7 +225,7 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
           {prevExhibition ? (
             <button
               onClick={() => navigate(`exhibition-detail?id=${prevExhibition.id}&museum=${parentMuseum.slug || parentMuseum.id}`)}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-[#034A7F] hover:text-[#02345a] transition-all cursor-pointer group truncate max-w-[45%]"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[#1C2024] hover:text-[#0C1014] transition-all cursor-pointer group truncate max-w-[45%]"
             >
               <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform shrink-0" />
               <span className="truncate">Phòng trước: {prevExhibition.name}</span>
@@ -243,7 +243,7 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
           {nextExhibition ? (
             <button
               onClick={() => navigate(`exhibition-detail?id=${nextExhibition.id}&museum=${parentMuseum.slug || parentMuseum.id}`)}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-[#034A7F] hover:text-[#02345a] transition-all cursor-pointer group truncate max-w-[45%]"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[#1C2024] hover:text-[#0C1014] transition-all cursor-pointer group truncate max-w-[45%]"
             >
               <span className="truncate">Phòng kế tiếp: {nextExhibition.name}</span>
               <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
@@ -264,14 +264,14 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
         {/* ======================================================================= */}
         <div className="rounded-3xl bg-white border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
-            <div className="flex items-center gap-2 text-[#034A7F] font-bold text-xs uppercase tracking-wider">
-              <BookOpen className="w-4 h-4 text-[#034A7F]" />
+            <div className="flex items-center gap-2 text-[#1C2024] font-bold text-xs uppercase tracking-wider">
+              <BookOpen className="w-4 h-4 text-[#1C2024]" />
               <span>Lời Giới Thiệu Không Gian Trưng Bày</span>
             </div>
 
             {currentExhibition.locationRoom && (
               <span className="text-xs text-slate-600 font-medium flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200/80">
-                <MapPin className="w-3.5 h-3.5 text-[#034A7F]" />
+                <MapPin className="w-3.5 h-3.5 text-[#1C2024]" />
                 <span>{currentExhibition.locationRoom}</span>
               </span>
             )}
@@ -283,7 +283,7 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
 
           <div className="pt-3.5 border-t border-slate-100 flex flex-wrap items-center gap-6 text-xs text-slate-600">
             <span className="flex items-center gap-1.5 font-medium">
-              <Layers className="w-4 h-4 text-[#034A7F]" />
+              <Layers className="w-4 h-4 text-[#1C2024]" />
               <span>Hiện vật số hóa: <strong>{roomArtifacts.length}</strong> hiện vật</span>
             </span>
 
@@ -295,7 +295,7 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
             )}
 
             <span className="flex items-center gap-1.5 font-medium text-slate-500">
-              <Landmark className="w-3.5 h-3.5 text-[#034A7F]" />
+              <Landmark className="w-3.5 h-3.5 text-[#1C2024]" />
               <span>{parentMuseum.name}</span>
             </span>
           </div>
@@ -304,10 +304,10 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
         {/* Section Header & Filters */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
           <div>
-            <span className="text-xs font-bold text-[#034A7F] uppercase tracking-widest block mb-1">
+            <span className="text-xs font-bold text-[#1C2024] uppercase tracking-widest block mb-1">
               Bục Trưng Bày & Tủ Hiện Vật
             </span>
-            <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#034A7F]">
+            <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#1C2024]">
               Bộ Sưu Tập Hiện Vật Tại Phòng Này
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -321,7 +321,7 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
               onClick={() => setCategoryFilter('all')}
               className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 categoryFilter === 'all'
-                  ? 'bg-[#034A7F] text-white shadow-sm'
+                  ? 'bg-[#1C2024] text-white shadow-sm'
                   : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
               }`}
             >
@@ -348,7 +348,7 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
                 onClick={() => setCategoryFilter(cat)}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer capitalize ${
                   categoryFilter === cat
-                    ? 'bg-[#034A7F] text-white shadow-sm'
+                    ? 'bg-[#1C2024] text-white shadow-sm'
                     : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
                 }`}
               >
@@ -361,7 +361,7 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
         {/* Artifacts Grid */}
         {filteredArtifacts.length === 0 ? (
           <div className="p-16 text-center bg-white rounded-3xl border border-slate-200/90 shadow-sm space-y-3">
-            <div className="w-16 h-16 rounded-full bg-blue-50 text-[#034A7F] mx-auto flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-blue-50 text-[#1C2024] mx-auto flex items-center justify-center">
               <Info className="w-8 h-8" />
             </div>
             <h3 className="font-serif font-bold text-lg text-[#213547]">
@@ -373,7 +373,7 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
             <div className="pt-2">
               <button
                 onClick={() => navigate(`museum-detail?slug=${parentMuseum.slug || parentMuseum.id}`)}
-                className="px-6 py-2.5 rounded-full bg-[#034A7F] text-white text-xs font-semibold shadow-sm hover:bg-[#02345a] transition-all cursor-pointer"
+                className="px-6 py-2.5 rounded-full bg-[#1C2024] text-white text-xs font-semibold shadow-sm hover:bg-[#0C1014] transition-all cursor-pointer"
               >
                 Khám phá các phòng trưng bày khác
               </button>
@@ -397,7 +397,7 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
         <section className="pt-12 border-t border-slate-200 space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-xs font-bold text-[#034A7F] uppercase tracking-wider block mb-1">
+              <span className="text-xs font-bold text-[#1C2024] uppercase tracking-wider block mb-1">
                 Lộ Trình Khám Phá Tiếp Theo
               </span>
               <h3 className="font-serif font-bold text-xl sm:text-2xl text-[#213547]">
@@ -407,7 +407,7 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
 
             <button
               onClick={() => navigate(`museum-detail?slug=${parentMuseum.slug || parentMuseum.id}`)}
-              className="text-xs text-[#034A7F] hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+              className="text-xs text-[#1C2024] hover:underline font-semibold flex items-center gap-1 cursor-pointer"
             >
               <span>Xem sơ đồ toàn bảo tàng</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -422,7 +422,7 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
                   <div
                     key={otherExh.id}
                     onClick={() => navigate(`exhibition-detail?id=${otherExh.id}&museum=${parentMuseum.slug || parentMuseum.id}`)}
-                    className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#034A7F] p-4 flex gap-4 cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:bg-[#034A7F]"
+                    className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#1C2024] p-4 flex gap-4 cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:bg-[#1C2024]"
                   >
                     <div className="w-24 h-24 rounded-xl overflow-hidden bg-slate-100 shrink-0">
                       <SafeImage
@@ -435,14 +435,14 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
                     </div>
                     <div className="flex flex-col justify-between min-w-0">
                       <div>
-                        <span className="text-[10px] font-semibold text-[#034A7F] group-hover:text-blue-200 transition-colors uppercase tracking-wider block">
+                        <span className="text-[10px] font-semibold text-[#1C2024] group-hover:text-blue-200 transition-colors uppercase tracking-wider block">
                           {otherExh.locationRoom || 'Phòng trưng bày'}
                         </span>
                         <h4 className="font-serif font-bold text-sm text-[#213547] group-hover:text-white transition-colors line-clamp-2 mt-0.5">
                           {otherExh.name}
                         </h4>
                       </div>
-                      <span className="text-xs font-semibold text-[#034A7F] group-hover:text-white transition-colors flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      <span className="text-xs font-semibold text-[#1C2024] group-hover:text-white transition-colors flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                         Bước vào phòng &rarr;
                       </span>
                     </div>

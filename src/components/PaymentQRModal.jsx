@@ -115,7 +115,7 @@ export default function PaymentQRModal({
       <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-[#E2DED5] overflow-hidden flex flex-col max-h-[94vh]">
         
         {/* Header Modal */}
-        <div className="p-4 sm:p-5 bg-[#034A7F] text-white flex items-center justify-between">
+        <div className="p-4 sm:p-5 bg-[#1C2024] text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
             {modalStep === 'show_qr' && !isSuccess && selectedMethod.type !== 'card' ? (
               <button
@@ -141,7 +141,7 @@ export default function PaymentQRModal({
                     ? 'Thanh Toán Thẻ Quốc Tế (Visa / Mastercard)'
                     : `Thanh Toán Qua ${selectedMethod.shortName || selectedMethod.name}`}
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-[#034A7F]">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-[#1C2024]">
                   {selectedMethod.type === 'card' ? 'Secure 3D' : 'VietQR 24/7'}
                 </span>
               </div>
@@ -179,7 +179,7 @@ export default function PaymentQRModal({
                   <span className="text-[11px] text-[#666666] block uppercase tracking-wider font-semibold">
                     Tổng số tiền thanh toán
                   </span>
-                  <span className="font-serif font-bold text-2xl text-[#034A7F]">
+                  <span className="font-serif font-bold text-2xl text-[#1C2024]">
                     {totalAmount.toLocaleString('vi-VN')} đ
                   </span>
                 </div>
@@ -242,14 +242,14 @@ export default function PaymentQRModal({
                       key={bank.id}
                       type="button"
                       onClick={() => handleSelectBank(bank)}
-                      className="p-3 rounded-2xl border border-[#E2DED5] bg-white hover:border-[#034A7F] hover:bg-blue-50/40 text-left cursor-pointer transition-all shadow-2xs hover:shadow-sm flex items-center justify-between group"
+                      className="p-3 rounded-2xl border border-[#E2DED5] bg-white hover:border-[#1C2024] hover:bg-blue-50/40 text-left cursor-pointer transition-all shadow-2xs hover:shadow-sm flex items-center justify-between group"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span className={`px-2 py-1 rounded-lg text-[10px] font-bold ${bank.color} shrink-0`}>
                           {bank.shortName}
                         </span>
                         <div className="min-w-0">
-                          <strong className="text-xs text-[#242424] group-hover:text-[#034A7F] block line-clamp-1 transition-colors">
+                          <strong className="text-xs text-[#242424] group-hover:text-[#1C2024] block line-clamp-1 transition-colors">
                             {bank.name}
                           </strong>
                           <span className="text-[10px] text-[#777777] block line-clamp-1">
@@ -257,7 +257,7 @@ export default function PaymentQRModal({
                           </span>
                         </div>
                       </div>
-                      <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#034A7F] group-hover:translate-x-0.5 transition-all shrink-0" />
+                      <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#1C2024] group-hover:translate-x-0.5 transition-all shrink-0" />
                     </button>
                   ))}
                 </div>
@@ -276,7 +276,7 @@ export default function PaymentQRModal({
                   <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto scale-110 animate-bounce">
                     <CheckCircle2 className="w-10 h-10" />
                   </div>
-                  <h4 className="font-serif font-bold text-2xl text-[#034A7F]">
+                  <h4 className="font-serif font-bold text-2xl text-[#1C2024]">
                     Thanh Toán Thành Công!
                   </h4>
                   <p className="text-xs text-[#555555]">
@@ -288,7 +288,7 @@ export default function PaymentQRModal({
 
                   {/* Kênh thanh toán và mã đơn (Text đơn giản, không chèn logo) */}
                   <div className="flex items-center justify-between text-xs px-1 text-slate-600">
-                    <span>Kênh thanh toán: <strong className="text-[#034A7F]">{selectedMethod.name}</strong></span>
+                    <span>Kênh thanh toán: <strong className="text-[#1C2024]">{selectedMethod.name}</strong></span>
                     <span className="font-mono text-slate-500">Mã: <strong>{bookingData.bookingCode}</strong></span>
                   </div>
 
@@ -298,7 +298,7 @@ export default function PaymentQRModal({
                       <span className="text-[11px] text-[#666666] block uppercase tracking-wider font-semibold">
                         Số tiền cần thanh toán
                       </span>
-                      <span className="font-serif font-bold text-2xl text-[#034A7F]">
+                      <span className="font-serif font-bold text-2xl text-[#1C2024]">
                         {totalAmount.toLocaleString('vi-VN')} đ
                       </span>
                     </div>
@@ -316,7 +316,7 @@ export default function PaymentQRModal({
 
                   {/* Khung Quét Mã QR Chính (Tệp qrcode_pay_ticket.png từ dataset) */}
                   <div className="flex flex-col items-center justify-center pt-1">
-                    <div className="relative p-3.5 bg-white rounded-2xl border-2 border-[#034A7F]/40 shadow-md group">
+                    <div className="relative p-3.5 bg-white rounded-2xl border-2 border-[#1C2024]/40 shadow-md group">
                       
                       {/* Hiển thị QR Code bằng file ảnh qrcode trong data */}
                       <div className="relative w-52 h-52 sm:w-60 sm:h-60 rounded-xl overflow-hidden bg-white flex items-center justify-center">
@@ -330,7 +330,7 @@ export default function PaymentQRModal({
                         />
 
                         {/* Vệt Laser quét giả lập chạy lên xuống */}
-                        <div className="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#034A7F] to-transparent shadow-[0_0_12px_#034A7F] animate-[bounce_2.5s_infinite] pointer-events-none opacity-80" />
+                        <div className="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#1C2024] to-transparent shadow-[0_0_12px_#1C2024] animate-[bounce_2.5s_infinite] pointer-events-none opacity-80" />
                       </div>
 
                       {/* Huy hiệu trạng thái */}
@@ -356,7 +356,7 @@ export default function PaymentQRModal({
 
                     <div className="flex justify-between items-center pb-2 border-b border-[#E2DED5]">
                       <span className="text-[#666666]">Tài khoản / Kênh thanh toán:</span>
-                      <span className="font-semibold text-[#034A7F]">
+                      <span className="font-semibold text-[#1C2024]">
                         {selectedMethod.name} ({selectedMethod.shortName})
                       </span>
                     </div>
@@ -371,14 +371,14 @@ export default function PaymentQRModal({
                     <div className="flex justify-between items-center">
                       <span className="text-[#666666]">Nội dung chuyển khoản:</span>
                       <div className="flex items-center gap-1.5">
-                        <strong className="font-mono text-[#034A7F] bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                        <strong className="font-mono text-[#1C2024] bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                           {bookingData.bookingCode}
                         </strong>
                         <button
                           type="button"
                           onClick={copyTransferContent}
                           title="Sao chép nội dung"
-                          className="p-1 rounded hover:bg-slate-200 text-[#034A7F] transition-colors"
+                          className="p-1 rounded hover:bg-slate-200 text-[#1C2024] transition-colors"
                         >
                           {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                         </button>
@@ -392,7 +392,7 @@ export default function PaymentQRModal({
                       type="button"
                       onClick={handleConfirmPaid}
                       disabled={isProcessing}
-                      className="w-full py-3.5 rounded-full bg-[#034A7F] hover:bg-[#023359] text-white font-semibold text-xs tracking-wider uppercase shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-70"
+                      className="w-full py-3.5 rounded-full bg-[#1C2024] hover:bg-[#0C1014] text-white font-semibold text-xs tracking-wider uppercase shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-70"
                     >
                       {isProcessing ? (
                         <>
@@ -422,7 +422,7 @@ export default function PaymentQRModal({
         {/* Footer Modal */}
         <div className="p-3.5 bg-slate-50 border-t border-[#E2DED5] flex items-center justify-between text-xs text-[#666666]">
           <span className="flex items-center gap-1">
-            <Landmark className="w-3.5 h-3.5 text-[#034A7F]" />
+            <Landmark className="w-3.5 h-3.5 text-[#1C2024]" />
             <span>Mã đơn: <strong>{bookingData.bookingCode}</strong></span>
           </span>
 

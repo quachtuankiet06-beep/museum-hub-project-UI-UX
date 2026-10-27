@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Lenis from 'lenis';
 import { MuseumProvider, useMuseum } from './context/MuseumContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -27,6 +28,27 @@ function AppContent() {
     const hash = window.location.hash.replace(/^#\/?/, '');
     return hash || 'home';
   });
+
+  // Initialize Lenis buttery smooth scroll
+  useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.1,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+    });
+
+    let rafId;
+    function raf(time) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -125,7 +147,7 @@ function AppContent() {
   const isExplore = path === 'explore';
 
   return (
-    <div className={`min-h-screen flex flex-col bg-[#FAF8F5] text-[#242424] font-sans selection:bg-[#034A7F] selection:text-white ${isExplore ? 'h-screen overflow-hidden' : ''}`}>
+    <div className={`min-h-screen flex flex-col bg-[#FAF8F5] text-[#242424] font-sans selection:bg-[#1C2024] selection:text-white ${isExplore ? 'h-screen overflow-hidden' : ''}`}>
       {/* Sticky Navbar (Hiển thị đồng bộ trên toàn bộ các trang) */}
       <Navbar currentRoute={path} navigate={navigate} />
 

@@ -28,8 +28,8 @@ export default function AboutPage({ navigate }) {
 
       {/* Header & Vision */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="text-xs font-bold text-[#034A7F] uppercase tracking-widest block">Về Dự Án</span>
-        <h1 className="font-serif font-bold text-3xl sm:text-5xl text-[#034A7F]">Sứ Mệnh Số Hóa Di Sản</h1>
+        <span className="text-xs font-bold text-[#1C2024] uppercase tracking-widest block">Về Dự Án</span>
+        <h1 className="font-serif font-bold text-3xl sm:text-5xl text-[#1C2024]">Sứ Mệnh Số Hóa Di Sản</h1>
         <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
           <strong>Museum Hub Vietnam</strong> là nền tảng số hóa trải nghiệm bảo tàng trực tuyến, kết nối 8 bảo tàng tiêu biểu trên cả nước. Mục tiêu của chúng tôi là xóa nhòa ranh giới địa lý, mang kho tàng hiện vật lịch sử và các câu chuyện văn hóa hòa bình đến gần hơn với công chúng và thế hệ trẻ qua giao diện tương tác số hiện đại.
         </p>
@@ -38,30 +38,30 @@ export default function AboutPage({ navigate }) {
       {/* 3 Core Values */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="p-8 rounded-3xl bg-white border border-[#E2DED5] shadow-sm space-y-3">
-          <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border border-[#E2DED5] flex items-center justify-center text-[#034A7F] font-bold text-xl shadow-sm">
+          <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border border-[#E2DED5] flex items-center justify-center text-[#1C2024] font-bold text-xl shadow-sm">
             🏛️
           </div>
-          <h3 className="font-serif font-bold text-lg text-[#034A7F]">Bảo Tồn Toàn Diện</h3>
+          <h3 className="font-serif font-bold text-lg text-[#1C2024]">Bảo Tồn Toàn Diện</h3>
           <p className="text-xs text-[#555555] leading-relaxed">
             Hợp tác lưu trữ và giới thiệu trung thực các hiện vật lịch sử, chứng tích hòa bình và bảo vật quốc gia từ các bảo tàng tiêu biểu trên toàn quốc.
           </p>
         </div>
 
         <div className="p-8 rounded-3xl bg-white border border-[#E2DED5] shadow-sm space-y-3">
-          <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border border-[#E2DED5] flex items-center justify-center text-[#034A7F] font-bold text-xl shadow-sm">
+          <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border border-[#E2DED5] flex items-center justify-center text-[#1C2024] font-bold text-xl shadow-sm">
             💡
           </div>
-          <h3 className="font-serif font-bold text-lg text-[#034A7F]">Trải Nghiệm Tương Tác</h3>
+          <h3 className="font-serif font-bold text-lg text-[#1C2024]">Trải Nghiệm Tương Tác</h3>
           <p className="text-xs text-[#555555] leading-relaxed">
             Tích hợp trục thời gian, thuyết minh âm thanh tự động đa phương tiện và các bộ câu hỏi trắc nghiệm kiến thức sinh động.
           </p>
         </div>
 
         <div className="p-8 rounded-3xl bg-white border border-[#E2DED5] shadow-sm space-y-3">
-          <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border border-[#E2DED5] flex items-center justify-center text-[#034A7F] font-bold text-xl shadow-sm">
+          <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border border-[#E2DED5] flex items-center justify-center text-[#1C2024] font-bold text-xl shadow-sm">
             🎟️
           </div>
-          <h3 className="font-serif font-bold text-lg text-[#034A7F]">Tiếp Cận Dễ Dàng</h3>
+          <h3 className="font-serif font-bold text-lg text-[#1C2024]">Tiếp Cận Dễ Dàng</h3>
           <p className="text-xs text-[#555555] leading-relaxed">
             Hệ thống đặt vé điện tử QR Code nhanh chóng, tiện lợi, loại bỏ hoàn toàn cảnh xếp hàng chờ đợi tại quầy vé truyền thống.
           </p>
@@ -71,20 +71,20 @@ export default function AboutPage({ navigate }) {
       {/* Team Members */}
       <div className="space-y-8">
         <div className="text-center max-w-xl mx-auto">
-          <span className="text-xs font-bold text-[#034A7F] uppercase tracking-widest block mb-2">Đội Ngũ Phát Triển</span>
-          <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#034A7F]">Nhóm Thực Hiện Đồ Án</h2>
+          <span className="text-xs font-bold text-[#1C2024] uppercase tracking-widest block mb-2">Đội Ngũ Phát Triển</span>
+          <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#1C2024]">Nhóm Thực Hiện Đồ Án</h2>
           <p className="text-xs text-[#666666] mt-2">Các thành viên nhiệt huyết xây dựng sản phẩm giao diện bảo tàng số</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {teamMembers.map(member => (
-            <div key={member.id} className="p-6 rounded-3xl bg-white border border-[#E2DED5] text-center space-y-3 hover:border-[#034A7F]/50 transition-all hover:-translate-y-1 hover:shadow-lg">
-              <div className="w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-[#034A7F] p-0.5 shadow-sm">
+            <div key={member.id} className="p-6 rounded-3xl bg-white border border-[#E2DED5] text-center space-y-3 hover:border-[#1C2024]/50 transition-all hover:-translate-y-1 hover:shadow-lg">
+              <div className="w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-[#1C2024] p-0.5 shadow-sm">
                 <img src={member.avatar} alt={member.name} className="w-full h-full object-cover rounded-full" />
               </div>
               <div>
                 <h4 className="font-bold text-[#242424] text-base">{member.name}</h4>
-                <div className="text-xs text-[#034A7F] font-medium mt-0.5">{member.role}</div>
+                <div className="text-xs text-[#1C2024] font-medium mt-0.5">{member.role}</div>
               </div>
               <p className="text-xs text-[#666666] leading-relaxed">
                 {member.bio}
@@ -97,8 +97,8 @@ export default function AboutPage({ navigate }) {
       {/* 8 Museum Partners */}
       <div className="space-y-6 pt-4 border-t border-[#E2DED5]">
         <div className="text-center max-w-xl mx-auto">
-          <span className="text-xs font-bold text-[#034A7F] uppercase tracking-widest block mb-1">Mạng Lưới Đối Tác</span>
-          <h2 className="font-serif font-bold text-2xl text-[#034A7F]">8 Bảo Tàng Tiêu Biểu Trong Dự Án</h2>
+          <span className="text-xs font-bold text-[#1C2024] uppercase tracking-widest block mb-1">Mạng Lưới Đối Tác</span>
+          <h2 className="font-serif font-bold text-2xl text-[#1C2024]">8 Bảo Tàng Tiêu Biểu Trong Dự Án</h2>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -106,7 +106,7 @@ export default function AboutPage({ navigate }) {
             <div
               key={m.id}
               onClick={() => navigate(`museum-detail?slug=${m.slug}`)}
-              className="p-5 rounded-2xl bg-white border border-[#E2DED5] hover:border-[#034A7F]/50 text-center space-y-1.5 cursor-pointer transition-all hover:bg-[#FAF8F5] shadow-sm"
+              className="p-5 rounded-2xl bg-white border border-[#E2DED5] hover:border-[#1C2024]/50 text-center space-y-1.5 cursor-pointer transition-all hover:bg-[#FAF8F5] shadow-sm"
             >
               <div className="text-2xl">🏛️</div>
               <div className="text-xs font-bold text-[#242424] line-clamp-1">{m.name}</div>
@@ -122,8 +122,8 @@ export default function AboutPage({ navigate }) {
         {/* FAQ Accordion */}
         <div className="space-y-4">
           <div className="flex items-center gap-2 mb-4">
-            <HelpCircle className="w-5 h-5 text-[#034A7F]" />
-            <h2 className="font-serif font-bold text-2xl text-[#034A7F]">Câu Hỏi Thường Gặp (FAQ)</h2>
+            <HelpCircle className="w-5 h-5 text-[#1C2024]" />
+            <h2 className="font-serif font-bold text-2xl text-[#1C2024]">Câu Hỏi Thường Gặp (FAQ)</h2>
           </div>
 
           <div className="space-y-3">
@@ -136,10 +136,10 @@ export default function AboutPage({ navigate }) {
                 >
                   <button
                     onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
-                    className="w-full p-4 text-left flex items-center justify-between gap-3 text-sm font-bold text-[#242424] hover:text-[#034A7F] transition-colors"
+                    className="w-full p-4 text-left flex items-center justify-between gap-3 text-sm font-bold text-[#242424] hover:text-[#1C2024] transition-colors"
                   >
                     <span>{faq.question}</span>
-                    <ChevronDown className={`w-4 h-4 text-[#034A7F] flex-shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 text-[#1C2024] flex-shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen && (
                     <div className="px-4 pb-4 pt-1 text-xs text-[#555555] leading-relaxed border-t border-[#E2DED5] animate-fade-in">
@@ -154,7 +154,7 @@ export default function AboutPage({ navigate }) {
 
         {/* Contact Form */}
         <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E2DED5] shadow-sm space-y-4">
-          <h2 className="font-serif font-bold text-2xl text-[#034A7F]">Liên Hệ & Đóng Góp Ý Kiến</h2>
+          <h2 className="font-serif font-bold text-2xl text-[#1C2024]">Liên Hệ & Đóng Góp Ý Kiến</h2>
           <p className="text-xs text-[#666666]">
             Bạn có câu hỏi, đề xuất số hóa thêm bảo vật hoặc mong muốn hợp tác nghiên cứu? Hãy để lại lời nhắn cho chúng tôi.
           </p>
@@ -167,7 +167,7 @@ export default function AboutPage({ navigate }) {
                 value={contactForm.name}
                 onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
                 placeholder="Ví dụ: Hoàng Tuấn Kiệt"
-                className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2 text-xs text-[#242424] focus:outline-none focus:border-[#034A7F]"
+                className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2 text-xs text-[#242424] focus:outline-none focus:border-[#1C2024]"
               />
             </div>
 
@@ -178,7 +178,7 @@ export default function AboutPage({ navigate }) {
                 value={contactForm.email}
                 onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
                 placeholder="Ví dụ: tuankiet@gmail.com"
-                className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2 text-xs text-[#242424] focus:outline-none focus:border-[#034A7F]"
+                className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2 text-xs text-[#242424] focus:outline-none focus:border-[#1C2024]"
               />
             </div>
 
@@ -189,7 +189,7 @@ export default function AboutPage({ navigate }) {
                 value={contactForm.subject}
                 onChange={(e) => setContactForm({ ...contactForm, subject: e.target.value })}
                 placeholder="Góp ý giao diện / Đề xuất hiện vật"
-                className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2 text-xs text-[#242424] focus:outline-none focus:border-[#034A7F]"
+                className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2 text-xs text-[#242424] focus:outline-none focus:border-[#1C2024]"
               />
             </div>
 
@@ -200,7 +200,7 @@ export default function AboutPage({ navigate }) {
                 value={contactForm.message}
                 onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
                 placeholder="Viết nội dung tin nhắn của bạn tại đây..."
-                className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-2xl px-4 py-2 text-xs text-[#242424] focus:outline-none focus:border-[#034A7F] resize-none"
+                className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-2xl px-4 py-2 text-xs text-[#242424] focus:outline-none focus:border-[#1C2024] resize-none"
               />
             </div>
 

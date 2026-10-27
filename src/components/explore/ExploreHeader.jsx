@@ -130,7 +130,7 @@ export default function ExploreHeader({ navigate, lang = 'VI', onToggleLang }) {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-sm h-full bg-[#02345B] text-white p-6 sm:p-8 flex flex-col justify-between shadow-2xl z-10 overflow-y-auto"
+              className="relative w-full max-w-sm h-full bg-[#0C1014] text-white p-6 sm:p-8 flex flex-col justify-between shadow-2xl z-10 overflow-y-auto"
             >
               {/* Drawer Header */}
               <div>

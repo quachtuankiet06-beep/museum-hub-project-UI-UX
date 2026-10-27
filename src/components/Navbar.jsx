@@ -1,20 +1,41 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Landmark, Heart, Ticket, Menu, X, Search, Globe, User } from 'lucide-react';
 import { useMuseum } from '../context/MuseumContext';
 
 export default function Navbar({ currentRoute, navigate }) {
   const { favorites, showToast } = useMuseum();
-  const [scrolled, setScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [scrollY, setScrollY] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [lang, setLang] = useState('VI');
+  const [logoError, setLogoError] = useState(false);
+  const lastScrollYRef = useRef(0);
 
+  // Smart Hide + Transparent lúc ở trang 3D + Nền trắng khi vuốt xuống lại
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const currentScrollY = window.scrollY;
+      setScrollY(currentScrollY);
+
+      // 1. Nếu cuộn xuống quá 60px và đang cuộn tiếp xuống dưới -> lướt lên ẩn
+      if (currentScrollY > 60 && currentScrollY > lastScrollYRef.current + 6) {
+        setIsVisible(false);
+      } 
+      // 2. Nếu cuộn ngược lên trên (vuốt xuống lại) -> hiện thanh bar ra
+      else if (currentScrollY < lastScrollYRef.current - 6 || currentScrollY <= 60) {
+        setIsVisible(true);
+      }
+
+      lastScrollYRef.current = currentScrollY;
     };
-    window.addEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const isHomePage = currentRoute === 'home' || currentRoute === '' || !currentRoute;
+  // Trong suốt khi đang ở đầu trang 3D (<= 80px), còn khi lướt xuống rồi vuốt ngược lại thì nền màu trắng
+  const isTransparent = isHomePage && scrollY <= 80;
 
   const navItems = [
     { id: 'home', label: 'Trang chủ' },
@@ -35,59 +56,80 @@ export default function Navbar({ currentRoute, navigate }) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-[#E2DED5] ${
-          scrolled ? 'py-2 shadow-sm' : 'py-3'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
+          isTransparent
+            ? 'bg-transparent border-b border-transparent py-3 shadow-none'
+            : 'bg-white/95 backdrop-blur-md border-b border-[#E2DED5] py-2 shadow-sm'
+        } ${
+          isVisible || mobileMenuOpen ? 'translate-y-0' : '-translate-y-full shadow-none pointer-events-none'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
 
-          {/* Left: Brand Logo in Rectangular Border (Chuẩn Ảnh 1) */}
+          {/* Left: Brand Logo in Rectangular Border (Khung trong mờ Frosted Glass) */}
           <button
             onClick={() => handleNav('home')}
-            className="flex items-center gap-3 p-2 rounded-xl border border-[#034A7F]/30 bg-white hover:border-[#034A7F] transition-all text-left shadow-sm group"
+            className={`flex items-center gap-2.5 pl-1.5 pr-3.5 py-1 rounded-2xl transition-all text-left shadow-xs group ${
+              isTransparent
+                ? 'bg-white/35 backdrop-blur-xl border border-white/50 hover:bg-white/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)]'
+                : 'bg-white/60 backdrop-blur-md border border-stone-200/80 hover:bg-white/80'
+            }`}
           >
-            <div className="w-10 h-10 rounded-lg bg-[#034A7F] flex items-center justify-center text-white shadow-sm font-bold flex-shrink-0">
-              <Landmark className="w-5 h-5 text-white" />
-            </div>
+            {!logoError ? (
+              <img
+                src="/logo.jpg"
+                alt="Logo Bảo Tàng Việt Nam"
+                onError={() => setLogoError(true)}
+                className="w-12 h-12 object-contain"
+              />
+            ) : (
+              <div className="w-12 h-12 bg-[#1C2024] flex items-center justify-center text-white">
+                <Landmark className="w-7 h-7" />
+              </div>
+            )}
             <div>
-              <span className="font-serif font-bold text-base tracking-wider text-[#034A7F] block uppercase leading-tight">
+              <span className="font-serif font-bold text-base tracking-wider block uppercase leading-tight text-black">
                 BẢO TÀNG VIỆT NAM
               </span>
-              <span className="text-[10px] tracking-widest text-[#42729A] uppercase font-medium block">
+              <span className="text-[10px] tracking-widest uppercase font-semibold block text-stone-800">
                 DI SẢN & HÒA BÌNH
               </span>
             </div>
           </button>
 
-          {/* Right: 2-Tier Layout (Chuẩn Ảnh 1) */}
+          {/* Right: 2-Tier Layout */}
           <div className="hidden lg:flex flex-col items-end gap-1.5">
 
             {/* Top Tier: Language & Action Buttons */}
             <div className="flex items-center gap-3 text-xs">
-              {/* Language Switcher */}
-              <div className="flex items-center gap-1 text-[#353535] font-semibold text-[11px] pr-2 border-r border-[#E2DED5]">
+              {/* Language Switcher — Chữ màu đen */}
+              <div className="flex items-center gap-1 font-semibold text-[11px] pr-2 border-r border-black/20 text-black">
                 <button
                   onClick={() => setLang('VI')}
-                  className={`px-1.5 py-0.5 rounded ${lang === 'VI' ? 'text-[#034A7F] font-bold underline' : 'hover:text-[#034A7F]'}`}
+                  className={`px-1.5 py-0.5 rounded transition-colors ${
+                    lang === 'VI' ? 'text-black font-black underline' : 'text-stone-700 hover:text-black'
+                  }`}
                 >
                   VI
                 </button>
-                <span>|</span>
+                <span className="text-stone-400">|</span>
                 <button
                   onClick={() => setLang('EN')}
-                  className={`px-1.5 py-0.5 rounded ${lang === 'EN' ? 'text-[#034A7F] font-bold underline' : 'hover:text-[#034A7F]'}`}
+                  className={`px-1.5 py-0.5 rounded transition-colors ${
+                    lang === 'EN' ? 'text-black font-black underline' : 'text-stone-700 hover:text-black'
+                  }`}
                 >
                   EN
                 </button>
               </div>
 
-              {/* Favorites Badge */}
+              {/* Favorites Badge — Chữ/Icon đen */}
               <button
                 onClick={() => handleNav('explore?filter=favorites')}
-                className="relative p-1.5 rounded-full hover:bg-[#FAF8F5] text-[#353535] hover:text-rose-600 transition-colors"
+                className="relative p-1.5 rounded-full transition-colors text-black hover:text-rose-600 hover:bg-black/5"
                 title="Bảo vật đã lưu"
               >
-                <Heart className={`w-4 h-4 ${favorites.length > 0 ? 'fill-rose-500 text-rose-500' : ''}`} />
+                <Heart className={`w-4 h-4 ${favorites.length > 0 ? 'fill-rose-500 text-rose-500' : 'text-black'}`} />
                 {favorites.length > 0 && (
                   <span className="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center">
                     {favorites.length}
@@ -98,23 +140,25 @@ export default function Navbar({ currentRoute, navigate }) {
               {/* Đặt vé Pill Button */}
               <button
                 onClick={() => handleNav('booking')}
-                className="px-5 py-1 rounded-full btn-war-gradient text-white font-medium text-xs shadow-sm hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5"
+                className="px-5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-bold text-xs shadow-md hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5 uppercase tracking-wider"
               >
-                <Ticket className="w-3.5 h-3.5" />
+                <Ticket className="w-3.5 h-3.5 text-black" />
                 <span>Đặt vé</span>
               </button>
 
-              {/* Đăng nhập Pill Button */}
+              {/* Đăng nhập Pill Button — Viền/Chữ đen */}
               <button
                 onClick={() => showToast('Tính năng thành viên đang được cập nhật!')}
-                className="px-5 py-1 rounded-full border border-[#034A7F] text-[#034A7F] hover:bg-[#034A7F] hover:text-white font-medium text-xs transition-all flex items-center gap-1"
+                className={`px-5 py-1 rounded-full font-semibold text-xs transition-all flex items-center gap-1 shadow-xs text-black border border-black/60 hover:bg-black hover:text-white ${
+                  isTransparent ? 'bg-white/75 backdrop-blur-md' : 'bg-transparent'
+                }`}
               >
                 <User className="w-3.5 h-3.5" />
                 <span>Đăng nhập</span>
               </button>
             </div>
 
-            {/* Bottom Tier: Main Navigation Menu */}
+            {/* Bottom Tier: Main Navigation Menu — Chữ màu đen */}
             <nav className="flex items-center gap-6 pt-1">
               {navItems.map((item) => {
                 const isActive = currentRoute === item.id || (item.id === 'museums' && currentRoute.startsWith('museum-detail'));
@@ -122,45 +166,49 @@ export default function Navbar({ currentRoute, navigate }) {
                   <button
                     key={item.id}
                     onClick={() => handleNav(item.id)}
-                    className={`text-sm transition-all relative py-0.5 ${
+                    className={`text-sm transition-all relative py-0.5 cursor-pointer font-medium ${
                       isActive
-                        ? 'text-[#034A7F] font-bold'
-                        : 'text-[#353535] hover:text-[#034A7F] font-normal'
+                        ? 'text-black font-black'
+                        : 'text-stone-800 hover:text-black hover:font-semibold'
                     }`}
                   >
                     {item.label}
                     {isActive && (
-                      <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#034A7F] rounded-full" />
+                      <span className="absolute bottom-0 left-0 w-full h-[2px] rounded-full bg-black shadow-xs" />
                     )}
                   </button>
                 );
               })}
 
-              {/* Search Icon */}
+              {/* Search Icon — Màu đen */}
               <button
                 onClick={() => handleNav('explore')}
-                className="w-8 h-8 rounded-full bg-[#FAF8F5] border border-[#E2DED5] flex items-center justify-center text-[#353535] hover:text-[#034A7F] hover:border-[#034A7F] transition-all ml-1"
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ml-1 cursor-pointer text-black ${
+                  isTransparent
+                    ? 'bg-white/75 border border-black/20 hover:border-black'
+                    : 'bg-[#FAF8F5] border border-[#E2DED5] hover:border-black'
+                }`}
                 title="Tìm kiếm"
               >
-                <Search className="w-3.5 h-3.5" />
+                <Search className="w-3.5 h-3.5 text-black" />
               </button>
             </nav>
 
           </div>
 
-          {/* Mobile Right: Menu button */}
+          {/* Mobile Right: Menu button — Màu đen */}
           <div className="flex items-center gap-2 lg:hidden">
             <button
               onClick={() => handleNav('booking')}
-              className="px-3.5 py-1 rounded-full btn-war-gradient text-white text-xs font-semibold shadow-sm"
+              className="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-black text-xs font-bold shadow-sm"
             >
               Đặt vé
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-[#353535] hover:bg-[#FAF8F5] transition-colors"
+              className="p-2 rounded-xl transition-colors text-black hover:bg-black/5"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-6 h-6 text-black" /> : <Menu className="w-6 h-6 text-black" />}
             </button>
           </div>
 
@@ -175,27 +223,27 @@ export default function Navbar({ currentRoute, navigate }) {
                 <button
                   key={item.id}
                   onClick={() => handleNav(item.id)}
-                  className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-[#034A7F] text-white font-semibold'
-                      : 'text-[#353535] hover:bg-[#FAF8F5]'
-                  }`}
+                  className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${isActive
+                    ? 'bg-black text-white font-bold'
+                    : 'text-black hover:bg-stone-100'
+                    }`}
                 >
                   {item.label}
                 </button>
               );
             })}
             <div className="pt-3 border-t border-[#E2DED5] flex items-center justify-between px-2">
-              <span className="text-xs text-[#666666]">Ngôn ngữ: VI | EN</span>
+              <span className="text-xs text-stone-600">Ngôn ngữ: VI | EN</span>
               <button
                 onClick={() => showToast('Tính năng thành viên đang được cập nhật!')}
-                className="text-xs text-[#034A7F] font-semibold underline"
+                className="text-xs text-black font-bold underline"
               >
                 Đăng nhập
               </button>
             </div>
           </div>
         )}
+
       </header>
     </>
   );

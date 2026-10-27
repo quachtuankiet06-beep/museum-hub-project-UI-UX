@@ -128,7 +128,7 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
   const isPanelOpen = activePanel !== null;
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#FAF8F5] font-sans selection:bg-[#034A7F] selection:text-white">
+    <div className="relative w-full h-full overflow-hidden bg-[#FAF8F5] font-sans selection:bg-[#1C2024] selection:text-white">
       
       {/* 1. EVENTS STAGE (Scales to 0.96 and pauses ambient fx when panel opens) */}
       <div

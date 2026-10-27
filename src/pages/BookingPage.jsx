@@ -106,7 +106,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
         particleCount: 100,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#034A7F', '#AED2E8', '#10b981'],
+        colors: ['#1C2024', '#D8D5CD', '#10b981'],
       });
     } catch (e) { }
     showToast('🎉 Thanh toán thành công! Vé điện tử kèm mã QR đã sẵn sàng.');
@@ -210,8 +210,8 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
 
       {/* Header */}
       <div className="text-center max-w-xl mx-auto">
-        <span className="text-xs font-bold text-[#034A7F] uppercase tracking-widest block mb-2">Hệ Thống Bán Vé Điện Tử</span>
-        <h1 className="font-serif font-bold text-3xl sm:text-4xl text-[#034A7F]">Đặt Vé Tham Quan Bảo Tàng</h1>
+        <span className="text-xs font-bold text-[#1C2024] uppercase tracking-widest block mb-2">Hệ Thống Bán Vé Điện Tử</span>
+        <h1 className="font-serif font-bold text-3xl sm:text-4xl text-[#1C2024]">Đặt Vé Tham Quan Bảo Tàng</h1>
         <p className="text-sm text-[#555555] mt-2">
           Thủ tục nhanh chóng, nhận vé mã QR vào cổng trực tiếp không cần xếp hàng mua vé giấy.
         </p>
@@ -233,13 +233,13 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                 isDone
                   ? 'bg-emerald-600 border-emerald-600 text-white'
                   : isCurrent
-                    ? 'bg-[#034A7F] border-[#034A7F] text-white shadow-md'
+                    ? 'bg-[#1C2024] border-[#1C2024] text-white shadow-md'
                     : 'bg-white border-[#E2DED5] text-[#888888]'
               }`}>
                 {isDone ? '✓' : s.num}
               </div>
               <span className={`text-[10px] sm:text-xs block font-semibold truncate ${
-                isCurrent ? 'text-[#034A7F]' : 'text-[#666666]'
+                isCurrent ? 'text-[#1C2024]' : 'text-[#666666]'
               }`}>
                 {s.title}
               </span>
@@ -254,8 +254,8 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
         {/* STEP 1: Select Museum, Date & Time */}
         {step === 1 && (
           <div className="space-y-6 animate-fade-in">
-            <h3 className="font-serif font-bold text-xl text-[#034A7F] flex items-center gap-2">
-              <Ticket className="w-5 h-5 text-[#034A7F]" />
+            <h3 className="font-serif font-bold text-xl text-[#1C2024] flex items-center gap-2">
+              <Ticket className="w-5 h-5 text-[#1C2024]" />
               <span>Bước 1: Chọn Bảo Tàng & Thời Gian Tham Quan</span>
             </h3>
 
@@ -270,8 +270,8 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                       onClick={() => setSelectedMuseumId(m.id)}
                       className={`p-3.5 rounded-2xl border cursor-pointer transition-all flex items-center gap-3 ${
                         selectedMuseumId === m.id
-                          ? 'bg-[#FAF8F5] border-[#034A7F] shadow-sm ring-1 ring-[#034A7F]'
-                          : 'bg-white border-[#E2DED5] text-[#353535] hover:border-[#034A7F]/40'
+                          ? 'bg-[#FAF8F5] border-[#1C2024] shadow-sm ring-1 ring-[#1C2024]'
+                          : 'bg-white border-[#E2DED5] text-[#353535] hover:border-[#1C2024]/40'
                       }`}
                     >
                       <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#ECE7DE] flex-shrink-0">
@@ -290,7 +290,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div>
                   <label className="text-xs font-semibold text-[#555555] block mb-2 flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#034A7F]" />
+                    <Calendar className="w-3.5 h-3.5 text-[#1C2024]" />
                     <span>Ngày tham quan:</span>
                   </label>
                   <input
@@ -298,19 +298,19 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                     value={visitDate}
                     onChange={(e) => setVisitDate(e.target.value)}
                     min={new Date().toISOString().split('T')[0]}
-                    className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#034A7F]"
+                    className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#1C2024]"
                   />
                 </div>
 
                 <div>
                   <label className="text-xs font-semibold text-[#555555] block mb-2 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#034A7F]" />
+                    <Clock className="w-3.5 h-3.5 text-[#1C2024]" />
                     <span>Khung giờ vào cổng:</span>
                   </label>
                   <select
                     value={visitTime}
                     onChange={(e) => setVisitTime(e.target.value)}
-                    className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#034A7F]"
+                    className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#1C2024]"
                   >
                     <option value="08:30">08:30 - 10:00 (Sáng sớm)</option>
                     <option value="09:00">09:00 - 10:30 (Buổi sáng)</option>
@@ -337,8 +337,8 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
         {/* STEP 2: Select Ticket Quantities */}
         {step === 2 && (
           <div className="space-y-6 animate-fade-in">
-            <h3 className="font-serif font-bold text-xl text-[#034A7F] flex items-center gap-2">
-              <Ticket className="w-5 h-5 text-[#034A7F]" />
+            <h3 className="font-serif font-bold text-xl text-[#1C2024] flex items-center gap-2">
+              <Ticket className="w-5 h-5 text-[#1C2024]" />
               <span>Bước 2: Chọn Số Lượng Vé ({activeMuseum.name})</span>
             </h3>
 
@@ -353,7 +353,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                     <div>
                       <h4 className="font-bold text-[#242424] text-sm">{tp.name}</h4>
                       <p className="text-[11px] text-[#666666] line-clamp-1">{tp.description}</p>
-                      <span className="text-xs text-[#034A7F] font-semibold mt-0.5 block">
+                      <span className="text-xs text-[#1C2024] font-semibold mt-0.5 block">
                         {tp.price === 0 ? 'Miễn phí' : `${tp.price.toLocaleString('vi-VN')} đ / vé`}
                       </span>
                     </div>
@@ -361,14 +361,14 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                     <div className="flex items-center gap-3 flex-shrink-0">
                       <button
                         onClick={() => handleQtyChange(tp.id, -1)}
-                        className="w-8 h-8 rounded-full border border-[#034A7F] text-[#034A7F] hover:bg-[#034A7F] hover:text-white flex items-center justify-center font-bold text-base transition-colors"
+                        className="w-8 h-8 rounded-full border border-[#1C2024] text-[#1C2024] hover:bg-[#1C2024] hover:text-white flex items-center justify-center font-bold text-base transition-colors"
                       >
                         -
                       </button>
                       <span className="w-6 text-center font-bold text-[#242424] text-sm">{qty}</span>
                       <button
                         onClick={() => handleQtyChange(tp.id, 1)}
-                        className="w-8 h-8 rounded-full border border-[#034A7F] text-[#034A7F] hover:bg-[#034A7F] hover:text-white flex items-center justify-center font-bold text-base transition-colors"
+                        className="w-8 h-8 rounded-full border border-[#1C2024] text-[#1C2024] hover:bg-[#1C2024] hover:text-white flex items-center justify-center font-bold text-base transition-colors"
                       >
                         +
                       </button>
@@ -382,8 +382,8 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
             <div className="pt-2 space-y-3">
               <div className="flex items-center justify-between pb-1 border-b border-[#E2DED5]">
                 <div>
-                  <h4 className="font-serif font-bold text-base text-[#034A7F] flex items-center gap-2">
-                    <Headphones className="w-4 h-4 text-[#034A7F]" />
+                  <h4 className="font-serif font-bold text-base text-[#1C2024] flex items-center gap-2">
+                    <Headphones className="w-4 h-4 text-[#1C2024]" />
                     <span>DỊCH VỤ BỔ SUNG</span>
                   </h4>
                   <p className="text-xs text-[#666666]">
@@ -396,7 +396,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
               </div>
 
               {/* Card Dịch vụ Thiết Bị Máy Thuyết Minh */}
-              <div className="p-4 rounded-2xl bg-white border border-[#034A7F]/30 hover:border-[#034A7F] shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="p-4 rounded-2xl bg-white border border-[#1C2024]/30 hover:border-[#1C2024] shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-start sm:items-center gap-3.5">
                   <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-slate-50 p-1 flex-shrink-0 border border-slate-200 flex items-center justify-center">
                     <img
@@ -413,14 +413,14 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                       <h5 className="font-bold text-[#213547] text-sm sm:text-base">
                         Thiết Bị Thuyết Minh Tự Động (Audio Guide)
                       </h5>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-[#034A7F] border border-blue-200">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-[#1C2024] border border-blue-200">
                         8 Ngôn ngữ
                       </span>
                     </div>
                     <p className="text-xs text-[#666666] mt-0.5 leading-relaxed max-w-xl">
                       Thiết bị cầm tay kèm tai nghe chuyên dụng, tự động phát thuyết minh đa ngôn ngữ (Việt, Anh, Pháp, Nga, Tây Ban Nha, Hàn, Nhật, Hoa) khi bạn di chuyển qua từng gian trưng bày.
                     </p>
-                    <span className="text-xs sm:text-sm font-bold text-[#034A7F] mt-1.5 block">
+                    <span className="text-xs sm:text-sm font-bold text-[#1C2024] mt-1.5 block">
                       20.000 đ / thiết bị
                     </span>
                   </div>
@@ -430,7 +430,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   <button
                     type="button"
                     onClick={() => setAudioGuideCount(prev => Math.max(0, prev - 1))}
-                    className="w-8 h-8 rounded-full border border-[#034A7F] text-[#034A7F] hover:bg-[#034A7F] hover:text-white flex items-center justify-center font-bold text-base transition-colors"
+                    className="w-8 h-8 rounded-full border border-[#1C2024] text-[#1C2024] hover:bg-[#1C2024] hover:text-white flex items-center justify-center font-bold text-base transition-colors"
                   >
                     -
                   </button>
@@ -438,7 +438,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   <button
                     type="button"
                     onClick={() => setAudioGuideCount(prev => prev + 1)}
-                    className="w-8 h-8 rounded-full border border-[#034A7F] text-[#034A7F] hover:bg-[#034A7F] hover:text-white flex items-center justify-center font-bold text-base transition-colors"
+                    className="w-8 h-8 rounded-full border border-[#1C2024] text-[#1C2024] hover:bg-[#1C2024] hover:text-white flex items-center justify-center font-bold text-base transition-colors"
                   >
                     +
                   </button>
@@ -456,7 +456,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
               </div>
               <div className="text-right">
                 <span className="text-xs text-[#666666] block">Tổng thanh toán:</span>
-                <span className="text-xl font-bold text-[#034A7F]">
+                <span className="text-xl font-bold text-[#1C2024]">
                   {calculateTotal().toLocaleString('vi-VN')} đ
                 </span>
               </div>
@@ -485,8 +485,8 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
         {/* STEP 3: Customer Information & Payment Method */}
         {step === 3 && (
           <div className="space-y-6 animate-fade-in">
-            <h3 className="font-serif font-bold text-xl text-[#034A7F] flex items-center gap-2">
-              <User className="w-5 h-5 text-[#034A7F]" />
+            <h3 className="font-serif font-bold text-xl text-[#1C2024] flex items-center gap-2">
+              <User className="w-5 h-5 text-[#1C2024]" />
               <span>Bước 3: Thông Tin Khách Hàng & Thanh Toán</span>
             </h3>
 
@@ -498,7 +498,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   placeholder="Ví dụ: Nguyễn Văn An"
                   value={customer.fullName}
                   onChange={(e) => setCustomer({ ...customer, fullName: e.target.value })}
-                  className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#034A7F]"
+                  className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#1C2024]"
                 />
               </div>
 
@@ -509,7 +509,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   placeholder="Ví dụ: 0912 345 678"
                   value={customer.phone}
                   onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
-                  className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#034A7F]"
+                  className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#1C2024]"
                 />
               </div>
 
@@ -520,7 +520,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   placeholder="Ví dụ: nguyenvanan@gmail.com"
                   value={customer.email}
                   onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
-                  className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#034A7F]"
+                  className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#1C2024]"
                 />
               </div>
             </div>
@@ -537,7 +537,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   onClick={() => setCustomer({ ...customer, paymentMethod: 'transfer_momo' })}
                   className={`p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between gap-3 ${
                     customer.paymentMethod === 'transfer_momo' || customer.paymentMethod === 'transfer' || customer.paymentMethod === 'ewallet'
-                      ? 'bg-blue-50/40 border-[#034A7F] shadow-sm ring-1 ring-[#034A7F]'
+                      ? 'bg-blue-50/40 border-[#1C2024] shadow-sm ring-1 ring-[#1C2024]'
                       : 'bg-white border-[#E2DED5] hover:border-slate-300'
                   }`}
                 >
@@ -547,7 +547,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                         <span className="text-xs font-bold text-[#242424]">
                           Chuyển Khoản Ngân Hàng & Ví MoMo
                         </span>
-                        <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-400 text-[#034A7F]">
+                        <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-400 text-[#1C2024]">
                           Khuyên dùng
                         </span>
                       </div>
@@ -556,9 +556,9 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                       </div>
                     </div>
 
-                    <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 border-[#034A7F]">
+                    <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 border-[#1C2024]">
                       {(customer.paymentMethod === 'transfer_momo' || customer.paymentMethod === 'transfer' || customer.paymentMethod === 'ewallet') && (
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#034A7F]" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#1C2024]" />
                       )}
                     </div>
                   </div>
@@ -580,7 +580,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   onClick={() => setCustomer({ ...customer, paymentMethod: 'card' })}
                   className={`p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between gap-3 ${
                     customer.paymentMethod === 'card'
-                      ? 'bg-blue-50/40 border-[#034A7F] shadow-sm ring-1 ring-[#034A7F]'
+                      ? 'bg-blue-50/40 border-[#1C2024] shadow-sm ring-1 ring-[#1C2024]'
                       : 'bg-white border-[#E2DED5] hover:border-slate-300'
                   }`}
                 >
@@ -594,9 +594,9 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                       </div>
                     </div>
 
-                    <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 border-[#034A7F]">
+                    <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 border-[#1C2024]">
                       {customer.paymentMethod === 'card' && (
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#034A7F]" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#1C2024]" />
                       )}
                     </div>
                   </div>
@@ -613,11 +613,11 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
 
               {/* BƯỚC TÍCH CHỌN: KHI CHỌN KHUNG CHUYỂN KHOẢN (MOMO HOẶC NGÂN HÀNG VIỆT NAM) */}
               {(customer.paymentMethod === 'transfer_momo' || customer.paymentMethod === 'transfer' || customer.paymentMethod === 'ewallet') && (
-                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-[#FAF8F5] to-white border-2 border-[#034A7F]/25 shadow-sm space-y-4 animate-fade-in mt-3">
+                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-[#FAF8F5] to-white border-2 border-[#1C2024]/25 shadow-sm space-y-4 animate-fade-in mt-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 border-b border-[#E2DED5]">
                     <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-full bg-[#034A7F]" />
-                      <h4 className="text-xs font-bold text-[#034A7F] uppercase tracking-wider">
+                      <div className="w-2 h-2 rounded-full bg-[#1C2024]" />
+                      <h4 className="text-xs font-bold text-[#1C2024] uppercase tracking-wider">
                         Tích Chọn Kênh Thanh Toán (Ví MoMo Hoặc Ngân Hàng):
                       </h4>
                     </div>
@@ -666,7 +666,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                       onClick={() => setPaymentChannel('bank')}
                       className={`p-3.5 rounded-xl border-2 cursor-pointer transition-all flex items-center justify-between gap-3 ${
                         paymentChannel === 'bank'
-                          ? 'bg-blue-50/80 border-[#034A7F] shadow-xs ring-1 ring-[#034A7F]'
+                          ? 'bg-blue-50/80 border-[#1C2024] shadow-xs ring-1 ring-[#1C2024]'
                           : 'bg-white border-[#E2DED5] hover:border-blue-300'
                       }`}
                     >
@@ -677,7 +677,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
                             <span className="text-xs font-bold text-[#242424]">Ngân Hàng Việt Nam</span>
-                            <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#034A7F] text-white">
+                            <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#1C2024] text-white">
                               VietQR 24/7
                             </span>
                           </div>
@@ -687,9 +687,9 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                         </div>
                       </div>
 
-                      <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 border-[#034A7F]">
+                      <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 border-[#1C2024]">
                         {paymentChannel === 'bank' && (
-                          <div className="w-2.5 h-2.5 rounded-full bg-[#034A7F]" />
+                          <div className="w-2.5 h-2.5 rounded-full bg-[#1C2024]" />
                         )}
                       </div>
                     </div>
@@ -700,7 +700,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                     <div className="pt-2 border-t border-[#E2DED5] space-y-2.5 animate-fade-in">
                       <div className="flex items-center justify-between">
                         <label className="text-xs font-bold text-[#333333] flex items-center gap-1.5">
-                          <Building2 className="w-3.5 h-3.5 text-[#034A7F]" />
+                          <Building2 className="w-3.5 h-3.5 text-[#1C2024]" />
                           <span>Tích chọn ngân hàng của bạn trong danh sách đối tác:</span>
                         </label>
                         <span className="text-[10px] text-slate-500 font-medium">12 Ngân hàng VietQR</span>
@@ -715,7 +715,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                               onClick={() => setSelectedBankId(bank.id)}
                               className={`p-2.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between gap-1.5 ${
                                 isSelected
-                                  ? 'border-[#034A7F] bg-blue-50/90 shadow-2xs ring-1 ring-[#034A7F]'
+                                  ? 'border-[#1C2024] bg-blue-50/90 shadow-2xs ring-1 ring-[#1C2024]'
                                   : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70'
                               }`}
                             >
@@ -730,7 +730,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                               </div>
 
                               <div className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
-                                isSelected ? 'border-[#034A7F] bg-[#034A7F]' : 'border-slate-300'
+                                isSelected ? 'border-[#1C2024] bg-[#1C2024]' : 'border-slate-300'
                               }`}>
                                 {isSelected && <Check className="w-2.5 h-2.5 text-white" />}
                               </div>
@@ -782,7 +782,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
               <span>Đặt vé thành công</span>
             </div>
 
-            <h3 className="font-serif font-bold text-2xl sm:text-3xl text-[#034A7F]">
+            <h3 className="font-serif font-bold text-2xl sm:text-3xl text-[#1C2024]">
               Vé Điện Tử Của Bạn Đã Sẵn Sàng!
             </h3>
 
@@ -791,20 +791,20 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
             </p>
 
             {/* Ticket Voucher Display */}
-            <div className="max-w-md mx-auto p-6 rounded-3xl bg-[#FAF8F5] border-2 border-dashed border-[#034A7F] shadow-md text-left space-y-4">
+            <div className="max-w-md mx-auto p-6 rounded-3xl bg-[#FAF8F5] border-2 border-dashed border-[#1C2024] shadow-md text-left space-y-4">
 
               <div className="flex items-center justify-between pb-3 border-b border-[#E2DED5]">
                 <div>
-                  <span className="text-[10px] text-[#034A7F] uppercase font-bold tracking-widest block">Mã Vé Điện Tử</span>
+                  <span className="text-[10px] text-[#1C2024] uppercase font-bold tracking-widest block">Mã Vé Điện Tử</span>
                   <strong className="text-base font-mono text-[#242424] tracking-wider">{confirmedBooking.bookingCode}</strong>
                 </div>
-                <div className="w-8 h-8 rounded-full bg-[#034A7F]/10 flex items-center justify-center text-[#034A7F] font-bold text-xs">
+                <div className="w-8 h-8 rounded-full bg-[#1C2024]/10 flex items-center justify-center text-[#1C2024] font-bold text-xs">
                   🏛️
                 </div>
               </div>
 
               <div>
-                <h4 className="font-serif font-bold text-[#034A7F] text-base">{confirmedBooking.museumName}</h4>
+                <h4 className="font-serif font-bold text-[#1C2024] text-base">{confirmedBooking.museumName}</h4>
                 <div className="text-xs text-[#555555] mt-1 flex items-center gap-2">
                   <span>📅 Ngày: <strong>{confirmedBooking.visitDate}</strong></span>
                   <span>•</span>
@@ -820,7 +820,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                     <strong className="text-[#242424]">{t.subtotal === 0 ? 'Miễn phí' : `${t.subtotal.toLocaleString('vi-VN')} đ`}</strong>
                   </div>
                 ))}
-                <div className="pt-2 border-t border-[#E2DED5] flex justify-between font-bold text-[#034A7F]">
+                <div className="pt-2 border-t border-[#E2DED5] flex justify-between font-bold text-[#1C2024]">
                   <span>Tổng cộng:</span>
                   <span>{confirmedBooking.totalAmount.toLocaleString('vi-VN')} đ</span>
                 </div>
@@ -846,7 +846,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                 onClick={() => window.print()}
                 className="px-6 py-2.5 rounded-full bg-[#FAF8F5] border border-[#E2DED5] text-[#353535] text-xs font-semibold flex items-center gap-2 hover:bg-[#EAE5DC] transition-all"
               >
-                <Printer className="w-4 h-4 text-[#034A7F]" />
+                <Printer className="w-4 h-4 text-[#1C2024]" />
                 <span>In Vé / Lưu PDF</span>
               </button>
 
@@ -855,7 +855,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   setStep(1);
                   setConfirmedBooking(null);
                 }}
-                className="px-6 py-2.5 rounded-full bg-[#034A7F] text-white text-xs font-semibold shadow-sm hover:brightness-110 transition-all"
+                className="px-6 py-2.5 rounded-full bg-[#1C2024] text-white text-xs font-semibold shadow-sm hover:brightness-110 transition-all"
               >
                 Đặt Thêm Vé Khác
               </button>

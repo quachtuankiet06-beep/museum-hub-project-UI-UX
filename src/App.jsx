@@ -144,13 +144,15 @@ function AppContent() {
     }
   };
 
+  const isExplore = path === 'explore';
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#242424] font-sans selection:bg-[#034A7F] selection:text-white">
-      {/* Sticky Navbar */}
+    <div className={`min-h-screen flex flex-col bg-[#FAF8F5] text-[#242424] font-sans selection:bg-[#034A7F] selection:text-white ${isExplore ? 'h-screen overflow-hidden' : ''}`}>
+      {/* Sticky Navbar (Hiển thị đồng bộ trên toàn bộ các trang) */}
       <Navbar currentRoute={path} navigate={navigate} />
 
       {/* Main Content Area */}
-      <main className="flex-1">
+      <main className={`flex-1 ${isExplore ? 'h-[calc(100vh-68px)] mt-[68px] overflow-hidden' : ''}`}>
         {renderCurrentPage()}
       </main>
 
@@ -169,8 +171,8 @@ function AppContent() {
       {/* Global Toast Notification */}
       <Toast />
 
-      {/* Footer */}
-      <Footer navigate={navigate} />
+      {/* Footer (Chỉ ẩn ở Explore để giữ trải nghiệm sân khấu tương tác toàn màn hình) */}
+      {!isExplore && <Footer navigate={navigate} />}
     </div>
   );
 }

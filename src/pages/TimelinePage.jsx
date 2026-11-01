@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useLayoutEffect } from 'react';
 import { useMuseum } from '../context/MuseumContext';
 import SafeImage from '../components/SafeImage';
 import backgroundHeaderTimeline from '../assets/background_header_timeline_module.jpg';
@@ -7,18 +7,81 @@ import {
   enrichTimelineArtifacts,
 } from '../utils/timelineUtils';
 
+function ArrowButton({ dir, onClick, label, className = '' }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className={`shrink-0 flex items-center justify-center rounded-full border-2 border-[#222] bg-[#FAF9F6] text-[#222] shadow-md
+        transition-all duration-200 hover:bg-[#222] hover:text-white active:scale-95
+        outline-none focus-visible:ring-4 focus-visible:ring-sky-400 ${className}`}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className="w-1/2 h-1/2"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        {dir === 'prev' ? <path d="M15 5l-7 7 7 7" /> : <path d="M9 5l7 7-7 7" />}
+      </svg>
+    </button>
+  );
+}
+
+function TaskbarItem({ active, onClick, title, subtitle, children }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={subtitle ? `${title}, ${subtitle}` : title}
+      aria-current={active ? 'true' : undefined}
+      className={`group relative z-10 flex h-[var(--item)] w-[var(--item)] items-center justify-center rounded-2xl text-sm font-bold
+        transition-colors duration-300 outline-none focus-visible:ring-4 focus-visible:ring-sky-400
+        ${active ? 'bg-transparent text-white' : 'bg-[#F0EEE8] text-[#222] hover:bg-[#E6E2D8]'}`}
+    >
+      {children}
+      <span
+        role="tooltip"
+        className="pointer-events-none absolute left-full top-1/2 ml-4 -translate-y-1/2 whitespace-nowrap rounded-xl bg-[#222] px-3 py-2 text-left text-xs font-semibold text-white opacity-0 shadow-xl transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+      >
+        {title}
+        {subtitle && <span className="mt-0.5 block text-[11px] font-normal text-white/70">{subtitle}</span>}
+      </span>
+    </button>
+  );
+}
+
 export default function TimelinePage({ navigate }) {
   const { artifacts, museums, exhibitions } = useMuseum();
 
   const [activeEraId, setActiveEraId] = useState(null);
-  const [displayIndex, setDisplayIndex] = useState(-1); // -1 = tóm tắt kỷ nguyên
-  const [showDetail, setShowDetail] = useState(false);
-  const [transitionType, setTransitionType] = useState(null);
+  const [displayIndex, setDisplayIndex] = useState(-1);
+  const [isDetailOpen, setIsDetailOpen] = useState(false);
+  const [tone, setTone] = useState('dark');
 
+  // Overlay typing (tên + meta trên ảnh)
+  const [overlayName, setOverlayName] = useState('');
+  const [overlayMeta, setOverlayMeta] = useState('');
+  const [showReadMore, setShowReadMore] = useState(false);
+
+  // Panel chi tiết typing
   const [typedName, setTypedName] = useState('');
   const [typedSpecs, setTypedSpecs] = useState({ period: '', material: '', size: '', place: '' });
   const [typedDesc, setTypedDesc] = useState('');
+
   const timersRef = useRef([]);
+  const overlayTimersRef = useRef([]);
+  const wheelLockRef = useRef(0);
+  const touchRef = useRef(null);
+  const frameRef = useRef(null);
+  const chipBarRef = useRef(null);
+  const chipRefs = useRef({});
+  const [chipSlider, setChipSlider] = useState({ left: 0, width: 0, ready: false });
 
   const allTimelineArtifacts = useMemo(() => {
     return enrichTimelineArtifacts(artifacts, museums, exhibitions);
@@ -36,6 +99,10 @@ export default function TimelinePage({ navigate }) {
     return MASTER_ERAS.find((e) => e.id === activeEraId) || null;
   }, [activeEraId]);
 
+  const activeEraIndex = useMemo(() => {
+    return Math.max(0, MASTER_ERAS.findIndex((e) => e.id === activeEraId));
+  }, [activeEraId]);
+
   const eraArtifacts = useMemo(() => {
     if (!activeEraId) return [];
     return allTimelineArtifacts
@@ -44,13 +111,21 @@ export default function TimelinePage({ navigate }) {
   }, [allTimelineArtifacts, activeEraId]);
 
   const currentArtifact = displayIndex >= 0 ? eraArtifacts[displayIndex] : null;
+  const currentImageSrc = currentArtifact
+    ? currentArtifact.thumbnailImage || (currentArtifact.images && currentArtifact.images[0])
+    : null;
 
   const clearAllTimers = () => {
     timersRef.current.forEach(clearInterval);
     timersRef.current = [];
   };
 
-  const typeText = (fullText, setter, speed = 28) => {
+  const clearOverlayTimers = () => {
+    overlayTimersRef.current.forEach(clearInterval);
+    overlayTimersRef.current = [];
+  };
+
+  const typeText = (fullText, setter, speed = 28, timerBucket = timersRef) => {
     return new Promise((resolve) => {
       let i = 0;
       setter('');
@@ -62,7 +137,7 @@ export default function TimelinePage({ navigate }) {
           resolve();
         }
       }, speed);
-      timersRef.current.push(timer);
+      timerBucket.current.push(timer);
     });
   };
 
@@ -75,18 +150,129 @@ export default function TimelinePage({ navigate }) {
       if (found) return found.name || found.shortName || '—';
     }
     if (artifact.museum?.name) return artifact.museum.name;
+    if (artifact.museum?.shortName) return artifact.museum.shortName;
     if (artifact.origin && artifact.origin !== 'Bảo tàng') return artifact.origin;
     return '—';
   };
 
+  // Về homepage khi bấm "Trục thời gian" trên navigator
+  useEffect(() => {
+    const goHome = () => {
+      setActiveEraId(null);
+      setDisplayIndex(-1);
+      setIsDetailOpen(false);
+      setShowReadMore(false);
+      setOverlayName('');
+      setOverlayMeta('');
+    };
+    window.addEventListener('timeline-go-home', goHome);
+    return () => window.removeEventListener('timeline-go-home', goHome);
+  }, []);
+
+  const updateChipSlider = () => {
+    const bar = chipBarRef.current;
+    const el = chipRefs.current[displayIndex];
+    if (!bar || !el) {
+      setChipSlider((s) => ({ ...s, ready: false }));
+      return;
+    }
+    setChipSlider({
+      left: el.offsetLeft,
+      width: el.offsetWidth,
+      ready: true,
+    });
+  };
+
+  useLayoutEffect(() => {
+    updateChipSlider();
+  }, [displayIndex, activeEraId, eraArtifacts.length]);
+
+  useEffect(() => {
+    const bar = chipBarRef.current;
+    if (!bar) return;
+    const onScroll = () => updateChipSlider();
+    bar.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', updateChipSlider);
+    return () => {
+      bar.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', updateChipSlider);
+    };
+  }, [displayIndex, activeEraId]);
+
+  useEffect(() => {
+    setTone('dark');
+    if (!currentImageSrc) return;
+    let cancelled = false;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      if (cancelled) return;
+      try {
+        const fw = frameRef.current?.clientWidth || 4;
+        const fh = frameRef.current?.clientHeight || 3;
+        const W = 80;
+        const H = Math.max(24, Math.round((W * fh) / fw));
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        const scale = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        const sy = Math.floor(H * 0.5);
+        const data = ctx.getImageData(0, sy, Math.floor(W * 0.6), H - sy).data;
+        let sum = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          sum += (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255;
+        }
+        const avg = sum / (data.length / 4);
+        if (!cancelled) setTone(avg > 0.6 ? 'light' : 'dark');
+      } catch (err) {
+        /* keep dark */
+      }
+    };
+    img.src = currentImageSrc;
+    return () => {
+      cancelled = true;
+    };
+  }, [currentImageSrc]);
+
+  // Typing trên ảnh: tên → meta → nút Đọc thêm (fade L→R)
+  useEffect(() => {
+    clearOverlayTimers();
+    setOverlayName('');
+    setOverlayMeta('');
+    setShowReadMore(false);
+
+    if (displayIndex < 0 || !currentArtifact) return;
+
+    const name = currentArtifact.name || '';
+    const metaParts = [
+      `Hiện vật ${displayIndex + 1}/${eraArtifacts.length}`,
+      currentArtifact.period || currentArtifact.approxYear || null,
+    ].filter(Boolean);
+    const meta = metaParts.join(' • ');
+
+    const run = async () => {
+      await typeText(name, setOverlayName, 36, overlayTimersRef);
+      await typeText(meta, setOverlayMeta, 28, overlayTimersRef);
+      setShowReadMore(true);
+    };
+
+    const delay = setTimeout(run, 80);
+    overlayTimersRef.current.push(delay);
+    return () => clearOverlayTimers();
+  }, [displayIndex, currentArtifact]);
+
+  // Typing trong panel chi tiết
   useEffect(() => {
     clearAllTimers();
     setTypedName('');
     setTypedSpecs({ period: '', material: '', size: '', place: '' });
     setTypedDesc('');
-    setShowDetail(false);
 
-    if (displayIndex < 0 || !currentArtifact) return;
+    if (!isDetailOpen || displayIndex < 0 || !currentArtifact) return;
 
     const run = async () => {
       await typeText(currentArtifact.name || '', setTypedName, 32);
@@ -108,377 +294,496 @@ export default function TimelinePage({ navigate }) {
       await typeText(desc, setTypedDesc, 18);
     };
 
-    const delay = setTimeout(run, 200);
+    const delay = setTimeout(run, 280);
     timersRef.current.push(delay);
     return () => clearAllTimers();
-  }, [displayIndex, currentArtifact]);
+  }, [displayIndex, currentArtifact, isDetailOpen]);
 
   useEffect(() => {
     setDisplayIndex(-1);
-    setShowDetail(false);
-    setTransitionType(null);
+    setIsDetailOpen(false);
+    setShowReadMore(false);
   }, [activeEraId]);
 
-  const handleSelectEra = (eraId) => {
-    setActiveEraId(eraId);
-    setDisplayIndex(-1);
-  };
+  useEffect(() => {
+    const bar = chipBarRef.current;
+    const el = chipRefs.current[displayIndex];
+    if (!bar || !el) return;
+
+    bar.scrollTo({
+      left: el.offsetLeft - bar.clientWidth / 2 + el.offsetWidth / 2,
+      behavior: 'smooth',
+    });
+
+    const t1 = setTimeout(updateChipSlider, 50);
+    const t2 = setTimeout(updateChipSlider, 320);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [displayIndex, activeEraId]);
+
+  const handleSelectEra = (eraId) => setActiveEraId(eraId);
 
   const handleBackToHome = () => {
     setActiveEraId(null);
     setDisplayIndex(-1);
-    setShowDetail(false);
+    setIsDetailOpen(false);
+  };
+
+  const goTo = (index) => {
+    const clamped = Math.max(-1, Math.min(index, eraArtifacts.length - 1));
+    if (clamped === displayIndex) return;
+    setDisplayIndex(clamped);
+    setIsDetailOpen(false);
   };
 
   const goNext = () => {
     if (displayIndex >= eraArtifacts.length - 1) return;
-    setTransitionType('fade-right');
-    setShowDetail(false);
-    setTimeout(() => setDisplayIndex((prev) => prev + 1), 30);
+    setDisplayIndex(displayIndex + 1);
+    setIsDetailOpen(false);
   };
 
   const goPrev = () => {
     if (displayIndex <= -1) return;
-    setTransitionType('fade-left');
-    setShowDetail(false);
-    setTimeout(() => setDisplayIndex((prev) => prev - 1), 30);
+    setDisplayIndex(displayIndex - 1);
+    setIsDetailOpen(false);
   };
 
-  const totalSlides = eraArtifacts.length + 1;
-  const currentSlide = displayIndex + 1;
+  useEffect(() => {
+    if (!activeEraId) return;
+    const onKey = (e) => {
+      if (e.key === 'ArrowRight') goNext();
+      else if (e.key === 'ArrowLeft') goPrev();
+      else if (e.key === 'Escape') setIsDetailOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeEraId, displayIndex, eraArtifacts.length]);
+
+  const handleWheel = (e) => {
+    if (isDetailOpen || Math.abs(e.deltaY) < 20) return;
+    if (e.target.closest && e.target.closest('[data-no-wheel]')) return;
+    const now = Date.now();
+    if (now - wheelLockRef.current < 800) return;
+    wheelLockRef.current = now;
+    if (e.deltaY > 0) goNext();
+    else goPrev();
+  };
+
+  const handleTouchStart = (e) => {
+    touchRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+
+  const handleTouchEnd = (e) => {
+    if (!touchRef.current || isDetailOpen) return;
+    const dx = e.changedTouches[0].clientX - touchRef.current.x;
+    const dy = e.changedTouches[0].clientY - touchRef.current.y;
+    touchRef.current = null;
+    const delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+    if (Math.abs(delta) < 50) return;
+    if (delta < 0) goNext();
+    else goPrev();
+  };
+
+  const showPrev = displayIndex > -1;
+  const showNext = displayIndex < eraArtifacts.length - 1;
+
+  const isLight = tone === 'light';
+  const textMain = isLight
+    ? 'text-[#222] [text-shadow:0_1px_10px_rgba(255,255,255,0.55)]'
+    : 'text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.5)]';
+  const textSub = isLight ? 'text-[#222]/80' : 'text-white/85';
+  const scrim = isLight ? 'from-white/80 via-white/30 to-transparent' : 'from-black/75 via-black/30 to-transparent';
+  const readBtn = isLight
+    ? 'bg-[#222] text-white hover:bg-black'
+    : 'bg-white text-[#222] hover:bg-[#F0EEE8]';
 
   return (
-    <div className="bg-[#F7F4EF] text-[#213547] min-h-screen relative overflow-hidden">
+    <div className="bg-[#FAF9F6] text-[#222] min-h-screen relative overflow-hidden">
 
-      {/* ================================================================ */}
-      {/* TRANG ĐẦU – HERO + 5 Ô KỶ NGUYÊN GIỮA MÀN HÌNH                   */}
-      {/* ================================================================ */}
+      {/* ===================== TRANG ĐẦU ===================== */}
       {!activeEraId && (
-        <section className="relative w-full h-screen overflow-hidden">
+        <section className="relative flex min-h-screen w-full flex-col overflow-hidden">
           <img
             src={backgroundHeaderTimeline}
             alt="Dòng chảy di sản"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/55" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/55" />
 
-          <div className="relative z-10 h-full flex flex-col">
-            {/* 5 ô kỷ nguyên – giữa, đều nhau */}
-            <div className="pt-24 px-4 sm:px-8">
-              <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-                {MASTER_ERAS.map((era) => {
-                  const count = eraCounts[era.id] || 0;
-                  return (
-                    <button
-                      key={era.id}
-                      onClick={() => handleSelectEra(era.id)}
-                      className="bg-white/95 backdrop-blur-sm rounded-2xl p-4 text-left shadow-lg border border-white/60 hover:bg-white hover:scale-[1.03] hover:shadow-xl transition-all duration-300 group"
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-bold text-slate-400 group-hover:text-[#034A7F] transition-colors">
-                          0{era.order}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 group-hover:bg-amber-400 group-hover:text-[#034A7F] transition-colors">
-                          {count} hiện vật
-                        </span>
-                      </div>
-                      <h3 className="text-sm font-bold text-[#1a2a4a] leading-snug line-clamp-2">
-                        {era.name}
-                      </h3>
-                      <p className="text-[11px] text-slate-500 mt-1.5">{era.timeRange}</p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+          <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pb-8 pt-28 text-center sm:px-10">
+            <h1 className="font-serif font-bold uppercase text-white text-4xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight drop-shadow-lg">
+              Dòng chảy di sản<br />ngàn năm
+            </h1>
+            <p className="mt-5 max-w-3xl text-base sm:text-lg leading-relaxed text-white/90 drop-shadow">
+              Hành trình du hành qua 5 kỷ nguyên hào hùng của dân tộc Việt Nam, kết nối trọn vẹn kho tàng bảo vật và chứng tích lịch sử từ các bảo tàng hàng đầu.
+            </p>
+          </div>
 
-            {/* Tiêu đề chính giữa */}
-            <div className="flex-1 flex flex-col items-center justify-center text-center px-4 pb-16">
-              <h1 className="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-white leading-tight tracking-tight max-w-5xl drop-shadow-lg">
-                DÒNG CHẢY DI SẢN<br />NGÀN NĂM
-              </h1>
-              <p className="mt-5 text-white/90 text-sm sm:text-base lg:text-lg max-w-3xl leading-relaxed drop-shadow">
-                Hành trình du hành qua 5 kỷ nguyên hào hùng của dân tộc Việt Nam, kết nối trọn vẹn kho tàng bảo vật và chứng tích lịch sử từ các bảo tàng hàng đầu.
-              </p>
-            </div>
+          <div className="relative z-10 flex flex-col items-center px-3 pb-6 sm:px-6">
+            <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-white drop-shadow">
+              Chọn kỷ nguyên khám phá
+            </p>
+            <nav
+              aria-label="Chọn kỷ nguyên khám phá"
+              className="flex w-full max-w-6xl gap-1.5 overflow-x-auto no-scrollbar rounded-3xl border border-white/25 bg-slate-900/40 p-2 shadow-2xl backdrop-blur-xl"
+            >
+              {MASTER_ERAS.map((era) => {
+                const count = eraCounts[era.id] || 0;
+                return (
+                  <button
+                    key={era.id}
+                    type="button"
+                    onClick={() => handleSelectEra(era.id)}
+                    className="group relative flex h-[76px] min-w-[170px] flex-1 items-center gap-3 rounded-2xl px-3 pb-2.5 text-left
+                      transition-colors duration-200 hover:bg-white/20
+                      outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+                  >
+                    <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-sm font-bold text-[#222] shadow">
+                      0{era.order}
+                      <span className="absolute -right-1.5 -top-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-bold text-[#222]">
+                        {count}
+                      </span>
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold leading-snug text-white line-clamp-2">{era.name}</span>
+                      <span className="block truncate text-[11px] text-white/75">{era.timeRange}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
           </div>
         </section>
       )}
 
-      {/* ================================================================ */}
-      {/* SAU KHI CHỌN KỶ NGUYÊN                                           */}
-      {/* ================================================================ */}
+      {/* ===================== TRANG KỶ NGUYÊN ===================== */}
       {activeEraId && activeEra && (
-        <div className="h-screen flex relative overflow-hidden">
+        <div
+          className="relative h-screen overflow-hidden bg-[#FAF9F6] px-3 pb-3 pt-24 sm:px-6 sm:pb-5"
+          onWheel={handleWheel}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          <div className="relative flex h-full gap-3 sm:gap-4">
 
-          {/* ===== THANH DỌC BÊN TRÁI ===== */}
-          <div className="w-[72px] sm:w-[88px] shrink-0 bg-[#0B1F3A]/95 backdrop-blur-md flex flex-col items-center py-4 gap-2 z-30 border-r border-white/10">
-            {/* Ô về trang chủ Timeline */}
-            <button
-              onClick={handleBackToHome}
-              className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 hover:bg-white/25 text-white flex flex-col items-center justify-center transition-all text-[10px] font-semibold gap-0.5"
-              title="Về trang Timeline"
-            >
-              <span className="text-lg leading-none">⌂</span>
-              <span>Home</span>
-            </button>
-
-            <div className="w-8 h-px bg-white/20 my-1" />
-
-            {/* Các kỷ nguyên */}
-            {MASTER_ERAS.map((era) => {
-              const isActive = era.id === activeEraId;
-              return (
-                <button
-                  key={era.id}
-                  onClick={() => handleSelectEra(era.id)}
-                  className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex flex-col items-center justify-center transition-all text-[10px] font-bold
-                    ${
-                      isActive
-                        ? 'bg-white text-[#034A7F] shadow-lg scale-105'
-                        : 'bg-white/10 text-white/70 hover:bg-white/20 hover:text-white'
-                    }
-                  `}
-                  title={era.name}
-                >
-                  <span className="text-sm leading-none">0{era.order}</span>
-                  <span className="text-[9px] font-medium opacity-80 mt-0.5 truncate max-w-[52px]">
-                    {era.name.split(' ')[0]}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* ===== NỘI DUNG CHÍNH ===== */}
-          <div className="flex-1 relative flex flex-col overflow-hidden">
-
-            {/* --- TÓM TẮT KỶ NGUYÊN --- */}
-            {displayIndex === -1 && (
-              <div className="flex-1 relative flex items-center justify-center px-6 sm:px-12">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#0B1F3A] via-[#1A527A] to-[#2471A3]" />
-                <div className="relative z-10 max-w-2xl w-full text-center text-white animate-soft-in">
-                  <div className="flex flex-wrap items-center justify-center gap-3 mb-5">
-                    <span className="px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border border-white/40">
-                      KỶ NGUYÊN 0{activeEra.order} / 05
-                    </span>
-                    <span className="px-3.5 py-1 rounded-full text-[11px] font-bold bg-white/20">
-                      {activeEra.timeRange}
-                    </span>
-                  </div>
-                  <h1 className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight mb-3">
-                    {activeEra.name}
-                  </h1>
-                  {activeEra.nameEn && (
-                    <p className="text-base sm:text-lg italic font-serif mb-6 text-white/75">
-                      {activeEra.nameEn}
-                    </p>
-                  )}
-                  {activeEra.quote && (
-                    <div className="p-5 rounded-2xl mb-6 border-l-4 bg-white/10 border-white/50 text-left">
-                      <p className="text-sm sm:text-base italic font-serif leading-relaxed">
-                        “{activeEra.quote}”
-                      </p>
-                    </div>
-                  )}
-                  <p className="text-sm sm:text-base leading-relaxed text-white/85">
-                    {activeEra.summary}
-                  </p>
-                  <p className="mt-10 text-xs text-white/50">
-                    Vuốt hoặc dùng nút → để xem hiện vật
-                  </p>
-                </div>
-
-                {/* Nút next sang hiện vật đầu */}
-                {eraArtifacts.length > 0 && (
-                  <button
-                    onClick={() => {
-                      setTransitionType('fade-right');
-                      setTimeout(() => setDisplayIndex(0), 30);
-                    }}
-                    className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 hover:bg-white text-[#034A7F] shadow-lg flex items-center justify-center text-2xl font-light z-20"
-                  >
-                    ›
-                  </button>
-                )}
-              </div>
-            )}
-
-            {/* --- HIỆN VẬT: ẢNH NỀN + TÊN GÓC + Ô ĐỌC THÊM --- */}
-            {displayIndex >= 0 && currentArtifact && (
-              <div
-                key={currentArtifact.id}
-                className={`flex-1 relative overflow-hidden
-                  ${transitionType === 'fade-right' ? 'animate-fade-right' : ''}
-                  ${transitionType === 'fade-left' ? 'animate-fade-left' : ''}
-                `}
+            {/* Taskbar dọc – NGOÀI khung */}
+            <aside className="shrink-0 flex items-center self-center z-40">
+              <nav
+                aria-label="Chọn kỷ nguyên"
+                className="flex flex-col items-center gap-2 rounded-[28px] border border-[#E2DED5] bg-[#FAF9F6] p-2 shadow-lg backdrop-blur [--item:2.75rem] sm:[--item:3rem]"
               >
-                {/* Ảnh làm nền full */}
-                <SafeImage
-                  src={currentArtifact.thumbnailImage || (currentArtifact.images && currentArtifact.images[0])}
-                  alt={currentArtifact.name}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/30" />
+                <TaskbarItem onClick={handleBackToHome} title="Trang chủ Trục thời gian" subtitle="Chọn lại kỷ nguyên">
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 11l9-8 9 8" />
+                    <path d="M5 10v10h5v-6h4v6h5V10" />
+                  </svg>
+                </TaskbarItem>
 
-                {/* Badge Bảo vật Quốc gia */}
-                {currentArtifact.isNationalTreasure && (
-                  <div className="absolute top-6 right-6 px-3 py-1.5 rounded-full bg-amber-500 text-white text-xs font-bold shadow z-10">
-                    Bảo vật Quốc gia
-                  </div>
-                )}
+                <div className="h-px w-8 bg-[#E2DED5]" />
 
-                {/* Tên hiện vật góc dưới trái */}
-                <div className="absolute bottom-8 left-6 sm:left-10 z-10 max-w-md">
-                  <h2 className="font-serif font-bold text-2xl sm:text-3xl text-white leading-tight drop-shadow-lg">
-                    {currentArtifact.name}
-                  </h2>
-                  {currentArtifact.nameEn && (
-                    <p className="text-sm italic text-white/70 font-serif mt-1">
-                      {currentArtifact.nameEn}
-                    </p>
+                <div className="relative flex flex-col items-center gap-2" style={{ '--idx': activeEraIndex }}>
+                  <span className="absolute bottom-4 top-4 left-1/2 w-px -translate-x-1/2 bg-[#222]/15" />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-0 top-0 z-0 h-[var(--item)] w-[var(--item)] rounded-2xl bg-[#222] shadow-md transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style={{ transform: 'translateY(calc(var(--idx) * (var(--item) + 0.5rem)))' }}
+                  />
+                  {MASTER_ERAS.map((era) => (
+                    <TaskbarItem
+                      key={era.id}
+                      active={era.id === activeEraId}
+                      onClick={() => handleSelectEra(era.id)}
+                      title={`0${era.order}. ${era.name}`}
+                      subtitle={`${era.timeRange} • ${eraCounts[era.id] || 0} hiện vật`}
+                    >
+                      0{era.order}
+                    </TaskbarItem>
+                  ))}
+                </div>
+              </nav>
+            </aside>
+
+            {/* Khung bo góc */}
+            <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-[2rem] border border-[#E2DED5] bg-[#F0EEE8] sm:rounded-[2.5rem]">
+
+              <div className="flex min-h-0 flex-1 items-stretch gap-2 px-3 pb-2 pt-4 sm:px-6 lg:gap-5">
+
+                <div className="hidden md:flex w-14 lg:w-16 shrink-0 items-center justify-center">
+                  {showPrev && (
+                    <ArrowButton dir="prev" onClick={goPrev} label="Slide trước" className="h-12 w-12 lg:h-14 lg:w-14" />
                   )}
                 </div>
 
-                {/* Ô Đọc thêm – kiểu UNESCO (góc dưới phải hoặc giữa dưới) */}
-                {!showDetail ? (
-                  <div className="absolute bottom-8 right-6 sm:right-10 z-10">
-                    <button
-                      onClick={() => setShowDetail(true)}
-                      className="bg-[#F7F4EF]/95 backdrop-blur-md rounded-2xl px-5 py-3 shadow-xl border border-white/50 flex items-center gap-3 hover:bg-white transition-all group"
+                <div className="flex min-w-0 flex-1 items-center justify-center">
+
+                  {/* Sơ lược kỷ nguyên */}
+                  {displayIndex === -1 && (
+                    <div
+                      key={activeEra.id}
+                      className="w-full max-w-2xl px-2 text-center text-[#222] animate-soft-in"
                     >
-                      <div className="text-left">
-                        <p className="text-xs text-[#5C4A3D]/70 font-medium">Thông tin chi tiết</p>
-                        <p className="text-sm font-bold text-[#3D2B1F]">Đọc thêm</p>
-                      </div>
-                      <span className="w-8 h-8 rounded-full bg-[#3D2B1F] text-white flex items-center justify-center text-sm group-hover:scale-105 transition-transform">
-                        →
-                      </span>
-                    </button>
-                  </div>
-                ) : (
-                  /* Panel chi tiết bung ra */
-                  <div className="absolute inset-y-8 right-4 sm:right-8 w-[min(420px,90vw)] z-20 animate-rise">
-                    <div className="h-full bg-[#F7F4EF]/97 backdrop-blur-md rounded-3xl shadow-2xl border border-white/60 p-6 flex flex-col overflow-hidden">
-                      <div className="flex items-start justify-between mb-4">
-                        <div>
-                          <h3 className="font-serif font-bold text-xl text-[#1a2a4a] leading-tight">
-                            {typedName || currentArtifact.name}
-                          </h3>
-                          {currentArtifact.nameEn && (
-                            <p className="text-sm italic text-slate-500 font-serif mt-0.5">
-                              {currentArtifact.nameEn}
-                            </p>
-                          )}
-                        </div>
-                        <button
-                          onClick={() => setShowDetail(false)}
-                          className="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 text-sm shrink-0"
-                        >
-                          ✕
-                        </button>
+                      <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
+                        <span className="rounded-full border-2 border-[#222] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em]">
+                          Kỷ nguyên 0{activeEra.order} / 05
+                        </span>
+                        <span className="rounded-full border border-[#222]/30 px-3 py-1 text-[11px] font-bold">
+                          {activeEra.timeRange}
+                        </span>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-3 p-3 rounded-2xl bg-white text-sm mb-4">
-                        <div>
-                          <p className="text-slate-500 text-xs mb-0.5">Niên đại</p>
-                          <p className="font-medium text-[#1a2a4a]">{typedSpecs.period || '—'}</p>
-                        </div>
-                        <div>
-                          <p className="text-slate-500 text-xs mb-0.5">Chất liệu</p>
-                          <p className="font-medium text-[#1a2a4a] line-clamp-2">{typedSpecs.material || '—'}</p>
-                        </div>
-                        <div>
-                          <p className="text-slate-500 text-xs mb-0.5">Kích thước</p>
-                          <p className="font-medium text-[#1a2a4a]">{typedSpecs.size || '—'}</p>
-                        </div>
-                        <div>
-                          <p className="text-slate-500 text-xs mb-0.5">Bảo tàng</p>
-                          <p className="font-medium text-[#1a2a4a] line-clamp-2">{typedSpecs.place || '—'}</p>
-                        </div>
-                      </div>
+                      <h1 className="mb-1.5 text-2xl font-bold uppercase leading-[1.08] tracking-tight sm:text-4xl lg:text-[2.75rem]">
+                        {activeEra.name}
+                      </h1>
 
-                      <div className="flex-1 overflow-y-auto">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#034A7F] mb-1.5">
-                          Ý nghĩa lịch sử & Giá trị văn hóa
-                        </h4>
-                        <p className="text-sm leading-relaxed text-slate-700">
-                          {typedDesc || currentArtifact.description || currentArtifact.shortDescription || '—'}
-                          {typedDesc.length > 0 && (
-                            <span className="inline-block w-[2px] h-4 bg-[#034A7F] ml-0.5 animate-pulse" />
-                          )}
+                      {activeEra.nameEn && (
+                        <p className="mb-4 font-serif text-sm italic text-[#222]/55 sm:text-base">
+                          {activeEra.nameEn}
                         </p>
+                      )}
+
+                      {activeEra.quote && (
+                        <div className="mx-auto mb-4 max-w-xl rounded-2xl border-l-4 border-[#222] bg-[#FAF9F6] px-4 py-3 text-left sm:px-5 sm:py-4">
+                          <p className="font-serif text-sm italic leading-relaxed sm:text-[15px]">
+                            “{activeEra.quote}”
+                          </p>
+                        </div>
+                      )}
+
+                      <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#222]/75 line-clamp-5 sm:text-[15px]">
+                        {activeEra.summary}
+                      </p>
+
+                      {eraArtifacts.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={goNext}
+                          className="mt-5 inline-flex items-center gap-2 rounded-full border-2 border-[#222] px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-[#222] transition-colors hover:bg-[#222] hover:text-white"
+                        >
+                          Khám phá các hiện vật
+                          <span aria-hidden="true">›</span>
+                        </button>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Hiện vật – không hiệu ứng ảnh; chữ typing + nút fade L→R */}
+                  {displayIndex >= 0 && currentArtifact && (
+                    <div
+                      key={currentArtifact.id}
+                      ref={frameRef}
+                      className="relative h-full max-h-[min(620px,calc(100vh-220px))] w-full max-w-5xl overflow-hidden rounded-3xl bg-[#222] shadow-2xl"
+                    >
+                      <div className="absolute inset-0">
+                        <SafeImage
+                          src={currentImageSrc}
+                          alt={currentArtifact.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+
+                      <div className={`pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t transition-colors duration-300 ${scrim}`} />
+
+                      <div className="absolute bottom-0 left-0 max-w-[34rem] p-5 sm:p-7">
+                        {currentArtifact.isNationalTreasure && (
+                          <span className="mb-2 inline-block rounded-full bg-amber-500 px-3 py-1 text-[11px] font-bold text-white shadow">
+                            Bảo vật Quốc gia
+                          </span>
+                        )}
+                        <h2 className={`font-serif font-bold text-base sm:text-lg lg:text-xl leading-tight line-clamp-3 transition-colors duration-300 min-h-[1.5em] ${textMain}`}>
+                          {overlayName}
+                          {overlayName.length > 0 &&
+                            overlayName.length < (currentArtifact.name || '').length && (
+                              <span className="inline-block w-[2px] h-[0.9em] bg-current ml-0.5 align-middle animate-pulse" />
+                            )}
+                        </h2>
+                        <p className={`mt-2 text-sm transition-colors duration-300 min-h-[1.25em] ${textSub}`}>
+                          {overlayMeta}
+                        </p>
+                        {showReadMore && (
+                          <button
+                            type="button"
+                            onClick={() => setIsDetailOpen(true)}
+                            className={`mt-4 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold shadow-lg outline-none focus-visible:ring-4 focus-visible:ring-sky-400 animate-fade-ltr ${readBtn}`}
+                          >
+                            Đọc thêm
+                            <span aria-hidden="true">›</span>
+                          </button>
+                        )}
                       </div>
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
 
-                {/* Nút điều hướng */}
-                <button
-                  onClick={goPrev}
-                  className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-[#034A7F] shadow-lg flex items-center justify-center text-xl z-20"
-                >
-                  ‹
-                </button>
-                {displayIndex < eraArtifacts.length - 1 && (
-                  <button
-                    onClick={goNext}
-                    className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-[#034A7F] shadow-lg flex items-center justify-center text-xl z-20"
-                  >
-                    ›
-                  </button>
-                )}
+                <div className="hidden md:flex w-14 lg:w-16 shrink-0 items-center justify-center">
+                  {showNext && (
+                    <ArrowButton dir="next" onClick={goNext} label="Slide sau" className="h-12 w-12 lg:h-14 lg:w-14" />
+                  )}
+                </div>
               </div>
-            )}
 
-            {/* Dots phía dưới */}
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-20">
-              {Array.from({ length: totalSlides }).map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => {
-                    setShowDetail(false);
-                    setTransitionType(i > currentSlide ? 'fade-right' : 'fade-left');
-                    setTimeout(() => setDisplayIndex(i - 1), 30);
-                  }}
-                  className={`rounded-full transition-all duration-300
-                    ${currentSlide === i ? 'w-5 h-2 bg-white' : 'w-2 h-2 bg-white/40 hover:bg-white/70'}
-                  `}
-                />
-              ))}
+              {/* Thanh chip */}
+              <div className="shrink-0 border-t border-[#E2DED5] px-3 py-3 sm:px-5" data-no-wheel>
+                <div className="flex items-center gap-2">
+                  <div className="md:hidden h-9 w-9 shrink-0">
+                    {showPrev && <ArrowButton dir="prev" onClick={goPrev} label="Slide trước" className="h-9 w-9" />}
+                  </div>
+
+                  <div
+                    ref={chipBarRef}
+                    role="tablist"
+                    aria-label="Chọn trang trong kỷ nguyên"
+                    className="relative flex flex-1 gap-2 overflow-x-auto no-scrollbar py-1"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute top-1 bottom-1 z-0 rounded-full bg-[#222] shadow-md
+                        transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]
+                        ${chipSlider.ready ? 'opacity-100' : 'opacity-0'}
+                      `}
+                      style={{
+                        left: chipSlider.left,
+                        width: chipSlider.width,
+                      }}
+                    />
+
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={displayIndex === -1}
+                      ref={(el) => (chipRefs.current[-1] = el)}
+                      onClick={() => goTo(-1)}
+                      className={`relative z-10 shrink-0 max-w-[220px] truncate rounded-full px-5 py-2.5 text-sm font-semibold
+                        transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-[#222]/30
+                        ${displayIndex === -1 ? 'text-white' : 'text-[#222] hover:bg-black/5'}
+                      `}
+                    >
+                      Sơ lược kỷ nguyên
+                    </button>
+
+                    {eraArtifacts.map((artifact, idx) => (
+                      <button
+                        key={artifact.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={displayIndex === idx}
+                        ref={(el) => (chipRefs.current[idx] = el)}
+                        onClick={() => goTo(idx)}
+                        title={artifact.name}
+                        className={`relative z-10 shrink-0 max-w-[200px] truncate rounded-full px-5 py-2.5 text-sm font-semibold
+                          transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-[#222]/30
+                          ${displayIndex === idx ? 'text-white' : 'text-[#222] hover:bg-black/5'}
+                        `}
+                      >
+                        {idx + 1}. {artifact.name}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="md:hidden h-9 w-9 shrink-0">
+                    {showNext && <ArrowButton dir="next" onClick={goNext} label="Slide sau" className="h-9 w-9" />}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+
+          {/* Panel chi tiết */}
+          {isDetailOpen && currentArtifact && (
+            <div className="absolute inset-0 z-50">
+              <button
+                type="button"
+                aria-label="Đóng thông tin chi tiết"
+                onClick={() => setIsDetailOpen(false)}
+                className="absolute inset-0 h-full w-full cursor-default bg-black/35"
+              />
+              <section
+                role="dialog"
+                aria-label={`Thông tin chi tiết: ${currentArtifact.name}`}
+                data-no-wheel
+                className="absolute inset-y-0 right-0 flex w-full flex-col overflow-y-auto bg-[#FAF9F6] px-6 pb-6 pt-20 shadow-2xl animate-panel-in sm:w-[28rem]"
+              >
+                <button
+                  type="button"
+                  onClick={() => setIsDetailOpen(false)}
+                  aria-label="Đóng"
+                  className="absolute right-4 top-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#E2DED5] bg-[#F0EEE8] text-lg text-[#222] transition-colors hover:bg-[#222] hover:text-white"
+                >
+                  ×
+                </button>
+
+                <h2 className="min-h-[2rem] pr-10 font-serif text-2xl font-bold leading-tight text-[#222] sm:text-3xl">
+                  {typedName}
+                  {typedName.length < (currentArtifact.name || '').length && (
+                    <span className="inline-block w-[2px] h-6 bg-[#222] ml-0.5 animate-pulse" />
+                  )}
+                </h2>
+                {currentArtifact.nameEn && typedName.length >= (currentArtifact.name || '').length && (
+                  <p className="mt-1 font-serif text-sm italic text-[#222]/60">{currentArtifact.nameEn}</p>
+                )}
+
+                <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-2xl border border-[#E2DED5] bg-[#F0EEE8] p-3.5 text-sm">
+                  <div>
+                    <p className="mb-0.5 text-xs text-[#222]/55">Niên đại</p>
+                    <p className="font-medium text-[#222]">{typedSpecs.period || ' '}</p>
+                  </div>
+                  <div>
+                    <p className="mb-0.5 text-xs text-[#222]/55">Chất liệu</p>
+                    <p className="font-medium text-[#222] line-clamp-2">{typedSpecs.material || ' '}</p>
+                  </div>
+                  <div>
+                    <p className="mb-0.5 text-xs text-[#222]/55">Kích thước</p>
+                    <p className="font-medium text-[#222]">{typedSpecs.size || ' '}</p>
+                  </div>
+                  <div>
+                    <p className="mb-0.5 text-xs text-[#222]/55">Nơi phát hiện / Bảo tàng</p>
+                    <p className="font-medium text-[#222] line-clamp-2">{typedSpecs.place || ' '}</p>
+                  </div>
+                </div>
+
+                <div className="mt-4">
+                  <h3 className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#222]">
+                    Ý nghĩa lịch sử & Giá trị văn hóa
+                  </h3>
+                  <p className="min-h-[80px] text-sm leading-relaxed text-[#222]/80">
+                    {typedDesc}
+                    {typedDesc.length > 0 && (
+                      <span className="inline-block w-[2px] h-4 bg-[#222] ml-0.5 animate-pulse" />
+                    )}
+                  </p>
+                </div>
+              </section>
+            </div>
+          )}
         </div>
       )}
 
       <style>{`
-        @keyframes fade-right {
-          0% { opacity: 0; transform: translateX(48px); }
+        @keyframes fade-ltr {
+          0% { opacity: 0; transform: translateX(-16px); }
           100% { opacity: 1; transform: translateX(0); }
         }
-        .animate-fade-right {
-          animation: fade-right 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .animate-fade-ltr {
+          animation: fade-ltr 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        @keyframes fade-left {
-          0% { opacity: 0; transform: translateX(-48px); }
+
+        @keyframes panel-in {
+          0% { opacity: 0; transform: translateX(36px); }
           100% { opacity: 1; transform: translateX(0); }
         }
-        .animate-fade-left {
-          animation: fade-left 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @keyframes rise {
-          0% { opacity: 0; transform: translateY(24px) scale(0.96); }
-          100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .animate-rise {
-          animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+        .animate-panel-in { animation: panel-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
         @keyframes soft-in {
-          0% { opacity: 0; transform: translateY(14px); }
+          0% { opacity: 0; transform: translateY(12px); }
           100% { opacity: 1; transform: translateY(0); }
         }
-        .animate-soft-in {
-          animation: soft-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .animate-soft-in { animation: soft-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        @media (prefers-reduced-motion: reduce) {
+          .animate-fade-ltr, .animate-panel-in, .animate-soft-in {
+            animation: none; opacity: 1; transform: none;
+          }
         }
       `}</style>
     </div>

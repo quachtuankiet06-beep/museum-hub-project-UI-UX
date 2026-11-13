@@ -1,84 +1,77 @@
 import React from 'react';
-import { Landmark, Compass, Search, Heart } from 'lucide-react';
+import { Landmark, Clock, Palette, Search, Heart } from 'lucide-react';
 import { EXPLORE_I18N } from '../../data/exploreData';
 
+/**
+ * Tầng 0: ExploreDock
+ * Đưa thẳng các tiêu chí phân loại chính ra thanh Dock ngoài màn hình.
+ */
 export default function ExploreDock({
-  onOpenPanel,
-  activePanel,
+  onOpenLens,
+  activeLens,
   favoritesCount = 0,
   lang = 'VI',
 }) {
   const t = EXPLORE_I18N[lang] || EXPLORE_I18N.VI;
+
+  const mainLenses = [
+    { id: 'museum', label: lang === 'VI' ? 'Khám phá cổ vật bảo tàng' : 'By Museum', icon: Landmark },
+    { id: 'period', label: lang === 'VI' ? 'Bộ lọc thời kỳ' : 'Period', icon: Clock },
+    { id: 'material', label: lang === 'VI' ? 'Bộ lọc chất liệu' : 'Material', icon: Palette },
+  ];
 
   return (
     <nav
       aria-label="Khám phá nhanh"
       className="fixed bottom-5 inset-x-0 z-40 flex justify-center items-center pointer-events-none px-4 select-none"
     >
-      {/* Parent White Container */}
-      <div className="pointer-events-auto flex items-center justify-between overflow-hidden p-2 h-16 rounded-full bg-white/95 backdrop-blur-2xl border border-[#E2DED5] shadow-[0_8px_30px_rgba(28,32,36,0.18)] max-w-xl w-full sm:w-auto gap-2">
-        
-        {/* 1. Primary Button 1: [Khám phá bảo tàng] */}
-        <button
-          onClick={() => onOpenPanel('museums')}
-          aria-expanded={activePanel === 'museums'}
-          className={`flex-1 sm:flex-none flex items-center justify-center h-full gap-2 px-4 py-2 rounded-full font-sans text-xs font-semibold tracking-wide transition-all duration-300 shadow-sm shrink-0 ${
-            activePanel === 'museums'
-              ? 'bg-[#1C2024] text-white shadow-md ring-2 ring-[#1C2024]/20 scale-102'
-              : 'bg-[#FAF8F5] hover:bg-[#EFECE6] text-[#353535] border border-[#E2DED5] hover:border-[#1C2024]/40 hover:scale-102 active:scale-98'
-          }`}
-        >
-          <Landmark className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${activePanel === 'museums' ? 'text-[#D8D5CD]' : 'text-[#1C2024]'}`} />
-          <span className="truncate">{t.exploreMuseumsBtn}</span>
-          <span className={`hidden md:inline-flex items-center justify-center px-1.5 py-0.5 rounded-full text-[10px] font-mono font-normal shrink-0 ${
-            activePanel === 'museums' ? 'bg-white/20 text-white' : 'bg-[#ECE7DE] text-[#6F6B64]'
-          }`}>
-            4 {lang === 'VI' ? 'bảo tàng' : 'museums'}
-          </span>
-        </button>
+      <div className="pointer-events-auto flex items-center justify-between overflow-x-auto p-1.5 sm:p-2 h-14 sm:h-16 rounded-full bg-white/95 backdrop-blur-2xl border border-[#E2DED5] shadow-[0_8px_30px_rgba(28,32,36,0.18)] max-w-2xl w-full sm:w-auto gap-1 sm:gap-2 no-scrollbar">
 
-        {/* 2. Primary Button 2: [Bộ sưu tập] */}
-        <button
-          onClick={() => onOpenPanel('collections')}
-          aria-expanded={activePanel === 'collections'}
-          className={`flex-1 sm:flex-none flex items-center justify-center h-full gap-2 px-4 py-2 rounded-full font-sans text-xs font-semibold tracking-wide transition-all duration-300 shadow-sm shrink-0 ${
-            activePanel === 'collections'
-              ? 'bg-[#1C2024] text-white shadow-md ring-2 ring-[#1C2024]/20 scale-102'
-              : 'bg-[#FAF8F5] hover:bg-[#EFECE6] text-[#353535] border border-[#E2DED5] hover:border-[#1C2024]/40 hover:scale-102 active:scale-98'
-          }`}
-        >
-          <Compass className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${activePanel === 'collections' ? 'text-[#D8D5CD]' : 'text-[#1C2024]'}`} />
-          <span className="truncate">{t.collectionsBtn}</span>
-          <span className={`hidden md:inline-flex items-center justify-center px-1.5 py-0.5 rounded-full text-[10px] font-mono font-normal shrink-0 ${
-            activePanel === 'collections' ? 'bg-white/20 text-white' : 'bg-[#ECE7DE] text-[#6F6B64]'
-          }`}>
-            200.000+
-          </span>
-        </button>
+        {/* Nhóm nút chính: Bảo tàng, Thời kỳ, Chất liệu */}
+        {mainLenses.map((lens) => {
+          const Icon = lens.icon;
+          const isActive = activeLens === lens.id;
 
-        {/* 3. Vertical Divider Line */}
+          return (
+            <button
+              key={lens.id}
+              onClick={() => onOpenLens(lens.id)}
+              className={`flex-1 sm:flex-none flex items-center justify-center h-full gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full font-sans text-xs font-semibold tracking-wide transition-all duration-300 shadow-sm shrink-0 ${isActive
+                ? 'bg-[#1C2024] text-white shadow-md ring-2 ring-[#1C2024]/20 scale-102'
+                : 'bg-[#FAF8F5] hover:bg-[#EFECE6] text-[#353535] border border-[#E2DED5] hover:border-[#1C2024]/40 hover:scale-102 active:scale-98'
+                }`}
+            >
+              <Icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${isActive ? 'text-[#D8D5CD]' : 'text-[#1C2024]'}`} />
+              <span className="truncate">{lens.label}</span>
+            </button>
+          );
+        })}
+
+        {/* Vạch chia nhẹ */}
         <div className="w-px h-6 bg-[#E2DED5] mx-0.5 shrink-0" aria-hidden="true" />
 
-        {/* 4. Secondary Circular Button 1: [Tìm nhanh] */}
+        {/* Nút Tìm kiếm */}
         <button
-          onClick={() => onOpenPanel('collections', { lens: 'keyword' })}
-          className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E2DED5] bg-[#FAF8F5] hover:bg-[#EFECE6] active:scale-95 text-[#1C2024] flex items-center justify-center transition-all duration-200 shrink-0 group shadow-xs"
-          title={t.quickSearch}
-          aria-label={t.quickSearch}
+          onClick={() => onOpenLens('keyword')}
+          className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E2DED5] flex items-center justify-center transition-all duration-200 shrink-0 group shadow-xs ${activeLens === 'keyword'
+            ? 'bg-[#1C2024] text-white'
+            : 'bg-[#FAF8F5] hover:bg-[#EFECE6] text-[#1C2024] active:scale-95'
+            }`}
+          title={t.quickSearch || 'Tìm kiếm hiện vật'}
+          aria-label="Tìm kiếm"
         >
-          <Search className="w-4 h-4 text-[#1C2024] group-hover:scale-110 transition-transform" />
-          {/* Tooltip on Desktop */}
-          <span className="hidden sm:group-hover:block absolute -top-9 px-2.5 py-1 rounded-md bg-[#1C2024] text-white text-[10px] font-sans tracking-wide whitespace-nowrap shadow-md pointer-events-none border border-[#D8D5CD]/20">
-            {t.quickSearch}
-          </span>
+          <Search className="w-4 h-4 group-hover:scale-110 transition-transform" />
         </button>
 
-        {/* 5. Secondary Circular Button 2: [Đã lưu (n)] */}
+        {/* Nút Mục đã lưu */}
         <button
-          onClick={() => onOpenPanel('collections', { saved: true })}
-          className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E2DED5] bg-[#FAF8F5] hover:bg-[#EFECE6] active:scale-95 text-[#1C2024] flex items-center justify-center transition-all duration-200 shrink-0 group shadow-xs"
-          title={`${t.savedArtifacts} (${favoritesCount})`}
-          aria-label={`${t.savedArtifacts} (${favoritesCount})`}
+          onClick={() => onOpenLens('saved')}
+          className={`relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E2DED5] flex items-center justify-center transition-all duration-200 shrink-0 group shadow-xs ${activeLens === 'saved'
+            ? 'bg-[#1C2024] text-white'
+            : 'bg-[#FAF8F5] hover:bg-[#EFECE6] text-[#1C2024] active:scale-95'
+            }`}
+          title={`${t.savedArtifacts || 'Đã lưu'} (${favoritesCount})`}
+          aria-label="Hiện vật đã lưu"
         >
           <Heart className={`w-4 h-4 ${favoritesCount > 0 ? 'fill-rose-500 text-rose-500' : 'text-[#1C2024]'} group-hover:scale-110 transition-transform`} />
           {favoritesCount > 0 && (
@@ -86,10 +79,6 @@ export default function ExploreDock({
               {favoritesCount}
             </span>
           )}
-          {/* Tooltip on Desktop */}
-          <span className="hidden sm:group-hover:block absolute -top-9 px-2.5 py-1 rounded-md bg-[#1C2024] text-white text-[10px] font-sans tracking-wide whitespace-nowrap shadow-md pointer-events-none border border-[#D8D5CD]/20">
-            {t.savedArtifacts} ({favoritesCount})
-          </span>
         </button>
 
       </div>

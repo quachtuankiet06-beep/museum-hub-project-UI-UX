@@ -19,7 +19,26 @@ export default function EventsStage({
 
   const t = EXPLORE_I18N[lang] || EXPLORE_I18N.VI;
   const progressTimerRef = useRef(null);
+  const hoverDebounceTimerRef = useRef(null);
   const mobileScrollRef = useRef(null);
+
+  // Debounced hover handler for smoother deliberate slat expansion
+  const handleSlatMouseEnter = (index) => {
+    if (!canHover) return;
+    if (hoverDebounceTimerRef.current) {
+      clearTimeout(hoverDebounceTimerRef.current);
+    }
+    // Debounce 100ms so skimming quickly across slats does not trigger rapid jarring transitions
+    hoverDebounceTimerRef.current = setTimeout(() => {
+      setActiveSlat(index);
+    }, 100);
+  };
+
+  const handleSlatMouseLeave = () => {
+    if (hoverDebounceTimerRef.current) {
+      clearTimeout(hoverDebounceTimerRef.current);
+    }
+  };
 
   // Check prefers-reduced-motion and hover capability
   useEffect(() => {
@@ -74,7 +93,7 @@ export default function EventsStage({
   const handleSlatAction = (slat, e) => {
     e?.stopPropagation();
     if (slat.actionType === 'open_artifact' || slat.actionPayload?.startsWith('art-')) {
-      const art = artifacts?.find((a) => a.id === slat.actionPayload || a.name?.toLowerCase().includes('em thúy'));
+      const art = artifacts?.find((a) => a.id === slat.actionPayload);
       if (art) {
         setSelectedArtifact(art);
       } else if (onOpenPanel) {
@@ -137,12 +156,12 @@ export default function EventsStage({
   return (
     <div
       onMouseMove={handleMouseMove}
-      className="relative w-full h-full overflow-hidden bg-[#111417] select-none"
+      className="relative w-full h-full overflow-hidden bg-[#FAF8F5] select-none"
     >
       {/* Autoplay Progress Line (Top Bar) */}
-      <div className="absolute top-0 inset-x-0 z-40 h-[2px] bg-white/10">
+      <div className="absolute top-0 inset-x-0 z-40 h-[2px] bg-black/10">
         <div
-          className="h-full bg-[#D8D5CD] transition-all duration-75 ease-linear shadow-[0_0_8px_#D8D5CD]"
+          className="h-full bg-[#1C2024] transition-all duration-75 ease-linear shadow-[0_0_8px_rgba(28,32,36,0.3)]"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -175,10 +194,11 @@ export default function EventsStage({
       {/* DESKTOP STAGE (≥1024px): 5 VERTICAL SLATS ACCORDION                        */}
       {/* ========================================================================= */}
       <div
-        className="hidden lg:flex w-full h-full relative"
+        className="hidden lg:flex gap-3 w-full h-full p-3 bg-[#FAF8F5] relative select-none"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => {
           setIsHovered(false);
+          handleSlatMouseLeave();
           setMouseOffset({ x: 0, y: 0 });
         }}
       >
@@ -190,13 +210,16 @@ export default function EventsStage({
             <div
               key={event.id}
               onClick={() => handleSlatInteraction(index, event)}
-              onMouseEnter={() => canHover && setActiveSlat(index)}
+              onMouseEnter={() => handleSlatMouseEnter(index)}
+              onMouseLeave={handleSlatMouseLeave}
               onFocus={() => setActiveSlat(index)}
               tabIndex={0}
               role="button"
               aria-label={lang === 'VI' ? event.title : event.titleEn}
-              className={`relative h-full overflow-hidden cursor-pointer transition-all duration-600 ease-[cubic-bezier(.22,1,.36,1)] outline-none border-r border-white/15 last:border-r-0 ${
-                isActive ? 'flex-[5]' : 'flex-[1] hover:brightness-110'
+              className={`relative h-full rounded-2xl overflow-hidden cursor-pointer transition-all duration-700 ease-[cubic-bezier(.25,1,.3,1)] outline-none select-none ${
+                isActive
+                  ? 'flex-[4.2] shadow-2xl ring-2 ring-[#1C2024]/30 border border-[#D3CFC2]'
+                  : 'flex-[0.9] hover:flex-[1.05] border border-[#E2DED5] hover:border-[#D3CFC2] hover:brightness-105'
               }`}
             >
               {/* Event Background Image with Ken Burns Zoom & Mouse Parallax */}

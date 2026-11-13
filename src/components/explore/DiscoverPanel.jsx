@@ -1,22 +1,116 @@
-import React, { useEffect, useRef } from 'react';
-import { X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { X, Compass, ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { EXPLORE_I18N } from '../../data/exploreData';
 
+/**
+ * DiscoverPanel:
+ * Bố cục 1 hàng ngang (Single Row Flex Layout):
+ * [Khám phá theo (Side Label)] │ [< Cụm Card Filter trượt ngang >] │ [Nút Đóng ✕]
+ * Kèm 2 nút cuộn trái / phải tiện lợi, ẩn thanh cuộn mặc định xấu.
+ */
 export default function DiscoverPanel({
   isOpen,
   onClose,
-  title,
-  tabs = [],
-  activeTab,
-  onTabChange,
+  title = 'Khám phá theo',
+  tabs, // Cụm Card minh họa Tầng 1
   children,
   lang = 'VI',
-  panelId = 'discover-panel',
 }) {
   const panelRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const scrollContainerRef = useRef(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
   const t = EXPLORE_I18N[lang] || EXPLORE_I18N.VI;
+
+  // Check scroll positions
+  const checkScroll = () => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setCanScrollLeft(scrollLeft > 4);
+    setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    checkScroll();
+    const el = scrollContainerRef.current;
+    if (!el) return;
+
+    el.addEventListener('scroll', checkScroll, { passive: true });
+    window.addEventListener('resize', checkScroll);
+    return () => {
+      el.removeEventListener('scroll', checkScroll);
+      window.removeEventListener('resize', checkScroll);
+    };
+  }, [tabs, isOpen]);
+
+  // Wheel & Touch listeners attached with passive: false to properly intercept scroll
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+
+    const onWheelNative = (e) => {
+      // If horizontal or vertical scroll occurred over the filter bar
+      if (Math.abs(e.deltaY) > 0 || Math.abs(e.deltaX) > 0) {
+        e.preventDefault();
+        const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        el.scrollLeft += delta;
+      }
+    };
+
+    el.addEventListener('wheel', onWheelNative, { passive: false });
+    return () => {
+      el.removeEventListener('wheel', onWheelNative);
+    };
+  }, [isOpen, tabs]);
+
+  const handleScroll = (direction) => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const scrollAmount = direction === 'left' ? -280 : 280;
+    el.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  };
+
+  // Drag-to-scroll & Wheel-to-horizontal-scroll handlers
+  const isDragging = useRef(false);
+  const startX = useRef(0);
+  const scrollLeftPos = useRef(0);
+  const hasMoved = useRef(false);
+
+  const handleMouseDown = (e) => {
+    // Only drag with left mouse click and not on interactive form elements like input
+    if (e.button !== 0 || e.target.tagName === 'INPUT') return;
+    isDragging.current = true;
+    hasMoved.current = false;
+    startX.current = e.pageX - (scrollContainerRef.current?.offsetLeft || 0);
+    scrollLeftPos.current = scrollContainerRef.current?.scrollLeft || 0;
+  };
+
+  const handleMouseLeaveOrUp = () => {
+    isDragging.current = false;
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isDragging.current || !scrollContainerRef.current) return;
+    const x = e.pageX - scrollContainerRef.current.offsetLeft;
+    const walk = (x - startX.current) * 1.5;
+    if (Math.abs(walk) > 5) {
+      hasMoved.current = true;
+    }
+    scrollContainerRef.current.scrollLeft = scrollLeftPos.current - walk;
+  };
+
+  // Convert vertical mouse wheel (lăn chuột) into horizontal scroll seamlessly
+  const handleWheel = (e) => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (delta !== 0) {
+      el.scrollLeft += delta;
+    }
+  };
 
   // Esc key and focus trap
   useEffect(() => {
@@ -56,79 +150,113 @@ export default function DiscoverPanel({
       role="dialog"
       aria-modal="true"
       aria-labelledby="discover-panel-title"
+      data-lenis-prevent
       className="fixed inset-x-0 top-[68px] bottom-0 z-40 flex flex-col justify-end pointer-events-auto"
     >
-      {/* 1. TOP PEEK ZONE (clamp(140px, 22vh, 240px)) WITH SCRIM OVER STAGE */}
+      {/* 1. TOP PEEK ZONE - BỐ CỤC 1 HÀNG NGANG SIÊU GỌN (CHỈ CAO ~92PX) */}
       <div
         onClick={onClose}
-        className="h-[clamp(140px,22vh,240px)] w-full relative bg-[#0C1014]/80 backdrop-blur-xs cursor-pointer flex flex-col justify-end p-4 sm:p-6 lg:p-8 select-none"
-        title="Bấm vào đây để đóng bảng khám phá"
+        className="h-[150px] w-full relative bg-[#0C1014]/92 backdrop-blur-md cursor-pointer flex items-center px-4 sm:px-6 select-none"
+        title="Bấm ra ngoài để đóng bảng khám phá"
       >
-        {/* Scrim click hint on top */}
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 text-[#D8D5CD] text-[10px] uppercase font-mono tracking-widest pointer-events-none">
-          <span>BẤM NGOÀI ĐỂ ĐÓNG</span>
-        </div>
-
-        <div className="max-w-7xl w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4 pointer-events-auto" onClick={(e) => e.stopPropagation()}>
-          
-          {/* Panel Title & Dynamic Tabs */}
-          <div className="space-y-3">
-            <h2
-              id="discover-panel-title"
-              className="font-serif font-bold text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight drop-shadow-md"
-            >
-              {title}
-            </h2>
-
-            {/* Pill-shaped Tab Bar */}
-            {tabs.length > 0 && (
-              <div className="flex items-center gap-1.5 p-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 overflow-x-auto max-w-full scrollbar-none snap-x">
-                {tabs.map((tab) => {
-                  const isActive = activeTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => onTabChange(tab.id)}
-                      className={`px-4 sm:px-5 py-1.5 rounded-full text-xs font-sans font-medium tracking-wide transition-all duration-300 whitespace-nowrap shrink-0 snap-start ${
-                        isActive
-                          ? 'bg-[#1C2024] text-white font-semibold shadow-md border border-[#D8D5CD]'
-                          : 'text-white/85 hover:text-white hover:bg-white/15'
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+        <div
+          className="max-w-7xl w-full mx-auto flex items-center justify-between gap-3 sm:gap-4 pointer-events-auto"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* TRÁI: SIDE LABEL "Khám phá theo" (Được đưa sang một bên gọn gàng) */}
+          <div className="shrink-0 flex items-center gap-2 pr-3 border-r border-white/20">
+            <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white/90 shrink-0">
+              <Compass className="w-4 h-4 text-amber-300" />
+            </div>
+            <div className="hidden sm:block">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-white/60 block font-semibold">
+                BỘ LỌC
+              </span>
+              <h2
+                id="discover-panel-title"
+                className="font-serif font-bold text-sm sm:text-base text-white tracking-tight whitespace-nowrap leading-tight"
+              >
+                {title}
+              </h2>
+            </div>
           </div>
 
-          {/* Pill-shaped Close Button in Top Right */}
+          {/* GIỮA: CỤM CARD FILTER TRƯỢT NGANG KÈM 2 NÚT QUA TRÁI / QUA PHẢI */}
+          <div className="flex-1 min-w-0 relative flex items-center py-1 group/scroll">
+            {/* Nút Cuộn Trái */}
+            <button
+              type="button"
+              onClick={() => handleScroll('left')}
+              className={`absolute left-0 z-20 w-8 h-8 rounded-full bg-[#1C2024]/85 hover:bg-[#1C2024] text-white border border-white/30 backdrop-blur-md flex items-center justify-center transition-all duration-200 shadow-lg ${canScrollLeft
+                  ? 'opacity-90 hover:opacity-100 scale-100 pointer-events-auto'
+                  : 'opacity-0 scale-75 pointer-events-none'
+                }`}
+              aria-label="Cuộn sang trái"
+              title="Cuộn sang trái"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            {/* Container danh sách cuộn mượt, hỗ trợ lăn chuột ngang & kéo vuốt cảm ứng/tablet */}
+            <div
+              ref={scrollContainerRef}
+              data-lenis-prevent
+              onMouseDown={handleMouseDown}
+              onMouseLeave={handleMouseLeaveOrUp}
+              onMouseUp={handleMouseLeaveOrUp}
+              onMouseMove={handleMouseMove}
+              className="w-full overflow-x-auto scrollbar-none px-1 cursor-grab active:cursor-grabbing touch-pan-x"
+              style={{
+                scrollbarWidth: 'none',
+                msOverflowStyle: 'none',
+                WebkitOverflowScrolling: 'touch',
+                overscrollBehaviorX: 'contain',
+              }}
+            >
+              {tabs}
+            </div>
+
+            {/* Nút Cuộn Phải */}
+            <button
+              type="button"
+              onClick={() => handleScroll('right')}
+              className={`absolute right-0 z-20 w-8 h-8 rounded-full bg-[#1C2024]/85 hover:bg-[#1C2024] text-white border border-white/30 backdrop-blur-md flex items-center justify-center transition-all duration-200 shadow-lg ${canScrollRight
+                  ? 'opacity-90 hover:opacity-100 scale-100 pointer-events-auto'
+                  : 'opacity-0 scale-75 pointer-events-none'
+                }`}
+              aria-label="Cuộn sang phải"
+              title="Cuộn sang phải"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* PHẢI: NÚT ĐÓNG (Gọn gàng ở góc bên phải) */}
           <button
             ref={closeButtonRef}
             onClick={onClose}
-            className="self-end sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 hover:bg-white/35 text-white border border-white/30 backdrop-blur-md text-xs font-sans tracking-wide transition-all shadow-sm shrink-0"
-            title={t.closeBtn}
-            aria-label={t.closeBtn}
+            className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-md text-xs font-sans tracking-wide transition-all shadow-sm"
+            title={t.closeBtn || 'Đóng'}
+            aria-label={t.closeBtn || 'Đóng'}
           >
-            <span>{t.closeBtn}</span>
+            <span className="hidden sm:inline">{lang === 'VI' ? 'Đóng' : 'Close'}</span>
             <X className="w-3.5 h-3.5" />
           </button>
-
         </div>
       </div>
 
-      {/* 2. 12PX ACCENT HERITAGE STRIPE SEPARATOR */}
-      <div className="h-2.5 w-full bg-gradient-to-r from-[#1C2024] via-[#D8D5CD] to-[#1C2024] shadow-sm z-20 shrink-0" />
+      {/* 2. ĐƯỜNG KẺ STRIPE MỎNG */}
+      <div className="h-1.5 w-full bg-gradient-to-r from-[#1C2024] via-[#D8D5CD] to-[#1C2024] shadow-xs z-20 shrink-0" />
 
-      {/* 3. CONTENT ZONE: Cream Background (#FAF8F5) with Internal Scrolling */}
+      {/* 3. CONTENT ZONE: Nhường trọn vẹn toàn bộ màn hình phía dưới cho bộ sưu tập */}
       <motion.div
         ref={panelRef}
-        initial={{ y: 80, opacity: 0 }}
+        data-lenis-prevent
+        initial={{ y: 50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        exit={{ y: 80, opacity: 0 }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="h-[calc(100vh-68px-clamp(140px,22vh,240px)-10px)] w-full bg-[#FAF8F5] text-[#242424] overflow-y-auto overscroll-contain relative z-10"
+        exit={{ y: 50, opacity: 0 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="h-[calc(100vh-68px-96px-6px)] w-full bg-[#FAF8F5] text-[#242424] overflow-y-auto overscroll-contain relative z-10"
       >
         {children}
       </motion.div>

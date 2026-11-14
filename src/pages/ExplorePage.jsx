@@ -8,11 +8,10 @@ import OnboardingCoachmark from '../components/explore/OnboardingCoachmark';
 import {
   EXPLORE_MUSEUMS,
   MATERIAL_GROUPS,
-  PERIOD_GROUPS,
   TRENDING_SEARCH_TAGS,
   EXPLORE_I18N,
 } from '../data/exploreData';
-import { Landmark, Clock, Palette, Search, X } from 'lucide-react';
+import { Landmark, Palette, Search, X } from 'lucide-react';
 
 export default function ExplorePage({ filterMode = 'all', navigate }) {
   const { artifacts, favorites } = useMuseum();
@@ -185,63 +184,7 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
       );
     }
 
-    // 2. Theo Thời kỳ
-    if (activeLens === 'period') {
-      return (
-        <div className="flex items-center gap-2.5 py-0.5">
-          <button
-            onClick={() => {
-              setPeriodFilterParam(null);
-              updateUrl('collections', { period: '' });
-            }}
-            className={`min-w-[110px] sm:min-w-[125px] h-[72px] p-2.5 rounded-xl flex flex-col justify-between text-left transition-all duration-200 backdrop-blur-md shrink-0 border ${periodFilterParam === null
-              ? 'bg-white/30 border-white text-white shadow-md ring-1 ring-white/50'
-              : 'bg-white/10 hover:bg-white/15 border-white/20 text-white/80'
-              }`}
-          >
-            <span className="text-[9px] font-mono uppercase tracking-widest text-amber-300 font-bold">
-              TOÀN NIÊN ĐẠI
-            </span>
-            <span className="font-serif font-bold text-xs text-white block leading-tight">
-              Mọi thời kỳ
-            </span>
-          </button>
-
-          {PERIOD_GROUPS.map((item) => {
-            const isSelected = periodFilterParam === item.id;
-
-            return (
-              <button
-                key={item.id}
-                onClick={() => {
-                  const newVal = isSelected ? null : item.id;
-                  setPeriodFilterParam(newVal);
-                  updateUrl('collections', { period: newVal });
-                }}
-                className={`min-w-[145px] sm:min-w-[160px] h-[72px] p-2.5 rounded-xl flex flex-col justify-between text-left transition-all duration-200 backdrop-blur-md shrink-0 border ${isSelected
-                  ? 'bg-white/30 border-white text-white shadow-md ring-1 ring-white/50'
-                  : 'bg-white/10 hover:bg-white/15 border-white/20 text-white/80'
-                  }`}
-              >
-                <div className="text-[9px] font-mono text-amber-300 font-bold">
-                  KỶ NGUYÊN {item.code}
-                </div>
-                <div>
-                  <span className="font-serif font-bold text-sm text-white block leading-tight">
-                    {item.bigTypography}
-                  </span>
-                  <span className="text-[9px] font-sans text-white/70 block truncate">
-                    {lang === 'VI' ? item.title : item.titleEn}
-                  </span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      );
-    }
-
-    // 3. Theo Chất liệu
+    // 2. Theo Chất liệu
     if (activeLens === 'material') {
       return (
         <div className="flex items-center gap-2.5 py-0.5">

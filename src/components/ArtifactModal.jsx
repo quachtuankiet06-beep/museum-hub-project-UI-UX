@@ -1,11 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   X,
-  Sparkles,
   Volume2,
   Play,
   Pause,
-  Heart,
   Clock,
   RotateCcw,
   RotateCw,
@@ -18,13 +16,12 @@ import SafeImage from './SafeImage';
 export default function ArtifactModal({ artifact, onClose, onNavigateTimeline }) {
   if (!artifact) return null;
 
-  const { favorites, toggleFavorite, audioState, playAudio, toggleAudio } = useMuseum();
+  const { audioState, playAudio, toggleAudio } = useMuseum();
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [playbackSpeed, setPlaybackSpeed] = useState(1);
   const [audioCurrentTime, setAudioCurrentTime] = useState(74); // 01:14
   const audioTotalDuration = 210; // 03:30
 
-  const isFav = favorites.includes(artifact.id);
   const isPlayingThisAudio = audioState.artifact?.id === artifact.id && audioState.isPlaying;
 
   // Tạo danh sách ảnh thumbnails đảm bảo luôn có ít nhất 3-4 ảnh/góc nhìn phong phú
@@ -102,7 +99,10 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
       />
 
       {/* Cửa sổ triển lãm nhập vai (Digital Gallery Dialog) */}
-      <div className="relative w-full max-w-5xl lg:max-w-6xl max-h-[92vh] overflow-y-auto bg-[#FAF8F5] border border-stone-300/80 rounded-3xl shadow-2xl z-10 text-stone-800 flex flex-col font-sans transition-all duration-300">
+      <div 
+        data-lenis-prevent="true"
+        className="relative w-full max-w-5xl lg:max-w-6xl max-h-[92vh] overflow-y-auto overscroll-contain bg-[#FAF8F5] border border-stone-300/80 rounded-3xl shadow-2xl z-10 text-stone-800 flex flex-col font-sans transition-all duration-300"
+      >
 
         {/* Nút Đóng Modal Tối Giản */}
         <button
@@ -134,7 +134,6 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
               {artifact.isNationalTreasure && (
                 <div className="absolute top-4 left-4 z-10 pointer-events-none">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-md bg-stone-950/80 border border-amber-300/50 text-amber-200 text-[10px] font-medium tracking-[0.2em] uppercase shadow-lg">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                     <span>Bảo vật Quốc gia</span>
                   </span>
                 </div>
@@ -402,22 +401,10 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                   onClose();
                   if (onNavigateTimeline) onNavigateTimeline();
                 }}
-                className="w-full sm:flex-1 py-3 px-5 rounded-full bg-stone-900 hover:bg-stone-800 text-stone-100 text-xs font-sans font-medium tracking-wide flex items-center justify-center gap-2 transition-all shadow-sm"
+                className="w-full py-3 px-6 rounded-full bg-stone-900 hover:bg-stone-800 text-stone-100 text-xs font-sans font-medium tracking-wide flex items-center justify-center gap-2 transition-all shadow-sm"
               >
                 <Clock className="w-4 h-4 text-amber-300" />
                 <span>Xem Trên Trục Thời Gian</span>
-              </button>
-
-              {/* Nút Lưu Bảo Vật */}
-              <button
-                onClick={() => toggleFavorite(artifact.id)}
-                className={`w-full sm:w-auto py-3 px-6 rounded-full border text-xs font-sans font-medium tracking-wide flex items-center justify-center gap-2 transition-all ${isFav
-                    ? 'bg-rose-50 border-rose-300 text-rose-700'
-                    : 'bg-white hover:bg-stone-100 border-stone-300 text-stone-700'
-                  }`}
-              >
-                <Heart className={`w-4 h-4 ${isFav ? 'fill-rose-500 text-rose-500' : 'text-stone-500'}`} />
-                <span>{isFav ? 'Đã Lưu Vào Bộ Sưu Tập' : 'Lưu Vào Bộ Sưu Tập'}</span>
               </button>
             </div>
 

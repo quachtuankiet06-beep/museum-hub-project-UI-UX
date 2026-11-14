@@ -106,7 +106,6 @@ export function MuseumProvider({ children }) {
       artifact: artifact || selectedArtifact,
       progress: 45,
     });
-    showToast(`Đang phát thuyết minh: ${artifact?.name || 'Hiện vật'}`);
   };
 
   const toggleAudio = () => {

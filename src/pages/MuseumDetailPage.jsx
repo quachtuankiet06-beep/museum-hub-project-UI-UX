@@ -52,11 +52,11 @@ function ExhibitionStoryCard({ exhibition, index, layoutType = 'landscape', muse
       style={{ y }}
       className={`relative group ${isPortrait ? 'z-20' : 'z-10'}`}
     >
-      {/* 1. Lớp Ảnh hình chữ nhật viền đen mỏng, góc vuông sắc nét chuẩn Qatar Museums Stories */}
+      {/* 1. Lớp Ảnh hình chữ nhật viền đen mỏng, bo góc thanh lịch */}
       <div 
         onClick={() => onOpenArtifacts(exhibition)}
-        className={`relative overflow-hidden border border-black bg-neutral-100 cursor-pointer ${
-          isPortrait ? 'aspect-[3/4] w-full max-w-[390px] mx-auto shadow-sm' : 'aspect-[16/10] w-full shadow-xs'
+        className={`relative overflow-hidden rounded-2xl border border-black/80 bg-neutral-100 cursor-pointer ${
+          isPortrait ? 'aspect-[3/4] w-full max-w-[390px] mx-auto shadow-md' : 'aspect-[16/10] w-full shadow-sm'
         }`}
       >
         <SafeImage
@@ -68,9 +68,9 @@ function ExhibitionStoryCard({ exhibition, index, layoutType = 'landscape', muse
         />
       </div>
 
-      {/* 2. Hộp thông tin màu trắng viền đen đè lên (Overlap) góc dưới của ảnh */}
+      {/* 2. Hộp thông tin màu trắng viền đen đè lên (Overlap) góc dưới của ảnh, bo tròn mềm mại */}
       <div 
-        className={`relative -mt-12 sm:-mt-16 ml-3 sm:ml-6 mr-3 sm:mr-6 bg-white border border-black shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] transition-transform duration-300 group-hover:-translate-y-1 z-30`}
+        className={`relative -mt-12 sm:-mt-16 ml-3 sm:ml-6 mr-3 sm:mr-6 bg-white border border-black/80 rounded-2xl overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:-translate-y-1 z-30`}
       >
         {/* Phần nội dung text */}
         <div className="p-4 sm:p-5">
@@ -88,7 +88,7 @@ function ExhibitionStoryCard({ exhibition, index, layoutType = 'landscape', muse
         </div>
 
         {/* Thanh chân hộp thông tin: Cột trái chứa Tag, Cột phải là Nút ☰ READ / XEM HIỆN VẬT */}
-        <div className="border-t border-black flex items-center justify-between text-xs font-bold divide-x divide-black bg-[#FAF8F5]">
+        <div className="border-t border-black/80 flex items-center justify-between text-xs font-bold divide-x divide-black/80 bg-[#FAF8F5]">
           <div className="px-3 sm:px-4 py-2.5 flex items-center gap-2 truncate text-neutral-800">
             <span className="w-2 h-2 rounded-full bg-[#1C2024]" />
             <span className="truncate uppercase text-[11px] tracking-wider font-semibold">
@@ -149,6 +149,18 @@ export default function MuseumDetailPage({ slug, navigate }) {
   const temporaryExhibitions = useMemo(() => {
     return museumExhibitions.filter(e => e.type !== 'permanent' && !e.typeLabel?.toLowerCase().includes('thường'));
   }, [museumExhibitions]);
+
+  // Khóa cuộn trang chính khi mở modal trưng bày
+  useEffect(() => {
+    if (showAllExhibitionsModal || selectedExhibitionForModal) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [showAllExhibitionsModal, selectedExhibitionForModal]);
 
   // ---------------------------------------------------------------------------
   // SECTION 2: LỘ TRÌNH THAM QUAN (Timeline Slider + Progress Bar)
@@ -481,7 +493,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
         <div className="pt-6">
           <button
             onClick={() => setShowAllExhibitionsModal(true)}
-            className="px-8 py-3.5 border border-black uppercase text-xs font-mono font-bold tracking-widest text-black hover:bg-black hover:text-white transition-all cursor-pointer shadow-xs inline-flex items-center gap-2.5"
+            className="px-8 py-3.5 border border-black rounded-full uppercase text-xs font-mono font-bold tracking-widest text-black hover:bg-black hover:text-white transition-all cursor-pointer shadow-xs inline-flex items-center gap-2.5"
           >
             <span>XEM TẤT CẢ KHÔNG GIAN</span>
             <ArrowRight className="w-4 h-4" />
@@ -795,7 +807,8 @@ export default function MuseumDetailPage({ slug, navigate }) {
       <AnimatePresence>
         {selectedExhibitionForModal && (
           <div 
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs"
+            data-lenis-prevent="true"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs overscroll-contain"
             onClick={() => setSelectedExhibitionForModal(null)}
           >
             <motion.div
@@ -803,10 +816,12 @@ export default function MuseumDetailPage({ slug, navigate }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative bg-white border border-black shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden"
+              onWheel={(e) => e.stopPropagation()}
+              data-lenis-prevent="true"
+              className="relative bg-white border border-black/80 shadow-2xl rounded-3xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden"
             >
               {/* Modal Header */}
-              <div className="p-5 sm:p-6 border-b border-black flex items-start justify-between bg-[#FAF8F5]">
+              <div className="p-5 sm:p-6 border-b border-black flex items-start justify-between bg-[#FAF8F5] rounded-t-3xl">
                 <div>
                   <div className="inline-flex items-center gap-2 text-xs font-mono uppercase text-[#1C2024] font-bold mb-1">
                     <span>{selectedExhibitionForModal.locationRoom || 'Phòng trưng bày'}</span>
@@ -822,14 +837,17 @@ export default function MuseumDetailPage({ slug, navigate }) {
                 </div>
                 <button
                   onClick={() => setSelectedExhibitionForModal(null)}
-                  className="p-2 border border-black hover:bg-black hover:text-white transition-colors cursor-pointer text-black"
+                  className="p-2 border border-black rounded-full hover:bg-black hover:text-white transition-colors cursor-pointer text-black"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Modal Body: Danh Sách Hiện Vật */}
-              <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
+              <div 
+                data-lenis-prevent="true"
+                className="p-5 sm:p-6 overflow-y-auto overscroll-contain space-y-4"
+              >
                 <div className="flex items-center justify-between pb-2 border-b border-neutral-200">
                   <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
                     Hiện vật số hóa ({getArtifactsByExhibition(selectedExhibitionForModal.id).length})
@@ -846,9 +864,9 @@ export default function MuseumDetailPage({ slug, navigate }) {
                       <div
                         key={art.id}
                         onClick={() => setSelectedArtifact(art)}
-                        className="group border border-black bg-white hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-3 transition-all cursor-pointer"
+                        className="group border border-black/80 bg-white rounded-2xl overflow-hidden hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.85)] p-3 transition-all cursor-pointer"
                       >
-                        <div className="relative aspect-square overflow-hidden bg-neutral-100 mb-2 border border-black/10">
+                        <div className="relative aspect-square overflow-hidden rounded-xl bg-neutral-100 mb-2 border border-black/10">
                           <SafeImage
                             src={art.thumbnailImage || art.images?.[0]}
                             alt={art.name}
@@ -857,7 +875,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                             category="artifact"
                           />
                           {art.isNationalTreasure && (
-                            <span className="absolute top-1.5 left-1.5 px-2 py-0.5 bg-black text-white text-[9px] font-mono uppercase font-bold tracking-wider">
+                            <span className="absolute top-1.5 left-1.5 px-2 py-0.5 bg-black text-white text-[9px] font-mono uppercase font-bold tracking-wider rounded-full">
                               ★ Bảo vật QG
                             </span>
                           )}
@@ -875,10 +893,10 @@ export default function MuseumDetailPage({ slug, navigate }) {
               </div>
 
               {/* Modal Footer */}
-              <div className="p-4 border-t border-black bg-[#FAF8F5] flex justify-end">
+              <div className="p-4 border-t border-black bg-[#FAF8F5] flex justify-end rounded-b-3xl">
                 <button
                   onClick={() => setSelectedExhibitionForModal(null)}
-                  className="px-6 py-2 border border-black text-xs font-mono uppercase font-bold hover:bg-black hover:text-white transition-colors cursor-pointer"
+                  className="px-6 py-2 border border-black rounded-full text-xs font-mono uppercase font-bold hover:bg-black hover:text-white transition-colors cursor-pointer"
                 >
                   Đóng
                 </button>
@@ -894,7 +912,8 @@ export default function MuseumDetailPage({ slug, navigate }) {
       <AnimatePresence>
         {showAllExhibitionsModal && (
           <div 
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs"
+            data-lenis-prevent="true"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs overscroll-contain"
             onClick={() => setShowAllExhibitionsModal(false)}
           >
             <motion.div
@@ -902,10 +921,12 @@ export default function MuseumDetailPage({ slug, navigate }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative bg-white border border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden"
+              onWheel={(e) => e.stopPropagation()}
+              data-lenis-prevent="true"
+              className="relative bg-white border border-black/80 shadow-2xl rounded-3xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden"
             >
               {/* Modal Header */}
-              <div className="p-5 sm:p-6 border-b border-black flex items-start justify-between bg-[#FAF8F5]">
+              <div className="p-5 sm:p-6 border-b border-black flex items-start justify-between bg-[#FAF8F5] rounded-t-3xl">
                 <div>
                   <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#1C2024] block mb-1">
                     {museum.name}
@@ -916,14 +937,17 @@ export default function MuseumDetailPage({ slug, navigate }) {
                 </div>
                 <button
                   onClick={() => setShowAllExhibitionsModal(false)}
-                  className="p-2 border border-black hover:bg-black hover:text-white transition-colors cursor-pointer text-black"
+                  className="p-2 border border-black rounded-full hover:bg-black hover:text-white transition-colors cursor-pointer text-black"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Modal Body: Phân thành 2 mục Thường xuyên & Không thường xuyên */}
-              <div className="p-6 sm:p-8 overflow-y-auto space-y-10">
+              <div 
+                data-lenis-prevent="true"
+                className="p-6 sm:p-8 overflow-y-auto overscroll-contain space-y-10"
+              >
                 
                 {/* Mục 1: Trưng Bày Thường Xuyên */}
                 <div className="space-y-4">
@@ -932,7 +956,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                     <h4 className="font-serif font-black uppercase text-lg sm:text-xl text-black tracking-tight">
                       1. Trưng Bày Thường Xuyên ({permanentExhibitions.length})
                     </h4>
-                    <span className="ml-auto px-3 py-1 bg-black text-white text-[10px] font-mono uppercase font-bold tracking-wider">
+                    <span className="ml-auto px-3 py-1 bg-black text-white text-[10px] font-mono uppercase font-bold tracking-wider rounded-full">
                       Thường trực
                     </span>
                   </div>
@@ -944,10 +968,10 @@ export default function MuseumDetailPage({ slug, navigate }) {
                       {permanentExhibitions.map((exh, idx) => (
                         <div
                           key={exh.id}
-                          className="border border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all flex flex-col justify-between overflow-hidden"
+                          className="border border-black/80 bg-white rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,0.85)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all flex flex-col justify-between overflow-hidden"
                         >
                           <div>
-                            <div className="relative aspect-[16/10] overflow-hidden border-b border-black bg-neutral-100">
+                            <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl border-b border-black bg-neutral-100">
                               <SafeImage
                                 src={exh.coverImage}
                                 alt={exh.name}
@@ -955,7 +979,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                                 aspectRatio="h-full w-full"
                                 category="exhibition"
                               />
-                              <div className="absolute top-3 left-3 px-2.5 py-1 bg-black text-white text-[10px] font-mono tracking-widest uppercase">
+                              <div className="absolute top-3 left-3 px-2.5 py-1 bg-black text-white text-[10px] font-mono tracking-widest uppercase rounded-full">
                                 Không gian {String(idx + 1).padStart(2, '0')}
                               </div>
                             </div>
@@ -974,7 +998,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                             </div>
                           </div>
 
-                          <div className="p-4 border-t border-black bg-[#FAF8F5] flex items-center justify-between">
+                          <div className="p-4 border-t border-black/80 bg-[#FAF8F5] flex items-center justify-between">
                             <span className="text-[11px] font-mono text-neutral-500 uppercase">
                               {getArtifactsByExhibition(exh.id).length} hiện vật
                             </span>
@@ -983,7 +1007,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                                 setShowAllExhibitionsModal(false);
                                 setSelectedExhibitionForModal(exh);
                               }}
-                              className="px-4 py-2 border border-black font-mono font-bold text-xs uppercase hover:bg-black hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+                              className="px-4 py-2 border border-black rounded-full font-mono font-bold text-xs uppercase hover:bg-black hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
                             >
                               <span>☰</span>
                               <span>Xem hiện vật</span>
@@ -1002,13 +1026,13 @@ export default function MuseumDetailPage({ slug, navigate }) {
                     <h4 className="font-serif font-black uppercase text-lg sm:text-xl text-black tracking-tight">
                       2. Trưng Bày Không Thường Xuyên ({temporaryExhibitions.length})
                     </h4>
-                    <span className="ml-auto px-3 py-1 bg-amber-500 text-black text-[10px] font-mono uppercase font-black tracking-wider">
+                    <span className="ml-auto px-3 py-1 bg-amber-500 text-black text-[10px] font-mono uppercase font-black tracking-wider rounded-full">
                       Chuyên đề & Tạm thời
                     </span>
                   </div>
 
                   {temporaryExhibitions.length === 0 ? (
-                    <div className="p-6 border border-dashed border-neutral-300 bg-[#FAF8F5] text-center space-y-1 rounded-none">
+                    <div className="p-6 border border-dashed border-neutral-300 bg-[#FAF8F5] text-center space-y-1 rounded-2xl">
                       <p className="font-serif font-bold text-sm text-neutral-800">
                         Hiện tại chưa có triển lãm không thường xuyên nào đang diễn ra
                       </p>
@@ -1021,10 +1045,10 @@ export default function MuseumDetailPage({ slug, navigate }) {
                       {temporaryExhibitions.map((exh, idx) => (
                         <div
                           key={exh.id}
-                          className="border border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all flex flex-col justify-between overflow-hidden"
+                          className="border border-black/80 bg-white rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,0.85)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all flex flex-col justify-between overflow-hidden"
                         >
                           <div>
-                            <div className="relative aspect-[16/10] overflow-hidden border-b border-black bg-neutral-100">
+                            <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl border-b border-black bg-neutral-100">
                               <SafeImage
                                 src={exh.coverImage}
                                 alt={exh.name}
@@ -1032,7 +1056,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                                 aspectRatio="h-full w-full"
                                 category="exhibition"
                               />
-                              <div className="absolute top-3 left-3 px-2.5 py-1 bg-amber-500 text-black text-[10px] font-mono tracking-widest uppercase font-bold">
+                              <div className="absolute top-3 left-3 px-2.5 py-1 bg-amber-500 text-black text-[10px] font-mono tracking-widest uppercase font-bold rounded-full">
                                 Chuyên đề {String(idx + 1).padStart(2, '0')}
                               </div>
                             </div>
@@ -1051,7 +1075,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                             </div>
                           </div>
 
-                          <div className="p-4 border-t border-black bg-[#FAF8F5] flex items-center justify-between">
+                          <div className="p-4 border-t border-black/80 bg-[#FAF8F5] flex items-center justify-between">
                             <span className="text-[11px] font-mono text-neutral-500 uppercase">
                               {getArtifactsByExhibition(exh.id).length} hiện vật
                             </span>
@@ -1060,7 +1084,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                                 setShowAllExhibitionsModal(false);
                                 setSelectedExhibitionForModal(exh);
                               }}
-                              className="px-4 py-2 border border-black font-mono font-bold text-xs uppercase hover:bg-black hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+                              className="px-4 py-2 border border-black rounded-full font-mono font-bold text-xs uppercase hover:bg-black hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
                             >
                               <span>☰</span>
                               <span>Xem hiện vật</span>
@@ -1075,10 +1099,10 @@ export default function MuseumDetailPage({ slug, navigate }) {
               </div>
 
               {/* Modal Footer */}
-              <div className="p-4 border-t border-black bg-[#FAF8F5] flex justify-end">
+              <div className="p-4 border-t border-black bg-[#FAF8F5] flex justify-end rounded-b-3xl">
                 <button
                   onClick={() => setShowAllExhibitionsModal(false)}
-                  className="px-6 py-2.5 border border-black text-xs font-mono uppercase font-bold hover:bg-black hover:text-white transition-colors cursor-pointer"
+                  className="px-6 py-2.5 border border-black rounded-full text-xs font-mono uppercase font-bold hover:bg-black hover:text-white transition-colors cursor-pointer"
                 >
                   Đóng danh sách
                 </button>

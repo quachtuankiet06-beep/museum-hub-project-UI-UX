@@ -1,8 +1,8 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { 
-  Play, Pause, ChevronDown, ChevronUp, ArrowRight, Calendar, 
+import React, { useState, useRef } from 'react';
+import {
+  Play, Pause, ChevronDown, ChevronUp, ArrowRight, Calendar,
   BookOpen, HeartHandshake, Headphones, Globe2, Compass, Landmark,
-  ShieldCheck, Award, ArrowUp, Ticket
+  ShieldCheck, Award, Ticket
 } from 'lucide-react';
 import { useMuseum } from '../context/MuseumContext';
 import SafeImage from '../components/SafeImage';
@@ -14,8 +14,6 @@ export default function HomePage({ navigate }) {
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
   const videoRef = useRef(null);
   const [isVideoPlaying, setIsPlaying] = useState(true);
-  const [showFloatingBar, setShowFloatingBar] = useState(false);
-  const [pageScrollProgress, setPageScrollProgress] = useState(0);
   const [bgLastFrame, setBgLastFrame] = useState(null);
 
   const toggleVideoPlay = () => {
@@ -30,25 +28,6 @@ export default function HomePage({ navigate }) {
     }
   };
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const progress = Math.min(Math.max((window.scrollY / totalHeight) * 100, 0), 100);
-        setPageScrollProgress(progress);
-      }
-      // Show floating bar after scrolling past 3D entrance
-      setShowFloatingBar(window.scrollY > window.innerHeight * 1.2);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToEntrance = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   // 4 Bảo tàng trọng tâm
   const coreMuseums = museums.slice(0, 4);
 
@@ -57,16 +36,6 @@ export default function HomePage({ navigate }) {
 
   return (
     <div className="relative text-[#213547]">
-
-      {/* ========================================================================= */}
-      {/* 0. TOP SCROLL PROGRESS BAR (Thanh bar tiến trình cuộn trang)              */}
-      {/* ========================================================================= */}
-      <div className="fixed top-0 inset-x-0 h-1 z-50 pointer-events-none bg-black/10">
-        <div
-          className="h-full bg-gradient-to-r from-amber-500 via-amber-300 to-amber-500 transition-all duration-75"
-          style={{ width: `${pageScrollProgress}%` }}
-        />
-      </div>
 
       {/* ========================================================================= */}
       {/* BLURRED AMBIENT BACKGROUND (Ảnh sảnh bảo tàng mờ nghệ thuật)              */}
@@ -86,48 +55,16 @@ export default function HomePage({ navigate }) {
       <Museum3DDoorEntrance onLastFrameReady={setBgLastFrame} />
 
       {/* ========================================================================= */}
-      {/* FLOATING ACTION & READING BAR (Thanh bar kéo lên lúc cuộn chuột)         */}
-      {/* ========================================================================= */}
-      <div
-        className={`fixed bottom-6 inset-x-0 z-40 flex justify-center pointer-events-none transition-all duration-500 ease-out ${
-          showFloatingBar ? 'translate-y-0 opacity-100' : 'translate-y-24 opacity-0'
-        }`}
-      >
-        <div className="pointer-events-auto flex items-center gap-3 sm:gap-4 px-4 py-2 sm:py-2.5 rounded-full bg-[#0C141D]/90 backdrop-blur-xl border border-amber-400/40 text-white shadow-2xl">
-          <button
-            onClick={scrollToEntrance}
-            className="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold text-amber-300 hover:text-white transition-colors cursor-pointer"
-            title="Quay lại Cổng 3D tiền sảnh"
-          >
-            <Landmark className="w-4 h-4 text-amber-400" />
-            <span className="hidden sm:inline">Cổng 3D</span>
-            <ArrowUp className="w-3.5 h-3.5" />
-          </button>
-
-          {/* Progress Bar inside Floating Bar */}
-          <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[11px] font-mono">
-            <div className="w-20 sm:w-32 h-1.5 rounded-full bg-white/20 overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-amber-400 to-amber-200 transition-all duration-100"
-                style={{ width: `${pageScrollProgress}%` }}
-              />
-            </div>
-            <span className="text-amber-200 font-semibold">{Math.round(pageScrollProgress)}%</span>
-          </div>
-        </div>
-      </div>
-
-      {/* ========================================================================= */}
       {/* SECTION 1 (SÁNG): SOLEMN HERITAGE WELCOME PAVILION (Căn lề trái)          */}
       {/* ========================================================================= */}
       <section className="w-full bg-[#FAF8F5] pt-14 pb-16 text-left relative z-10 border-b border-[#E2DED5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl bg-gradient-to-b from-white via-[#FCFAF7] to-white border border-[#E2DED5] p-8 sm:p-12 shadow-sm overflow-hidden text-left relative">
-            
+
             <div className="absolute top-0 right-0 w-80 h-80 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-100/40 via-transparent to-transparent pointer-events-none" />
-            
+
             <div className="relative z-10 max-w-4xl text-left space-y-4">
-              
+
               {/* Left-aligned pill */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#1C2024]/20 bg-[#1C2024]/5 text-[#1C2024] text-xs uppercase tracking-[0.2em] font-semibold">
                 <span className="w-1.5 h-1.5 rotate-45 bg-[#1C2024]" />
@@ -193,12 +130,12 @@ export default function HomePage({ navigate }) {
       {/* SECTION 2 (TỐI): HỆ THỐNG ĐA BẢO TÀNG SỐ HÓA (Căn lề trái)              */}
       {/* ========================================================================= */}
       <section id="core-museums-section" className="w-full bg-[#0C141D] py-20 text-white relative overflow-hidden border-b border-white/10">
-        
+
         {/* Subtle background ambient glow */}
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-amber-500/5 blur-3xl pointer-events-none rounded-full" />
-        
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10 text-left">
-          
+
           {/* Section Heading — Căn lề trái */}
           <div className="space-y-2 text-left max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-300 text-xs uppercase tracking-widest font-semibold">
@@ -289,7 +226,7 @@ export default function HomePage({ navigate }) {
       <section className="w-full bg-[#FAF8F5] py-20 text-left border-b border-[#E2DED5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-2xl border border-[#E2DED5] p-6 sm:p-10 lg:p-12 shadow-sm space-y-10 text-left">
-            
+
             {/* Header Giới thiệu — Căn lề trái */}
             <div className="max-w-3xl space-y-3 text-left">
               <div className="inline-block px-3.5 py-1 rounded-md bg-[#1C2024]/10 text-[#1C2024] text-xs font-bold uppercase tracking-widest">
@@ -305,7 +242,7 @@ export default function HomePage({ navigate }) {
 
             {/* Grid Nội dung & Trụ cột sứ mệnh */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left">
-              
+
               {/* Cột trái: Thông điệp và Chỉ số bảo chứng */}
               <div className="lg:col-span-7 space-y-6 text-left">
                 <div className="p-6 rounded-xl bg-[#FAF9F6] border-l-4 border-l-[#1C2024] border border-[#E2DED5] space-y-2.5 text-left">
@@ -343,7 +280,7 @@ export default function HomePage({ navigate }) {
 
               {/* Cột phải: 4 Trụ cột hoạt động */}
               <div className="lg:col-span-5 flex flex-col gap-3.5 text-left">
-                
+
                 <div className="p-4 rounded-xl bg-[#FAF9F6] hover:bg-white border border-[#E2DED5] hover:border-[#1C2024]/40 shadow-xs transition-colors flex items-start gap-3.5 group">
                   <div className="w-10 h-10 rounded-lg bg-[#1C2024]/10 flex items-center justify-center text-[#1C2024] flex-shrink-0">
                     <BookOpen className="w-5 h-5" />
@@ -405,7 +342,7 @@ export default function HomePage({ navigate }) {
       {/* ========================================================================= */}
       <section className="w-full bg-[#0A111A] py-20 text-white relative overflow-hidden border-b border-white/10 text-left">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
-          
+
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-left">
             <div className="space-y-2 text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-300 text-xs uppercase tracking-widest font-semibold">
@@ -500,7 +437,7 @@ export default function HomePage({ navigate }) {
       {/* ========================================================================= */}
       <section className="w-full bg-[#FAF8F5] py-20 text-left border-b border-[#E2DED5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-left">
-          
+
           <div className="space-y-2 text-left max-w-3xl">
             <div className="inline-block px-3.5 py-1 rounded-md bg-[#1C2024]/10 text-[#1C2024] text-xs font-bold uppercase tracking-widest">
               Tư Liệu Điện Ảnh
@@ -575,7 +512,7 @@ export default function HomePage({ navigate }) {
       {/* ========================================================================= */}
       <section className="w-full bg-[#07101B] py-20 text-white relative overflow-hidden border-t border-white/10 text-left">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
-          
+
           {/* Section Heading — Căn lề trái */}
           <div className="space-y-2 text-left max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-300 text-xs uppercase tracking-widest font-semibold">
@@ -592,7 +529,7 @@ export default function HomePage({ navigate }) {
 
           {/* Layout 2 cột: Accordion bên trái, Box Trợ giúp bên phải */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
-            
+
             {/* Cột Accordion (8 cột) — Thẻ Tối */}
             <div className="lg:col-span-8 space-y-3.5 text-left">
               {[
@@ -625,25 +562,22 @@ export default function HomePage({ navigate }) {
                 return (
                   <div
                     key={index}
-                    className={`rounded-xl transition-all duration-200 border overflow-hidden ${
-                      isOpen 
-                        ? 'bg-[#152332] border-amber-400/50 shadow-md ring-1 ring-amber-400/20' 
+                    className={`rounded-xl transition-all duration-200 border overflow-hidden ${isOpen
+                        ? 'bg-[#152332] border-amber-400/50 shadow-md ring-1 ring-amber-400/20'
                         : 'bg-[#101A26] border-white/10 hover:border-amber-400/30'
-                    }`}
+                      }`}
                   >
                     <button
                       onClick={() => setOpenFaqIndex(isOpen ? -1 : index)}
                       className="w-full py-4 px-5 sm:px-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer"
                       aria-expanded={isOpen}
                     >
-                      <span className={`font-serif text-sm sm:text-base font-semibold transition-colors ${
-                        isOpen ? 'text-amber-300' : 'text-stone-200'
-                      }`}>
+                      <span className={`font-serif text-sm sm:text-base font-semibold transition-colors ${isOpen ? 'text-amber-300' : 'text-stone-200'
+                        }`}>
                         {faq.q}
                       </span>
-                      <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
-                        isOpen ? 'bg-amber-400 text-stone-950' : 'bg-white/10 text-stone-400'
-                      }`}>
+                      <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${isOpen ? 'bg-amber-400 text-stone-950' : 'bg-white/10 text-stone-400'
+                        }`}>
                         {isOpen ? (
                           <ChevronUp className="w-4 h-4" />
                         ) : (

@@ -1,11 +1,10 @@
 import React from 'react';
-import { Heart, Sparkles, Volume2, Landmark } from 'lucide-react';
+import { Volume2, Landmark } from 'lucide-react';
 import { useMuseum } from '../context/MuseumContext';
 import SafeImage from './SafeImage';
 
 export default function ArtifactCard({ artifact, onClick }) {
-  const { favorites, toggleFavorite, playAudio } = useMuseum();
-  const isFav = favorites.includes(artifact.id);
+  const { playAudio } = useMuseum();
 
   const imageSrc = artifact.thumbnailImage || (artifact.images && artifact.images[0]);
 
@@ -34,7 +33,6 @@ export default function ArtifactCard({ artifact, onClick }) {
         {artifact.isNationalTreasure && (
           <div className="absolute top-2 right-2 z-20 pointer-events-none">
             <span className="inline-flex items-center gap-1 bg-yellow-500 text-white px-2 py-1 text-xs font-bold rounded shadow-md">
-              <Sparkles className="w-3 h-3 text-white shrink-0" />
               <span>Bảo vật Quốc gia</span>
             </span>
           </div>
@@ -61,21 +59,6 @@ export default function ArtifactCard({ artifact, onClick }) {
             aria-label="Nghe Audio Guide"
           >
             <Volume2 className="w-3.5 h-3.5" />
-          </button>
-
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              toggleFavorite(artifact.id);
-            }}
-            className={`w-8 h-8 rounded-full backdrop-blur-md border flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm ${isFav
-                ? 'bg-rose-500 text-white border-rose-500 shadow-rose-500/20'
-                : 'bg-stone-900/50 border-white/20 text-stone-100 hover:bg-stone-900 hover:text-rose-300'
-              }`}
-            title={isFav ? 'Bỏ lưu' : 'Lưu bảo vật'}
-            aria-label={isFav ? 'Bỏ lưu' : 'Lưu bảo vật'}
-          >
-            <Heart className={`w-3.5 h-3.5 ${isFav ? 'fill-white text-white' : ''}`} />
           </button>
         </div>
       </div>

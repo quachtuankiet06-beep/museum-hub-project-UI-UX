@@ -194,14 +194,6 @@ export default function ExploreHeader({ navigate, lang = 'VI', onToggleLang }) {
                       <Globe className="w-3.5 h-3.5 text-amber-300" />
                       <span>Ngôn ngữ: <strong>{lang}</strong></span>
                     </button>
-
-                    <button
-                      onClick={() => handleNav('login')}
-                      className="inline-flex items-center gap-1 text-stone-300 hover:text-white transition-colors"
-                    >
-                      <User className="w-3.5 h-3.5 text-amber-300" />
-                      <span>{lang === 'VI' ? 'Đăng nhập' : 'Login'}</span>
-                    </button>
                   </div>
                 </div>
               </div>

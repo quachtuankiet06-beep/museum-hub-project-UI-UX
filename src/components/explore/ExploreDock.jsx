@@ -1,5 +1,5 @@
 import React from 'react';
-import { Landmark, Clock, Palette, Search, Heart } from 'lucide-react';
+import { Landmark, Palette, Search } from 'lucide-react';
 import { EXPLORE_I18N } from '../../data/exploreData';
 
 /**
@@ -9,14 +9,12 @@ import { EXPLORE_I18N } from '../../data/exploreData';
 export default function ExploreDock({
   onOpenLens,
   activeLens,
-  favoritesCount = 0,
   lang = 'VI',
 }) {
   const t = EXPLORE_I18N[lang] || EXPLORE_I18N.VI;
 
   const mainLenses = [
     { id: 'museum', label: lang === 'VI' ? 'Khám phá cổ vật bảo tàng' : 'By Museum', icon: Landmark },
-    { id: 'period', label: lang === 'VI' ? 'Bộ lọc thời kỳ' : 'Period', icon: Clock },
     { id: 'material', label: lang === 'VI' ? 'Bộ lọc chất liệu' : 'Material', icon: Palette },
   ];
 
@@ -61,24 +59,6 @@ export default function ExploreDock({
           aria-label="Tìm kiếm"
         >
           <Search className="w-4 h-4 group-hover:scale-110 transition-transform" />
-        </button>
-
-        {/* Nút Mục đã lưu */}
-        <button
-          onClick={() => onOpenLens('saved')}
-          className={`relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E2DED5] flex items-center justify-center transition-all duration-200 shrink-0 group shadow-xs ${activeLens === 'saved'
-            ? 'bg-[#1C2024] text-white'
-            : 'bg-[#FAF8F5] hover:bg-[#EFECE6] text-[#1C2024] active:scale-95'
-            }`}
-          title={`${t.savedArtifacts || 'Đã lưu'} (${favoritesCount})`}
-          aria-label="Hiện vật đã lưu"
-        >
-          <Heart className={`w-4 h-4 ${favoritesCount > 0 ? 'fill-rose-500 text-rose-500' : 'text-[#1C2024]'} group-hover:scale-110 transition-transform`} />
-          {favoritesCount > 0 && (
-            <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center shadow-xs">
-              {favoritesCount}
-            </span>
-          )}
         </button>
 
       </div>

@@ -233,7 +233,7 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
       {/* ===================================================================== */}
       {/* PAGE HEADER INTRO                                                     */}
       {/* ===================================================================== */}
-      <section className="pt-10 pb-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="pt-28 sm:pt-32 pb-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFECE6] border border-[#1C2024]/20 text-[#1C2024] text-xs font-semibold tracking-wider uppercase">
             <Compass className="w-3.5 h-3.5" />

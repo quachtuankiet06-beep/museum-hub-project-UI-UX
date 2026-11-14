@@ -1,8 +1,4 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import {
-  Sparkles,
-  Heart,
-} from 'lucide-react';
 import { useMuseum } from '../../context/MuseumContext';
 import ArtifactCard from '../ArtifactCard';
 import {
@@ -107,12 +103,6 @@ export default function CollectionsContent({
             </span>
           )}
 
-          {initialPeriodFilter && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#1C2024] text-[11px] font-medium border border-[#D8D5CD]">
-              <span>thời kỳ: {PERIOD_GROUPS.find((p) => p.id === initialPeriodFilter)?.bigTypography}</span>
-            </span>
-          )}
-
           {initialMaterialFilter && (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#1C2024] text-[11px] font-medium border border-[#D8D5CD]">
               <span>chất liệu: {MATERIAL_GROUPS.find((m) => m.id === initialMaterialFilter)?.label}</span>
@@ -135,9 +125,8 @@ export default function CollectionsContent({
           )}
         </div>
 
-        {/* Phải: 2 nút còn lại gọn lên góc trên nhất có thể */}
+        {/* Phải: Nút Bảo vật Quốc gia */}
         <div className="flex items-center gap-2 shrink-0 ml-auto">
-          {/* Nút 1: Bảo vật Quốc gia */}
           <button
             onClick={() => setOnlyTreasure(!onlyTreasure)}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide border transition-all ${onlyTreasure
@@ -145,20 +134,7 @@ export default function CollectionsContent({
               : 'bg-white border-[#E2DED5] text-[#353535] hover:bg-[#FAF8F5]'
               }`}
           >
-            <Sparkles className={`w-3.5 h-3.5 ${onlyTreasure ? 'text-[#D8D5CD]' : 'text-[#6F6B64]'}`} />
             <span>Bảo vật Quốc gia</span>
-          </button>
-
-          {/* Nút 2: Đã lưu */}
-          <button
-            onClick={() => setOnlySaved(!onlySaved)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide border transition-all ${onlySaved
-              ? 'bg-rose-50 border-rose-300 text-rose-700 ring-1 ring-rose-200 shadow-xs'
-              : 'bg-white border-[#E2DED5] text-[#353535] hover:bg-[#FAF8F5]'
-              }`}
-          >
-            <Heart className={`w-3.5 h-3.5 ${onlySaved ? 'fill-rose-500 text-rose-500' : 'text-[#6F6B64]'}`} />
-            <span>Đã lưu ({favorites.length})</span>
           </button>
         </div>
 

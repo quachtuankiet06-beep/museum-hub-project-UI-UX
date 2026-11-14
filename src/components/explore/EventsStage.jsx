@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { ArrowRight, MapPin, Calendar, Sparkles, BookOpen, Quote, Compass } from 'lucide-react';
+import { ArrowRight, MapPin, Calendar, BookOpen, Quote, Compass } from 'lucide-react';
 import { useMuseum } from '../../context/MuseumContext';
 import { EXPLORE_EVENTS, EXPLORE_I18N } from '../../data/exploreData';
 
@@ -280,8 +280,7 @@ export default function EventsStage({
                   
                   {/* Badge & Subtitle Row */}
                   <div className="flex items-center gap-3 mb-3 flex-wrap">
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-sans font-semibold uppercase tracking-wider backdrop-blur-md shadow-sm bg-[#1C2024]/80 text-[#D8D5CD] border border-[#D8D5CD]/40">
-                      <Sparkles className="w-3.5 h-3.5 text-[#D8D5CD]" />
+                    <span className="inline-flex items-center px-3.5 py-1 rounded-full text-[11px] font-sans font-semibold uppercase tracking-wider backdrop-blur-md shadow-sm bg-[#1C2024]/80 text-[#D8D5CD] border border-[#D8D5CD]/40">
                       <span>{lang === 'VI' ? event.tag : event.tagEn}</span>
                     </span>
 
@@ -294,20 +293,6 @@ export default function EventsStage({
                   <h1 className="font-serif font-bold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.1] drop-shadow-lg mb-3">
                     {lang === 'VI' ? event.title : event.titleEn}
                   </h1>
-
-                  {/* Optional Quote / Highlight Box (Đặc biệt cho Tranh Em Thúy & Giám tuyển) */}
-                  {event.quote && (
-                    <div className="relative my-2 pl-4 border-l-2 border-[#D8D5CD] bg-white/5 backdrop-blur-xs py-2 pr-3 rounded-r-lg max-w-2xl">
-                      <p className="font-serif italic text-xs sm:text-sm text-[#D8D5CD] leading-relaxed">
-                        {event.quote}
-                      </p>
-                      {event.quoteAuthor && (
-                        <span className="text-[10px] font-sans text-stone-300 block mt-1 tracking-wide uppercase font-medium">
-                          — {event.quoteAuthor}
-                        </span>
-                      )}
-                    </div>
-                  )}
 
                   {/* 1-Line Curatorial Blurb */}
                   <p className="font-sans font-light text-sm sm:text-base text-stone-200 line-clamp-2 max-w-2xl leading-relaxed mb-6">
@@ -386,8 +371,7 @@ export default function EventsStage({
               {/* Content */}
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-sans font-semibold uppercase tracking-wider backdrop-blur-md bg-[#1C2024]/80 text-[#D8D5CD] border border-[#D8D5CD]/40">
-                    <Sparkles className="w-3 h-3 text-[#D8D5CD]" />
+                  <span className="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-sans font-semibold uppercase tracking-wider backdrop-blur-md bg-[#1C2024]/80 text-[#D8D5CD] border border-[#D8D5CD]/40">
                     <span>{lang === 'VI' ? event.tag : event.tagEn}</span>
                   </span>
                   <span className="text-[11px] font-sans text-stone-300">
@@ -398,12 +382,6 @@ export default function EventsStage({
                 <h2 className="font-serif font-bold text-2xl sm:text-3xl text-white leading-tight">
                   {lang === 'VI' ? event.title : event.titleEn}
                 </h2>
-
-                {event.quote && (
-                  <p className="font-serif italic text-xs text-[#D8D5CD] border-l-2 border-[#D8D5CD] pl-2.5 py-0.5 line-clamp-2">
-                    {event.quote}
-                  </p>
-                )}
 
                 <p className="font-sans font-light text-xs text-stone-200 line-clamp-2">
                   {lang === 'VI' ? event.blurb : event.blurbEn}

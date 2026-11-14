@@ -98,11 +98,6 @@ export default function Footer({ navigate }) {
                 </button>
               </li>
               <li>
-                <button onClick={() => { navigate('education'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-white text-left">
-                  📚 Trung tâm học tập di sản
-                </button>
-              </li>
-              <li>
                 <button onClick={() => { navigate('events'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-white text-left">
                   📅 Triển lãm & Sự kiện mới
                 </button>

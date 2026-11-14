@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Landmark, Heart, Ticket, Menu, X, Search, Globe, User } from 'lucide-react';
+import { Landmark, Ticket, Menu, X, Search, Globe } from 'lucide-react';
 import { useMuseum } from '../context/MuseumContext';
 
 export default function Navbar({ currentRoute, navigate }) {
@@ -43,7 +43,6 @@ export default function Navbar({ currentRoute, navigate }) {
     { id: 'explore', label: 'Khám phá' },
     { id: 'timeline', label: 'Trục thời gian' },
     { id: 'booking', label: 'Đặt vé' },
-    { id: 'education', label: 'Học tập' },
     { id: 'events', label: 'Sự kiện' },
   ];
 
@@ -100,43 +99,8 @@ export default function Navbar({ currentRoute, navigate }) {
           {/* Right: 2-Tier Layout */}
           <div className="hidden lg:flex flex-col items-end gap-1.5">
 
-            {/* Top Tier: Language & Action Buttons */}
+            {/* Top Tier: Action Buttons */}
             <div className="flex items-center gap-3 text-xs">
-              {/* Language Switcher — Chữ màu đen */}
-              <div className="flex items-center gap-1 font-semibold text-[11px] pr-2 border-r border-black/20 text-black">
-                <button
-                  onClick={() => setLang('VI')}
-                  className={`px-1.5 py-0.5 rounded transition-colors ${
-                    lang === 'VI' ? 'text-black font-black underline' : 'text-stone-700 hover:text-black'
-                  }`}
-                >
-                  VI
-                </button>
-                <span className="text-stone-400">|</span>
-                <button
-                  onClick={() => setLang('EN')}
-                  className={`px-1.5 py-0.5 rounded transition-colors ${
-                    lang === 'EN' ? 'text-black font-black underline' : 'text-stone-700 hover:text-black'
-                  }`}
-                >
-                  EN
-                </button>
-              </div>
-
-              {/* Favorites Badge — Chữ/Icon đen */}
-              <button
-                onClick={() => handleNav('explore?filter=favorites')}
-                className="relative p-1.5 rounded-full transition-colors text-black hover:text-rose-600 hover:bg-black/5"
-                title="Bảo vật đã lưu"
-              >
-                <Heart className={`w-4 h-4 ${favorites.length > 0 ? 'fill-rose-500 text-rose-500' : 'text-black'}`} />
-                {favorites.length > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center">
-                    {favorites.length}
-                  </span>
-                )}
-              </button>
-
               {/* Đặt vé Pill Button */}
               <button
                 onClick={() => handleNav('booking')}
@@ -144,17 +108,6 @@ export default function Navbar({ currentRoute, navigate }) {
               >
                 <Ticket className="w-3.5 h-3.5 text-black" />
                 <span>Đặt vé</span>
-              </button>
-
-              {/* Đăng nhập Pill Button — Viền/Chữ đen */}
-              <button
-                onClick={() => showToast('Tính năng thành viên đang được cập nhật!')}
-                className={`px-5 py-1 rounded-full font-semibold text-xs transition-all flex items-center gap-1 shadow-xs text-black border border-black/60 hover:bg-black hover:text-white ${
-                  isTransparent ? 'bg-white/75 backdrop-blur-md' : 'bg-transparent'
-                }`}
-              >
-                <User className="w-3.5 h-3.5" />
-                <span>Đăng nhập</span>
               </button>
             </div>
 
@@ -232,15 +185,6 @@ export default function Navbar({ currentRoute, navigate }) {
                 </button>
               );
             })}
-            <div className="pt-3 border-t border-[#E2DED5] flex items-center justify-between px-2">
-              <span className="text-xs text-stone-600">Ngôn ngữ: VI | EN</span>
-              <button
-                onClick={() => showToast('Tính năng thành viên đang được cập nhật!')}
-                className="text-xs text-black font-bold underline"
-              >
-                Đăng nhập
-              </button>
-            </div>
           </div>
         )}
 

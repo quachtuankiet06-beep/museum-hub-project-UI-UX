@@ -249,7 +249,7 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[320vh] bg-[#0c141d]"
+      className="relative w-full h-[180vh] sm:h-[250vh] md:h-[320vh] bg-[#0c141d]"
       id="museum-entrance-track"
     >
       <div ref={stickyRef} className="sticky top-0 h-screen w-full overflow-hidden select-none bg-black">
@@ -262,103 +262,106 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
           className="absolute inset-0 w-full h-full block will-change-transform z-[1]"
         />
 
-        {/* Cinematic Vignette */}
-        <div className="absolute inset-0 pointer-events-none z-[2] bg-[radial-gradient(circle_at_50%_50%,transparent_50%,rgba(0,0,0,0.55)_100%)]" />
+        {/* Cinematic Vignette & Top Vignette for Navbar contrast */}
+        <div className="absolute inset-0 pointer-events-none z-[2] bg-[radial-gradient(circle_at_50%_50%,transparent_45%,rgba(0,0,0,0.6)_100%)]" />
+        <div className="absolute top-0 inset-x-0 h-64 z-[3] pointer-events-none bg-gradient-to-b from-black/85 via-black/45 to-transparent" />
+
+        {/* Ambient Golden Sparks Bokeh Particles */}
+        <div className="absolute inset-0 pointer-events-none z-[3] overflow-hidden">
+          <span className="absolute left-[15%] top-[35%] w-1.5 h-1.5 rounded-full bg-[#E8C570] opacity-60 animate-pulse blur-[0.5px]" />
+          <span className="absolute left-[28%] top-[60%] w-2 h-2 rounded-full bg-[#DFBE78] opacity-50 animate-pulse blur-[0.5px]" />
+          <span className="absolute right-[22%] top-[38%] w-1.5 h-1.5 rounded-full bg-[#FFF5D0] opacity-70 animate-pulse blur-[0.5px]" />
+          <span className="absolute right-[35%] top-[65%] w-2 h-2 rounded-full bg-[#E8C570] opacity-55 animate-pulse blur-[0.5px]" />
+          <span className="absolute left-[45%] top-[72%] w-1.5 h-1.5 rounded-full bg-[#E5BF67] opacity-60 animate-pulse blur-[0.5px]" />
+        </div>
 
         {/* =================================================================== */}
-        {/* LAYER 2: "MUSEUM" TITLE & SUBTITLE                                  */}
-        {/* Flat, Elegant Champagne Gold Serif Typography (No WordArt 3D)        */}
+        {/* LAYER 2: GRAND TITLE, SUBTITLE & "KHÁM PHÁ NGAY" ACTION BUTTON     */}
         {/* =================================================================== */}
         <div
           ref={logoRef}
-          className="absolute top-12 sm:top-16 inset-x-0 z-[5] pointer-events-none flex flex-col items-center justify-center will-change-transform"
+          className="absolute top-24 sm:top-28 md:top-32 inset-x-0 z-[5] pointer-events-auto flex flex-col items-center justify-center will-change-transform"
           style={{ transform: 'translate3d(0,0,0)', opacity: 1 }}
         >
-          <div className="flex flex-col items-center select-none px-4 text-center">
+          <div className="flex flex-col items-center select-none px-2 sm:px-4 text-center w-full max-w-6xl mx-auto overflow-visible">
 
-            {/* Title & Subtitle Section - Tối ưu tương phản, đặt trọn trên nền trời */}
-            <div className="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center select-none">
+            {/* 1. Tiêu đề BẢO TÀNG VIỆT NAM */}
+            <div className="drop-shadow-[0_6px_24px_rgba(0,0,0,0.95)] overflow-visible">
+              <h1
+                className="font-serif font-black uppercase text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[66px] 
+                      leading-[1.4] sm:leading-[1.45] pt-2 pb-3 sm:pt-3 sm:pb-4 px-2 sm:px-4
+                      tracking-[0.06em] sm:tracking-[0.1em] md:tracking-[0.14em] pl-[0.06em] sm:pl-[0.1em] md:pl-[0.14em]
+                      whitespace-nowrap inline-block overflow-visible
+                      text-transparent bg-clip-text bg-gradient-to-b from-[#FFFDF2] via-[#E8C570] to-[#9E7322]"
+              >
+                BẢO TÀNG VIỆT NAM
+              </h1>
+            </div>
 
-              {/* 1. MUSEUM: Chữ vàng champagne đổ bóng sắc nét (bỏ blur loang lổ) */}
-              <div className="drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)]">
-                <h1
-                  className="font-serif font-semibold uppercase text-5xl sm:text-7xl md:text-8xl lg:text-9xl leading-none 
-                        tracking-[0.25em] pl-[0.25em]
-                        text-transparent bg-clip-text bg-gradient-to-b from-[#FFFDF5] via-[#E2C37D] to-[#A8802C]"
-                >
-                  MUSEUM
-                </h1>
+            {/* 2. Subtitle with classical filigree ornaments */}
+            <div className="flex items-center justify-center gap-2 sm:gap-3 mt-1 sm:mt-2 max-w-2xl w-full px-4 select-none">
+              <div className="flex items-center flex-1 justify-end">
+                <span className="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent via-[#DFBE78]/80 to-[#DFBE78]" />
+                <span className="text-[#DFBE78] text-sm sm:text-base leading-none mx-1 font-serif select-none">⊰</span>
               </div>
-
-              {/* 2. Subtitle: Kéo sát lên, đặt đường viền vàng ánh kim và chữ kem sáng rõ */}
-              <div className="flex items-center justify-center gap-3 sm:gap-4 mt-1 sm:mt-2 w-full max-w-lg">
-                <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#DFBE78] to-transparent opacity-80" />
-                <span className="text-[11px] sm:text-xs md:text-sm font-serif tracking-[0.25em] pl-[0.25em] uppercase text-[#FFF3D1] font-medium drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] whitespace-nowrap">
-                  Nền tảng số hóa bảo tàng Việt Nam
-                </span>
-                <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#DFBE78] to-transparent opacity-80" />
+              <span className="text-[10px] sm:text-xs md:text-sm font-serif tracking-[0.2em] sm:tracking-[0.28em] pl-[0.2em] sm:pl-[0.28em] uppercase text-[#FFF3D1] font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] whitespace-nowrap">
+                KHÔNG GIAN DI SẢN & LỊCH SỬ DÂN TỘC
+              </span>
+              <div className="flex items-center flex-1 justify-start">
+                <span className="text-[#DFBE78] text-sm sm:text-base leading-none mx-1 font-serif select-none">⊱</span>
+                <span className="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-transparent via-[#DFBE78]/80 to-[#DFBE78]" />
               </div>
+            </div>
 
-              {/* 3. Đoạn mô tả: Rút gọn khoảng cách, dùng chữ trắng sáng chống chìm, max-w rộng để không rớt chữ */}
-              <div className="mt-2 sm:mt-3 max-w-xl text-center">
-                <p className="text-xs sm:text-sm text-white/95 font-normal tracking-wide leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-                  Không gian số hóa di sản, kết nối các bảo tàng và lưu giữ ngàn năm lịch sử
-                </p>
-              </div>
-
+            {/* 3. Description Line */}
+            <div className="mt-2.5 max-w-2xl text-center px-4">
+              <p className="text-xs sm:text-sm md:text-base text-white/95 font-medium tracking-wide leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+                Nền tảng số hóa kết nối các bảo tàng tiêu biểu và lưu giữ ngàn năm văn hiến
+              </p>
             </div>
 
           </div>
         </div>
 
         {/* =================================================================== */}
-        {/* LAYER 3: HUD & MINIMALIST LINE-ART MOUSE SCROLL CUE                 */}
+        {/* LAYER 3: KHÁM PHÁ NGAY ACTION BUTTON & MOUSE SCROLL CUE AT BOTTOM   */}
         {/* =================================================================== */}
         <div
           ref={hudRef}
-          className="absolute bottom-8 sm:bottom-10 inset-x-0 z-[10] px-4 flex flex-col items-center justify-center gap-3 pointer-events-auto"
+          className="absolute bottom-5 sm:bottom-7 inset-x-0 z-[10] flex flex-col items-center justify-center gap-2.5 sm:gap-3.5 select-none"
           style={{ opacity: 1 }}
         >
-          <button
-            onClick={handleQuickEnter}
-            className="px-7 py-2.5 rounded-full bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-500 text-stone-950 font-semibold text-xs tracking-widest uppercase shadow-[0_4px_25px_rgba(245,158,11,0.35)] active:scale-95 transition-all flex items-center gap-2 border border-amber-300/80 cursor-pointer"
-          >
-            <span>Bước vào tham quan ngay</span>
-            <span className="font-sans">&rarr;</span>
-          </button>
+          {/* Nút KHÁM PHÁ NGAY — Dời xuống thấp, nằm ngay trên hướng dẫn cuộn */}
+          <div className="pointer-events-auto">
+            <button
+              onClick={handleQuickEnter}
+              className="group px-7 sm:px-9 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#6e1214] via-[#8f1e21] to-[#6e1214] hover:from-[#7d1517] hover:via-[#a02226] hover:to-[#7d1517] text-white font-black text-xs sm:text-sm tracking-[0.2em] uppercase border-2 border-[#E5BF67] shadow-[0_6px_25px_rgba(110,18,20,0.7)] active:scale-95 transition-all flex items-center gap-2 cursor-pointer select-none"
+            >
+              <span>KHÁM PHÁ NGAY</span>
+              <span className="text-amber-300 font-bold text-base transition-transform group-hover:translate-x-1">&gt;</span>
+            </button>
+          </div>
 
-          {/* Minimalist Line-Art Mouse & Subtle Scroll Cue */}
-          <div className="flex flex-col items-center gap-1.5 text-stone-300 select-none mt-1">
-            <div className="w-5 h-8 rounded-full border border-white/45 flex items-start justify-center p-1 bg-black/30 backdrop-blur-xs shadow-sm">
-              <div className="w-1 h-2 rounded-full bg-[#DFBE78] animate-bounce" />
+          {/* Hướng dẫn cuộn chuột */}
+          <div className="flex flex-col items-center justify-center gap-1 text-stone-300/80 pointer-events-none">
+            <div className="w-4 h-6 rounded-full border border-white/40 flex items-start justify-center p-1 bg-black/30 backdrop-blur-xs">
+              <div className="w-1 h-1.5 rounded-full bg-white animate-bounce" />
             </div>
-            <div className="flex items-center gap-1 text-[10px] sm:text-[11px] font-mono tracking-[0.24em] uppercase text-stone-300/90 drop-shadow-sm">
+            <div className="flex items-center gap-1 text-[9px] font-mono tracking-[0.2em] uppercase text-stone-300/90">
               <span>Cuộn để khám phá</span>
-              <ChevronDown className="w-3.5 h-3.5 animate-bounce" />
+              <ChevronDown className="w-3 h-3 animate-bounce" />
             </div>
           </div>
         </div>
 
         {/* =================================================================== */}
-        {/* LAYER 4: SEAMLESS TRANSITION VEIL INTO HOMEPAGE                      */}
+        {/* LAYER 4: SEAMLESS CHARCOAL BLEND INTO HOMEPAGE                      */}
         {/* =================================================================== */}
         <div
           ref={veilRef}
-          className="absolute inset-0 z-[20] flex items-center justify-center bg-gradient-to-b from-[#FAF8F5]/85 via-[#FAF8F5]/95 to-[#FAF8F5]"
-          style={{ opacity: 0, pointerEvents: 'none' }}
-        >
-          <div className="text-center space-y-3">
-            <div className="w-16 h-16 mx-auto rounded-full border border-[#1C2024]/30 bg-white shadow-xl flex items-center justify-center">
-              <Compass className="w-8 h-8 text-[#1C2024] animate-spin" style={{ animationDuration: '12s' }} />
-            </div>
-            <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#1C2024] tracking-wide uppercase">
-              Chào Mừng Đến Với Không Gian Di Sản
-            </h2>
-            <p className="text-xs sm:text-sm text-[#666666] tracking-widest uppercase">
-              Bảo Tàng Lịch Sử & Ký Ức Vì Hòa Bình
-            </p>
-          </div>
-        </div>
+          className="absolute inset-0 z-[20] pointer-events-none bg-gradient-to-t from-[#434343] via-[#434343]/50 to-transparent"
+          style={{ opacity: 0 }}
+        />
 
       </div>
     </div>

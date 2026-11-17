@@ -78,7 +78,11 @@ export default function Navbar({ currentRoute, navigate }) {
                 src="/logo.jpg"
                 alt="Logo Bảo Tàng Việt Nam"
                 onError={() => setLogoError(true)}
-                className="w-9 h-9 object-cover rounded-xl shrink-0 shadow-sm"
+                className={`w-9 h-9 object-contain shrink-0 transition-all duration-300 ${
+                  isTransparent
+                    ? 'brightness-0 invert drop-shadow-[0_2px_8px_rgba(255,255,255,0.4)]'
+                    : 'brightness-95 contrast-125'
+                }`}
               />
             ) : (
               <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${

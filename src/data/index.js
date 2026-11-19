@@ -2,6 +2,7 @@ import warRemnantsData from './museums/war_remnants.json';
 import fineArtsData from './museums/fine_arts.json';
 import historyHcmData from './museums/history_hcm.json';
 import cityHcmData from './museums/city_hcm.json';
+import userBookingsData from './user_bookings.json';
 
 // Quản lý từng bảo tàng độc lập theo file riêng biệt
 export const museumDatasets = {
@@ -163,6 +164,28 @@ export const getAllExhibitions = () => {
   return datasetsList.flatMap(ds => ds.exhibitions || []);
 };
 
+// Lấy toàn bộ dữ liệu đặt vé của người dùng (Mock data user bookings)
+export const getUserBookings = () => {
+  return userBookingsData || [];
+};
+
+// Tìm thông tin đặt vé của user theo SĐT và Email (khóa phân biệt)
+export const getBookingsByUser = (phone, email) => {
+  if (!phone && !email) return null;
+  const cleanPhone = (phone || '').replace(/\s+/g, '');
+  const cleanEmail = (email || '').trim().toLowerCase();
+  
+  return userBookingsData.find(u => {
+    const userPhoneClean = (u.phone || '').replace(/\s+/g, '');
+    const userEmailClean = (u.email || '').trim().toLowerCase();
+    
+    if (cleanPhone && cleanEmail) {
+      return userPhoneClean === cleanPhone && userEmailClean === cleanEmail;
+    }
+    return (cleanPhone && userPhoneClean === cleanPhone) || (cleanEmail && userEmailClean === cleanEmail);
+  }) || null;
+};
+
 // Fallback tổng hợp tương thích ngược nếu component cần toàn bộ data object
 export const aggregatedData = {
   museums: getAllMuseums(),
@@ -173,6 +196,7 @@ export const aggregatedData = {
   events: getAllEvents(),
   news: getAllNews(),
   reviews: datasetsList.flatMap(ds => ds.reviews || []),
+  userBookings: userBookingsData,
 };
 
 export default aggregatedData;

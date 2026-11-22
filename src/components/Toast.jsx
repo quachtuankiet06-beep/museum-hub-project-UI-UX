@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, AlertCircle, Info } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Info, AlertTriangle } from 'lucide-react';
 import { useMuseum } from '../context/MuseumContext';
 
 export default function Toast() {
@@ -7,10 +7,19 @@ export default function Toast() {
 
   if (!toast) return null;
 
+  const isWarning = toast.type === 'warning';
+  const isError = toast.type === 'error';
+
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-museum-card/95 backdrop-blur-md border border-museum-gold text-slate-100 shadow-gold text-sm max-w-sm animate-fade-in">
-      <CheckCircle2 className="w-5 h-5 text-museum-gold flex-shrink-0" />
-      <span className="leading-snug">{toast.message}</span>
+    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-full bg-white text-[#1C2024] border border-[#E2DED5] shadow-2xl text-sm max-w-md animate-fade-in ring-1 ring-black/5">
+      {isWarning ? (
+        <AlertTriangle className="w-5 h-5 text-amber-500 flex-shrink-0" />
+      ) : isError ? (
+        <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0" />
+      ) : (
+        <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
+      )}
+      <span className="leading-snug font-semibold text-[#1C2024]">{toast.message}</span>
     </div>
   );
 }

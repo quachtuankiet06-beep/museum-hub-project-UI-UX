@@ -1,0 +1,254 @@
+[
+  {
+    "userId": "usr-0912345678",
+    "userKey": {
+      "phone": "0912 345 678",
+      "email": "nguyenvanan@gmail.com"
+    },
+    "fullName": "Nguyễn Văn An",
+    "phone": "0912 345 678",
+    "email": "nguyenvanan@gmail.com",
+    "totalTicketsPurchased": 6,
+    "bookings": [
+      {
+        "bookingId": "BK-20261115-001",
+        "bookingCode": "VN-MUSEUM-4821",
+        "museumId": "chung-tich-chien-tranh",
+        "museumName": "Bảo tàng Chứng tích Chiến tranh",
+        "museumAddress": "28 Võ Văn Tần, Phường Võ Thị Sáu, Quận 3, TP.HCM",
+        "visitDate": "2026-11-20",
+        "visitTime": "09:00 - 11:30",
+        "bookingCreatedAt": "2026-11-15T08:30:00Z",
+        "paymentMethod": "transfer_momo",
+        "paymentStatus": "paid",
+        "totalAmount": 100000,
+        "totalTickets": 3,
+        "ticketItems": [
+          {
+            "ticketId": "tkt-wrm-adult",
+            "ticketType": "adult",
+            "ticketName": "Vé Tiêu chuẩn (Người lớn)",
+            "unitPrice": 40000,
+            "quantity": 2,
+            "subtotal": 80000
+          },
+          {
+            "ticketId": "tkt-wrm-student",
+            "ticketType": "student",
+            "ticketName": "Vé Học sinh & Sinh viên",
+            "unitPrice": 20000,
+            "quantity": 1,
+            "subtotal": 20000
+          }
+        ]
+      },
+      {
+        "bookingId": "BK-20261102-004",
+        "bookingCode": "VN-MUSEUM-1928",
+        "museumId": "my-thuat-viet-nam",
+        "museumName": "Bảo tàng Mỹ thuật Việt Nam",
+        "museumAddress": "66 Nguyễn Thái Học, Ba Đình, Hà Nội",
+        "visitDate": "2026-11-05",
+        "visitTime": "14:00 - 16:30",
+        "bookingCreatedAt": "2026-11-02T10:15:00Z",
+        "paymentMethod": "visa_mastercard",
+        "paymentStatus": "paid",
+        "totalAmount": 150000,
+        "totalTickets": 3,
+        "ticketItems": [
+          {
+            "ticketId": "tkt-vnfam-adult",
+            "ticketType": "adult",
+            "ticketName": "Vé Tiêu chuẩn (Người lớn)",
+            "unitPrice": 40000,
+            "quantity": 1,
+            "subtotal": 40000
+          },
+          {
+            "ticketId": "tkt-vnfam-senior",
+            "ticketType": "senior",
+            "ticketName": "Vé Người cao tuổi & Ưu đãi",
+            "unitPrice": 20000,
+            "quantity": 1,
+            "subtotal": 20000
+          },
+          {
+            "ticketId": "tkt-vnfam-combo",
+            "ticketType": "combo",
+            "ticketName": "Combo Tham quan & Audio Guide",
+            "unitPrice": 90000,
+            "quantity": 1,
+            "subtotal": 90000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "userId": "usr-0988776655",
+    "userKey": {
+      "phone": "0988 776 655",
+      "email": "lethimai@outlook.com"
+    },
+    "fullName": "Lê Thị Mai",
+    "phone": "0988 776 655",
+    "email": "lethimai@outlook.com",
+    "totalTicketsPurchased": 4,
+    "bookings": [
+      {
+        "bookingId": "BK-20261110-008",
+        "bookingCode": "VN-MUSEUM-7734",
+        "museumId": "lich-su-thanh-pho-ho-chi-minh",
+        "museumName": "Bảo tàng Lịch sử TP. Hồ Chí Minh",
+        "museumAddress": "Số 2 Nguyễn Bỉnh Khiêm, Phường Bến Nghé, Quận 1, TP.HCM",
+        "visitDate": "2026-11-18",
+        "visitTime": "08:00 - 11:30",
+        "bookingCreatedAt": "2026-11-10T15:20:00Z",
+        "paymentMethod": "transfer_momo",
+        "paymentStatus": "paid",
+        "totalAmount": 70000,
+        "totalTickets": 3,
+        "ticketItems": [
+          {
+            "ticketId": "tkt-history-adult",
+            "ticketType": "adult",
+            "ticketName": "Vé Tiêu chuẩn (Người lớn)",
+            "unitPrice": 30000,
+            "quantity": 1,
+            "subtotal": 30000
+          },
+          {
+            "ticketId": "tkt-history-student",
+            "ticketType": "student",
+            "ticketName": "Vé Học sinh & Sinh viên",
+            "unitPrice": 15000,
+            "quantity": 2,
+            "subtotal": 30000
+          },
+          {
+            "ticketId": "tkt-history-child",
+            "ticketType": "child",
+            "ticketName": "Vé Trẻ em",
+            "unitPrice": 10000,
+            "quantity": 1,
+            "subtotal": 10000
+          }
+        ]
+      },
+      {
+        "bookingId": "BK-20261114-012",
+        "bookingCode": "VN-MUSEUM-9011",
+        "museumId": "thanh-pho-ho-chi-minh",
+        "museumName": "Bảo tàng TP. Hồ Chí Minh",
+        "museumAddress": "65 Lý Tự Trọng, Bến Nghé, Quận 1, TP.HCM",
+        "visitDate": "2026-11-22",
+        "visitTime": "13:30 - 17:00",
+        "bookingCreatedAt": "2026-11-14T09:45:00Z",
+        "paymentMethod": "visa_mastercard",
+        "paymentStatus": "paid",
+        "totalAmount": 60000,
+        "totalTickets": 1,
+        "ticketItems": [
+          {
+            "ticketId": "tkt-hcmc-combo",
+            "ticketType": "combo",
+            "ticketName": "Combo Vé & Thuyết minh Audio Guide",
+            "unitPrice": 60000,
+            "quantity": 1,
+            "subtotal": 60000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "userId": "usr-0903123456",
+    "userKey": {
+      "phone": "0903 123 456",
+      "email": "tran.quoc.tuan@yahoo.com"
+    },
+    "fullName": "Trần Quốc Tuấn",
+    "phone": "0903 123 456",
+    "email": "tran.quoc.tuan@yahoo.com",
+    "totalTicketsPurchased": 5,
+    "bookings": [
+      {
+        "bookingId": "BK-20261117-020",
+        "bookingCode": "VN-MUSEUM-3389",
+        "museumId": "chung-tich-chien-tranh",
+        "museumName": "Bảo tàng Chứng tích Chiến tranh",
+        "museumAddress": "28 Võ Văn Tần, Phường Võ Thị Sáu, Quận 3, TP.HCM",
+        "visitDate": "2026-11-30",
+        "visitTime": "09:00 - 11:30",
+        "bookingCreatedAt": "2026-11-17T11:05:00Z",
+        "paymentMethod": "transfer_momo",
+        "paymentStatus": "paid",
+        "totalAmount": 240000,
+        "totalTickets": 5,
+        "ticketItems": [
+          {
+            "ticketId": "tkt-wrm-adult",
+            "ticketType": "adult",
+            "ticketName": "Vé Tiêu chuẩn (Người lớn)",
+            "unitPrice": 40000,
+            "quantity": 2,
+            "subtotal": 80000
+          },
+          {
+            "ticketId": "tkt-wrm-combo-audio",
+            "ticketType": "combo",
+            "ticketName": "Vé Tham quan + Thuyết minh tự động Audio Guide",
+            "unitPrice": 80000,
+            "quantity": 2,
+            "subtotal": 160000
+          },
+          {
+            "ticketId": "tkt-wrm-child",
+            "ticketType": "child",
+            "ticketName": "Vé Trẻ em",
+            "unitPrice": 10000,
+            "quantity": 1,
+            "subtotal": 10000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "userId": "usr-0934567890",
+    "userKey": {
+      "phone": "0934 567 890",
+      "email": "phamthihoa.art@gmail.com"
+    },
+    "fullName": "Phạm Thị Hoa",
+    "phone": "0934 567 890",
+    "email": "phamthihoa.art@gmail.com",
+    "totalTicketsPurchased": 2,
+    "bookings": [
+      {
+        "bookingId": "BK-20261118-031",
+        "bookingCode": "VN-MUSEUM-5561",
+        "museumId": "my-thuat-viet-nam",
+        "museumName": "Bảo tàng Mỹ thuật Việt Nam",
+        "museumAddress": "66 Nguyễn Thái Học, Ba Đình, Hà Nội",
+        "visitDate": "2026-11-28",
+        "visitTime": "09:00 - 11:30",
+        "bookingCreatedAt": "2026-11-18T16:00:00Z",
+        "paymentMethod": "visa_mastercard",
+        "paymentStatus": "paid",
+        "totalAmount": 180000,
+        "totalTickets": 2,
+        "ticketItems": [
+          {
+            "ticketId": "tkt-vnfam-combo",
+            "ticketType": "combo",
+            "ticketName": "Combo Tham quan & Audio Guide",
+            "unitPrice": 90000,
+            "quantity": 2,
+            "subtotal": 180000
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -72,7 +72,7 @@ export default function HomePage({ navigate }) {
               </div>
 
               {/* Dignified Heading */}
-              <h2 className="font-serif font-black text-3xl sm:text-4xl md:text-5xl text-white tracking-[0.03em] uppercase leading-tight text-left">
+              <h2 className="font-extrabold text-3xl sm:text-4xl md:text-5xl text-white tracking-[0.03em] uppercase leading-tight text-left">
                 BẢO TÀNG VÌ HÒA BÌNH & KÝ ỨC DÂN TỘC
               </h2>
 
@@ -132,14 +132,14 @@ export default function HomePage({ navigate }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10 text-left">
           
           {/* Section Heading */}
-          <div className="space-y-2 text-left max-w-3xl">
+          <div className="space-y-2 text-left max-w-4xl">
             <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#1C2024] block mb-1">
               CURATED HERITAGE NETWORK
             </span>
-            <h2 className="font-serif font-black text-3xl sm:text-4xl md:text-5xl text-[#1C2024] uppercase tracking-tight">
+            <h2 className="font-extrabold text-3xl sm:text-4xl md:text-5xl text-[#1C2024] uppercase tracking-wide text-balance leading-tight">
               Không Gian Bảo Tàng Tiêu Biểu
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-sans max-w-2xl">
+            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-sans max-w-2xl text-pretty">
               Cổng kết nối các không gian bảo tàng tiêu biểu trên cả nước — nơi lưu giữ kho tàng hiện vật, nghệ thuật và chứng tích lịch sử dân tộc.
             </p>
           </div>
@@ -174,10 +174,10 @@ export default function HomePage({ navigate }) {
                 {/* Body Content */}
                 <div className="p-6 sm:p-7 flex flex-col flex-1 justify-between space-y-5 text-left">
                   <div className="space-y-2">
-                    <h3 className="font-serif font-black text-xl sm:text-2xl text-[#1C2024] group-hover:text-sky-800 transition-colors leading-snug">
+                    <h3 className="font-extrabold text-xl sm:text-2xl text-[#1C2024] group-hover:text-sky-800 transition-colors leading-snug">
                       {m.name}
                     </h3>
-                    <p className="text-xs text-stone-500 italic font-serif">
+                    <p className="text-xs text-stone-500 italic">
                       {m.nameEn}
                     </p>
                     <p className="text-xs sm:text-sm text-stone-600 leading-relaxed line-clamp-2 pt-1 font-sans">
@@ -226,7 +226,7 @@ export default function HomePage({ navigate }) {
               <div className="inline-block px-3.5 py-1 rounded-md bg-white/10 text-neutral-200 text-xs font-bold uppercase tracking-widest font-mono">
                 Về Hệ Thống Bảo Tàng Di Sản
               </div>
-              <h2 className="font-serif font-black text-2xl sm:text-4xl text-white leading-tight text-left">
+              <h2 className="font-extrabold text-2xl sm:text-4xl text-white leading-tight text-left text-balance">
                 Bảo Tồn Ký Ức Lịch Sử & Lan Tỏa Thông Điệp Vì Hòa Bình
               </h2>
               <p className="text-sm sm:text-base text-neutral-300 leading-relaxed text-left">
@@ -254,20 +254,20 @@ export default function HomePage({ navigate }) {
                 {/* 4 Thống kê ấn tượng */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-1 text-left">
                   <div className="p-4 rounded-2xl bg-[#2e2e2e] border border-white/15 text-left shadow-md">
-                    <div className="text-2xl sm:text-3xl font-bold font-serif text-white tracking-tight">1.4M+</div>
-                    <div className="text-[11px] sm:text-xs text-neutral-400 font-medium mt-1 leading-tight font-sans">Lượt khách / năm</div>
+                    <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight">1.4M+</div>
+                    <div className="text-xs sm:text-sm text-neutral-400 font-medium mt-1 leading-tight">Lượt khách / năm</div>
                   </div>
                   <div className="p-4 rounded-2xl bg-[#2e2e2e] border border-white/15 text-left shadow-md">
-                    <div className="text-2xl sm:text-3xl font-bold font-serif text-white tracking-tight">#1 Châu Á</div>
-                    <div className="text-[11px] sm:text-xs text-neutral-400 font-medium mt-1 leading-tight font-sans">Tripadvisor Choice</div>
+                    <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight">#1 Châu Á</div>
+                    <div className="text-xs sm:text-sm text-neutral-400 font-medium mt-1 leading-tight">Tripadvisor Choice</div>
                   </div>
                   <div className="p-4 rounded-2xl bg-[#2e2e2e] border border-white/15 text-left shadow-md">
-                    <div className="text-2xl sm:text-3xl font-bold font-serif text-white tracking-tight">20.000+</div>
-                    <div className="text-[11px] sm:text-xs text-neutral-400 font-medium mt-1 leading-tight font-sans">Hiện vật & tư liệu</div>
+                    <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight">20.000+</div>
+                    <div className="text-xs sm:text-sm text-neutral-400 font-medium mt-1 leading-tight">Hiện vật & tư liệu</div>
                   </div>
                   <div className="p-4 rounded-2xl bg-[#2e2e2e] border border-white/15 text-left shadow-md">
-                    <div className="text-2xl sm:text-3xl font-bold font-serif text-white tracking-tight">100%</div>
-                    <div className="text-[11px] sm:text-xs text-neutral-400 font-medium mt-1 leading-tight font-sans">Audio Guide số</div>
+                    <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight">100%</div>
+                    <div className="text-xs sm:text-sm text-neutral-400 font-medium mt-1 leading-tight">Audio Guide số</div>
                   </div>
                 </div>
               </div>
@@ -342,7 +342,7 @@ export default function HomePage({ navigate }) {
               <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#1C2024] block mb-1">
                 FEATURED PROGRAMS & TALKS
               </span>
-              <h2 className="font-serif font-black text-3xl sm:text-4xl text-[#1C2024] uppercase tracking-tight">
+              <h2 className="font-extrabold text-3xl sm:text-4xl text-[#1C2024] uppercase tracking-wide text-balance leading-tight">
                 Sự Kiện Đang Được Quan Tâm
               </h2>
               <p className="text-xs sm:text-sm text-stone-600 max-w-xl font-sans">
@@ -382,7 +382,7 @@ export default function HomePage({ navigate }) {
                     
                     {/* Badge Trạng thái góc trái */}
                     <div className="absolute top-4 left-4">
-                      <span className="px-3.5 py-1.5 rounded-full bg-[#1C2024] text-white text-[10px] font-black uppercase tracking-wider font-mono shadow-md">
+                      <span className="px-3 py-1 rounded-full bg-[#1C2024] text-white text-xs font-bold uppercase tracking-wider shadow-md">
                         {event.status === 'upcoming' ? 'Sắp diễn ra' : 'Đang diễn ra'}
                       </span>
                     </div>
@@ -406,10 +406,10 @@ export default function HomePage({ navigate }) {
 
                   <div className="p-6 flex flex-col flex-1 justify-between space-y-4 text-left">
                     <div className="space-y-1.5">
-                      <span className="text-[11px] font-mono font-bold text-sky-800 uppercase tracking-wider block">
+                      <span className="text-xs font-bold text-sky-800 uppercase tracking-wider block">
                         {parentMuseum?.name}
                       </span>
-                      <h4 className="font-serif font-black text-base sm:text-lg text-[#1C2024] group-hover:text-sky-800 transition-colors line-clamp-2 leading-snug">
+                      <h4 className="font-bold text-base sm:text-lg text-[#1C2024] group-hover:text-sky-800 transition-colors line-clamp-2 leading-snug">
                         {event.title}
                       </h4>
                       <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed font-sans">
@@ -455,7 +455,7 @@ export default function HomePage({ navigate }) {
             <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#38bdf8] block mb-1">
               CINEMATIC ARCHIVES
             </span>
-            <h2 className="font-serif font-black text-3xl sm:text-4xl text-white uppercase tracking-tight">
+            <h2 className="font-extrabold text-3xl sm:text-4xl text-white uppercase tracking-wide text-balance leading-tight">
               Thước Phim Di Sản & Ký Ức Vì Hòa Bình
             </h2>
             <p className="text-xs sm:text-sm text-neutral-200">
@@ -499,14 +499,14 @@ export default function HomePage({ navigate }) {
                     className="px-3.5 py-1.5 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/20 text-xs backdrop-blur-md transition-all flex items-center gap-2 shadow-sm cursor-pointer"
                   >
                     {isVideoPlaying ? <Pause className="w-3.5 h-3.5 text-white" /> : <Play className="w-3.5 h-3.5 text-white" />}
-                    <span className="text-[11px] font-medium tracking-wider uppercase font-mono">
+                    <span className="text-xs font-semibold tracking-wider uppercase">
                       {isVideoPlaying ? "Tạm dừng" : "Phát tiếp"}
                     </span>
                   </button>
                 </div>
 
                 <div className="space-y-2 max-w-2xl text-left">
-                  <h3 className="font-serif font-black text-2xl sm:text-3xl text-white leading-tight drop-shadow-md text-left">
+                  <h3 className="font-extrabold text-2xl sm:text-3xl text-white leading-tight drop-shadow-md text-left">
                     Ký Ức Lịch Sử & Hành Trình Khát Vọng Vì Hòa Bình
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-200 font-light leading-relaxed drop-shadow-sm text-left">
@@ -531,7 +531,7 @@ export default function HomePage({ navigate }) {
             <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#1C2024] block mb-1">
               VISITOR ASSISTANCE & TICKETS
             </span>
-            <h2 className="font-serif font-black text-3xl sm:text-4xl md:text-5xl text-[#1C2024] uppercase tracking-tight text-left">
+            <h2 className="font-extrabold text-3xl sm:text-4xl md:text-5xl text-[#1C2024] uppercase tracking-wide text-left text-balance leading-tight">
               Câu Hỏi Thường Gặp (FAQ)
             </h2>
             <p className="text-xs sm:text-sm text-stone-600 text-left font-sans">
@@ -618,7 +618,7 @@ export default function HomePage({ navigate }) {
                   <Ticket className="w-4 h-4" />
                   <span>Vé Tham Quan Trực Tuyến</span>
                 </div>
-                <h4 className="font-serif font-black text-xl text-white">
+                <h4 className="font-extrabold text-xl text-white">
                   Bạn Chưa Có Vé Tham Quan?
                 </h4>
                 <p className="text-xs text-stone-300 leading-relaxed font-sans">

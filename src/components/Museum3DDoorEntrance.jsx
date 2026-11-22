@@ -288,7 +288,7 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
             {/* 1. Tiêu đề BẢO TÀNG VIỆT NAM */}
             <div className="drop-shadow-[0_6px_24px_rgba(0,0,0,0.95)] overflow-visible">
               <h1
-                className="font-serif font-black uppercase text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[66px] 
+                className="font-black uppercase text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[66px] 
                       leading-[1.4] sm:leading-[1.45] pt-2 pb-3 sm:pt-3 sm:pb-4 px-2 sm:px-4
                       tracking-[0.06em] sm:tracking-[0.1em] md:tracking-[0.14em] pl-[0.06em] sm:pl-[0.1em] md:pl-[0.14em]
                       whitespace-nowrap inline-block overflow-visible
@@ -302,13 +302,13 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
             <div className="flex items-center justify-center gap-2 sm:gap-3 mt-1 sm:mt-2 max-w-2xl w-full px-4 select-none">
               <div className="flex items-center flex-1 justify-end">
                 <span className="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent via-[#DFBE78]/80 to-[#DFBE78]" />
-                <span className="text-[#DFBE78] text-sm sm:text-base leading-none mx-1 font-serif select-none">⊰</span>
+                <span className="text-[#DFBE78] text-sm sm:text-base leading-none mx-1 select-none">⊰</span>
               </div>
-              <span className="text-[10px] sm:text-xs md:text-sm font-serif tracking-[0.2em] sm:tracking-[0.28em] pl-[0.2em] sm:pl-[0.28em] uppercase text-[#FFF3D1] font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] whitespace-nowrap">
+              <span className="text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.28em] pl-[0.2em] sm:pl-[0.28em] uppercase text-[#FFF3D1] font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] whitespace-nowrap">
                 KHÔNG GIAN DI SẢN & LỊCH SỬ DÂN TỘC
               </span>
               <div className="flex items-center flex-1 justify-start">
-                <span className="text-[#DFBE78] text-sm sm:text-base leading-none mx-1 font-serif select-none">⊱</span>
+                <span className="text-[#DFBE78] text-sm sm:text-base leading-none mx-1 select-none">⊱</span>
                 <span className="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-transparent via-[#DFBE78]/80 to-[#DFBE78]" />
               </div>
             </div>
@@ -347,9 +347,9 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
             <div className="w-4 h-6 rounded-full border border-white/40 flex items-start justify-center p-1 bg-black/30 backdrop-blur-xs">
               <div className="w-1 h-1.5 rounded-full bg-white animate-bounce" />
             </div>
-            <div className="flex items-center gap-1 text-[9px] font-mono tracking-[0.2em] uppercase text-stone-300/90">
+            <div className="flex items-center gap-1.5 text-xs tracking-[0.15em] uppercase text-stone-300/90 font-medium">
               <span>Cuộn để khám phá</span>
-              <ChevronDown className="w-3 h-3 animate-bounce" />
+              <ChevronDown className="w-3.5 h-3.5 animate-bounce" />
             </div>
           </div>
         </div>

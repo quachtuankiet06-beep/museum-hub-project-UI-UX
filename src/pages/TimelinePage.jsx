@@ -413,10 +413,10 @@ export default function TimelinePage({ navigate }) {
           <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/55" />
 
           <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pb-8 pt-28 text-center sm:px-10">
-            <h1 className="font-serif font-bold uppercase text-white text-4xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight drop-shadow-lg">
-              Dòng chảy di sản<br />ngàn năm
+            <h1 className="font-extrabold uppercase text-white text-4xl sm:text-6xl lg:text-7xl leading-tight sm:leading-snug tracking-wider drop-shadow-lg text-balance">
+              Dòng chảy<br />di sản ngàn năm
             </h1>
-            <p className="mt-5 max-w-3xl text-base sm:text-lg leading-relaxed text-white/90 drop-shadow">
+            <p className="mt-5 max-w-3xl text-base sm:text-lg leading-relaxed text-white/90 drop-shadow text-pretty">
               Hành trình du hành qua 5 kỷ nguyên hào hùng của dân tộc Việt Nam, kết nối trọn vẹn kho tàng bảo vật và chứng tích lịch sử từ các bảo tàng hàng đầu.
             </p>
           </div>
@@ -533,7 +533,7 @@ export default function TimelinePage({ navigate }) {
                         </span>
                       </div>
 
-                      <h1 className="mb-1.5 text-2xl font-bold uppercase leading-[1.08] tracking-tight sm:text-4xl lg:text-[2.75rem]">
+                      <h1 className="mb-1.5 text-2xl font-bold uppercase leading-snug tracking-wide sm:text-4xl lg:text-[2.75rem] text-balance">
                         {activeEra.name}
                       </h1>
 

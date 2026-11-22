@@ -40,7 +40,7 @@ export default function MuseumCard({ museum, onDetail, onBooking }) {
 
         {/* Badges Top Left */}
         <div className="absolute top-3 left-3 flex gap-2 z-10">
-          <span className={`text-[10px] font-bold px-3 py-1 rounded-full border backdrop-blur-md uppercase tracking-wider ${getCategoryBadge(museum.category)}`}>
+          <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border backdrop-blur-md uppercase tracking-wider ${getCategoryBadge(museum.category)}`}>
             {museum.categoryLabel}
           </span>
         </div>
@@ -49,7 +49,7 @@ export default function MuseumCard({ museum, onDetail, onBooking }) {
         <div className="absolute bottom-3 right-3 flex items-center gap-1 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md text-amber-300 font-bold text-xs z-10">
           <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
           <span>{museum.rating}</span>
-          <span className="text-[10px] text-slate-300">({museum.totalReviews})</span>
+          <span className="text-xs text-slate-300">({museum.totalReviews})</span>
         </div>
       </div>
 
@@ -60,11 +60,11 @@ export default function MuseumCard({ museum, onDetail, onBooking }) {
           <span>{museum.city}</span>
         </div>
 
-        <h3 className="font-serif font-bold text-[#213547] text-lg group-hover:text-[#1C2024] transition-colors line-clamp-1 mb-1.5">
+        <h3 className="font-bold text-[#213547] text-lg group-hover:text-[#1C2024] transition-colors line-clamp-1 mb-1.5">
           {museum.name}
         </h3>
 
-        <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-3">
+        <p className="text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed mb-3">
           {museum.shortDescription || museum.description}
         </p>
 
@@ -72,7 +72,7 @@ export default function MuseumCard({ museum, onDetail, onBooking }) {
         {museum.highlights && museum.highlights.length > 0 && (
           <div className="space-y-1 mb-4 flex-1">
             {museum.highlights.slice(0, 2).map((hl, idx) => (
-              <div key={idx} className="text-[11px] text-slate-600 flex items-start gap-1.5">
+              <div key={idx} className="text-xs text-slate-600 flex items-start gap-1.5">
                 <span className="text-[#1C2024] font-bold">✓</span>
                 <span className="line-clamp-1">{hl}</span>
               </div>
@@ -83,7 +83,7 @@ export default function MuseumCard({ museum, onDetail, onBooking }) {
         {/* Meta & Actions */}
         <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3 mt-auto">
           <div>
-            <span className="block text-[10px] uppercase tracking-wider text-slate-400">Giá vé từ</span>
+            <span className="block text-xs uppercase tracking-wider text-slate-500 font-medium">Giá vé từ</span>
             <span className="text-xs sm:text-sm font-bold text-[#213547]">
               {minPrice === 0 ? (
                 <span className="text-emerald-700">Miễn phí</span>

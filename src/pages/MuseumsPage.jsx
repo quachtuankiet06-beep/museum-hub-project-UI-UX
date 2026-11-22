@@ -234,15 +234,15 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
       {/* PAGE HEADER INTRO                                                     */}
       {/* ===================================================================== */}
       <section className="pt-28 sm:pt-32 pb-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
+        <div className="text-center max-w-4xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFECE6] border border-[#1C2024]/20 text-[#1C2024] text-xs font-semibold tracking-wider uppercase">
             <Compass className="w-3.5 h-3.5" />
             Hệ Thống Bảo Tàng Việt Nam
           </div>
-          <h1 className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1C2024] tracking-tight">
+          <h1 className="font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1C2024] tracking-tight text-balance">
             Di Sản Dân Tộc & Không Gian Trưng Bày
           </h1>
-          <p className="text-sm sm:text-base text-[#6F6B64] leading-relaxed max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[#6F6B64] leading-relaxed max-w-2xl mx-auto text-pretty">
             Hội tụ các bảo tàng cấp quốc gia và thành phố. Khám phá kho tàng bảo vật, lịch sử hào hùng, mỹ thuật đỉnh cao cùng dịch vụ tham quan tiện lợi.
           </p>
         </div>
@@ -445,7 +445,7 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1C2024] block mb-1">
                 BỘ SƯU TẬP DI SẢN
               </span>
-              <h2 className="font-sans font-black text-3xl sm:text-4xl lg:text-5xl text-[#242424] uppercase tracking-tight">
+              <h2 className="font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#242424] uppercase tracking-wide leading-tight">
                 OUR HIGHLIGHTS
               </h2>
             </div>
@@ -627,7 +627,7 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
                       <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-7 text-white z-10 space-y-1.5 flex flex-col justify-end">
                         
                         {/* Dòng 1: Tên bảo tàng IN HOA ĐẬM */}
-                        <h3 className="font-sans font-black text-lg sm:text-xl text-white uppercase tracking-tight leading-snug line-clamp-2 drop-shadow-sm group-hover:text-amber-200 transition-colors">
+                        <h3 className="font-extrabold text-lg sm:text-xl text-white uppercase tracking-tight leading-snug line-clamp-2 drop-shadow-sm group-hover:text-amber-200 transition-colors">
                           {museum.name}
                         </h3>
 

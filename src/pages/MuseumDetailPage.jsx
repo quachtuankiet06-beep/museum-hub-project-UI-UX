@@ -76,7 +76,7 @@ function ExhibitionStoryCard({ exhibition, index, layoutType = 'landscape', muse
         <div className="p-4 sm:p-5">
           <h3 
             onClick={() => onOpenArtifacts(exhibition)}
-            className="font-serif font-black uppercase text-sm sm:text-base lg:text-lg text-black tracking-tight leading-snug hover:text-[#1C2024] transition-colors cursor-pointer"
+            className="font-extrabold uppercase text-sm sm:text-base lg:text-lg text-black tracking-tight leading-snug hover:text-[#1C2024] transition-colors cursor-pointer"
           >
             {exhibition.name}
           </h3>
@@ -91,14 +91,14 @@ function ExhibitionStoryCard({ exhibition, index, layoutType = 'landscape', muse
         <div className="border-t border-black/80 flex items-center justify-between text-xs font-bold divide-x divide-black/80 bg-[#FAF8F5]">
           <div className="px-3 sm:px-4 py-2.5 flex items-center gap-2 truncate text-neutral-800">
             <span className="w-2 h-2 rounded-full bg-[#1C2024]" />
-            <span className="truncate uppercase text-[11px] tracking-wider font-semibold">
+            <span className="truncate uppercase text-xs tracking-wider font-semibold">
               {exhibition.topicBranchLabel || museumName}
             </span>
           </div>
 
           <button
             onClick={() => onOpenArtifacts(exhibition)}
-            className="px-3.5 sm:px-4 py-2.5 flex items-center gap-1.5 hover:bg-black hover:text-white transition-colors cursor-pointer uppercase text-[11px] tracking-wider font-mono whitespace-nowrap"
+            className="px-3.5 sm:px-4 py-2.5 flex items-center gap-1.5 hover:bg-black hover:text-white transition-colors cursor-pointer uppercase text-xs tracking-wider font-bold whitespace-nowrap"
           >
             <span className="text-sm leading-none">☰</span>
             <span>XEM HIỆN VẬT</span>
@@ -318,7 +318,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                 <span>{museum.categoryLabel || 'Bảo tàng quốc gia'} • {museum.city}</span>
               </div>
 
-              <h1 className="font-serif font-black text-3xl sm:text-4xl lg:text-5xl text-[#1C2024] leading-[1.15] tracking-tight">
+              <h1 className="font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#1C2024] leading-[1.15] tracking-tight">
                 {museum.name}
               </h1>
               
@@ -419,7 +419,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
             <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#1C2024] block mb-1">
               EXHIBITIONS & STORIES
             </span>
-            <h2 className="font-serif font-black text-3xl sm:text-4xl text-black uppercase tracking-tight">
+            <h2 className="font-extrabold text-3xl sm:text-4xl text-black uppercase tracking-wide text-balance leading-tight">
               Không Gian Trưng Bày
             </h2>
           </div>
@@ -514,7 +514,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
               <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#38bdf8] block mb-1">
                 CURATED TIMELINE TOURS
               </span>
-              <h2 className="font-serif font-black text-3xl sm:text-4xl lg:text-5xl text-white uppercase tracking-tight">
+              <h2 className="font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white uppercase tracking-wide text-balance leading-tight">
                 Lộ Trình Tham Quan
               </h2>
               <p className="text-xs sm:text-sm text-neutral-200 mt-2 max-w-xl font-sans">
@@ -585,7 +585,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                   {/* Body Information */}
                   <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
                     <div className="space-y-3">
-                      <h4 className="font-serif font-black text-xl text-white leading-snug group-hover:text-[#38bdf8] transition-colors">
+                      <h4 className="font-extrabold text-xl text-white leading-snug group-hover:text-[#38bdf8] transition-colors">
                         {stop.name}
                       </h4>
 
@@ -605,7 +605,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       ) : (
-                        <span className="text-neutral-500 font-mono text-[11px] uppercase">Trạm không gian</span>
+                        <span className="text-neutral-500 text-xs uppercase font-medium">Trạm không gian</span>
                       )}
 
                       {stopArtifact?.audioGuideUrl && (
@@ -668,10 +668,10 @@ export default function MuseumDetailPage({ slug, navigate }) {
           {/* Header Bố Cục Chuẩn Frans Hals: Tiêu Đề Lớn In Hoa & Nút Pill Bo Tròn Viền Đậm */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-2 border-b border-[#D3CFC2]/60">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1C2024] block mb-1">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1C2024] block mb-1">
                 HOẠT ĐỘNG BẢO TÀNG
               </span>
-              <h2 className="font-sans font-black text-3xl sm:text-4xl lg:text-5xl text-[#242424] uppercase tracking-tight">
+              <h2 className="font-sans font-black text-3xl sm:text-4xl lg:text-5xl text-[#242424] uppercase tracking-wide leading-tight">
                 MUSEUM EVENTS
               </h2>
             </div>
@@ -726,7 +726,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
 
                       {/* Top floating badge */}
                       <div className="absolute top-4 left-4 z-10">
-                        <span className="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider border border-white/20">
+                        <span className="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider border border-white/20">
                           {ev.status === 'upcoming' ? 'SẮP DIỄN RA' : 'ĐANG MỞ CỬA'}
                         </span>
                       </div>
@@ -828,7 +828,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                     <span>•</span>
                     <span>{selectedExhibitionForModal.timeScope || 'Di sản lịch sử'}</span>
                   </div>
-                  <h3 className="font-serif font-black uppercase text-xl sm:text-2xl text-black">
+                  <h3 className="font-extrabold uppercase text-xl sm:text-2xl text-black">
                     {selectedExhibitionForModal.name}
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 mt-1 max-w-xl">
@@ -875,15 +875,15 @@ export default function MuseumDetailPage({ slug, navigate }) {
                             category="artifact"
                           />
                           {art.isNationalTreasure && (
-                            <span className="absolute top-1.5 left-1.5 px-2 py-0.5 bg-black text-white text-[9px] font-mono uppercase font-bold tracking-wider rounded-full">
+                            <span className="absolute top-1.5 left-1.5 px-2 py-0.5 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-full">
                               ★ Bảo vật QG
                             </span>
                           )}
                         </div>
-                        <h5 className="font-serif font-bold text-xs text-black group-hover:text-[#1C2024] transition-colors line-clamp-1">
+                        <h5 className="font-bold text-xs text-black group-hover:text-[#1C2024] transition-colors line-clamp-1">
                           {art.name}
                         </h5>
-                        <p className="text-[11px] text-neutral-500 line-clamp-1 mt-0.5">
+                        <p className="text-xs text-neutral-500 line-clamp-1 mt-0.5">
                           {art.period || art.categoryLabel}
                         </p>
                       </div>
@@ -931,7 +931,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                   <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#1C2024] block mb-1">
                     {museum.name}
                   </span>
-                  <h3 className="font-serif font-black uppercase text-2xl sm:text-3xl text-black">
+                  <h3 className="font-extrabold uppercase text-2xl sm:text-3xl text-black text-balance">
                     Tất Cả Không Gian Trưng Bày
                   </h3>
                 </div>
@@ -953,10 +953,10 @@ export default function MuseumDetailPage({ slug, navigate }) {
                 <div className="space-y-4">
                   <div className="flex items-center gap-3 pb-2 border-b-2 border-black">
                     <span className="w-3 h-3 bg-[#1C2024]" />
-                    <h4 className="font-serif font-black uppercase text-lg sm:text-xl text-black tracking-tight">
+                    <h4 className="font-extrabold uppercase text-lg sm:text-xl text-black tracking-tight">
                       1. Trưng Bày Thường Xuyên ({permanentExhibitions.length})
                     </h4>
-                    <span className="ml-auto px-3 py-1 bg-black text-white text-[10px] font-mono uppercase font-bold tracking-wider rounded-full">
+                    <span className="ml-auto px-3 py-1 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-full">
                       Thường trực
                     </span>
                   </div>
@@ -979,13 +979,13 @@ export default function MuseumDetailPage({ slug, navigate }) {
                                 aspectRatio="h-full w-full"
                                 category="exhibition"
                               />
-                              <div className="absolute top-3 left-3 px-2.5 py-1 bg-black text-white text-[10px] font-mono tracking-widest uppercase rounded-full">
+                              <div className="absolute top-3 left-3 px-2.5 py-1 bg-black text-white text-xs font-bold tracking-wider uppercase rounded-full">
                                 Không gian {String(idx + 1).padStart(2, '0')}
                               </div>
                             </div>
 
                             <div className="p-4 sm:p-5 space-y-2">
-                              <h5 className="font-serif font-black uppercase text-base text-black leading-snug">
+                              <h5 className="font-extrabold uppercase text-base text-black leading-snug">
                                 {exh.name}
                               </h5>
                               <p className="text-xs text-neutral-500 font-sans">
@@ -999,7 +999,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                           </div>
 
                           <div className="p-4 border-t border-black/80 bg-[#FAF8F5] flex items-center justify-between">
-                            <span className="text-[11px] font-mono text-neutral-500 uppercase">
+                            <span className="text-xs font-medium text-neutral-600 uppercase">
                               {getArtifactsByExhibition(exh.id).length} hiện vật
                             </span>
                             <button
@@ -1007,7 +1007,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                                 setShowAllExhibitionsModal(false);
                                 setSelectedExhibitionForModal(exh);
                               }}
-                              className="px-4 py-2 border border-black rounded-full font-mono font-bold text-xs uppercase hover:bg-black hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+                              className="px-4 py-2 border border-black rounded-full font-bold text-xs uppercase hover:bg-black hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
                             >
                               <span>☰</span>
                               <span>Xem hiện vật</span>
@@ -1023,10 +1023,10 @@ export default function MuseumDetailPage({ slug, navigate }) {
                 <div className="space-y-4 pt-4">
                   <div className="flex items-center gap-3 pb-2 border-b-2 border-black">
                     <span className="w-3 h-3 bg-amber-500" />
-                    <h4 className="font-serif font-black uppercase text-lg sm:text-xl text-black tracking-tight">
+                    <h4 className="font-extrabold uppercase text-lg sm:text-xl text-black tracking-tight">
                       2. Trưng Bày Không Thường Xuyên ({temporaryExhibitions.length})
                     </h4>
-                    <span className="ml-auto px-3 py-1 bg-amber-500 text-black text-[10px] font-mono uppercase font-black tracking-wider rounded-full">
+                    <span className="ml-auto px-3 py-1 bg-amber-500 text-black text-xs font-black uppercase tracking-wider rounded-full">
                       Chuyên đề & Tạm thời
                     </span>
                   </div>
@@ -1056,13 +1056,13 @@ export default function MuseumDetailPage({ slug, navigate }) {
                                 aspectRatio="h-full w-full"
                                 category="exhibition"
                               />
-                              <div className="absolute top-3 left-3 px-2.5 py-1 bg-amber-500 text-black text-[10px] font-mono tracking-widest uppercase font-bold rounded-full">
+                              <div className="absolute top-3 left-3 px-2.5 py-1 bg-amber-500 text-black text-xs font-bold tracking-wider uppercase rounded-full">
                                 Chuyên đề {String(idx + 1).padStart(2, '0')}
                               </div>
                             </div>
 
                             <div className="p-4 sm:p-5 space-y-2">
-                              <h5 className="font-serif font-black uppercase text-base text-black leading-snug">
+                              <h5 className="font-extrabold uppercase text-base text-black leading-snug">
                                 {exh.name}
                               </h5>
                               <p className="text-xs text-neutral-500 font-sans">
@@ -1076,7 +1076,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
                           </div>
 
                           <div className="p-4 border-t border-black/80 bg-[#FAF8F5] flex items-center justify-between">
-                            <span className="text-[11px] font-mono text-neutral-500 uppercase">
+                            <span className="text-xs font-medium text-neutral-600 uppercase">
                               {getArtifactsByExhibition(exh.id).length} hiện vật
                             </span>
                             <button
@@ -1147,7 +1147,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-serif font-black text-2xl text-[#1C2024]">
+              <h3 className="font-extrabold text-2xl text-[#1C2024]">
                 {selectedArtifact.name}
               </h3>
 

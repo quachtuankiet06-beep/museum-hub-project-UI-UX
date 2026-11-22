@@ -41,7 +41,7 @@ export default function ArtifactCard({ artifact, onClick }) {
         {/* Niên đại / Thời kỳ lịch sử lơ lửng góc đáy ảnh */}
         {(artifact.period || artifact.periodYear || artifact.periodLabel) && (
           <div className="absolute bottom-3.5 left-3.5 z-10 pointer-events-none">
-            <span className="inline-block px-2.5 py-1 rounded-full backdrop-blur-md bg-stone-900/60 border border-white/10 text-stone-200 text-[11px] font-sans font-light tracking-wide shadow-xs">
+            <span className="inline-block px-2.5 py-1 rounded-full backdrop-blur-md bg-stone-900/60 border border-white/10 text-stone-200 text-xs font-sans font-medium tracking-wide shadow-xs">
               {artifact.periodYear || artifact.period || artifact.periodLabel}
             </span>
           </div>
@@ -63,32 +63,32 @@ export default function ArtifactCard({ artifact, onClick }) {
         </div>
       </div>
 
-      {/* Thông tin hiện vật - Tôn vinh Typography cổ điển và hiện đại */}
+      {/* Thông tin hiện vật */}
       <div className="pt-4 pb-2 px-0.5 flex flex-col flex-1">
         {/* Phân loại / Danh mục */}
-        <div className="text-[10px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-stone-400 mb-1 line-clamp-1">
+        <div className="text-xs font-sans font-semibold uppercase tracking-wider text-stone-500 mb-1 line-clamp-1">
           {artifact.categoryLabel || artifact.material || 'Di sản văn hóa'}
         </div>
 
-        {/* Tên hiện vật Serif sang trọng */}
-        <h3 className="font-serif font-normal text-lg sm:text-xl text-stone-900 group-hover:text-amber-900 transition-colors duration-300 line-clamp-2 leading-snug">
+        {/* Tên hiện vật */}
+        <h3 className="font-semibold text-lg sm:text-xl text-stone-900 group-hover:text-amber-900 transition-colors duration-300 line-clamp-2 leading-snug">
           {artifact.name}
         </h3>
 
         {/* Tên tiếng Anh in nghiêng nếu có */}
         {artifact.nameEn && (
-          <p className="font-serif italic text-xs text-stone-400 line-clamp-1 mt-0.5 font-light">
+          <p className="italic text-xs text-stone-500 line-clamp-1 mt-0.5 font-normal">
             {artifact.nameEn}
           </p>
         )}
 
         {/* Nơi lưu giữ & Xuất xứ thanh lịch */}
         <div className="mt-3 pt-2.5 border-t border-stone-200/60 flex items-center justify-between text-xs text-stone-500">
-          <span className="flex items-center gap-1.5 truncate max-w-[85%] font-sans font-light">
+          <span className="flex items-center gap-1.5 truncate max-w-[85%] font-sans font-normal">
             <Landmark className="w-3.5 h-3.5 text-stone-400 shrink-0" />
             <span className="truncate">{locationText}</span>
           </span>
-          <span className="text-[11px] font-serif italic text-stone-400 group-hover:text-stone-700 transition-colors shrink-0">
+          <span className="text-xs italic text-stone-500 group-hover:text-stone-800 transition-colors shrink-0">
             Chiêm ngưỡng
           </span>
         </div>

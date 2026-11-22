@@ -133,7 +133,7 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
               {/* Huy hiệu Bảo vật Quốc gia */}
               {artifact.isNationalTreasure && (
                 <div className="absolute top-4 left-4 z-10 pointer-events-none">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-md bg-stone-950/80 border border-amber-300/50 text-amber-200 text-[10px] font-medium tracking-[0.2em] uppercase shadow-lg">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-md bg-stone-950/80 border border-amber-300/50 text-amber-200 text-xs font-semibold tracking-wider uppercase shadow-lg">
                     <span>Bảo vật Quốc gia</span>
                   </span>
                 </div>
@@ -141,7 +141,7 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
 
               {/* Nhãn góc nhìn ảnh hiện tại */}
               <div className="absolute bottom-3 left-4 z-10">
-                <span className="px-2.5 py-1 rounded-full backdrop-blur-md bg-stone-900/60 text-stone-200 text-[10px] font-sans font-light tracking-wider">
+                <span className="px-2.5 py-1 rounded-full backdrop-blur-md bg-stone-900/60 text-stone-200 text-xs font-sans font-medium tracking-wider">
                   Góc nhìn #{activeImageIndex + 1}
                 </span>
               </div>
@@ -150,10 +150,10 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
             {/* DẢI ẢNH THUMBNAIL NGANG (Horizontal Thumbnail Strip) */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-medium">
+                <span className="text-xs uppercase tracking-wider text-stone-400 font-semibold">
                   Tư liệu chi tiết ({galleryImages.length} góc nhìn)
                 </span>
-                <span className="text-[10px] text-stone-400 font-sans italic">
+                <span className="text-xs text-stone-400 font-sans italic">
                   Chọn ảnh để đổi phối cảnh
                 </span>
               </div>
@@ -200,7 +200,7 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                     <h5 className="text-xs font-semibold text-stone-100 tracking-wide">
                       Thuyết Minh Giám Tuyển
                     </h5>
-                    <p className="text-[10px] text-stone-400 tracking-wider uppercase">
+                    <p className="text-xs text-stone-400 tracking-wider uppercase font-medium">
                       Audio Guide • Giọng đọc tiêu chuẩn di sản
                     </p>
                   </div>
@@ -209,7 +209,7 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                 {/* Nút tốc độ phát */}
                 <button
                   onClick={cycleSpeed}
-                  className="px-2.5 py-1 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-300 text-[11px] font-mono transition-colors"
+                  className="px-2.5 py-1 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-semibold transition-colors"
                   title="Thay đổi tốc độ phát"
                 >
                   {playbackSpeed}x
@@ -231,7 +231,7 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                   />
                 </div>
 
-                <div className="flex items-center justify-between text-[10px] font-mono text-stone-400">
+                <div className="flex items-center justify-between text-xs font-medium text-stone-400">
                   <span>{formatTime(audioCurrentTime)}</span>
                   <span>{formatTime(audioTotalDuration)}</span>
                 </div>
@@ -288,7 +288,7 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                   </button>
                 </div>
 
-                <div className="text-[10px] text-stone-400 uppercase tracking-widest font-mono">
+                <div className="text-xs text-stone-400 uppercase tracking-wider font-semibold">
                   {isPlayingThisAudio ? 'ĐANG PHÁT' : 'SẴN SÀNG'}
                 </div>
               </div>
@@ -312,14 +312,14 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                 </span>
               </div>
 
-              {/* Tên hiện vật Serif danh giá */}
-              <h2 className="font-serif font-normal text-3xl sm:text-4xl text-stone-900 leading-tight tracking-tight">
+              {/* Tên hiện vật */}
+              <h2 className="font-bold text-3xl sm:text-4xl text-stone-900 leading-tight tracking-tight">
                 {artifact.name}
               </h2>
 
               {/* Tên tiếng Anh in nghiêng */}
               {artifact.nameEn && (
-                <div className="font-serif italic text-base text-stone-500 mt-1 font-light">
+                <div className="italic text-base text-stone-500 mt-1 font-normal">
                   {artifact.nameEn}
                 </div>
               )}
@@ -334,7 +334,7 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
               <div className="my-6 border-t border-b border-stone-200/90 py-5">
                 <div className="grid grid-cols-2 gap-y-4 gap-x-6 text-xs font-sans">
                   <div>
-                    <span className="text-[10px] uppercase tracking-[0.18em] text-stone-400 block mb-0.5">
+                    <span className="text-xs uppercase tracking-wider text-stone-500 font-semibold block mb-0.5">
                       Niên đại tạo tác
                     </span>
                     <strong className="text-stone-800 font-medium text-xs sm:text-sm">
@@ -343,7 +343,7 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                   </div>
 
                   <div>
-                    <span className="text-[10px] uppercase tracking-[0.18em] text-stone-400 block mb-0.5">
+                    <span className="text-xs uppercase tracking-wider text-stone-500 font-semibold block mb-0.5">
                       Chất liệu & Kỹ thuật
                     </span>
                     <strong className="text-stone-800 font-medium text-xs sm:text-sm">
@@ -352,7 +352,7 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                   </div>
 
                   <div>
-                    <span className="text-[10px] uppercase tracking-[0.18em] text-stone-400 block mb-0.5">
+                    <span className="text-xs uppercase tracking-wider text-stone-500 font-semibold block mb-0.5">
                       Quy cách / Kích thước
                     </span>
                     <strong className="text-stone-800 font-medium text-xs sm:text-sm">
@@ -361,7 +361,7 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                   </div>
 
                   <div>
-                    <span className="text-[10px] uppercase tracking-[0.18em] text-stone-400 block mb-0.5">
+                    <span className="text-xs uppercase tracking-wider text-stone-500 font-semibold block mb-0.5">
                       Xuất xứ phát hiện
                     </span>
                     <strong className="text-stone-800 font-medium text-xs sm:text-sm">

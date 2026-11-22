@@ -92,12 +92,12 @@ export default function Navbar({ currentRoute, navigate }) {
               </div>
             )}
             <div>
-              <span className={`font-serif font-black text-sm tracking-wider block uppercase leading-tight ${
+              <span className={`font-black text-sm tracking-wider block uppercase leading-tight ${
                 isTransparent ? 'text-white drop-shadow-sm' : 'text-stone-950'
               }`}>
                 BẢO TÀNG VIỆT NAM
               </span>
-              <span className={`text-[10px] tracking-widest uppercase font-bold block ${
+              <span className={`text-xs tracking-widest uppercase font-bold block ${
                 isTransparent ? 'text-white/80' : 'text-stone-700'
               }`}>
                 DI SẢN & HÒA BÌNH
@@ -112,7 +112,7 @@ export default function Navbar({ currentRoute, navigate }) {
             <div className="flex items-center gap-3.5 text-xs">
               
               {/* Language Switcher */}
-              <div className={`flex items-center gap-1 font-semibold text-[11px] pr-2.5 border-r ${
+              <div className={`flex items-center gap-1 font-semibold text-xs pr-2.5 border-r ${
                 isTransparent ? 'border-white/30 text-white' : 'border-black/20 text-black'
               }`}>
                 <button
@@ -146,7 +146,7 @@ export default function Navbar({ currentRoute, navigate }) {
               >
                 <Heart className={`w-4 h-4 ${favorites.length > 0 ? 'fill-rose-500 text-rose-500' : 'currentColor'}`} />
                 {favorites.length > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center shadow-xs">
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-xs">
                     {favorites.length}
                   </span>
                 )}

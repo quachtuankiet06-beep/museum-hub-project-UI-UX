@@ -321,11 +321,11 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
 
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto">
-        <span className="text-xs font-bold text-[#1C2024] uppercase tracking-widest block mb-2">Hệ Thống Bán Vé Điện Tử</span>
-        <h1 className="font-serif font-bold text-3xl sm:text-4xl text-[#1C2024]">
+        <span className="text-xs font-bold text-theme-accent uppercase tracking-widest block mb-2">Hệ Thống Bán Vé Điện Tử</span>
+        <h1 className="font-serif font-bold text-3xl sm:text-4xl text-theme-ink-strong">
           {activeTab === 'book' ? 'Đặt Vé Tham Quan Bảo Tàng' : 'Tra Cứu Thông Tin Vé Điện Tử'}
         </h1>
-        <p className="text-sm text-[#555555] mt-2 leading-relaxed">
+        <p className="text-sm text-theme-muted mt-2 leading-relaxed">
           {activeTab === 'book'
             ? 'Thủ tục nhanh chóng, nhận vé mã QR vào cổng trực tiếp không cần xếp hàng mua vé giấy.'
             : 'Kiểm tra thông tin vé, lịch sử các lần đặt vé và lấy mã QR vào cổng bằng Số điện thoại & Email.'}
@@ -334,14 +334,14 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
 
       {/* Navigation Tabs: Đặt vé mới vs Tra cứu thông tin vé */}
       <div className="flex justify-center">
-        <div className="inline-flex p-1.5 rounded-full bg-[#FAF8F5] border border-[#E2DED5] shadow-xs">
+        <div className="inline-flex p-1.5 rounded-full bg-theme-surface-soft border border-theme-border shadow-xs">
           <button
             type="button"
             onClick={() => setActiveTab('book')}
             className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'book'
-                ? 'bg-[#1C2024] text-white shadow-sm'
-                : 'text-[#555555] hover:text-[#1C2024]'
+                ? 'bg-theme-accent text-white shadow-sm'
+                : 'text-theme-muted hover:text-theme-ink-strong'
             }`}
           >
             <Ticket className="w-4 h-4" />
@@ -352,8 +352,8 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
             onClick={() => setActiveTab('lookup')}
             className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'lookup'
-                ? 'bg-[#1C2024] text-white shadow-sm'
-                : 'text-[#555555] hover:text-[#1C2024]'
+                ? 'bg-theme-accent text-white shadow-sm'
+                : 'text-theme-muted hover:text-theme-ink-strong'
             }`}
           >
             <Search className="w-4 h-4" />
@@ -398,8 +398,8 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                       isDone
                         ? 'bg-emerald-600 border-emerald-600 text-white shadow-xs'
                         : isCurrent
-                          ? 'bg-[#1C2024] border-emerald-500 text-white shadow-md ring-4 ring-emerald-500/20'
-                          : 'bg-white border-[#E2DED5] text-[#888888]'
+                          ? 'bg-theme-accent border-emerald-500 text-white shadow-md ring-4 ring-emerald-500/20'
+                          : 'bg-theme-card border-theme-border text-theme-muted'
                     }`}>
                       {isDone ? '✓' : s.num}
                     </div>
@@ -407,8 +407,8 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                       isCurrent
                         ? 'text-emerald-700 font-bold'
                         : isDone
-                          ? 'text-[#1C2024]'
-                          : 'text-[#888888]'
+                          ? 'text-theme-ink-strong'
+                          : 'text-theme-muted'
                     }`}>
                       {s.title}
                     </span>
@@ -419,20 +419,20 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
           </div>
 
       {/* Step Container Card */}
-      <div className="p-6 sm:p-10 rounded-3xl bg-white border border-[#E2DED5] shadow-sm space-y-8">
+      <div className="p-6 sm:p-10 rounded-3xl bg-theme-card border border-theme-border shadow-sm space-y-8">
 
         {/* STEP 1: Select Museum, Date & Time */}
         {step === 1 && (
           <div className="space-y-6 animate-fade-in">
-            <h3 className="font-serif font-bold text-xl text-[#1C2024] flex items-center gap-2">
-              <Ticket className="w-5 h-5 text-[#1C2024]" />
+            <h3 className="font-serif font-bold text-xl text-theme-ink-strong flex items-center gap-2">
+              <Ticket className="w-5 h-5 text-theme-ink-strong" />
               <span>Bước 1: Chọn Bảo Tàng & Thời Gian Tham Quan</span>
             </h3>
 
             <div className="space-y-4">
               {/* Museum Selector */}
               <div>
-                <label className="text-xs font-semibold text-[#555555] block mb-2">Chọn Bảo Tàng:</label>
+                <label className="text-xs font-semibold text-theme-muted block mb-2">Chọn Bảo Tàng:</label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {museums.map(m => (
                     <div
@@ -440,16 +440,16 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                       onClick={() => setSelectedMuseumId(m.id)}
                       className={`p-3.5 rounded-2xl border cursor-pointer transition-all flex items-center gap-3 ${
                         selectedMuseumId === m.id
-                          ? 'bg-[#FAF8F5] border-[#1C2024] shadow-sm ring-1 ring-[#1C2024]'
-                          : 'bg-white border-[#E2DED5] text-[#353535] hover:border-[#1C2024]/40'
+                          ? 'bg-theme-page border-theme-accent shadow-sm ring-1 ring-theme-accent'
+                          : 'bg-theme-card border-theme-border text-theme-ink hover:border-theme-accent/40'
                       }`}
                     >
-                      <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#ECE7DE] flex-shrink-0">
+                      <div className="w-12 h-12 rounded-xl overflow-hidden bg-theme-surface flex-shrink-0">
                         <img src={m.coverImage} alt={m.name} className="w-full h-full object-cover" />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-[#242424] truncate">{m.name}</div>
-                        <div className="text-[10px] text-[#666666]">📍 {m.city}</div>
+                        <div className="text-xs font-bold text-theme-ink-strong truncate">{m.name}</div>
+                        <div className="text-[10px] text-theme-muted">📍 {m.city}</div>
                       </div>
                     </div>
                   ))}
@@ -459,8 +459,8 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
               {/* Date & Time Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div>
-                  <label className="text-xs font-semibold text-[#555555] block mb-2 flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#1C2024]" />
+                  <label className="text-xs font-semibold text-theme-muted block mb-2 flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-theme-ink-strong" />
                     <span>Ngày tham quan:</span>
                   </label>
                   <input
@@ -468,19 +468,19 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                     value={visitDate}
                     onChange={(e) => setVisitDate(e.target.value)}
                     min={new Date().toISOString().split('T')[0]}
-                    className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#1C2024]"
+                    className="w-full bg-theme-page border border-theme-border rounded-full px-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none focus:border-theme-accent"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#555555] block mb-2 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#1C2024]" />
+                  <label className="text-xs font-semibold text-theme-muted block mb-2 flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-theme-ink-strong" />
                     <span>Khung giờ vào cổng:</span>
                   </label>
                   <select
                     value={visitTime}
                     onChange={(e) => setVisitTime(e.target.value)}
-                    className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#1C2024]"
+                    className="w-full bg-theme-page border border-theme-border rounded-full px-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none focus:border-theme-accent"
                   >
                     <option value="08:30">08:30 - 10:00 (Sáng sớm)</option>
                     <option value="09:00">09:00 - 10:30 (Buổi sáng)</option>
@@ -507,8 +507,8 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
         {/* STEP 2: Select Ticket Quantities */}
         {step === 2 && (
           <div className="space-y-6 animate-fade-in">
-            <h3 className="font-serif font-bold text-xl text-[#1C2024] flex items-center gap-2">
-              <Ticket className="w-5 h-5 text-[#1C2024]" />
+            <h3 className="font-serif font-bold text-xl text-theme-ink-strong flex items-center gap-2">
+              <Ticket className="w-5 h-5 text-theme-ink-strong" />
               <span>Bước 2: Chọn Số Lượng Vé ({activeMuseum.name})</span>
             </h3>
 
@@ -518,12 +518,12 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                 return (
                   <div
                     key={tp.id}
-                    className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E2DED5] flex items-center justify-between gap-4"
+                    className="p-4 rounded-2xl bg-theme-page border border-theme-border flex items-center justify-between gap-4"
                   >
                     <div>
-                      <h4 className="font-bold text-[#242424] text-sm">{tp.name}</h4>
-                      <p className="text-[11px] text-[#666666] line-clamp-1">{tp.description}</p>
-                      <span className="text-xs text-[#1C2024] font-semibold mt-0.5 block">
+                      <h4 className="font-bold text-theme-ink-strong text-sm">{tp.name}</h4>
+                      <p className="text-[11px] text-theme-muted line-clamp-1">{tp.description}</p>
+                      <span className="text-xs text-theme-ink-strong font-semibold mt-0.5 block">
                         {tp.price === 0 ? 'Miễn phí' : `${tp.price.toLocaleString('vi-VN')} đ / vé`}
                       </span>
                     </div>
@@ -531,14 +531,14 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                     <div className="flex items-center gap-3 flex-shrink-0">
                       <button
                         onClick={() => handleQtyChange(tp.id, -1)}
-                        className="w-8 h-8 rounded-full border border-[#1C2024] text-[#1C2024] hover:bg-[#1C2024] hover:text-white flex items-center justify-center font-bold text-base transition-colors"
+                        className="w-8 h-8 rounded-full border border-theme-accent text-theme-ink-strong hover:bg-theme-accent hover:text-white flex items-center justify-center font-bold text-base transition-colors"
                       >
                         -
                       </button>
-                      <span className="w-6 text-center font-bold text-[#242424] text-sm">{qty}</span>
+                      <span className="w-6 text-center font-bold text-theme-ink-strong text-sm">{qty}</span>
                       <button
                         onClick={() => handleQtyChange(tp.id, 1)}
-                        className="w-8 h-8 rounded-full border border-[#1C2024] text-[#1C2024] hover:bg-[#1C2024] hover:text-white flex items-center justify-center font-bold text-base transition-colors"
+                        className="w-8 h-8 rounded-full border border-theme-accent text-theme-ink-strong hover:bg-theme-accent hover:text-white flex items-center justify-center font-bold text-base transition-colors"
                       >
                         +
                       </button>
@@ -550,13 +550,13 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
 
             {/* DỊCH VỤ BỔ SUNG: Dịch vụ tùy chọn cho chuyến tham quan (Chuẩn ticket.baotangchungtichchientranh.vn) */}
             <div className="pt-2 space-y-3">
-              <div className="flex items-center justify-between pb-1 border-b border-[#E2DED5]">
+              <div className="flex items-center justify-between pb-1 border-b border-theme-border">
                 <div>
-                  <h4 className="font-serif font-bold text-base text-[#1C2024] flex items-center gap-2">
-                    <Headphones className="w-4 h-4 text-[#1C2024]" />
+                  <h4 className="font-serif font-bold text-base text-theme-ink-strong flex items-center gap-2">
+                    <Headphones className="w-4 h-4 text-theme-ink-strong" />
                     <span>DỊCH VỤ BỔ SUNG</span>
                   </h4>
-                  <p className="text-xs text-[#666666]">
+                  <p className="text-xs text-theme-muted">
                     Dịch vụ tùy chọn giúp nâng cao trải nghiệm tham quan của bạn
                   </p>
                 </div>
@@ -566,7 +566,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
               </div>
 
               {/* Card Dịch vụ Thiết Bị Máy Thuyết Minh */}
-              <div className="p-4 rounded-2xl bg-white border border-[#1C2024]/30 hover:border-[#1C2024] shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="p-4 rounded-2xl bg-theme-card border border-theme-accent/30 hover:border-theme-accent shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-start sm:items-center gap-3.5">
                   <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-slate-50 p-1 flex-shrink-0 border border-slate-200 flex items-center justify-center">
                     <img
@@ -580,35 +580,35 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   </div>
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h5 className="font-bold text-[#213547] text-sm sm:text-base">
+                      <h5 className="font-bold text-theme-ink-strong text-sm sm:text-base">
                         Thiết Bị Thuyết Minh Tự Động (Audio Guide)
                       </h5>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-[#1C2024] border border-blue-200">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-theme-ink-strong border border-blue-200">
                         8 Ngôn ngữ
                       </span>
                     </div>
-                    <p className="text-xs text-[#666666] mt-0.5 leading-relaxed max-w-xl">
+                    <p className="text-xs text-theme-muted mt-0.5 leading-relaxed max-w-xl">
                       Thiết bị cầm tay kèm tai nghe chuyên dụng, tự động phát thuyết minh đa ngôn ngữ (Việt, Anh, Pháp, Nga, Tây Ban Nha, Hàn, Nhật, Hoa) khi bạn di chuyển qua từng gian trưng bày.
                     </p>
-                    <span className="text-xs sm:text-sm font-bold text-[#1C2024] mt-1.5 block">
+                    <span className="text-xs sm:text-sm font-bold text-theme-ink-strong mt-1.5 block">
                       20.000 đ / thiết bị
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 self-end sm:self-center flex-shrink-0 bg-[#FAF8F5] p-2 rounded-2xl border border-[#E2DED5]">
+                <div className="flex items-center gap-3 self-end sm:self-center flex-shrink-0 bg-theme-page p-2 rounded-2xl border border-theme-border">
                   <button
                     type="button"
                     onClick={() => setAudioGuideCount(prev => Math.max(0, prev - 1))}
-                    className="w-8 h-8 rounded-full border border-[#1C2024] text-[#1C2024] hover:bg-[#1C2024] hover:text-white flex items-center justify-center font-bold text-base transition-colors"
+                    className="w-8 h-8 rounded-full border border-theme-accent text-theme-ink-strong hover:bg-theme-accent hover:text-white flex items-center justify-center font-bold text-base transition-colors"
                   >
                     -
                   </button>
-                  <span className="w-6 text-center font-bold text-[#242424] text-sm">{audioGuideCount}</span>
+                  <span className="w-6 text-center font-bold text-theme-ink-strong text-sm">{audioGuideCount}</span>
                   <button
                     type="button"
                     onClick={() => setAudioGuideCount(prev => prev + 1)}
-                    className="w-8 h-8 rounded-full border border-[#1C2024] text-[#1C2024] hover:bg-[#1C2024] hover:text-white flex items-center justify-center font-bold text-base transition-colors"
+                    className="w-8 h-8 rounded-full border border-theme-accent text-theme-ink-strong hover:bg-theme-accent hover:text-white flex items-center justify-center font-bold text-base transition-colors"
                   >
                     +
                   </button>
@@ -617,16 +617,16 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
             </div>
 
             {/* Total Summary */}
-            <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E2DED5] flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-theme-page border border-theme-border flex items-center justify-between">
               <div>
-                <span className="text-xs text-[#666666] block">Tổng số lượng vé & dịch vụ:</span>
-                <span className="text-sm font-bold text-[#242424]">
+                <span className="text-xs text-theme-muted block">Tổng số lượng vé & dịch vụ:</span>
+                <span className="text-sm font-bold text-theme-ink-strong">
                   {totalTicketsCount} vé {audioGuideCount > 0 ? `+ ${audioGuideCount} máy Audio Guide` : ''}
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-xs text-[#666666] block">Tổng thanh toán:</span>
-                <span className="text-xl font-bold text-[#1C2024]">
+                <span className="text-xs text-theme-muted block">Tổng thanh toán:</span>
+                <span className="text-xl font-bold text-theme-ink-strong">
                   {calculateTotal().toLocaleString('vi-VN')} đ
                 </span>
               </div>
@@ -635,7 +635,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
             <div className="pt-4 flex justify-between">
               <button
                 onClick={() => setStep(1)}
-                className="px-6 py-2.5 rounded-full bg-[#EAE5DC] hover:bg-[#D3CFC2] text-[#353535] font-semibold text-xs flex items-center gap-1.5 transition-colors"
+                className="px-6 py-2.5 rounded-full bg-theme-surface hover:bg-[#D3CFC2] text-theme-ink font-semibold text-xs flex items-center gap-1.5 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Quay lại</span>
@@ -655,14 +655,14 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
         {/* STEP 3: Customer Information & Payment Method */}
         {step === 3 && (
           <div className="space-y-6 animate-fade-in">
-            <h3 className="font-serif font-bold text-xl text-[#1C2024] flex items-center gap-2">
-              <User className="w-5 h-5 text-[#1C2024]" />
+            <h3 className="font-serif font-bold text-xl text-theme-ink-strong flex items-center gap-2">
+              <User className="w-5 h-5 text-theme-ink-strong" />
               <span>Bước 3: Thông Tin Khách Hàng & Thanh Toán</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-semibold text-[#555555] block mb-1">
+                <label className="text-xs font-semibold text-theme-muted block mb-1">
                   Họ và tên người nhận vé <span className="text-red-500 font-bold">*</span>:
                 </label>
                 <input
@@ -670,12 +670,12 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   placeholder="Ví dụ: Nguyễn Văn An"
                   value={customer.fullName}
                   onChange={(e) => setCustomer({ ...customer, fullName: e.target.value })}
-                  className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#1C2024]"
+                  className="w-full bg-theme-page border border-theme-border rounded-full px-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none focus:border-theme-accent"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-[#555555] block mb-1">
+                <label className="text-xs font-semibold text-theme-muted block mb-1">
                   Số điện thoại di động <span className="text-red-500 font-bold">*</span>:
                 </label>
                 <input
@@ -683,12 +683,12 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   placeholder="Ví dụ: 0912 345 678"
                   value={customer.phone}
                   onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
-                  className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#1C2024]"
+                  className="w-full bg-theme-page border border-theme-border rounded-full px-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none focus:border-theme-accent"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="text-xs font-semibold text-[#555555] block mb-1">
+                <label className="text-xs font-semibold text-theme-muted block mb-1">
                   Email nhận vé điện tử (QR Code) <span className="text-red-500 font-bold">*</span>:
                 </label>
                 <input
@@ -696,14 +696,14 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   placeholder="Ví dụ: nguyenvanan@gmail.com"
                   value={customer.email}
                   onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
-                  className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full px-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#1C2024]"
+                  className="w-full bg-theme-page border border-theme-border rounded-full px-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none focus:border-theme-accent"
                 />
               </div>
             </div>
 
             {/* Payment Method Selector: Gộp MoMo & Ngân Hàng thành 1 Frame và Frame Thẻ Quốc Tế */}
             <div className="space-y-3 pt-2">
-              <label className="text-xs font-semibold text-[#555555] block">
+              <label className="text-xs font-semibold text-theme-muted block">
                 Phương thức thanh toán trực tuyến:
               </label>
 
@@ -713,38 +713,38 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   onClick={() => setCustomer({ ...customer, paymentMethod: 'transfer_momo' })}
                   className={`p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between gap-3 ${
                     customer.paymentMethod === 'transfer_momo' || customer.paymentMethod === 'transfer' || customer.paymentMethod === 'ewallet'
-                      ? 'bg-blue-50/40 border-[#1C2024] shadow-sm ring-1 ring-[#1C2024]'
-                      : 'bg-white border-[#E2DED5] hover:border-slate-300'
+                      ? 'bg-blue-50/40 border-theme-accent shadow-sm ring-1 ring-theme-accent'
+                      : 'bg-theme-card border-theme-border hover:border-slate-300'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-[#242424]">
+                        <span className="text-xs font-bold text-theme-ink-strong">
                           Chuyển Khoản Ngân Hàng & Ví MoMo
                         </span>
-                        <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-400 text-[#1C2024]">
+                        <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-400 text-theme-ink-strong">
                           Khuyên dùng
                         </span>
                       </div>
-                      <div className="text-[11px] text-[#666666] mt-1 leading-relaxed">
+                      <div className="text-[11px] text-theme-muted mt-1 leading-relaxed">
                         Quét mã VietQR thanh toán 24/7 từ ứng dụng MoMo hoặc bất kỳ ngân hàng nào
                       </div>
                     </div>
 
-                    <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 border-[#1C2024]">
+                    <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 border-theme-accent">
                       {(customer.paymentMethod === 'transfer_momo' || customer.paymentMethod === 'transfer' || customer.paymentMethod === 'ewallet') && (
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#1C2024]" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-theme-accent" />
                       )}
                     </div>
                   </div>
 
                   {/* Logo MoMo và Logo Ngân Hàng */}
                   <div className="pt-2 border-t border-slate-100 flex items-center gap-2 flex-wrap">
-                    <div className="h-6 px-1.5 py-0.5 bg-white rounded border border-slate-200 flex items-center shadow-2xs">
+                    <div className="h-6 px-1.5 py-0.5 bg-theme-card rounded border border-slate-200 flex items-center shadow-2xs">
                       <img src={momoLogo} alt="MoMo" className="h-4 w-auto object-contain" />
                     </div>
-                    <div className="h-6 px-1.5 py-0.5 bg-white rounded border border-slate-200 flex items-center shadow-2xs">
+                    <div className="h-6 px-1.5 py-0.5 bg-theme-card rounded border border-slate-200 flex items-center shadow-2xs">
                       <img src={bankLogo} alt="Ngân hàng" className="h-4 w-auto object-contain" />
                     </div>
                     <span className="text-[10px] text-slate-500 font-medium">VietQR / MB / VCB / TCB / BIDV...</span>
@@ -756,30 +756,30 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   onClick={() => setCustomer({ ...customer, paymentMethod: 'card' })}
                   className={`p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between gap-3 ${
                     customer.paymentMethod === 'card'
-                      ? 'bg-blue-50/40 border-[#1C2024] shadow-sm ring-1 ring-[#1C2024]'
-                      : 'bg-white border-[#E2DED5] hover:border-slate-300'
+                      ? 'bg-blue-50/40 border-theme-accent shadow-sm ring-1 ring-theme-accent'
+                      : 'bg-theme-card border-theme-border hover:border-slate-300'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="text-xs font-bold text-[#242424]">
+                      <div className="text-xs font-bold text-theme-ink-strong">
                         Thẻ Quốc Tế (Visa / Mastercard) & ATM
                       </div>
-                      <div className="text-[11px] text-[#666666] mt-1 leading-relaxed">
+                      <div className="text-[11px] text-theme-muted mt-1 leading-relaxed">
                         Thanh toán bảo mật chuẩn quốc tế qua thẻ tín dụng và thẻ ghi nợ
                       </div>
                     </div>
 
-                    <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 border-[#1C2024]">
+                    <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 border-theme-accent">
                       {customer.paymentMethod === 'card' && (
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#1C2024]" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-theme-accent" />
                       )}
                     </div>
                   </div>
 
                   {/* Logo Visa & Mastercard */}
                   <div className="pt-2 border-t border-slate-100 flex items-center gap-2">
-                    <div className="h-6 px-1.5 py-0.5 bg-white rounded border border-slate-200 flex items-center shadow-2xs">
+                    <div className="h-6 px-1.5 py-0.5 bg-theme-card rounded border border-slate-200 flex items-center shadow-2xs">
                       <img src={visaMastercardLogo} alt="Visa & Mastercard" className="h-4 w-auto object-contain" />
                     </div>
                     <span className="text-[10px] text-slate-500 font-medium">Visa, Mastercard, Napas</span>
@@ -789,11 +789,11 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
 
               {/* BƯỚC TÍCH CHỌN: KHI CHỌN KHUNG CHUYỂN KHOẢN (MOMO HOẶC NGÂN HÀNG VIỆT NAM) */}
               {(customer.paymentMethod === 'transfer_momo' || customer.paymentMethod === 'transfer' || customer.paymentMethod === 'ewallet') && (
-                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-[#FAF8F5] to-white border-2 border-[#1C2024]/25 shadow-sm space-y-4 animate-fade-in mt-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 border-b border-[#E2DED5]">
+                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-[#FAF8F5] to-white border-2 border-theme-accent/25 shadow-sm space-y-4 animate-fade-in mt-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 border-b border-theme-border">
                     <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-full bg-[#1C2024]" />
-                      <h4 className="text-xs font-bold text-[#1C2024] uppercase tracking-wider">
+                      <div className="w-2 h-2 rounded-full bg-theme-accent" />
+                      <h4 className="text-xs font-bold text-theme-ink-strong uppercase tracking-wider">
                         Tích Chọn Kênh Thanh Toán (Ví MoMo Hoặc Ngân Hàng):
                       </h4>
                     </div>
@@ -810,21 +810,21 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                       className={`p-3.5 rounded-xl border-2 cursor-pointer transition-all flex items-center justify-between gap-3 ${
                         paymentChannel === 'momo'
                           ? 'bg-pink-50/80 border-[#A50064] shadow-xs ring-1 ring-[#A50064]'
-                          : 'bg-white border-[#E2DED5] hover:border-pink-300'
+                          : 'bg-theme-card border-theme-border hover:border-pink-300'
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 rounded-xl bg-white p-1 border border-pink-200 shadow-2xs flex items-center justify-center shrink-0">
+                        <div className="w-11 h-11 rounded-xl bg-theme-card p-1 border border-pink-200 shadow-2xs flex items-center justify-center shrink-0">
                           <img src={momoLogo} alt="Logo Ví MoMo" className="w-full h-full object-contain" />
                         </div>
                         <div>
                           <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-bold text-[#242424]">Ví Điện Tử MoMo</span>
+                            <span className="text-xs font-bold text-theme-ink-strong">Ví Điện Tử MoMo</span>
                             <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#A50064] text-white">
                               Siêu tốc
                             </span>
                           </div>
-                          <p className="text-[11px] text-[#666666] mt-0.5">
+                          <p className="text-[11px] text-theme-muted mt-0.5">
                             Quét mã thanh toán trực tiếp qua MoMo
                           </p>
                         </div>
@@ -842,30 +842,30 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                       onClick={() => setPaymentChannel('bank')}
                       className={`p-3.5 rounded-xl border-2 cursor-pointer transition-all flex items-center justify-between gap-3 ${
                         paymentChannel === 'bank'
-                          ? 'bg-blue-50/80 border-[#1C2024] shadow-xs ring-1 ring-[#1C2024]'
-                          : 'bg-white border-[#E2DED5] hover:border-blue-300'
+                          ? 'bg-blue-50/80 border-theme-accent shadow-xs ring-1 ring-theme-accent'
+                          : 'bg-theme-card border-theme-border hover:border-blue-300'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="h-11 px-2 py-1 rounded-xl bg-white border border-blue-200 shadow-2xs flex items-center justify-center shrink-0">
+                        <div className="h-11 px-2 py-1 rounded-xl bg-theme-card border border-blue-200 shadow-2xs flex items-center justify-center shrink-0">
                           <img src={bankLogo} alt="Logo Bank Vietnam" className="h-7 w-auto object-contain max-w-[100px]" />
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-bold text-[#242424]">Ngân Hàng Việt Nam</span>
-                            <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#1C2024] text-white">
+                            <span className="text-xs font-bold text-theme-ink-strong">Ngân Hàng Việt Nam</span>
+                            <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-theme-accent text-theme-on-accent">
                               VietQR 24/7
                             </span>
                           </div>
-                          <p className="text-[11px] text-[#666666] mt-0.5 truncate">
+                          <p className="text-[11px] text-theme-muted mt-0.5 truncate">
                             {SUPPORTED_BANKS.find(b => b.id === selectedBankId)?.name || 'Hệ thống liên ngân hàng'}
                           </p>
                         </div>
                       </div>
 
-                      <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 border-[#1C2024]">
+                      <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 border-theme-accent">
                         {paymentChannel === 'bank' && (
-                          <div className="w-2.5 h-2.5 rounded-full bg-[#1C2024]" />
+                          <div className="w-2.5 h-2.5 rounded-full bg-theme-accent" />
                         )}
                       </div>
                     </div>
@@ -873,10 +873,10 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
 
                   {/* NẾU TÍCH CHỌN NGÂN HÀNG VIỆT NAM: HIỂN THỊ DANH SÁCH CÁC NGÂN HÀNG CỤ THỂ NẰM TRONG LOGO BANK VIETNAM */}
                   {paymentChannel === 'bank' && (
-                    <div className="pt-2 border-t border-[#E2DED5] space-y-2.5 animate-fade-in">
+                    <div className="pt-2 border-t border-theme-border space-y-2.5 animate-fade-in">
                       <div className="flex items-center justify-between">
                         <label className="text-xs font-bold text-[#333333] flex items-center gap-1.5">
-                          <Building2 className="w-3.5 h-3.5 text-[#1C2024]" />
+                          <Building2 className="w-3.5 h-3.5 text-theme-ink-strong" />
                           <span>Tích chọn ngân hàng của bạn trong danh sách đối tác:</span>
                         </label>
                         <span className="text-[10px] text-slate-500 font-medium">12 Ngân hàng VietQR</span>
@@ -891,8 +891,8 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                               onClick={() => setSelectedBankId(bank.id)}
                               className={`p-2.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between gap-1.5 ${
                                 isSelected
-                                  ? 'border-[#1C2024] bg-blue-50/90 shadow-2xs ring-1 ring-[#1C2024]'
-                                  : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70'
+                                  ? 'border-theme-accent bg-blue-50/90 shadow-2xs ring-1 ring-theme-accent'
+                                  : 'border-slate-200 bg-theme-card hover:border-slate-300 hover:bg-slate-50/70'
                               }`}
                             >
                               <div className="flex items-center gap-2 min-w-0">
@@ -900,13 +900,13 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                                   {bank.shortName}
                                 </span>
                                 <div className="min-w-0">
-                                  <strong className="text-xs text-[#242424] block truncate">{bank.name}</strong>
+                                  <strong className="text-xs text-theme-ink-strong block truncate">{bank.name}</strong>
                                   <span className="text-[9px] text-slate-500 block truncate">{bank.fullName}</span>
                                 </div>
                               </div>
 
                               <div className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
-                                isSelected ? 'border-[#1C2024] bg-[#1C2024]' : 'border-slate-300'
+                                isSelected ? 'border-theme-accent bg-theme-accent' : 'border-slate-300'
                               }`}>
                                 {isSelected && <Check className="w-2.5 h-2.5 text-white" />}
                               </div>
@@ -923,7 +923,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
             <div className="pt-4 flex justify-between">
               <button
                 onClick={() => setStep(2)}
-                className="px-6 py-2.5 rounded-full bg-[#EAE5DC] hover:bg-[#D3CFC2] text-[#353535] font-semibold text-xs flex items-center gap-1.5 transition-colors"
+                className="px-6 py-2.5 rounded-full bg-theme-surface hover:bg-[#D3CFC2] text-theme-ink font-semibold text-xs flex items-center gap-1.5 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Quay lại</span>
@@ -958,30 +958,30 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
               <span>Đặt vé thành công</span>
             </div>
 
-            <h3 className="font-serif font-bold text-2xl sm:text-3xl text-[#1C2024]">
+            <h3 className="font-serif font-bold text-2xl sm:text-3xl text-theme-ink-strong">
               Vé Điện Tử Của Bạn Đã Sẵn Sàng!
             </h3>
 
-            <p className="text-xs text-[#555555] max-w-md mx-auto">
+            <p className="text-xs text-theme-muted max-w-md mx-auto">
               Vui lòng xuất trình mã QR này tại cổng soát vé hoặc tải xuống để quét trực tiếp tại cửa bảo tàng.
             </p>
 
             {/* Ticket Voucher Display */}
-            <div className="max-w-md mx-auto p-6 rounded-3xl bg-[#FAF8F5] border-2 border-dashed border-[#1C2024] shadow-md text-left space-y-4">
+            <div className="max-w-md mx-auto p-6 rounded-3xl bg-theme-page border-2 border-dashed border-theme-accent shadow-md text-left space-y-4">
 
-              <div className="flex items-center justify-between pb-3 border-b border-[#E2DED5]">
+              <div className="flex items-center justify-between pb-3 border-b border-theme-border">
                 <div>
-                  <span className="text-[10px] text-[#1C2024] uppercase font-bold tracking-widest block">Mã Vé Điện Tử</span>
-                  <strong className="text-base font-mono text-[#242424] tracking-wider">{confirmedBooking.bookingCode}</strong>
+                  <span className="text-[10px] text-theme-ink-strong uppercase font-bold tracking-widest block">Mã Vé Điện Tử</span>
+                  <strong className="text-base font-mono text-theme-ink-strong tracking-wider">{confirmedBooking.bookingCode}</strong>
                 </div>
-                <div className="w-8 h-8 rounded-full bg-[#1C2024]/10 flex items-center justify-center text-[#1C2024] font-bold text-xs">
+                <div className="w-8 h-8 rounded-full bg-theme-accent/10 flex items-center justify-center text-theme-ink-strong font-bold text-xs">
                   🏛️
                 </div>
               </div>
 
               <div>
-                <h4 className="font-serif font-bold text-[#1C2024] text-base">{confirmedBooking.museumName}</h4>
-                <div className="text-xs text-[#555555] mt-1 flex items-center gap-2">
+                <h4 className="font-serif font-bold text-theme-ink-strong text-base">{confirmedBooking.museumName}</h4>
+                <div className="text-xs text-theme-muted mt-1 flex items-center gap-2">
                   <span>📅 Ngày: <strong>{confirmedBooking.visitDate}</strong></span>
                   <span>•</span>
                   <span>⏰ Giờ: <strong>{confirmedBooking.visitTime}</strong></span>
@@ -989,14 +989,14 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
               </div>
 
               {/* Tickets Breakdown */}
-              <div className="p-3.5 rounded-2xl bg-white border border-[#E2DED5] space-y-1 text-xs">
+              <div className="p-3.5 rounded-2xl bg-theme-card border border-theme-border space-y-1 text-xs">
                 {(confirmedBooking.tickets || confirmedBooking.items || []).map((t, i) => (
-                  <div key={i} className="flex justify-between text-[#555555]">
+                  <div key={i} className="flex justify-between text-theme-muted">
                     <span>{t.name || t.label} x {t.quantity}</span>
-                    <strong className="text-[#242424]">{t.subtotal === 0 ? 'Miễn phí' : `${t.subtotal.toLocaleString('vi-VN')} đ`}</strong>
+                    <strong className="text-theme-ink-strong">{t.subtotal === 0 ? 'Miễn phí' : `${t.subtotal.toLocaleString('vi-VN')} đ`}</strong>
                   </div>
                 ))}
-                <div className="pt-2 border-t border-[#E2DED5] flex justify-between font-bold text-[#1C2024]">
+                <div className="pt-2 border-t border-theme-border flex justify-between font-bold text-theme-ink-strong">
                   <span>Tổng cộng:</span>
                   <span>{confirmedBooking.totalAmount.toLocaleString('vi-VN')} đ</span>
                 </div>
@@ -1004,14 +1004,14 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
 
               {/* QR Code Container - Sử dụng ảnh qrcode_pay_ticket.png */}
               <div className="flex flex-col items-center justify-center pt-2">
-                <div className="p-3 bg-white rounded-2xl shadow-sm border border-[#E2DED5] inline-block">
+                <div className="p-3 bg-theme-card rounded-2xl shadow-sm border border-theme-border inline-block">
                   <img
                     src={qrPayImg}
                     alt="Mã QR vé điện tử"
                     className="w-36 h-36 object-contain"
                   />
                 </div>
-                <span className="text-[11px] text-[#666666] mt-2 font-mono">Quét mã tại cửa kiểm soát</span>
+                <span className="text-[11px] text-theme-muted mt-2 font-mono">Quét mã tại cửa kiểm soát</span>
               </div>
 
             </div>
@@ -1020,9 +1020,9 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
             <div className="pt-2 flex flex-wrap justify-center gap-3">
               <button
                 onClick={() => window.print()}
-                className="px-6 py-2.5 rounded-full bg-[#FAF8F5] border border-[#E2DED5] text-[#353535] text-xs font-semibold flex items-center gap-2 hover:bg-[#EAE5DC] transition-all"
+                className="px-6 py-2.5 rounded-full bg-theme-page border border-theme-border text-theme-ink text-xs font-semibold flex items-center gap-2 hover:bg-theme-surface transition-all"
               >
-                <Printer className="w-4 h-4 text-[#1C2024]" />
+                <Printer className="w-4 h-4 text-theme-ink-strong" />
                 <span>In Vé / Lưu PDF</span>
               </button>
 
@@ -1031,7 +1031,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   setStep(1);
                   setConfirmedBooking(null);
                 }}
-                className="px-6 py-2.5 rounded-full bg-[#1C2024] text-white text-xs font-semibold shadow-sm hover:brightness-110 transition-all"
+                className="px-6 py-2.5 rounded-full bg-theme-accent text-theme-on-accent text-xs font-semibold shadow-sm hover:brightness-110 transition-all"
               >
                 Đặt Thêm Vé Khác
               </button>
@@ -1048,13 +1048,13 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
       {activeTab === 'lookup' && (
         <div className="space-y-8 animate-fade-in">
           {/* Card Form Nhập Số Điện Thoại & Email */}
-          <div className="p-6 sm:p-10 rounded-3xl bg-white border border-[#E2DED5] shadow-sm space-y-6">
-            <div className="pb-4 border-b border-[#E2DED5]">
-              <h3 className="font-serif font-bold text-xl sm:text-2xl text-[#1C2024] flex items-center gap-2">
-                <Search className="w-5 h-5 text-[#1C2024]" />
+          <div className="p-6 sm:p-10 rounded-3xl bg-theme-card border border-theme-border shadow-sm space-y-6">
+            <div className="pb-4 border-b border-theme-border">
+              <h3 className="font-serif font-bold text-xl sm:text-2xl text-theme-ink-strong flex items-center gap-2">
+                <Search className="w-5 h-5 text-theme-ink-strong" />
                 <span>Tra Cứu Vé & Lịch Sử Mua Hàng</span>
               </h3>
-              <p className="text-xs sm:text-sm text-[#555555] mt-1">
+              <p className="text-xs sm:text-sm text-theme-muted mt-1">
                 Nhập chính xác Số điện thoại và Email quý khách đã sử dụng để mua vé trực tuyến. Hệ thống sẽ trích xuất mã vé, mã QR và chi tiết các loại vé đã mua.
               </p>
             </div>
@@ -1062,43 +1062,43 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
             <form onSubmit={handleLookupSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold text-[#555555] block mb-1.5">
+                  <label className="text-xs font-semibold text-theme-muted block mb-1.5">
                     Số điện thoại đặt vé <span className="text-red-500 font-bold">*</span>:
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-[#888888] absolute left-4 top-1/2 -translate-y-1/2" />
+                    <Phone className="w-4 h-4 text-theme-muted absolute left-4 top-1/2 -translate-y-1/2" />
                     <input
                       type="tel"
                       placeholder="Ví dụ: 0912 345 678"
                       value={searchPhone}
                       onChange={(e) => setSearchPhone(e.target.value)}
-                      className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full pl-11 pr-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#1C2024]"
+                      className="w-full bg-theme-page border border-theme-border rounded-full pl-11 pr-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none focus:border-theme-accent"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#555555] block mb-1.5">
+                  <label className="text-xs font-semibold text-theme-muted block mb-1.5">
                     Email nhận vé điện tử <span className="text-red-500 font-bold">*</span>:
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-[#888888] absolute left-4 top-1/2 -translate-y-1/2" />
+                    <Mail className="w-4 h-4 text-theme-muted absolute left-4 top-1/2 -translate-y-1/2" />
                     <input
                       type="email"
                       placeholder="Ví dụ: nguyenvanan@gmail.com"
                       value={searchEmail}
                       onChange={(e) => setSearchEmail(e.target.value)}
-                      className="w-full bg-[#FAF8F5] border border-[#E2DED5] rounded-full pl-11 pr-4 py-2.5 text-sm text-[#242424] focus:outline-none focus:border-[#1C2024]"
+                      className="w-full bg-theme-page border border-theme-border rounded-full pl-11 pr-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none focus:border-theme-accent"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Dữ liệu mẫu tiện ích cho đồ án / demo */}
-              <div className="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#E2DED5] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <div className="flex items-center gap-1.5 text-xs text-[#666666]">
+              <div className="p-3.5 rounded-2xl bg-theme-page border border-theme-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="flex items-center gap-1.5 text-xs text-theme-muted">
                   <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span className="font-semibold text-[#1C2024]">Dữ liệu mẫu thử nghiệm:</span>
+                  <span className="font-semibold text-theme-ink-strong">Dữ liệu mẫu thử nghiệm:</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {[
@@ -1111,7 +1111,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                       key={i}
                       type="button"
                       onClick={() => fillSampleUser(s)}
-                      className="px-2.5 py-1 rounded-full bg-white hover:bg-[#EAE5DC] border border-[#E2DED5] text-[11px] font-medium text-[#242424] transition-colors"
+                      className="px-2.5 py-1 rounded-full bg-theme-card hover:bg-theme-surface border border-theme-border text-[11px] font-medium text-theme-ink-strong transition-colors"
                     >
                       {s.name}
                     </button>
@@ -1122,7 +1122,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
               <div className="flex justify-end pt-2">
                 <button
                   type="submit"
-                  className="px-8 py-3 rounded-full bg-[#1C2024] text-white hover:brightness-110 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+                  className="px-8 py-3 rounded-full bg-theme-accent text-theme-on-accent hover:brightness-110 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
                 >
                   <Search className="w-4 h-4" />
                   <span>Tra Cứu Thông Tin Vé</span>
@@ -1137,19 +1137,19 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
               {searchResult ? (
                 <div className="space-y-6">
                   {/* Khung Thông Tin Khách Hàng */}
-                  <div className="p-6 rounded-3xl bg-white border border-[#E2DED5] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="p-6 rounded-3xl bg-theme-card border border-theme-border shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full bg-[#1C2024] text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+                      <div className="w-12 h-12 rounded-full bg-theme-accent text-theme-on-accent flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
                         <UserCheck className="w-6 h-6" />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <h4 className="font-serif font-bold text-lg text-[#1C2024]">{searchResult.fullName}</h4>
+                          <h4 className="font-serif font-bold text-lg text-theme-ink-strong">{searchResult.fullName}</h4>
                           <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                             Khách hàng đã xác thực
                           </span>
                         </div>
-                        <div className="text-xs text-[#666666] flex flex-wrap items-center gap-2 mt-1">
+                        <div className="text-xs text-theme-muted flex flex-wrap items-center gap-2 mt-1">
                           <span>📞 SĐT: <strong>{searchResult.phone}</strong></span>
                           <span>•</span>
                           <span>✉️ Email: <strong>{searchResult.email}</strong></span>
@@ -1157,15 +1157,15 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-4 self-start md:self-auto bg-[#FAF8F5] px-5 py-2.5 rounded-2xl border border-[#E2DED5]">
+                    <div className="flex items-center gap-4 self-start md:self-auto bg-theme-page px-5 py-2.5 rounded-2xl border border-theme-border">
                       <div className="text-center">
-                        <span className="text-[10px] text-[#888888] uppercase font-bold block">Tổng số vé đã mua</span>
+                        <span className="text-[10px] text-theme-muted uppercase font-bold block">Tổng số vé đã mua</span>
                         <span className="text-base font-bold text-emerald-700">{searchResult.totalTicketsPurchased} vé</span>
                       </div>
                       <div className="w-px h-8 bg-[#E2DED5]" />
                       <div className="text-center">
-                        <span className="text-[10px] text-[#888888] uppercase font-bold block">Số lần đặt vé</span>
-                        <span className="text-base font-bold text-[#1C2024]">{searchResult.bookings?.length || 0} đơn</span>
+                        <span className="text-[10px] text-theme-muted uppercase font-bold block">Số lần đặt vé</span>
+                        <span className="text-base font-bold text-theme-ink-strong">{searchResult.bookings?.length || 0} đơn</span>
                       </div>
                     </div>
                   </div>
@@ -1173,24 +1173,24 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   {/* Danh Sách Các Đơn Đặt Vé */}
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <h4 className="font-serif font-bold text-lg text-[#1C2024]">
+                      <h4 className="font-serif font-bold text-lg text-theme-ink-strong">
                         Danh Sách Đơn Đặt Vé ({searchResult.bookings?.length || 0})
                       </h4>
-                      <span className="text-xs text-[#666666]">Được sắp xếp theo thời gian mới nhất</span>
+                      <span className="text-xs text-theme-muted">Được sắp xếp theo thời gian mới nhất</span>
                     </div>
 
                     {searchResult.bookings.map((b, idx) => (
                       <div
                         key={idx}
-                        className="p-6 rounded-3xl bg-white border border-[#E2DED5] shadow-xs space-y-4 hover:border-[#1C2024]/40 transition-colors"
+                        className="p-6 rounded-3xl bg-theme-card border border-theme-border shadow-xs space-y-4 hover:border-theme-accent/40 transition-colors"
                       >
                         {/* Header Đơn Hàng */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E2DED5]">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-theme-border">
                           <div className="flex items-center gap-2.5">
-                            <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-[#FAF8F5] border border-[#E2DED5] text-[#1C2024]">
+                            <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-theme-page border border-theme-border text-theme-ink-strong">
                               {b.bookingCode}
                             </span>
-                            <span className="text-xs text-[#888888]">
+                            <span className="text-xs text-theme-muted">
                               Ngày đặt: {b.bookingCreatedAt ? new Date(b.bookingCreatedAt).toLocaleDateString('vi-VN') : 'Gần đây'}
                             </span>
                           </div>
@@ -1204,32 +1204,32 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                         {/* Thông tin Bảo Tàng & Lịch Trình */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div>
-                            <span className="text-[10px] text-[#888888] uppercase font-bold block">Địa điểm bảo tàng</span>
-                            <h5 className="font-serif font-bold text-base text-[#1C2024]">{b.museumName}</h5>
+                            <span className="text-[10px] text-theme-muted uppercase font-bold block">Địa điểm bảo tàng</span>
+                            <h5 className="font-serif font-bold text-base text-theme-ink-strong">{b.museumName}</h5>
                             {b.museumAddress && (
-                              <p className="text-xs text-[#666666] mt-0.5 flex items-start gap-1">
-                                <MapPin className="w-3.5 h-3.5 text-[#888888] shrink-0 mt-0.5" />
+                              <p className="text-xs text-theme-muted mt-0.5 flex items-start gap-1">
+                                <MapPin className="w-3.5 h-3.5 text-theme-muted shrink-0 mt-0.5" />
                                 <span>{b.museumAddress}</span>
                               </p>
                             )}
                           </div>
 
                           <div>
-                            <span className="text-[10px] text-[#888888] uppercase font-bold block">Thời gian tham quan</span>
-                            <p className="text-xs font-semibold text-[#1C2024] mt-1 flex items-center gap-2">
+                            <span className="text-[10px] text-theme-muted uppercase font-bold block">Thời gian tham quan</span>
+                            <p className="text-xs font-semibold text-theme-ink-strong mt-1 flex items-center gap-2">
                               <span>📅 Ngày: <strong>{b.visitDate}</strong></span>
                               <span>•</span>
                               <span>⏰ Khung giờ: <strong>{b.visitTime}</strong></span>
                             </p>
-                            <p className="text-[11px] text-[#666666] mt-1">
+                            <p className="text-[11px] text-theme-muted mt-1">
                               Hình thức TT: <strong>{b.paymentMethod === 'visa_mastercard' ? 'Thẻ Quốc Tế (Visa/Mastercard)' : 'Chuyển khoản VietQR / MoMo'}</strong>
                             </p>
                           </div>
                         </div>
 
                         {/* Bảng Chi Tiết Từng Loại Vé (Liên kết thực thể vé) */}
-                        <div className="rounded-2xl bg-[#FAF8F5] border border-[#E2DED5] p-4 space-y-2">
-                          <div className="flex justify-between items-center text-[11px] font-bold text-[#555555] uppercase tracking-wider pb-1 border-b border-[#E2DED5]/60">
+                        <div className="rounded-2xl bg-theme-page border border-theme-border p-4 space-y-2">
+                          <div className="flex justify-between items-center text-[11px] font-bold text-theme-muted uppercase tracking-wider pb-1 border-b border-theme-border/60">
                             <span>Loại vé & Dịch vụ</span>
                             <span>Số lượng / Thành tiền</span>
                           </div>
@@ -1238,17 +1238,17 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                             {(b.ticketItems || []).map((t, tIdx) => (
                               <div key={tIdx} className="py-2 flex items-center justify-between text-[#333333]">
                                 <div>
-                                  <span className="font-semibold text-[#1C2024] block">{t.ticketName}</span>
-                                  <span className="text-[10px] text-[#888888]">
-                                    Mã vé: <code className="font-mono bg-white px-1 py-0.5 rounded border border-[#E2DED5]">{t.ticketId}</code>
+                                  <span className="font-semibold text-theme-ink-strong block">{t.ticketName}</span>
+                                  <span className="text-[10px] text-theme-muted">
+                                    Mã vé: <code className="font-mono bg-theme-card px-1 py-0.5 rounded border border-theme-border">{t.ticketId}</code>
                                     {t.ticketType && ` • Phân loại: ${t.ticketType}`}
                                   </span>
                                 </div>
                                 <div className="text-right">
-                                  <span className="font-bold text-[#1C2024] block">
+                                  <span className="font-bold text-theme-ink-strong block">
                                     {(t.subtotal || 0).toLocaleString('vi-VN')} đ
                                   </span>
-                                  <span className="text-[10px] text-[#888888]">
+                                  <span className="text-[10px] text-theme-muted">
                                     {t.quantity} vé × {(t.unitPrice || 0).toLocaleString('vi-VN')} đ
                                   </span>
                                 </div>
@@ -1256,7 +1256,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                             ))}
                           </div>
 
-                          <div className="pt-2.5 border-t border-[#E2DED5] flex justify-between items-center font-bold text-sm text-[#1C2024]">
+                          <div className="pt-2.5 border-t border-theme-border flex justify-between items-center font-bold text-sm text-theme-ink-strong">
                             <span>Tổng đơn hàng ({b.totalTickets || (b.ticketItems || []).reduce((a, c) => a + (c.quantity || 0), 0)} vé):</span>
                             <span className="text-base text-emerald-700">{(b.totalAmount || 0).toLocaleString('vi-VN')} đ</span>
                           </div>
@@ -1267,7 +1267,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                           <button
                             type="button"
                             onClick={() => setViewingQRBooking(b)}
-                            className="px-4 py-2 rounded-full bg-[#1C2024] text-white hover:brightness-110 text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all"
+                            className="px-4 py-2 rounded-full bg-theme-accent text-theme-on-accent hover:brightness-110 text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all"
                           >
                             <QrCode className="w-3.5 h-3.5" />
                             <span>Xem Mã QR Vào Cổng</span>
@@ -1276,9 +1276,9 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                           <button
                             type="button"
                             onClick={() => window.print()}
-                            className="px-4 py-2 rounded-full bg-[#FAF8F5] hover:bg-[#EAE5DC] border border-[#E2DED5] text-[#333333] text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                            className="px-4 py-2 rounded-full bg-theme-page hover:bg-theme-surface border border-theme-border text-[#333333] text-xs font-semibold flex items-center gap-1.5 transition-colors"
                           >
-                            <Printer className="w-3.5 h-3.5 text-[#1C2024]" />
+                            <Printer className="w-3.5 h-3.5 text-theme-ink-strong" />
                             <span>In Vé / PDF</span>
                           </button>
                         </div>
@@ -1287,22 +1287,22 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                   </div>
                 </div>
               ) : (
-                <div className="p-10 rounded-3xl bg-white border border-[#E2DED5] text-center space-y-4 shadow-sm">
+                <div className="p-10 rounded-3xl bg-theme-card border border-theme-border text-center space-y-4 shadow-sm">
                   <div className="w-14 h-14 rounded-full bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center mx-auto">
                     <Search className="w-7 h-7" />
                   </div>
-                  <h4 className="font-serif font-bold text-xl text-[#1C2024]">Không Tìm Thấy Thông Tin Vé</h4>
-                  <p className="text-xs sm:text-sm text-[#666666] max-w-md mx-auto">
+                  <h4 className="font-serif font-bold text-xl text-theme-ink-strong">Không Tìm Thấy Thông Tin Vé</h4>
+                  <p className="text-xs sm:text-sm text-theme-muted max-w-md mx-auto">
                     Hệ thống không tìm thấy đơn đặt vé nào khớp với Số điện thoại <strong>{searchPhone}</strong> và Email <strong>{searchEmail}</strong>.
                   </p>
-                  <p className="text-xs text-[#888888] max-w-sm mx-auto">
+                  <p className="text-xs text-theme-muted max-w-sm mx-auto">
                     Quý khách vui lòng kiểm tra lại chính xác số điện thoại và email đã nhập khi mua vé, hoặc thử với các dữ liệu mẫu đã lưu trong hệ thống.
                   </p>
                   <div className="pt-2 flex flex-wrap justify-center gap-3">
                     <button
                       type="button"
                       onClick={() => setActiveTab('book')}
-                      className="px-6 py-2.5 rounded-full bg-[#1C2024] text-white text-xs font-semibold hover:brightness-110 transition-all"
+                      className="px-6 py-2.5 rounded-full bg-theme-accent text-theme-on-accent text-xs font-semibold hover:brightness-110 transition-all"
                     >
                       Đặt Vé Mới Ngay
                     </button>
@@ -1313,7 +1313,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                         setSearchEmail('nguyenvanan@gmail.com');
                         setTimeout(() => executeLookup('0912 345 678', 'nguyenvanan@gmail.com'), 50);
                       }}
-                      className="px-6 py-2.5 rounded-full bg-[#FAF8F5] border border-[#E2DED5] text-[#333333] text-xs font-semibold hover:bg-[#EAE5DC] transition-all"
+                      className="px-6 py-2.5 rounded-full bg-theme-page border border-theme-border text-[#333333] text-xs font-semibold hover:bg-theme-surface transition-all"
                     >
                       Thử Với Dữ Liệu Mẫu (Nguyễn Văn An)
                     </button>
@@ -1328,38 +1328,38 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
       {/* Modal Xem Mã QR Vé Vào Cổng trong Tra Cứu */}
       {viewingQRBooking && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
-          <div className="w-full max-w-md bg-white rounded-3xl border border-[#E2DED5] shadow-2xl p-6 sm:p-7 space-y-5 text-center relative animate-scale-up">
+          <div className="w-full max-w-md bg-theme-card rounded-3xl border border-theme-border shadow-2xl p-6 sm:p-7 space-y-5 text-center relative animate-scale-up">
             <button
               onClick={() => setViewingQRBooking(null)}
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#FAF8F5] border border-[#E2DED5] text-[#555555] hover:text-[#1C2024] flex items-center justify-center transition-colors"
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-theme-page border border-theme-border text-theme-muted hover:text-theme-ink-strong flex items-center justify-center transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
 
             <div>
-              <span className="text-[10px] text-[#1C2024] uppercase font-bold tracking-widest block mb-1">
+              <span className="text-[10px] text-theme-ink-strong uppercase font-bold tracking-widest block mb-1">
                 Vé Điện Tử Cổng Soát Vé
               </span>
-              <h3 className="font-serif font-bold text-xl text-[#1C2024]">
+              <h3 className="font-serif font-bold text-xl text-theme-ink-strong">
                 {viewingQRBooking.museumName}
               </h3>
-              <p className="text-xs text-[#666666] mt-0.5">
+              <p className="text-xs text-theme-muted mt-0.5">
                 Ngày tham quan: <strong>{viewingQRBooking.visitDate}</strong> • Khung giờ: <strong>{viewingQRBooking.visitTime}</strong>
               </p>
             </div>
 
-            <div className="p-4 bg-[#FAF8F5] rounded-2xl border-2 border-dashed border-[#1C2024] inline-block mx-auto">
+            <div className="p-4 bg-theme-page rounded-2xl border-2 border-dashed border-theme-accent inline-block mx-auto">
               <img
                 src={qrPayImg}
                 alt="Mã QR vé điện tử"
                 className="w-48 h-48 object-contain mx-auto"
               />
-              <span className="font-mono font-bold text-xs tracking-wider text-[#1C2024] block mt-2">
+              <span className="font-mono font-bold text-xs tracking-wider text-theme-ink-strong block mt-2">
                 Mã vé: {viewingQRBooking.bookingCode}
               </span>
             </div>
 
-            <p className="text-xs text-[#666666] max-w-xs mx-auto">
+            <p className="text-xs text-theme-muted max-w-xs mx-auto">
               Quý khách xuất trình mã QR này tại cổng kiểm soát vé bảo tàng để vào tham quan trực tiếp.
             </p>
 
@@ -1367,7 +1367,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="px-5 py-2 rounded-full bg-[#FAF8F5] border border-[#E2DED5] text-xs font-semibold text-[#1C2024] hover:bg-[#EAE5DC] flex items-center gap-1.5 transition-colors"
+                className="px-5 py-2 rounded-full bg-theme-page border border-theme-border text-xs font-semibold text-theme-ink-strong hover:bg-theme-surface flex items-center gap-1.5 transition-colors"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>In Vé</span>
@@ -1375,7 +1375,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
               <button
                 type="button"
                 onClick={() => setViewingQRBooking(null)}
-                className="px-6 py-2 rounded-full bg-[#1C2024] text-white text-xs font-semibold hover:brightness-110 transition-all"
+                className="px-6 py-2 rounded-full bg-theme-accent text-theme-on-accent text-xs font-semibold hover:brightness-110 transition-all"
               >
                 Đóng
               </button>

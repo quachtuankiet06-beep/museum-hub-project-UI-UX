@@ -2,6 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================================
+   DESIGN TOKENS:
+   - MẶC ĐỊNH (:root / dark): Tối mức độ trung bình (Warm Charcoal / Slate)
+   - CHẾ ĐỘ SÁNG (light): Trắng ngà tinh khiết + Vàng ánh kim sang trọng
+   ============================================================================ */
+:root {
+  --theme-page: 30 29 27;            /* #1E1D1B - Nền tối trung bình ấm áp */
+  --theme-surface: 38 36 33;         /* #262421 - Nền phụ */
+  --theme-surface-soft: 43 40 37;    /* #2B2825 - Nền phụ nhẹ */
+  --theme-card: 48 45 41;            /* #302D29 - Nền thẻ nổi */
+  --theme-section-dark: 23 22 20;    /* #171614 - Dải phân tách tối hơn nhẹ */
+  --theme-footer: 23 22 20;          /* #171614 - Footer tối đồng bộ */
+  --theme-ink: 230 223 211;          /* #E6DFD3 - Chữ chính sáng dịu */
+  --theme-ink-strong: 245 240 230;   /* #F5F0E6 - Tiêu đề kem sáng */
+  --theme-muted: 179 170 156;        /* #B3AA9C - Chữ phụ */
+  --theme-border: 64 59 53;          /* #403B35 - Viền mảnh */
+  --theme-border-strong: 87 80 71;   /* #575047 - Viền nhấn */
+  --theme-accent: 226 182 87;        /* #E2B657 - Vàng ánh kim sáng */
+  --theme-accent-hover: 235 197 114; /* #EBC572 - Hover sáng hơn */
+  --theme-on-accent: 26 19 8;        /* #1A1308 - Chữ nâu đen trên nền vàng */
+  --theme-accent-ink: 235 197 114;   /* #EBC572 - Chữ nhấn trên nền tối */
+  --theme-accent-soft: 58 47 28;     /* #3A2F1C - Nền chip active */
+  --theme-scrim: 0 0 0;              /* Lớp phủ tối cho Dark Mode */
+}
+
+:root[data-theme="light"] {
+  --theme-page: 255 255 255;         /* #FFFFFF - Trắng tinh khiết thoáng sáng */
+  --theme-surface: 251 247 239;      /* #FBF7EF - Kem ngọc trai rất nhẹ */
+  --theme-surface-soft: 253 251 246; /* #FDFBF6 - Kem sáng */
+  --theme-card: 255 255 255;         /* #FFFFFF - Thẻ trắng nổi bật */
+  --theme-section-dark: 248 242 230; /* #F8F2E6 - Dải kem vàng nhạt tách nhịp */
+  --theme-footer: 248 242 230;       /* #F8F2E6 - Footer kem sáng đồng bộ */
+  --theme-ink: 46 38 28;             /* #2E261C - Chữ nâu đậm dễ đọc */
+  --theme-ink-strong: 31 24 16;      /* #1F1810 - Tiêu đề sắc nét */
+  --theme-muted: 110 98 83;          /* #6E6253 - Chữ phụ ấm áp */
+  --theme-border: 237 229 212;       /* #EDE5D4 - Viền vàng kem mảnh */
+  --theme-border-strong: 217 203 175;/* #D9CBAF - Viền nhấn */
+  --theme-accent: 217 164 65;        /* #D9A441 - Vàng ánh kim sang trọng */
+  --theme-accent-hover: 196 144 45;  /* #C4902D - Hover vàng đồng */
+  --theme-on-accent: 36 25 11;       /* #24190B - Chữ nâu đen tương phản cao trên vàng */
+  --theme-accent-ink: 143 90 14;     /* #8F5A0E - Chữ nhấn ~6:1 trên nền trắng */
+  --theme-accent-soft: 251 240 217;  /* #FBF0D9 - Nền chip active sáng */
+  --theme-scrim: 255 255 255;        /* Lớp phủ sáng cho Light Mode */
+}
+
 /* Lenis Smooth Scroll */
 html.lenis, html.lenis body {
   height: auto;
@@ -15,9 +60,10 @@ html.lenis, html.lenis body {
 
 @layer base {
   body {
-    background-color: #FAF8F5;
-    color: #242424;
+    background-color: rgb(var(--theme-page));
+    color: rgb(var(--theme-ink));
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   /* Custom Scrollbar */
@@ -27,70 +73,74 @@ html.lenis, html.lenis body {
   }
 
   ::-webkit-scrollbar-track {
-    background: #FAF8F5;
+    background: rgb(var(--theme-page));
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #D3CFC2;
+    background: rgb(var(--theme-border-strong));
     border-radius: 9999px;
-    border: 2px solid #FAF8F5;
+    border: 2px solid rgb(var(--theme-page));
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #1C2024;
+    background: rgb(var(--theme-accent));
   }
 }
 
 @layer utilities {
   .text-gradient-heritage {
-    background: linear-gradient(135deg, #1C2024 0%, #4B5563 100%);
+    background: linear-gradient(135deg, rgb(var(--theme-ink-strong)) 0%, rgb(var(--theme-muted)) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .text-gradient-gold {
-    background: linear-gradient(135deg, #1C2024 0%, #6B7280 100%);
+    background: linear-gradient(135deg, rgb(var(--theme-accent-ink)) 0%, rgb(var(--theme-muted)) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .text-gradient-cyan {
-    background: linear-gradient(135deg, #1C2024 0%, #374151 100%);
+    background: linear-gradient(135deg, rgb(var(--theme-ink-strong)) 0%, rgb(var(--theme-accent-ink)) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .glass-panel {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgb(var(--theme-card) / 0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid #E2DED5;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgb(var(--theme-border));
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.06);
   }
 
   .glass-panel-gold {
-    background: #FFFFFF;
+    background: rgb(var(--theme-card));
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid #1C2024;
-    box-shadow: 0 10px 30px -4px rgba(3, 74, 127, 0.12);
+    border: 1px solid rgb(var(--theme-accent));
+    box-shadow: 0 10px 30px -4px rgba(217, 164, 65, 0.16);
   }
 
   .btn-war-gradient {
-    background: linear-gradient(to right, #D8D5CD, #1C2024);
-    color: #ffffff;
+    background: linear-gradient(135deg, #E2B657 0%, #C89735 100%);
+    color: #1A1308;
     transition: all 0.3s ease;
   }
 
+  :root[data-theme="light"] .btn-war-gradient {
+    background: linear-gradient(135deg, #E5B85B 0%, #D9A441 60%, #C4902D 100%);
+    color: #24190B;
+  }
+
   .btn-war-gradient:hover {
-    filter: brightness(1.08);
-    box-shadow: 0 4px 15px rgba(3, 74, 127, 0.25);
+    filter: brightness(1.06);
+    box-shadow: 0 4px 16px rgba(217, 164, 65, 0.32);
   }
 }
 
 /* Audio Equalizer bars animation */
 @keyframes eqWave {
-
   0%,
   100% {
     transform: scaleY(0.25);

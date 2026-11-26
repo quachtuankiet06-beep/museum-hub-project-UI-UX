@@ -249,21 +249,21 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[320vh] bg-[#0c141d]"
+      className="relative w-full h-[320vh] bg-[#0c141d] light:bg-theme-page"
       id="museum-entrance-track"
     >
-      <div ref={stickyRef} className="sticky top-0 h-screen w-full overflow-hidden select-none bg-black">
+      <div ref={stickyRef} className="sticky top-0 h-screen w-full overflow-hidden select-none bg-black light:bg-theme-page">
 
         {/* =================================================================== */}
         {/* LAYER 1 (BACK): CANVAS IMAGE SEQUENCE                               */}
         {/* =================================================================== */}
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 w-full h-full block will-change-transform z-[1]"
+          className="absolute inset-0 w-full h-full block will-change-transform z-[1] light:brightness-115 light:saturate-105"
         />
 
-        {/* Cinematic Vignette */}
-        <div className="absolute inset-0 pointer-events-none z-[2] bg-[radial-gradient(circle_at_50%_50%,transparent_50%,rgba(0,0,0,0.55)_100%)]" />
+        {/* Cinematic Vignette (Dark) / Soft Bright Top Veil (Light) */}
+        <div className="absolute inset-0 pointer-events-none z-[2] bg-[radial-gradient(circle_at_50%_50%,transparent_50%,rgba(0,0,0,0.55)_100%)] light:bg-[linear-gradient(to_bottom,rgba(255,255,255,0.75)_0%,rgba(255,255,255,0.22)_42%,transparent_75%)]" />
 
         {/* =================================================================== */}
         {/* LAYER 2: "MUSEUM" TITLE & SUBTITLE                                  */}
@@ -279,29 +279,30 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
             {/* Title & Subtitle Section - Tối ưu tương phản, đặt trọn trên nền trời */}
             <div className="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center select-none">
 
-              {/* 1. MUSEUM: Chữ vàng champagne đổ bóng sắc nét (bỏ blur loang lổ) */}
-              <div className="drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)]">
+              {/* 1. MUSEUM */}
+              <div className="drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)] light:drop-shadow-[0_2px_12px_rgba(255,255,255,0.9)]">
                 <h1
                   className="font-serif font-semibold uppercase text-5xl sm:text-7xl md:text-8xl lg:text-9xl leading-none 
                         tracking-[0.25em] pl-[0.25em]
-                        text-transparent bg-clip-text bg-gradient-to-b from-[#FFFDF5] via-[#E2C37D] to-[#A8802C]"
+                        text-transparent bg-clip-text bg-gradient-to-b from-[#FFFDF5] via-[#E2C37D] to-[#A8802C]
+                        light:from-[#4A2E0B] light:via-[#8F5A0E] light:to-[#B7791F]"
                 >
                   MUSEUM
                 </h1>
               </div>
 
-              {/* 2. Subtitle: Kéo sát lên, đặt đường viền vàng ánh kim và chữ kem sáng rõ */}
+              {/* 2. Subtitle */}
               <div className="flex items-center justify-center gap-3 sm:gap-4 mt-1 sm:mt-2 w-full max-w-lg">
-                <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#DFBE78] to-transparent opacity-80" />
-                <span className="text-[11px] sm:text-xs md:text-sm font-serif tracking-[0.25em] pl-[0.25em] uppercase text-[#FFF3D1] font-medium drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] whitespace-nowrap">
+                <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#DFBE78] light:via-[#8F5A0E] to-transparent opacity-80" />
+                <span className="text-[11px] sm:text-xs md:text-sm font-serif tracking-[0.25em] pl-[0.25em] uppercase text-[#FFF3D1] light:text-theme-ink-strong font-medium drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] light:drop-shadow-[0_1px_6px_rgba(255,255,255,0.95)] whitespace-nowrap">
                   Nền tảng số hóa bảo tàng Việt Nam
                 </span>
-                <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#DFBE78] to-transparent opacity-80" />
+                <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#DFBE78] light:via-[#8F5A0E] to-transparent opacity-80" />
               </div>
 
-              {/* 3. Đoạn mô tả: Rút gọn khoảng cách, dùng chữ trắng sáng chống chìm, max-w rộng để không rớt chữ */}
+              {/* 3. Đoạn mô tả */}
               <div className="mt-2 sm:mt-3 max-w-xl text-center">
-                <p className="text-xs sm:text-sm text-white/95 font-normal tracking-wide leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+                <p className="text-xs sm:text-sm text-white/95 light:text-theme-ink font-normal light:font-medium tracking-wide leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] light:drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]">
                   Không gian số hóa di sản, kết nối các bảo tàng và lưu giữ ngàn năm lịch sử
                 </p>
               </div>
@@ -321,18 +322,18 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
         >
           <button
             onClick={handleQuickEnter}
-            className="px-7 py-2.5 rounded-full bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-500 text-stone-950 font-semibold text-xs tracking-widest uppercase shadow-[0_4px_25px_rgba(245,158,11,0.35)] active:scale-95 transition-all flex items-center gap-2 border border-amber-300/80 cursor-pointer"
+            className="px-7 py-2.5 rounded-full bg-theme-accent hover:bg-theme-accent-hover text-theme-on-accent font-semibold text-xs tracking-widest uppercase shadow-[0_4px_25px_rgba(217,164,65,0.4)] active:scale-95 transition-all flex items-center gap-2 border border-amber-300/80 cursor-pointer"
           >
             <span>Bước vào tham quan ngay</span>
             <span className="font-sans">&rarr;</span>
           </button>
 
           {/* Minimalist Line-Art Mouse & Subtle Scroll Cue */}
-          <div className="flex flex-col items-center gap-1.5 text-stone-300 select-none mt-1">
-            <div className="w-5 h-8 rounded-full border border-white/45 flex items-start justify-center p-1 bg-black/30 backdrop-blur-xs shadow-sm">
-              <div className="w-1 h-2 rounded-full bg-[#DFBE78] animate-bounce" />
+          <div className="flex flex-col items-center gap-1.5 text-stone-300 light:text-theme-ink-strong select-none mt-1">
+            <div className="w-5 h-8 rounded-full border border-white/45 light:border-theme-ink-strong/45 flex items-start justify-center p-1 bg-black/30 light:bg-white/75 backdrop-blur-xs shadow-sm">
+              <div className="w-1 h-2 rounded-full bg-[#DFBE78] light:bg-theme-accent-ink animate-bounce" />
             </div>
-            <div className="flex items-center gap-1 text-[10px] sm:text-[11px] font-mono tracking-[0.24em] uppercase text-stone-300/90 drop-shadow-sm">
+            <div className="flex items-center gap-1 text-[10px] sm:text-[11px] font-mono tracking-[0.24em] uppercase text-stone-300/90 light:text-theme-ink-strong drop-shadow-sm light:drop-shadow-[0_1px_4px_rgba(255,255,255,0.9)]">
               <span>Cuộn để khám phá</span>
               <ChevronDown className="w-3.5 h-3.5 animate-bounce" />
             </div>
@@ -344,17 +345,17 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
         {/* =================================================================== */}
         <div
           ref={veilRef}
-          className="absolute inset-0 z-[20] flex items-center justify-center bg-gradient-to-b from-[#FAF8F5]/85 via-[#FAF8F5]/95 to-[#FAF8F5]"
+          className="absolute inset-0 z-[20] flex items-center justify-center bg-gradient-to-b from-theme-page/85 via-theme-page/95 to-theme-page"
           style={{ opacity: 0, pointerEvents: 'none' }}
         >
           <div className="text-center space-y-3">
-            <div className="w-16 h-16 mx-auto rounded-full border border-[#1C2024]/30 bg-white shadow-xl flex items-center justify-center">
-              <Compass className="w-8 h-8 text-[#1C2024] animate-spin" style={{ animationDuration: '12s' }} />
+            <div className="w-16 h-16 mx-auto rounded-full border border-theme-accent/30 bg-theme-card shadow-xl flex items-center justify-center">
+              <Compass className="w-8 h-8 text-theme-accent animate-spin" style={{ animationDuration: '12s' }} />
             </div>
-            <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#1C2024] tracking-wide uppercase">
+            <h2 className="font-serif font-bold text-2xl sm:text-3xl text-theme-ink-strong tracking-wide uppercase">
               Chào Mừng Đến Với Không Gian Di Sản
             </h2>
-            <p className="text-xs sm:text-sm text-[#666666] tracking-widest uppercase">
+            <p className="text-xs sm:text-sm text-theme-muted tracking-widest uppercase">
               Bảo Tàng Lịch Sử & Ký Ức Vì Hòa Bình
             </p>
           </div>

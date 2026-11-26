@@ -24,9 +24,9 @@ export default function EventsPage({ navigate }) {
 
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto">
-        <span className="text-xs font-bold text-[#1C2024] uppercase tracking-widest block mb-2">Hoạt Động & Tin Tức</span>
-        <h1 className="font-serif font-bold text-3xl sm:text-5xl text-[#1C2024]">Sự Kiện & Tin Tức Di Sản</h1>
-        <p className="text-sm sm:text-base text-[#555555] mt-3">
+        <span className="text-xs font-bold text-theme-accent uppercase tracking-widest block mb-2">Hoạt Động & Tin Tức</span>
+        <h1 className="font-serif font-bold text-3xl sm:text-5xl text-theme-ink-strong">Sự Kiện & Tin Tức Di Sản</h1>
+        <p className="text-sm sm:text-base text-theme-muted mt-3">
           Cập nhật lịch triển lãm chuyên đề, các workshop nghệ thuật truyền thống và bản tin hoạt động bảo tàng trên cả nước.
         </p>
       </div>
@@ -41,15 +41,15 @@ export default function EventsPage({ navigate }) {
                 onClick={() => setActiveCategory(c.id)}
                 className={`px-5 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
                   activeCategory === c.id
-                    ? 'bg-[#1C2024] text-white font-semibold shadow-sm'
-                    : 'bg-white text-[#353535] border border-[#E2DED5] hover:bg-[#FAF8F5]'
+                    ? 'bg-theme-accent text-white font-semibold shadow-sm'
+                    : 'bg-theme-card text-theme-ink border border-theme-border hover:bg-theme-surface-soft'
                 }`}
               >
                 {c.label}
               </button>
             ))}
           </div>
-          <span className="text-xs text-[#666666] self-start sm:self-auto font-medium">
+          <span className="text-xs text-theme-muted self-start sm:self-auto font-medium">
             {filteredEvents.length} sự kiện khả dụng
           </span>
         </div>
@@ -60,20 +60,20 @@ export default function EventsPage({ navigate }) {
             return (
               <div
                 key={e.id}
-                className="rounded-3xl bg-white border border-[#E2DED5] hover:border-[#1C2024]/50 p-6 flex flex-col sm:flex-row gap-6 transition-all hover:shadow-lg group"
+                className="rounded-3xl bg-theme-card border border-theme-border hover:border-theme-accent/50 p-6 flex flex-col sm:flex-row gap-6 transition-all hover:shadow-lg group"
               >
-                <div className="w-full sm:w-48 h-40 rounded-2xl overflow-hidden flex-shrink-0 bg-[#ECE7DE] relative">
+                <div className="w-full sm:w-48 h-40 rounded-2xl overflow-hidden flex-shrink-0 bg-theme-surface relative">
                   <img src={e.coverImage} alt={e.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div className="absolute top-2.5 right-2.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-[#E2DED5] text-center shadow-sm">
-                    <span className="text-xs font-bold text-[#1C2024] block leading-none">{evDate.getDate()}</span>
-                    <span className="text-[9px] uppercase tracking-wider text-[#666666]">Thg {evDate.getMonth() + 1}</span>
+                  <div className="absolute top-2.5 right-2.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-theme-border text-center shadow-sm">
+                    <span className="text-xs font-bold text-theme-ink-strong block leading-none">{evDate.getDate()}</span>
+                    <span className="text-[9px] uppercase tracking-wider text-theme-muted">Thg {evDate.getMonth() + 1}</span>
                   </div>
                 </div>
 
                 <div className="flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[10px] font-bold text-[#1C2024] uppercase tracking-wider">
+                      <span className="text-[10px] font-bold text-theme-ink-strong uppercase tracking-wider">
                         {e.categoryLabel}
                       </span>
                       <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
@@ -83,20 +83,20 @@ export default function EventsPage({ navigate }) {
                       </span>
                     </div>
 
-                    <h3 className="font-serif font-bold text-lg text-[#242424] group-hover:text-[#1C2024] transition-colors mb-2">
+                    <h3 className="font-serif font-bold text-lg text-theme-ink-strong group-hover:text-theme-ink-strong transition-colors mb-2">
                       {e.title}
                     </h3>
 
-                    <p className="text-xs text-[#555555] line-clamp-2 leading-relaxed mb-4">
+                    <p className="text-xs text-theme-muted line-clamp-2 leading-relaxed mb-4">
                       {e.shortDescription}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-[#E2DED5] flex items-center justify-between text-xs">
-                    <span className="text-[#666666] truncate max-w-[180px]">📍 {e.location}</span>
+                  <div className="pt-3 border-t border-theme-border flex items-center justify-between text-xs">
+                    <span className="text-theme-muted truncate max-w-[180px]">📍 {e.location}</span>
                     <button
                       onClick={() => navigate('booking')}
-                      className="text-[#1C2024] font-bold hover:underline flex items-center gap-1"
+                      className="text-theme-ink-strong font-bold hover:underline flex items-center gap-1"
                     >
                       <span>Tham gia</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -110,32 +110,32 @@ export default function EventsPage({ navigate }) {
       </div>
 
       {/* News & Heritage Stories Section */}
-      <div className="space-y-8 pt-6 border-t border-[#E2DED5]">
+      <div className="space-y-8 pt-6 border-t border-theme-border">
         <div className="flex items-center gap-2">
-          <Newspaper className="w-5 h-5 text-[#1C2024]" />
-          <h2 className="font-serif font-bold text-2xl text-[#1C2024]">Tin Tức & Tiêu Điểm Di Sản</h2>
+          <Newspaper className="w-5 h-5 text-theme-ink-strong" />
+          <h2 className="font-serif font-bold text-2xl text-theme-ink-strong">Tin Tức & Tiêu Điểm Di Sản</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {news.map(item => (
             <div
               key={item.id}
-              className="rounded-3xl bg-white border border-[#E2DED5] overflow-hidden flex flex-col transition-all hover:-translate-y-1 hover:shadow-lg"
+              className="rounded-3xl bg-theme-card border border-theme-border overflow-hidden flex flex-col transition-all hover:-translate-y-1 hover:shadow-lg"
             >
-              <div className="h-44 overflow-hidden bg-[#ECE7DE]">
+              <div className="h-44 overflow-hidden bg-theme-surface">
                 <img src={item.coverImage} alt={item.title} className="w-full h-full object-cover" />
               </div>
               <div className="p-6 flex flex-col flex-1">
-                <span className="text-[10px] font-bold text-[#1C2024] uppercase tracking-wider mb-1 block">
+                <span className="text-[10px] font-bold text-theme-ink-strong uppercase tracking-wider mb-1 block">
                   {item.categoryLabel} • {new Date(item.publishedAt).toLocaleDateString('vi-VN')}
                 </span>
-                <h4 className="font-serif font-bold text-base text-[#242424] mb-2 line-clamp-2">
+                <h4 className="font-serif font-bold text-base text-theme-ink-strong mb-2 line-clamp-2">
                   {item.title}
                 </h4>
-                <p className="text-xs text-[#555555] line-clamp-3 leading-relaxed mb-4">
+                <p className="text-xs text-theme-muted line-clamp-3 leading-relaxed mb-4">
                   {item.excerpt}
                 </p>
-                <div className="mt-auto text-[11px] text-[#888888] pt-3 border-t border-[#E2DED5] flex items-center justify-between">
+                <div className="mt-auto text-[11px] text-theme-muted pt-3 border-t border-theme-border flex items-center justify-between">
                   <span>Bởi: {item.author}</span>
                   <span>{item.viewCount} lượt đọc</span>
                 </div>

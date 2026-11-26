@@ -11,7 +11,7 @@ export default function Toast() {
   const isError = toast.type === 'error';
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-full bg-white text-[#1C2024] border border-[#E2DED5] shadow-2xl text-sm max-w-md animate-fade-in ring-1 ring-black/5">
+    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-full bg-theme-card text-theme-ink-strong border border-theme-border shadow-2xl text-sm max-w-md animate-fade-in ring-1 ring-black/5">
       {isWarning ? (
         <AlertTriangle className="w-5 h-5 text-amber-500 flex-shrink-0" />
       ) : isError ? (
@@ -19,7 +19,7 @@ export default function Toast() {
       ) : (
         <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
       )}
-      <span className="leading-snug font-semibold text-[#1C2024]">{toast.message}</span>
+      <span className="leading-snug font-semibold text-theme-ink-strong">{toast.message}</span>
     </div>
   );
 }

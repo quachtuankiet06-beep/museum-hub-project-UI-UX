@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
 import { MuseumProvider, useMuseum } from './context/MuseumContext';
+import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ArtifactModal from './components/ArtifactModal';
@@ -147,7 +148,7 @@ function AppContent() {
   const isExplore = path === 'explore';
 
   return (
-    <div className={`min-h-screen flex flex-col bg-[#FAF8F5] text-[#242424] font-sans selection:bg-[#1C2024] selection:text-white ${isExplore ? 'h-screen overflow-hidden' : ''}`}>
+    <div className={`min-h-screen flex flex-col bg-theme-page text-theme-ink font-sans selection:bg-theme-accent selection:text-white transition-colors duration-300 ${isExplore ? 'h-screen overflow-hidden' : ''}`}>
       {/* Sticky Navbar (Hiển thị đồng bộ trên toàn bộ các trang) */}
       <Navbar currentRoute={path} navigate={navigate} />
 
@@ -179,8 +180,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <MuseumProvider>
-      <AppContent />
-    </MuseumProvider>
+    <ThemeProvider>
+      <MuseumProvider>
+        <AppContent />
+      </MuseumProvider>
+    </ThemeProvider>
   );
 }

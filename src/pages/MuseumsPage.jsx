@@ -13,10 +13,12 @@ import {
   Layers
 } from 'lucide-react';
 import { useMuseum } from '../context/MuseumContext';
+import { useTheme } from '../context/ThemeContext';
 import SafeImage from '../components/SafeImage';
 
 export default function MuseumsPage({ navigate, initialFilter = {} }) {
   const { museums } = useMuseum();
+  const { isLight } = useTheme();
 
   // ---------------------------------------------------------------------------
   // SECTION 1 STATES (Qatar Museums Accordion Showcase)
@@ -228,21 +230,21 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] pb-24 text-[#242424]">
+    <div className="min-h-screen bg-theme-page pb-24 text-theme-ink transition-colors duration-300">
       
       {/* ===================================================================== */}
       {/* PAGE HEADER INTRO                                                     */}
       {/* ===================================================================== */}
       <section className="pt-28 sm:pt-32 pb-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFECE6] border border-[#1C2024]/20 text-[#1C2024] text-xs font-semibold tracking-wider uppercase">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-theme-accent-soft border border-theme-accent/25 text-theme-accent text-xs font-semibold tracking-wider uppercase">
             <Compass className="w-3.5 h-3.5" />
             Hệ Thống Bảo Tàng Việt Nam
           </div>
-          <h1 className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1C2024] tracking-tight">
+          <h1 className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-theme-ink-strong tracking-tight">
             Di Sản Dân Tộc & Không Gian Trưng Bày
           </h1>
-          <p className="text-sm sm:text-base text-[#6F6B64] leading-relaxed max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-theme-muted leading-relaxed max-w-2xl mx-auto">
             Hội tụ các bảo tàng cấp quốc gia và thành phố. Khám phá kho tàng bảo vật, lịch sử hào hùng, mỹ thuật đỉnh cao cùng dịch vụ tham quan tiện lợi.
           </p>
         </div>
@@ -256,18 +258,18 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
         {/* Section 1 Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1C2024] mb-1">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-theme-accent mb-1">
               <Sparkles className="w-4 h-4 text-amber-500" />
               Tiêu Điểm Di Sản • Featured Destinations
             </div>
-            <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#242424]">
+            <h2 className="font-serif font-bold text-2xl sm:text-3xl text-theme-ink-strong">
               Bảo Tàng Tiêu Biểu Nổi Bật
             </h2>
           </div>
         </div>
 
         {/* Accordion Container (Desktop horizontal expand / Mobile vertical stack) */}
-        <div className="hidden lg:flex gap-3 h-[520px] w-full rounded-2xl overflow-hidden p-2 bg-[#ECE7DE]/50 border border-[#E2DED5] shadow-xs">
+        <div className="hidden lg:flex gap-3 h-[520px] w-full rounded-2xl overflow-hidden p-2 bg-theme-surface/60 border border-theme-border shadow-xs">
           {featuredMuseums.map((museum) => {
             const isActive = activeAccordionId === museum.id;
 
@@ -292,11 +294,15 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
                     category="museum"
                     priority={isActive}
                   />
-                  {/* Gradients */}
+                  {/* Gradients: Giảm tối đa độ mờ để ảnh sắc nét ở cả 2 chế độ */}
                   <div className={`absolute inset-0 transition-opacity duration-500 ${
-                    isActive 
-                      ? 'bg-gradient-to-t from-black/90 via-black/40 to-black/20' 
-                      : 'bg-gradient-to-t from-black/85 via-black/60 to-black/40 hover:from-black/70'
+                    isLight
+                      ? isActive
+                        ? 'bg-gradient-to-t from-black/75 via-black/15 via-40% to-transparent'
+                        : 'bg-gradient-to-t from-black/55 via-black/15 to-transparent hover:from-black/40'
+                      : isActive 
+                        ? 'bg-gradient-to-t from-black/90 via-black/40 to-black/20' 
+                        : 'bg-gradient-to-t from-black/80 via-black/45 to-black/30 hover:from-black/65'
                   }`} />
                 </div>
 
@@ -304,27 +310,30 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
                 {isActive && (
                   <div className="relative h-full flex flex-col justify-end p-7 sm:p-8 text-white z-10 animate-fadeIn">
                     
-                    {/* Bottom Row: Title & Detail CTA (Đã bỏ địa điểm, chủ đề, tick vàng highlights) */}
                     <div className="space-y-4 max-w-2xl">
                       <div>
                         {museum.nameEn && (
-                          <span className="text-xs font-bold uppercase tracking-widest text-amber-300/90 block mb-1">
+                          <span className="text-xs font-bold uppercase tracking-widest text-amber-300/95 block mb-1 drop-shadow-sm">
                             {museum.nameEn}
                           </span>
                         )}
-                        <h3 className="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-white leading-tight drop-shadow-sm">
+                        <h3 className="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-white leading-tight drop-shadow-md">
                           {museum.name}
                         </h3>
                       </div>
 
-                      {/* Action Button: Xem chi tiết bảo tàng duy nhất */}
+                      {/* Action Button */}
                       <div className="pt-2 flex items-center gap-3">
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
                             navigate(`museum-detail?slug=${museum.slug || museum.id}`);
                           }}
-                          className="px-6 py-2.5 rounded-full bg-white text-[#1C2024] hover:bg-[#EFECE6] text-xs sm:text-sm font-bold flex items-center gap-2 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cursor-pointer"
+                          className={`px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cursor-pointer ${
+                            isLight
+                              ? 'bg-theme-accent hover:bg-theme-accent-hover text-theme-on-accent'
+                              : 'bg-white text-[#1C2024] hover:bg-[#EFECE6]'
+                          }`}
                         >
                           <span>Xem chi tiết bảo tàng</span>
                           <ArrowRight className="w-4 h-4" />
@@ -335,14 +344,14 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
                   </div>
                 )}
 
-                {/* INACTIVE / COLLAPSED PANEL CONTENT (Vertical bar style - Đã bỏ frame tròn viết tắt) */}
+                {/* INACTIVE / COLLAPSED PANEL CONTENT */}
                 {!isActive && (
                   <div className="relative h-full flex flex-col justify-between items-center py-6 px-3 text-white z-10">
                     <div className="w-full" />
 
                     <div className="flex-1 flex items-center justify-center py-6">
                       <span 
-                        className="text-sm font-serif font-bold text-white/90 tracking-wide whitespace-nowrap"
+                        className="text-sm font-serif font-bold text-white tracking-wide whitespace-nowrap drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
                         style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
                       >
                         {museum.name}
@@ -350,7 +359,9 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
                     </div>
 
                     <div className="text-center">
-                      <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white/90 group-hover:scale-110 transition-transform">
+                      <div className={`w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center group-hover:scale-110 transition-transform ${
+                        isLight ? 'bg-theme-accent text-theme-on-accent shadow-md' : 'bg-white/20 text-white/90'
+                      }`}>
                         <ArrowRight className="w-4 h-4" />
                       </div>
                     </div>
@@ -437,15 +448,15 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
       <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Khối Container Nền Ấm Phong Cách Nghệ Thuật (Warm Heritage Canvas) */}
-        <div className="rounded-[32px] bg-[#ECE7DE]/60 border border-[#E2DED5] p-6 sm:p-10 lg:p-12 shadow-xs space-y-8">
+        <div className="rounded-[32px] bg-theme-surface/65 border border-theme-border p-6 sm:p-10 lg:p-12 shadow-xs space-y-8">
           
           {/* Header Bố Cục Chuẩn Frans Hals Museum: Tiêu Đề Lớn In Hoa & Nút Pill Bo Tròn Viền Đậm */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-2 border-b border-[#D3CFC2]/60">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-2 border-b border-theme-border-strong/60">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1C2024] block mb-1">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-theme-accent block mb-1">
                 BỘ SƯU TẬP DI SẢN
               </span>
-              <h2 className="font-sans font-black text-3xl sm:text-4xl lg:text-5xl text-[#242424] uppercase tracking-tight">
+              <h2 className="font-sans font-black text-3xl sm:text-4xl lg:text-5xl text-theme-ink-strong uppercase tracking-tight">
                 OUR HIGHLIGHTS
               </h2>
             </div>
@@ -453,7 +464,7 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
             <div className="flex items-center gap-3 flex-wrap">
               <button
                 onClick={() => setShowMap(!showMap)}
-                className="px-6 py-2.5 rounded-full border-2 border-[#242424] hover:bg-[#242424] hover:text-white text-[#242424] font-black text-xs uppercase tracking-wider transition-all duration-200 shadow-xs cursor-pointer flex items-center gap-2"
+                className="px-6 py-2.5 rounded-full border-2 border-theme-ink-strong hover:bg-theme-accent hover:border-theme-accent hover:text-white text-theme-ink-strong font-black text-xs uppercase tracking-wider transition-all duration-200 shadow-xs cursor-pointer flex items-center gap-2"
               >
                 <MapIcon className="w-3.5 h-3.5" />
                 <span>{showMap ? 'Ẩn bản đồ' : 'Bản đồ di sản'}</span>
@@ -465,7 +476,7 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
                   setCity('all');
                   setSearch('');
                 }}
-                className="px-6 py-2.5 rounded-full border-2 border-[#242424] hover:bg-[#242424] hover:text-white text-[#242424] font-black text-xs uppercase tracking-wider transition-all duration-200 shadow-xs cursor-pointer"
+                className="px-6 py-2.5 rounded-full border-2 border-theme-ink-strong hover:bg-theme-accent hover:border-theme-accent hover:text-white text-theme-ink-strong font-black text-xs uppercase tracking-wider transition-all duration-200 shadow-xs cursor-pointer"
               >
                 DISCOVER OUR COLLECTION
               </button>
@@ -477,18 +488,18 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
             
             {/* Search Input */}
             <div className="relative w-full md:w-80">
-              <Search className="w-4 h-4 text-[#6F6B64] absolute left-4 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-theme-muted absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Tìm bảo tàng, danh mục..."
-                className="w-full pl-11 pr-8 py-2.5 rounded-full bg-white/80 border border-[#D3CFC2] text-xs sm:text-sm text-[#242424] placeholder-[#8C8880] focus:outline-none focus:border-[#242424] focus:bg-white transition-all shadow-xs"
+                className="w-full pl-11 pr-8 py-2.5 rounded-full bg-theme-card/90 border border-theme-border-strong text-xs sm:text-sm text-theme-ink placeholder-theme-muted/60 focus:outline-none focus:border-theme-accent focus:bg-theme-card transition-all shadow-xs"
               />
               {search && (
                 <button
                   onClick={() => setSearch('')}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8C8880] hover:text-[#242424]"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-theme-muted hover:text-theme-ink-strong"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -500,7 +511,7 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
               <select
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="bg-white/80 border border-[#D3CFC2] text-xs font-bold text-[#242424] rounded-full px-4 py-2 focus:outline-none focus:border-[#242424] cursor-pointer whitespace-nowrap shadow-xs"
+                className="bg-theme-card/90 border border-theme-border-strong text-xs font-bold text-theme-ink rounded-full px-4 py-2 focus:outline-none focus:border-theme-accent cursor-pointer whitespace-nowrap shadow-xs"
               >
                 <option value="all">Tất cả địa điểm</option>
                 <option value="Hà Nội">Hà Nội</option>
@@ -516,8 +527,8 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
                     onClick={() => setCategory(cat.id)}
                     className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${
                       isSelected
-                        ? 'bg-[#242424] text-white shadow-sm ring-2 ring-[#242424]/20'
-                        : 'bg-white/70 hover:bg-white text-[#4A4A4A] border border-[#D3CFC2]'
+                        ? 'bg-theme-accent text-white shadow-sm ring-2 ring-theme-accent/20'
+                        : 'bg-theme-card/80 hover:bg-theme-card text-theme-ink border border-theme-border-strong'
                     }`}
                   >
                     {cat.label}
@@ -600,55 +611,48 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
                           navigate(`museum-detail?slug=${museum.slug || museum.id}`);
                         }
                       }}
-                      className="group relative w-[280px] sm:w-[320px] md:w-[340px] h-[450px] sm:h-[480px] flex-shrink-0 snap-start rounded-[28px] overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500 ease-out border border-black/10 bg-black"
+                      className="group relative w-[280px] sm:w-[320px] md:w-[340px] h-[450px] sm:h-[480px] flex-shrink-0 snap-start rounded-[28px] overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500 ease-out border border-theme-border bg-black"
                     >
                       {/* Full-bleed Portrait Background Image */}
                       <div className="absolute inset-0 w-full h-full">
                         <SafeImage
                           src={museum.coverImage}
                           alt={museum.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[800ms] ease-out"
+                          className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-[800ms] ease-out ${
+                            isLight ? 'brightness-105' : ''
+                          }`}
                           aspectRatio="h-full w-full"
                           category="museum"
                         />
-                        
-                        {/* Frans Hals Cinema Gradient Overlay: Đậm ở chân thẻ, sáng ở giữa, mờ nhẹ ở đỉnh */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 via-45% to-black/25 group-hover:from-black/90 transition-all duration-500" />
+                        <div className={`absolute inset-0 transition-all duration-500 ${
+                          isLight
+                            ? 'bg-gradient-to-t from-black/75 via-black/15 via-40% to-transparent'
+                            : 'bg-gradient-to-t from-black/95 via-black/40 via-45% to-black/25 group-hover:from-black/90'
+                        }`} />
                       </div>
 
-                      {/* Top floating pill badge (Đã bỏ số sao) */}
                       <div className="absolute top-4 left-4 z-10">
-                        <span className="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider border border-white/20">
+                        <span className="px-3 py-1 rounded-full bg-black/45 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider border border-white/20">
                           📍 {museum.city}
                         </span>
                       </div>
 
-                      {/* Bottom Typography Layout Chuẩn Phong Cách Frans Hals Museum (Đã xóa frame vé & số sao) */}
                       <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-7 text-white z-10 space-y-1.5 flex flex-col justify-end">
-                        
-                        {/* Dòng 1: Tên bảo tàng IN HOA ĐẬM */}
                         <h3 className="font-sans font-black text-lg sm:text-xl text-white uppercase tracking-tight leading-snug line-clamp-2 drop-shadow-sm group-hover:text-amber-200 transition-colors">
                           {museum.name}
                         </h3>
-
-                        {/* Dòng 2: Niên đại / Năm trong ngoặc đơn chuẩn Frans Hals */}
-                        <div className="text-xs sm:text-sm font-semibold text-white/80 tracking-wide">
+                        <div className="text-xs sm:text-sm font-semibold text-white/85 tracking-wide">
                           {yearRange}
                         </div>
-
-                        {/* Dòng 3: Thể loại đặc trưng */}
                         <div className="text-xs text-white/90 font-medium line-clamp-1 pt-0.5">
                           {museum.categoryLabel || museum.shortDescription}
                         </div>
-
-                        {/* Dòng 4: Nút Xem chi tiết tinh tế, trang nhã */}
                         <div className="pt-3 flex items-center justify-between text-xs">
                           <span className="inline-flex items-center gap-1.5 text-white/90 group-hover:text-white font-bold text-xs uppercase tracking-wider group-hover:translate-x-1 transition-all">
                             <span>Chi tiết bảo tàng</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                           </span>
                         </div>
-
                       </div>
                     </div>
                   );

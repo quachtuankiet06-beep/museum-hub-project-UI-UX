@@ -11,12 +11,14 @@ import {
   Info
 } from 'lucide-react';
 import { useMuseum } from '../context/MuseumContext';
+import { useTheme } from '../context/ThemeContext';
 import SafeImage from './SafeImage';
 
 export default function ArtifactModal({ artifact, onClose, onNavigateTimeline }) {
   if (!artifact) return null;
 
   const { audioState, playAudio, toggleAudio } = useMuseum();
+  const { isLight } = useTheme();
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [playbackSpeed, setPlaybackSpeed] = useState(1);
   const [audioCurrentTime, setAudioCurrentTime] = useState(74); // 01:14
@@ -92,16 +94,18 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 lg:p-10 animate-fade-in">
-      {/* Nền Backdrop hiệu ứng kính đen mờ cao cấp */}
+      {/* Nền Backdrop */}
       <div
-        className="fixed inset-0 bg-stone-950/75 backdrop-blur-md transition-opacity duration-300"
+        className={`fixed inset-0 backdrop-blur-md transition-opacity duration-300 ${
+          isLight ? 'bg-amber-950/35' : 'bg-stone-950/75'
+        }`}
         onClick={onClose}
       />
 
       {/* Cửa sổ triển lãm nhập vai (Digital Gallery Dialog) */}
       <div 
         data-lenis-prevent="true"
-        className="relative w-full max-w-5xl lg:max-w-6xl max-h-[92vh] overflow-y-auto overscroll-contain bg-[#FAF8F5] border border-stone-300/80 rounded-3xl shadow-2xl z-10 text-stone-800 flex flex-col font-sans transition-all duration-300"
+        className="relative w-full max-w-5xl lg:max-w-6xl max-h-[92vh] overflow-y-auto overscroll-contain bg-theme-page border border-theme-border rounded-3xl shadow-2xl z-10 text-theme-ink flex flex-col font-sans transition-all duration-300"
       >
 
         {/* Nút Đóng Modal Tối Giản */}
@@ -121,7 +125,7 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
           <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
 
             {/* Khung ảnh chính sắc nét (High-res main image) */}
-            <div className="relative w-full aspect-[4/5] sm:h-[460px] rounded-2xl overflow-hidden bg-[#F2EFE9] border border-stone-200/90 flex items-center justify-center p-3 sm:p-4 group shadow-sm">
+            <div className="relative w-full aspect-[4/5] sm:h-[460px] rounded-2xl overflow-hidden bg-theme-surface-soft border border-theme-border flex items-center justify-center p-3 sm:p-4 group shadow-sm">
               <SafeImage
                 src={currentImage}
                 alt={artifact.name}
@@ -187,20 +191,26 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
               </div>
             </div>
 
-            {/* THIẾT BỊ TAI NGHE THUYẾT MINH AUDIO GUIDE PLAYER (Pebblelife / Headset Interface) */}
-            <div className="rounded-2xl bg-stone-900 text-stone-100 p-5 border border-stone-800 shadow-xl space-y-4">
+            {/* THIẾT BỊ TAI NGHE THUYẾT MINH AUDIO GUIDE PLAYER */}
+            <div className={`rounded-2xl p-5 border shadow-xl space-y-4 transition-colors ${
+              isLight
+                ? 'bg-theme-surface text-theme-ink border-theme-border-strong'
+                : 'bg-stone-900 text-stone-100 border-stone-800'
+            }`}>
 
               {/* Audio Header */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center">
+                  <div className={`w-7 h-7 rounded-full flex items-center justify-center ${
+                    isLight ? 'bg-amber-600/15 text-amber-700' : 'bg-amber-400/20 text-amber-300'
+                  }`}>
                     <Volume2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <h5 className="text-xs font-semibold text-stone-100 tracking-wide">
+                    <h5 className={`text-xs font-semibold tracking-wide ${isLight ? 'text-theme-ink-strong' : 'text-stone-100'}`}>
                       Thuyết Minh Giám Tuyển
                     </h5>
-                    <p className="text-[10px] text-stone-400 tracking-wider uppercase">
+                    <p className={`text-[10px] tracking-wider uppercase ${isLight ? 'text-theme-muted' : 'text-stone-400'}`}>
                       Audio Guide • Giọng đọc tiêu chuẩn di sản
                     </p>
                   </div>
@@ -209,7 +219,11 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                 {/* Nút tốc độ phát */}
                 <button
                   onClick={cycleSpeed}
-                  className="px-2.5 py-1 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-300 text-[11px] font-mono transition-colors"
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-mono transition-colors ${
+                    isLight
+                      ? 'bg-theme-card hover:bg-theme-accent-soft text-theme-ink-strong border border-theme-border'
+                      : 'bg-stone-800 hover:bg-stone-700 text-stone-300'
+                  }`}
                   title="Thay đổi tốc độ phát"
                 >
                   {playbackSpeed}x
@@ -220,18 +234,22 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
               <div className="space-y-1.5">
                 <div
                   onClick={handleSeek}
-                  className="relative h-2 w-full bg-stone-800 rounded-full cursor-pointer overflow-hidden group"
+                  className={`relative h-2 w-full rounded-full cursor-pointer overflow-hidden group ${
+                    isLight ? 'bg-theme-border' : 'bg-stone-800'
+                  }`}
                   title="Tua âm thanh"
                 >
                   <div
-                    className="absolute top-0 bottom-0 left-0 bg-gradient-to-r from-amber-400 to-amber-300 rounded-full transition-all duration-150"
+                    className={`absolute top-0 bottom-0 left-0 rounded-full transition-all duration-150 ${
+                      isLight ? 'bg-gradient-to-r from-amber-600 to-amber-500' : 'bg-gradient-to-r from-amber-400 to-amber-300'
+                    }`}
                     style={{
                       width: `${(audioCurrentTime / audioTotalDuration) * 100}%`,
                     }}
                   />
                 </div>
 
-                <div className="flex items-center justify-between text-[10px] font-mono text-stone-400">
+                <div className={`flex items-center justify-between text-[10px] font-mono ${isLight ? 'text-theme-muted' : 'text-stone-400'}`}>
                   <span>{formatTime(audioCurrentTime)}</span>
                   <span>{formatTime(audioTotalDuration)}</span>
                 </div>
@@ -244,10 +262,9 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                   {[4, 9, 14, 8, 16, 11, 6, 13, 7].map((height, i) => (
                     <span
                       key={i}
-                      className={`w-1 bg-amber-400/80 rounded-full transition-all duration-300 ${isPlayingThisAudio
-                          ? 'animate-pulse'
-                          : 'opacity-30'
-                        }`}
+                      className={`w-1 rounded-full transition-all duration-300 ${
+                        isLight ? 'bg-amber-600/80' : 'bg-amber-400/80'
+                      } ${isPlayingThisAudio ? 'animate-pulse' : 'opacity-30'}`}
                       style={{
                         height: isPlayingThisAudio ? `${(height / 16) * 100}%` : '20%',
                         animationDelay: `${i * 120}ms`,
@@ -260,7 +277,11 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setAudioCurrentTime(prev => Math.max(0, prev - 10))}
-                    className="w-8 h-8 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-300 flex items-center justify-center transition-all"
+                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
+                      isLight
+                        ? 'bg-theme-card hover:bg-theme-accent-soft text-theme-ink-strong border border-theme-border'
+                        : 'bg-stone-800 hover:bg-stone-700 text-stone-300'
+                    }`}
                     title="Lùi 10 giây"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -268,27 +289,35 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
 
                   <button
                     onClick={handlePlayToggle}
-                    className="w-12 h-12 rounded-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-stone-950 flex items-center justify-center shadow-lg transition-transform duration-200"
+                    className={`w-12 h-12 rounded-full active:scale-95 flex items-center justify-center shadow-lg transition-transform duration-200 ${
+                      isLight
+                        ? 'bg-theme-accent hover:bg-theme-accent-hover text-white'
+                        : 'bg-amber-400 hover:bg-amber-300 text-stone-950'
+                    }`}
                     title={isPlayingThisAudio ? 'Tạm dừng' : 'Bắt đầu nghe'}
                     aria-label={isPlayingThisAudio ? 'Tạm dừng' : 'Bắt đầu nghe'}
                   >
                     {isPlayingThisAudio ? (
-                      <Pause className="w-5 h-5 fill-stone-950" />
+                      <Pause className={`w-5 h-5 ${isLight ? 'fill-white' : 'fill-stone-950'}`} />
                     ) : (
-                      <Play className="w-5 h-5 fill-stone-950 ml-0.5" />
+                      <Play className={`w-5 h-5 ml-0.5 ${isLight ? 'fill-white' : 'fill-stone-950'}`} />
                     )}
                   </button>
 
                   <button
                     onClick={() => setAudioCurrentTime(prev => Math.min(audioTotalDuration, prev + 10))}
-                    className="w-8 h-8 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-300 flex items-center justify-center transition-all"
+                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
+                      isLight
+                        ? 'bg-theme-card hover:bg-theme-accent-soft text-theme-ink-strong border border-theme-border'
+                        : 'bg-stone-800 hover:bg-stone-700 text-stone-300'
+                    }`}
                     title="Tua 10 giây"
                   >
                     <RotateCw className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
-                <div className="text-[10px] text-stone-400 uppercase tracking-widest font-mono">
+                <div className={`text-[10px] uppercase tracking-widest font-mono ${isLight ? 'text-theme-muted' : 'text-stone-400'}`}>
                   {isPlayingThisAudio ? 'ĐANG PHÁT' : 'SẴN SÀNG'}
                 </div>
               </div>
@@ -401,9 +430,9 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                   onClose();
                   if (onNavigateTimeline) onNavigateTimeline();
                 }}
-                className="w-full py-3 px-6 rounded-full bg-stone-900 hover:bg-stone-800 text-stone-100 text-xs font-sans font-medium tracking-wide flex items-center justify-center gap-2 transition-all shadow-sm"
+                className="w-full py-3 px-6 rounded-full bg-theme-accent hover:bg-theme-accent-hover text-white text-xs font-sans font-medium tracking-wide flex items-center justify-center gap-2 transition-all shadow-sm"
               >
-                <Clock className="w-4 h-4 text-amber-300" />
+                <Clock className="w-4 h-4 text-amber-200" />
                 <span>Xem Trên Trục Thời Gian</span>
               </button>
             </div>

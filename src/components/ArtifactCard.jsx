@@ -17,7 +17,7 @@ export default function ArtifactCard({ artifact, onClick }) {
       className="group relative flex flex-col cursor-pointer transition-all duration-500"
     >
       {/* Khung ảnh hiện vật tỉ lệ cao (portrait ratio) phong cách bảo tàng nghệ thuật */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#F2EFE9] border border-stone-200/80 transition-all duration-500 group-hover:border-stone-400/80 group-hover:shadow-2xl group-hover:shadow-stone-900/10">
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-theme-surface-soft border border-theme-border transition-all duration-500 group-hover:border-theme-accent/60 group-hover:shadow-2xl group-hover:shadow-stone-900/10">
         <SafeImage
           src={imageSrc}
           alt={artifact.name}
@@ -66,29 +66,29 @@ export default function ArtifactCard({ artifact, onClick }) {
       {/* Thông tin hiện vật - Tôn vinh Typography cổ điển và hiện đại */}
       <div className="pt-4 pb-2 px-0.5 flex flex-col flex-1">
         {/* Phân loại / Danh mục */}
-        <div className="text-[10px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-stone-400 mb-1 line-clamp-1">
+        <div className="text-[10px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-theme-muted mb-1 line-clamp-1">
           {artifact.categoryLabel || artifact.material || 'Di sản văn hóa'}
         </div>
 
         {/* Tên hiện vật Serif sang trọng */}
-        <h3 className="font-serif font-normal text-lg sm:text-xl text-stone-900 group-hover:text-amber-900 transition-colors duration-300 line-clamp-2 leading-snug">
+        <h3 className="font-serif font-normal text-lg sm:text-xl text-theme-ink-strong group-hover:text-theme-accent-ink transition-colors duration-300 line-clamp-2 leading-snug">
           {artifact.name}
         </h3>
 
         {/* Tên tiếng Anh in nghiêng nếu có */}
         {artifact.nameEn && (
-          <p className="font-serif italic text-xs text-stone-400 line-clamp-1 mt-0.5 font-light">
+          <p className="font-serif italic text-xs text-theme-muted/80 line-clamp-1 mt-0.5 font-light">
             {artifact.nameEn}
           </p>
         )}
 
         {/* Nơi lưu giữ & Xuất xứ thanh lịch */}
-        <div className="mt-3 pt-2.5 border-t border-stone-200/60 flex items-center justify-between text-xs text-stone-500">
+        <div className="mt-3 pt-2.5 border-t border-theme-border flex items-center justify-between text-xs text-theme-muted">
           <span className="flex items-center gap-1.5 truncate max-w-[85%] font-sans font-light">
-            <Landmark className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+            <Landmark className="w-3.5 h-3.5 text-theme-muted shrink-0" />
             <span className="truncate">{locationText}</span>
           </span>
-          <span className="text-[11px] font-serif italic text-stone-400 group-hover:text-stone-700 transition-colors shrink-0">
+          <span className="text-[11px] font-serif italic text-theme-muted group-hover:text-theme-ink-strong transition-colors shrink-0">
             Chiêm ngưỡng
           </span>
         </div>

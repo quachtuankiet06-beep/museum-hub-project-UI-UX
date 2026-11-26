@@ -98,13 +98,13 @@ export default function CollectionsContent({
         {/* Trái: Chỉ hiện chip khi đang có filter kèm nút Xóa */}
         <div className="flex items-center gap-1.5 flex-wrap text-xs">
           {initialMuseumFilter && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#1C2024] text-[11px] font-medium border border-[#D8D5CD]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-theme-accent-soft text-theme-ink-strong text-[11px] font-medium border border-[#D8D5CD]">
               <span>Bảo tàng: {EXPLORE_MUSEUMS.find((m) => m.id === initialMuseumFilter)?.name || initialMuseumFilter}</span>
             </span>
           )}
 
           {initialMaterialFilter && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#1C2024] text-[11px] font-medium border border-[#D8D5CD]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-theme-accent-soft text-theme-ink-strong text-[11px] font-medium border border-[#D8D5CD]">
               <span>chất liệu: {MATERIAL_GROUPS.find((m) => m.id === initialMaterialFilter)?.label}</span>
             </span>
           )}
@@ -130,8 +130,8 @@ export default function CollectionsContent({
           <button
             onClick={() => setOnlyTreasure(!onlyTreasure)}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide border transition-all ${onlyTreasure
-              ? 'bg-[#1C2024] border-[#1C2024] text-white shadow-xs'
-              : 'bg-white border-[#E2DED5] text-[#353535] hover:bg-[#FAF8F5]'
+              ? 'bg-theme-accent border-theme-accent text-white shadow-xs'
+              : 'bg-theme-card border-theme-border text-theme-ink hover:bg-theme-surface'
               }`}
           >
             <span>Bảo vật Quốc gia</span>
@@ -144,7 +144,7 @@ export default function CollectionsContent({
       {/* 3. BỘ SƯU TẬP HIỆN VẬT (RỘNG RÃI, KHÔNG BỊ CHIẾM DIỆN TÍCH)                */}
       {/* ========================================================================= */}
       {filteredArtifacts.length === 0 ? (
-        <div className="text-center py-16 px-6 rounded-3xl bg-white border border-stone-200/80 max-w-md mx-auto space-y-4 my-8">
+        <div className="text-center py-16 px-6 rounded-3xl bg-theme-card border border-stone-200/80 max-w-md mx-auto space-y-4 my-8">
           <div className="text-4xl">{onlySaved ? '❤️' : '🏺'}</div>
           <h3 className="font-serif font-normal text-xl text-stone-900">
             {hasActiveFilter ? 'Không tìm thấy hiện vật phù hợp' : 'Chưa có hiện vật nào'}

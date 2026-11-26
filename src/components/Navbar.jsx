@@ -79,12 +79,18 @@ export default function Navbar({ currentRoute, navigate }) {
             }`}
           >
             {!logoError ? (
-              <img
-                src="/logo.jpg"
-                alt="Logo Bảo Tàng Việt Nam"
-                onError={() => setLogoError(true)}
-                className="w-12 h-12 object-contain rounded-xl"
-              />
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 overflow-hidden transition-all ${
+                !isLight
+                  ? 'bg-[#FAF5EB] p-1 border border-[#E2B657]/60 shadow-[0_2px_10px_rgba(226,182,87,0.25)]'
+                  : 'p-0.5'
+              }`}>
+                <img
+                  src="/logo.jpg"
+                  alt="Logo Bảo Tàng Việt Nam"
+                  onError={() => setLogoError(true)}
+                  className="w-full h-full object-contain"
+                />
+              </div>
             ) : (
               <div className="w-12 h-12 bg-theme-accent flex items-center justify-center text-theme-on-accent rounded-xl">
                 <Landmark className="w-7 h-7" />

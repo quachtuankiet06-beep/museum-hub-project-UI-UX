@@ -402,6 +402,12 @@
         <mxCell id="ev_f9" value="  status: enum (upcoming, ongoing)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_events">
           <mxGeometry y="210" width="300" height="22" as="geometry" />
         </mxCell>
+        <mxCell id="ev_f10" value="  category: enum (exhibition, workshop, talk, tour)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_events">
+          <mxGeometry y="232" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_f11" value="  categoryLabel: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="ent_events">
+          <mxGeometry y="254" width="300" height="22" as="geometry" />
+        </mxCell>
 
         <!-- ========================================== -->
         <!-- 9. ENTITY: REVIEWS                         -->

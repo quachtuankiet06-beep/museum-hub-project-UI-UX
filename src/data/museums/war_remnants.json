@@ -1025,7 +1025,9 @@
       "ticketPrice": 0,
       "capacity": 500,
       "registeredCount": 420,
-      "featured": true
+      "featured": true,
+      "category": "exhibition",
+      "categoryLabel": "Triển Lãm Chuyên Đề"
     },
     {
       "id": "ev-wrm-002",
@@ -1042,7 +1044,9 @@
       "ticketPrice": 0,
       "capacity": 180,
       "registeredCount": 180,
-      "featured": true
+      "featured": true,
+      "category": "talk",
+      "categoryLabel": "Tọa Đàm Lịch Sử"
     },
     {
       "id": "ev-wrm-003",
@@ -1059,7 +1063,9 @@
       "ticketPrice": 0,
       "capacity": 200,
       "registeredCount": 178,
-      "featured": true
+      "featured": true,
+      "category": "exhibition",
+      "categoryLabel": "Triển Lãm Chuyên Đề"
     },
     {
       "id": "ev-wrm-004",
@@ -1076,7 +1082,9 @@
       "ticketPrice": 0,
       "capacity": 100,
       "registeredCount": 60,
-      "featured": false
+      "featured": false,
+      "category": "workshop",
+      "categoryLabel": "Workshop & Sáng Tạo"
     }
   ],
   "news": [

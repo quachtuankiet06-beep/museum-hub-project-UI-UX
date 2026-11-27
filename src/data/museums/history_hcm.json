@@ -597,7 +597,9 @@
       "ticketPrice": 60000,
       "capacity": 150,
       "registeredCount": 150,
-      "featured": true
+      "featured": true,
+      "category": "exhibition",
+      "categoryLabel": "Triển Lãm Chuyên Đề"
     },
     {
       "id": "ev-hist-002",
@@ -614,7 +616,9 @@
       "ticketPrice": 80000,
       "capacity": 35,
       "registeredCount": 22,
-      "featured": true
+      "featured": true,
+      "category": "workshop",
+      "categoryLabel": "Workshop & Sáng Tạo"
     }
   ],
   "news": [

@@ -3217,7 +3217,9 @@
       "ticketPrice": 150000,
       "capacity": 30,
       "registeredCount": 25,
-      "featured": true
+      "featured": true,
+      "category": "workshop",
+      "categoryLabel": "Workshop & Sáng Tạo"
     },
     {
       "id": "ev-vnfam-002",
@@ -3234,7 +3236,9 @@
       "ticketPrice": 0,
       "capacity": 150,
       "registeredCount": 110,
-      "featured": true
+      "featured": true,
+      "category": "exhibition",
+      "categoryLabel": "Triển Lãm Chuyên Đề"
     },
     {
       "id": "ev-hist-001",
@@ -3251,7 +3255,9 @@
       "ticketPrice": 60000,
       "capacity": 150,
       "registeredCount": 95,
-      "featured": true
+      "featured": true,
+      "category": "exhibition",
+      "categoryLabel": "Triển Lãm Chuyên Đề"
     },
     {
       "id": "ev-hist-002",
@@ -3268,7 +3274,9 @@
       "ticketPrice": 80000,
       "capacity": 35,
       "registeredCount": 22,
-      "featured": true
+      "featured": true,
+      "category": "workshop",
+      "categoryLabel": "Workshop & Sáng Tạo"
     },
     {
       "id": "ev-hcmc-001",
@@ -3285,7 +3293,9 @@
       "ticketPrice": 60000,
       "capacity": 200,
       "registeredCount": 85,
-      "featured": true
+      "featured": true,
+      "category": "exhibition",
+      "categoryLabel": "Triển Lãm Chuyên Đề"
     },
     {
       "id": "ev-hcmc-002",
@@ -3302,7 +3312,9 @@
       "ticketPrice": 100000,
       "capacity": 40,
       "registeredCount": 28,
-      "featured": true
+      "featured": true,
+      "category": "workshop",
+      "categoryLabel": "Workshop & Sáng Tạo"
     },
     {
       "id": "ev-women-001",
@@ -3319,7 +3331,9 @@
       "ticketPrice": 0,
       "capacity": 120,
       "registeredCount": 95,
-      "featured": true
+      "featured": true,
+      "category": "talk",
+      "categoryLabel": "Tọa Đàm Lịch Sử"
     },
     {
       "id": "ev-women-002",
@@ -3336,7 +3350,9 @@
       "ticketPrice": 100000,
       "capacity": 30,
       "registeredCount": 18,
-      "featured": true
+      "featured": true,
+      "category": "workshop",
+      "categoryLabel": "Workshop & Sáng Tạo"
     },
     {
       "id": "ev-wrm-001",
@@ -3353,7 +3369,9 @@
       "ticketPrice": 0,
       "capacity": 250,
       "registeredCount": 240,
-      "featured": true
+      "featured": true,
+      "category": "exhibition",
+      "categoryLabel": "Triển Lãm Chuyên Đề"
     },
     {
       "id": "ev-wrm-002",
@@ -3370,7 +3388,9 @@
       "ticketPrice": 0,
       "capacity": 180,
       "registeredCount": 145,
-      "featured": true
+      "featured": true,
+      "category": "talk",
+      "categoryLabel": "Tọa Đàm Lịch Sử"
     },
     {
       "id": "ev-wrm-003",
@@ -3387,7 +3407,9 @@
       "ticketPrice": 0,
       "capacity": 200,
       "registeredCount": 145,
-      "featured": true
+      "featured": true,
+      "category": "exhibition",
+      "categoryLabel": "Triển Lãm Chuyên Đề"
     },
     {
       "id": "ev-wrm-004",
@@ -3404,7 +3426,28 @@
       "ticketPrice": 0,
       "capacity": 100,
       "registeredCount": 60,
-      "featured": false
+      "featured": false,
+      "category": "workshop",
+      "categoryLabel": "Workshop & Sáng Tạo"
+    },
+    {
+      "id": "ev-hcmc-003",
+      "museumId": "thanh-pho-ho-chi-minh",
+      "title": "Tour Trải Nghiệm Đêm: 'Dấu Ấn Kiến Trúc & Ký Ức Sài Gòn'",
+      "category": "tour",
+      "categoryLabel": "Tour Trải Nghiệm",
+      "shortDescription": "Hành trình khám phá dinh thự cổ Dinh Gia Long về đêm kết hợp trình chiếu ánh sáng và kể chuyện lịch sử.",
+      "description": "Tour trải nghiệm đặc biệt đưa du khách khám phá kiến trúc Pháp cổ kính của Bảo tàng TP.HCM dưới ánh đèn nghệ thuật, lắng nghe các câu chuyện lịch sử sống động qua từng gian phòng.",
+      "coverImage": "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=1200&q=80",
+      "startDate": "2026-10-25T18:30:00Z",
+      "endDate": "2026-10-25T20:30:00Z",
+      "status": "upcoming",
+      "location": "Sảnh chính & Khuôn viên Dinh Gia Long",
+      "ticketRequired": true,
+      "ticketPrice": 120000,
+      "capacity": 40,
+      "registeredCount": 28,
+      "featured": true
     }
   ],
   "news": [

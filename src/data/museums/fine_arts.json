@@ -558,7 +558,9 @@
       "ticketPrice": 150000,
       "capacity": 30,
       "registeredCount": 25,
-      "featured": true
+      "featured": true,
+      "category": "workshop",
+      "categoryLabel": "Workshop & Sáng Tạo"
     },
     {
       "id": "ev-vnfam-002",
@@ -575,7 +577,9 @@
       "ticketPrice": 0,
       "capacity": 150,
       "registeredCount": 110,
-      "featured": true
+      "featured": true,
+      "category": "exhibition",
+      "categoryLabel": "Triển Lãm Chuyên Đề"
     }
   ],
   "news": [

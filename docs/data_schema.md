@@ -207,18 +207,20 @@
 | 1 | `id` | `string` (UUID) | ✅ | Mã định danh sự kiện | `"event-001"` |
 | 2 | `museumId` | `string` (FK → `museums.id`) | ✅ | Bảo tàng tổ chức | `"chung-tich-chien-tranh"` |
 | 3 | `title` | `string` | ✅ | Tên sự kiện | `"Gặp gỡ Nhân chứng Lịch sử: Ký ức Chiến dịch Hồ Chí Minh"` |
-| 4 | `description` | `string` | ✅ | Mô tả chi tiết sự kiện | _Đoạn mô tả_ |
-| 5 | `shortDescription` | `string` | ✅ | Mô tả ngắn cho card | `"Tọa đàm giao lưu cùng các cựu chiến binh xe tăng 390"` |
-| 6 | `coverImage` | `string` (URL) | ✅ | Ảnh bìa sự kiện | `"/images/events/event-001.jpg"` |
-| 7 | `startDate` | `string` (ISO 8601) | ✅ | Ngày bắt đầu | `"2026-10-20T09:00:00Z"` |
-| 8 | `endDate` | `string` (ISO 8601) | ✅ | Ngày kết thúc | `"2026-10-20T11:30:00Z"` |
-| 9 | `status` | `string` (enum) | ✅ | `'upcoming'`, `'ongoing'`, `'ended'` | `"upcoming"` |
-| 10 | `location` | `string` | ✅ | Vị trí tổ chức | `"Hội trường A, Tầng 2"` |
-| 11 | `ticketRequired` | `boolean` | ✅ | Có yêu cầu vé riêng hay không | `false` |
-| 12 | `ticketPrice` | `number` (VNĐ) | ✅ | Giá vé sự kiện (0 = miễn phí) | `0` |
-| 13 | `capacity` | `number` | ✅ | Số người tối đa | `150` |
-| 14 | `registeredCount` | `number` | ✅ | Số người đã đăng ký (mock) | `112` |
-| 15 | `featured` | `boolean` | ✅ | Sự kiện nổi bật hiển thị trang chủ | `true` |
+| 4 | `category` | `string` (enum) | ✅ | Mã phân loại sự kiện: `'exhibition'`, `'workshop'`, `'talk'`, `'tour'` | `"exhibition"` |
+| 5 | `categoryLabel` | `string` | ✅ | Tên hiển thị loại sự kiện | `"Triển Lãm Chuyên Đề"` |
+| 6 | `description` | `string` | ✅ | Mô tả chi tiết sự kiện | _Đoạn mô tả_ |
+| 7 | `shortDescription` | `string` | ✅ | Mô tả ngắn cho card | `"Tọa đàm giao lưu cùng các cựu chiến binh xe tăng 390"` |
+| 8 | `coverImage` | `string` (URL) | ✅ | Ảnh bìa sự kiện | `"/images/events/event-001.jpg"` |
+| 9 | `startDate` | `string` (ISO 8601) | ✅ | Ngày bắt đầu | `"2026-10-20T09:00:00Z"` |
+| 10 | `endDate` | `string` (ISO 8601) | ✅ | Ngày kết thúc | `"2026-10-20T11:30:00Z"` |
+| 11 | `status` | `string` (enum) | ✅ | `'upcoming'`, `'ongoing'`, `'ended'` | `"upcoming"` |
+| 12 | `location` | `string` | ✅ | Vị trí tổ chức | `"Hội trường A, Tầng 2"` |
+| 13 | `ticketRequired` | `boolean` | ✅ | Có yêu cầu vé riêng hay không | `false` |
+| 14 | `ticketPrice` | `number` (VNĐ) | ✅ | Giá vé sự kiện (0 = miễn phí) | `0` |
+| 15 | `capacity` | `number` | ✅ | Số người tối đa | `150` |
+| 16 | `registeredCount` | `number` | ✅ | Số người đã đăng ký (mock) | `112` |
+| 17 | `featured` | `boolean` | ✅ | Sự kiện nổi bật hiển thị trang chủ | `true` |
 
 ---
 

@@ -159,6 +159,8 @@ erDiagram
         string museumId FK "Bảo tàng tổ chức sự kiện"
         string title "Tên sự kiện"
         string titleEn "Tên tiếng Anh"
+        string category "Loại sự kiện: exhibition | workshop | talk | tour"
+        string categoryLabel "Tên hiển thị loại sự kiện"
         string slug "URL slug"
         text description "Nội dung chương trình sự kiện"
         string shortDescription "Tóm tắt sự kiện"

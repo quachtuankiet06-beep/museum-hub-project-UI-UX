@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useMuseum } from '../context/MuseumContext';
+import { useTheme } from '../context/ThemeContext';
 import EventsStage from '../components/explore/EventsStage';
 import ExploreDock from '../components/explore/ExploreDock';
 import DiscoverPanel from '../components/explore/DiscoverPanel';
@@ -15,6 +16,7 @@ import { Landmark, Palette, Search, X } from 'lucide-react';
 
 export default function ExplorePage({ filterMode = 'all', navigate }) {
   const { artifacts, favorites } = useMuseum();
+  const { isLight } = useTheme();
   const [lang, setLang] = useState('VI');
   const t = EXPLORE_I18N[lang] || EXPLORE_I18N.VI;
 
@@ -117,6 +119,15 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
 
   const isPanelOpen = activePanel !== null;
 
+  const filterCardBase = isLight
+    ? 'bg-theme-card/85 hover:bg-theme-card border-theme-border text-theme-ink'
+    : 'bg-white/10 hover:bg-white/15 border-white/20 text-white/80';
+  const filterCardActive = isLight
+    ? 'bg-theme-accent-soft border-theme-accent text-theme-ink-strong shadow-md ring-1 ring-theme-accent/40'
+    : 'bg-white/30 border-white text-white shadow-md ring-1 ring-white/50';
+  const filterTitleText = isLight ? 'text-theme-ink-strong' : 'text-white';
+  const filterSubText = isLight ? 'text-theme-muted' : 'text-white/80';
+
   // =========================================================================
   // TẦNG 1: THIẾT KẾ CARD THU GỌN VỀ CHIỀU CAO (h-[76px]) KHÔNG LÀM CHẬM TẦM NHÌN
   // =========================================================================
@@ -131,16 +142,13 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
               setMuseumFilterParam('');
               updateUrl('collections', { museum: '' });
             }}
-            className={`min-w-[110px] sm:min-w-[125px] h-[72px] p-2.5 rounded-xl flex flex-col justify-between text-left transition-all duration-250 backdrop-blur-md shrink-0 border ${museumFilterParam === ''
-              ? 'bg-white/30 border-white text-white shadow-md ring-1 ring-white/50'
-              : 'bg-white/10 hover:bg-white/15 border-white/20 text-white/80'
-              }`}
+            className={`min-w-[110px] sm:min-w-[125px] h-[72px] p-2.5 rounded-xl flex flex-col justify-between text-left transition-all duration-250 backdrop-blur-md shrink-0 border ${museumFilterParam === '' ? filterCardActive : filterCardBase}`}
           >
-            <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-white">
+            <div className={`w-5 h-5 rounded-full flex items-center justify-center ${isLight ? 'bg-theme-accent/15 text-theme-accent' : 'bg-white/20 text-white'}`}>
               <Landmark className="w-3 h-3" />
             </div>
             <div>
-              <span className="font-serif font-bold text-xs text-white block leading-tight">
+              <span className={`font-serif font-bold text-xs block leading-tight ${filterTitleText}`}>
                 Tất cả bảo tàng
               </span>
             </div>
@@ -158,22 +166,28 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
                   setMuseumFilterParam(newVal);
                   updateUrl('collections', { museum: newVal });
                 }}
-                className={`min-w-[170px] sm:min-w-[190px] h-[72px] p-2.5 rounded-xl flex flex-col justify-between text-left transition-all duration-200 backdrop-blur-md shrink-0 relative overflow-hidden border ${isSelected
-                  ? 'bg-white/30 border-white text-white shadow-md ring-1 ring-white/50'
-                  : 'bg-white/10 hover:bg-white/15 border-white/20 text-white/80'
-                  }`}
+                className={`min-w-[170px] sm:min-w-[190px] h-[72px] p-2.5 rounded-xl flex flex-col justify-between text-left transition-all duration-200 shrink-0 relative overflow-hidden border ${
+                  isSelected
+                    ? 'border-theme-accent ring-2 ring-theme-accent/60 shadow-md text-white'
+                    : 'border-theme-border hover:border-theme-accent/60 text-white/95'
+                }`}
               >
                 <img
                   src={m.coverImage}
                   alt={m.name}
-                  className="absolute inset-0 w-full h-full object-cover opacity-20 -z-10"
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="flex items-center justify-between text-[9px] font-mono text-white/80">
-                  <span className="uppercase tracking-wider font-bold">{m.regionLabel}</span>
-                  <span className="text-white/60">📍 {m.city}</span>
+                <div className={`absolute inset-0 transition-opacity ${
+                  isSelected
+                    ? 'bg-gradient-to-t from-black/75 via-black/30 to-black/15'
+                    : 'bg-gradient-to-t from-black/70 via-black/25 to-black/10 hover:from-black/60'
+                }`} />
+                <div className="relative z-10 flex items-center justify-between text-[9px] font-mono text-white/90 drop-shadow-xs">
+                  <span className="uppercase tracking-wider font-bold text-[#E2B657]">{m.regionLabel}</span>
+                  <span className="text-white/80">📍 {m.city}</span>
                 </div>
-                <div>
-                  <h4 className="font-serif font-bold text-xs text-white line-clamp-1 leading-snug">
+                <div className="relative z-10">
+                  <h4 className="font-serif font-bold text-xs line-clamp-1 leading-snug text-white drop-shadow-xs">
                     {lang === 'VI' ? m.name : m.nameEn}
                   </h4>
                 </div>
@@ -193,15 +207,12 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
               setMaterialFilterParam(null);
               updateUrl('collections', { material: '' });
             }}
-            className={`min-w-[100px] sm:min-w-[115px] h-[72px] p-2 rounded-xl flex flex-col items-center justify-between text-center transition-all duration-200 backdrop-blur-md shrink-0 border ${materialFilterParam === null
-              ? 'bg-white/30 border-white text-white shadow-md ring-1 ring-white/50'
-              : 'bg-white/10 hover:bg-white/15 border-white/20 text-white/80'
-              }`}
+            className={`min-w-[100px] sm:min-w-[115px] h-[72px] p-2 rounded-xl flex flex-col items-center justify-between text-center transition-all duration-200 backdrop-blur-md shrink-0 border ${materialFilterParam === null ? filterCardActive : filterCardBase}`}
           >
-            <div className="w-6 h-6 rounded-full border border-white/40 flex items-center justify-center text-white text-[10px] font-bold">
+            <div className={`w-6 h-6 rounded-full border flex items-center justify-center text-[10px] font-bold ${isLight ? 'border-theme-accent/40 text-theme-accent' : 'border-white/40 text-white'}`}>
               ✦
             </div>
-            <span className="font-serif font-bold text-xs text-white block leading-tight">
+            <span className={`font-serif font-bold text-xs block leading-tight ${filterTitleText}`}>
               Tất cả
             </span>
           </button>
@@ -217,10 +228,7 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
                   setMaterialFilterParam(newVal);
                   updateUrl('collections', { material: newVal });
                 }}
-                className={`min-w-[115px] sm:min-w-[130px] h-[72px] p-2 rounded-xl flex flex-col items-center justify-between text-center transition-all duration-200 backdrop-blur-md shrink-0 border ${isSelected
-                  ? 'bg-white/30 border-white text-white shadow-md ring-1 ring-white/50'
-                  : 'bg-white/10 hover:bg-white/15 border-white/20 text-white/80'
-                  }`}
+                className={`min-w-[115px] sm:min-w-[130px] h-[72px] p-2 rounded-xl flex flex-col items-center justify-between text-center transition-all duration-200 backdrop-blur-md shrink-0 border ${isSelected ? filterCardActive : filterCardBase}`}
               >
                 <div
                   className="w-6 h-6 rounded-full shadow-xs ring-1 ring-white/50 flex items-center justify-center"
@@ -228,7 +236,7 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
                 >
                   {isSelected && <span className="text-white text-[9px] font-bold">✓</span>}
                 </div>
-                <span className="font-serif font-medium text-xs text-white block leading-tight truncate max-w-[110px]">
+                <span className={`font-serif font-medium text-xs block leading-tight truncate max-w-[110px] ${filterTitleText}`}>
                   {lang === 'VI' ? item.label : item.labelEn}
                 </span>
               </button>
@@ -243,7 +251,7 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
       return (
         <div className="space-y-1.5 max-w-xl py-0.5">
           <div className="relative flex items-center">
-            <Search className="w-3.5 h-3.5 text-white/70 absolute left-3 pointer-events-none" />
+            <Search className={`w-3.5 h-3.5 absolute left-3 pointer-events-none ${isLight ? 'text-theme-muted' : 'text-white/70'}`} />
             <input
               type="text"
               value={queryParam}
@@ -252,7 +260,11 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
                 updateUrl('collections', { q: e.target.value });
               }}
               placeholder="Nhập tên bảo vật, tác giả, niên đại..."
-              className="w-full pl-8 pr-7 py-1.5 rounded-lg bg-white/15 border border-white/30 text-xs font-sans text-white placeholder-white/50 outline-none focus:bg-white/25 transition-all shadow-inner"
+              className={`w-full pl-8 pr-7 py-1.5 rounded-lg border text-xs font-sans outline-none transition-all shadow-inner ${
+                isLight
+                  ? 'bg-theme-card border-theme-border-strong text-theme-ink placeholder-theme-muted/60 focus:border-theme-accent'
+                  : 'bg-white/15 border-white/30 text-white placeholder-white/50 focus:bg-white/25'
+              }`}
             />
             {queryParam && (
               <button
@@ -260,7 +272,7 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
                   setQueryParam('');
                   updateUrl('collections', { q: '' });
                 }}
-                className="absolute right-2 text-white/70 hover:text-white"
+                className={`absolute right-2 ${isLight ? 'text-theme-muted hover:text-theme-ink-strong' : 'text-white/70 hover:text-white'}`}
               >
                 <X className="w-3 h-3" />
               </button>
@@ -268,7 +280,7 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
           </div>
 
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[10px] text-white/70 font-sans font-medium">Gợi ý:</span>
+            <span className={`text-[10px] font-sans font-medium ${isLight ? 'text-theme-muted' : 'text-white/70'}`}>Gợi ý:</span>
             {TRENDING_SEARCH_TAGS.map((item) => (
               <button
                 key={item.tag}
@@ -277,8 +289,8 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
                   updateUrl('collections', { q: item.tag });
                 }}
                 className={`px-2 py-0.5 rounded-full text-[10px] font-sans transition-all ${queryParam.toLowerCase() === item.tag.toLowerCase()
-                  ? 'bg-white text-[#1C2024] font-bold shadow-xs'
-                  : 'bg-white/10 hover:bg-white/20 text-white/90 border border-white/20'
+                  ? isLight ? 'bg-theme-accent text-white font-bold shadow-xs' : 'bg-white text-[#1C2024] font-bold shadow-xs'
+                  : isLight ? 'bg-theme-card hover:bg-theme-accent-soft text-theme-ink border border-theme-border' : 'bg-white/10 hover:bg-white/20 text-white/90 border border-white/20'
                   }`}
               >
                 #{lang === 'VI' ? item.tag : item.tagEn}
@@ -293,7 +305,7 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
   };
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#FAF8F5] font-sans selection:bg-[#1C2024] selection:text-white">
+    <div className="relative w-full h-full overflow-hidden bg-theme-page font-sans selection:bg-theme-accent selection:text-white transition-colors duration-300">
 
       {/* 1. EVENTS STAGE */}
       <div

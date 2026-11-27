@@ -25,7 +25,7 @@ export default function MuseumCard({ museum, onDetail, onBooking }) {
   };
 
   return (
-    <div className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#1C2024] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#1C2024]/10">
+    <div className="group rounded-2xl bg-theme-card border border-theme-border hover:border-theme-accent overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-theme-accent/10">
       
       {/* Cover Image với SafeImage */}
       <div className="relative h-56 overflow-hidden bg-slate-100">
@@ -54,17 +54,17 @@ export default function MuseumCard({ museum, onDetail, onBooking }) {
       </div>
 
       {/* Body */}
-      <div className="p-5 flex flex-col flex-1 bg-white">
-        <div className="flex items-center gap-1.5 text-xs text-[#1C2024] font-semibold mb-1">
-          <MapPin className="w-3.5 h-3.5 text-[#1C2024]" />
+      <div className="p-5 flex flex-col flex-1 bg-theme-card">
+        <div className="flex items-center gap-1.5 text-xs text-theme-accent font-semibold mb-1">
+          <MapPin className="w-3.5 h-3.5 text-theme-accent" />
           <span>{museum.city}</span>
         </div>
 
-        <h3 className="font-bold text-[#213547] text-lg group-hover:text-[#1C2024] transition-colors line-clamp-1 mb-1.5">
+        <h3 className="font-bold text-theme-ink-strong text-lg group-hover:text-theme-accent transition-colors line-clamp-1 mb-1.5">
           {museum.name}
         </h3>
 
-        <p className="text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed mb-3">
+        <p className="text-xs sm:text-sm text-theme-muted line-clamp-2 leading-relaxed mb-3">
           {museum.shortDescription || museum.description}
         </p>
 
@@ -72,8 +72,8 @@ export default function MuseumCard({ museum, onDetail, onBooking }) {
         {museum.highlights && museum.highlights.length > 0 && (
           <div className="space-y-1 mb-4 flex-1">
             {museum.highlights.slice(0, 2).map((hl, idx) => (
-              <div key={idx} className="text-xs text-slate-600 flex items-start gap-1.5">
-                <span className="text-[#1C2024] font-bold">✓</span>
+              <div key={idx} className="text-xs text-theme-muted flex items-start gap-1.5">
+                <span className="text-theme-accent font-bold">✓</span>
                 <span className="line-clamp-1">{hl}</span>
               </div>
             ))}
@@ -81,10 +81,10 @@ export default function MuseumCard({ museum, onDetail, onBooking }) {
         )}
 
         {/* Meta & Actions */}
-        <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3 mt-auto">
+        <div className="pt-3 border-t border-theme-border flex items-center justify-between gap-3 mt-auto">
           <div>
-            <span className="block text-xs uppercase tracking-wider text-slate-500 font-medium">Giá vé từ</span>
-            <span className="text-xs sm:text-sm font-bold text-[#213547]">
+            <span className="block text-xs uppercase tracking-wider text-theme-muted font-medium">Giá vé từ</span>
+            <span className="text-xs sm:text-sm font-bold text-theme-ink-strong">
               {minPrice === 0 ? (
                 <span className="text-emerald-700">Miễn phí</span>
               ) : (
@@ -96,13 +96,13 @@ export default function MuseumCard({ museum, onDetail, onBooking }) {
           <div className="flex items-center gap-2">
             <button
               onClick={() => onDetail(museum.slug || museum.id)}
-              className="px-4 py-1.5 rounded-full bg-white hover:bg-[#1C2024]/10 text-[#1C2024] border border-[#1C2024] text-xs font-semibold transition-all cursor-pointer"
+              className="px-4 py-1.5 rounded-full bg-theme-card hover:bg-theme-accent/10 text-theme-accent border border-theme-accent text-xs font-semibold transition-all cursor-pointer"
             >
               Chi tiết
             </button>
             <button
               onClick={() => onBooking(museum.slug || museum.id)}
-              className="px-4 py-1.5 rounded-full bg-[#1C2024] hover:bg-[#0C1014] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
+              className="px-4 py-1.5 rounded-full bg-theme-accent hover:bg-theme-accent-hover text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
             >
               Đặt vé
             </button>

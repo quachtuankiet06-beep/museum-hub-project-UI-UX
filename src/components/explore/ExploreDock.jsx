@@ -23,7 +23,7 @@ export default function ExploreDock({
       aria-label="Khám phá nhanh"
       className="fixed bottom-5 inset-x-0 z-40 flex justify-center items-center pointer-events-none px-4 select-none"
     >
-      <div className="pointer-events-auto flex items-center justify-between overflow-x-auto p-1.5 sm:p-2 h-14 sm:h-16 rounded-full bg-white/95 backdrop-blur-2xl border border-[#E2DED5] shadow-[0_8px_30px_rgba(28,32,36,0.18)] max-w-2xl w-full sm:w-auto gap-1 sm:gap-2 no-scrollbar">
+      <div className="pointer-events-auto flex items-center justify-between overflow-x-auto p-1.5 sm:p-2 h-14 sm:h-16 rounded-full bg-theme-card/95 backdrop-blur-2xl border border-theme-border shadow-[0_8px_30px_rgba(28,32,36,0.18)] max-w-2xl w-full sm:w-auto gap-1 sm:gap-2 no-scrollbar">
 
         {/* Nhóm nút chính: Bảo tàng, Thời kỳ, Chất liệu */}
         {mainLenses.map((lens) => {
@@ -35,25 +35,25 @@ export default function ExploreDock({
               key={lens.id}
               onClick={() => onOpenLens(lens.id)}
               className={`flex-1 sm:flex-none flex items-center justify-center h-full gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full font-sans text-xs font-semibold tracking-wide transition-all duration-300 shadow-sm shrink-0 ${isActive
-                ? 'bg-[#1C2024] text-white shadow-md ring-2 ring-[#1C2024]/20 scale-102'
-                : 'bg-[#FAF8F5] hover:bg-[#EFECE6] text-[#353535] border border-[#E2DED5] hover:border-[#1C2024]/40 hover:scale-102 active:scale-98'
+                ? 'bg-theme-accent text-theme-on-accent shadow-md ring-2 ring-theme-accent/25 scale-102'
+                : 'bg-theme-page hover:bg-theme-accent-soft text-theme-ink border border-theme-border hover:border-theme-accent/40 hover:scale-102 active:scale-98'
                 }`}
             >
-              <Icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${isActive ? 'text-[#D8D5CD]' : 'text-[#1C2024]'}`} />
+              <Icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${isActive ? 'text-theme-on-accent' : 'text-theme-accent-ink'}`} />
               <span className="truncate">{lens.label}</span>
             </button>
           );
         })}
 
         {/* Vạch chia nhẹ */}
-        <div className="w-px h-6 bg-[#E2DED5] mx-0.5 shrink-0" aria-hidden="true" />
+        <div className="w-px h-6 bg-theme-border mx-0.5 shrink-0" aria-hidden="true" />
 
         {/* Nút Tìm kiếm */}
         <button
           onClick={() => onOpenLens('keyword')}
-          className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E2DED5] flex items-center justify-center transition-all duration-200 shrink-0 group shadow-xs ${activeLens === 'keyword'
-            ? 'bg-[#1C2024] text-white'
-            : 'bg-[#FAF8F5] hover:bg-[#EFECE6] text-[#1C2024] active:scale-95'
+          className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-theme-border flex items-center justify-center transition-all duration-200 shrink-0 group shadow-xs ${activeLens === 'keyword'
+            ? 'bg-theme-accent text-theme-on-accent'
+            : 'bg-theme-page hover:bg-theme-accent-soft text-theme-accent-ink active:scale-95'
             }`}
           title={t.quickSearch || 'Tìm kiếm hiện vật'}
           aria-label="Tìm kiếm"

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { ArrowRight, MapPin, Calendar, BookOpen, Quote, Compass } from 'lucide-react';
 import { useMuseum } from '../../context/MuseumContext';
+import { useTheme } from '../../context/ThemeContext';
 import { EXPLORE_EVENTS, EXPLORE_I18N } from '../../data/exploreData';
 
 export default function EventsStage({
@@ -10,6 +11,7 @@ export default function EventsStage({
   onOpenPanel,
 }) {
   const { artifacts, setSelectedArtifact } = useMuseum();
+  const { isLight } = useTheme();
   const [activeSlat, setActiveSlat] = useState(0);
   const [progress, setProgress] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -156,12 +158,12 @@ export default function EventsStage({
   return (
     <div
       onMouseMove={handleMouseMove}
-      className="relative w-full h-full overflow-hidden bg-[#FAF8F5] select-none"
+      className="relative w-full h-full overflow-hidden bg-theme-page select-none transition-colors duration-300"
     >
       {/* Autoplay Progress Line (Top Bar) */}
       <div className="absolute top-0 inset-x-0 z-40 h-[2px] bg-black/10">
         <div
-          className="h-full bg-[#1C2024] transition-all duration-75 ease-linear shadow-[0_0_8px_rgba(28,32,36,0.3)]"
+          className="h-full bg-theme-accent transition-all duration-75 ease-linear shadow-[0_0_8px_rgba(180,83,9,0.3)]"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -194,7 +196,7 @@ export default function EventsStage({
       {/* DESKTOP STAGE (≥1024px): 5 VERTICAL SLATS ACCORDION                        */}
       {/* ========================================================================= */}
       <div
-        className="hidden lg:flex gap-3 w-full h-full p-3 bg-[#FAF8F5] relative select-none"
+        className="hidden lg:flex gap-3 w-full h-full p-3 bg-theme-page relative select-none transition-colors duration-300"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => {
           setIsHovered(false);
@@ -204,7 +206,6 @@ export default function EventsStage({
       >
         {EXPLORE_EVENTS.map((event, index) => {
           const isActive = activeSlat === index;
-          const isOngoing = event.status === 'ongoing';
 
           return (
             <div
@@ -217,9 +218,13 @@ export default function EventsStage({
               role="button"
               aria-label={lang === 'VI' ? event.title : event.titleEn}
               className={`relative h-full rounded-2xl overflow-hidden cursor-pointer transition-all duration-700 ease-[cubic-bezier(.25,1,.3,1)] outline-none select-none ${
-                isActive
-                  ? 'flex-[4.2] shadow-2xl ring-2 ring-[#1C2024]/30 border border-[#D3CFC2]'
-                  : 'flex-[0.9] hover:flex-[1.05] border border-[#E2DED5] hover:border-[#D3CFC2] hover:brightness-105'
+                isLight
+                  ? isActive
+                    ? 'flex-[4.2] shadow-xl ring-2 ring-theme-accent/60 border border-theme-accent'
+                    : 'flex-[0.9] hover:flex-[1.05] border border-theme-border hover:border-theme-accent/60'
+                  : isActive
+                    ? 'flex-[4.2] shadow-2xl ring-2 ring-theme-accent/40 border border-theme-border-strong'
+                    : 'flex-[0.9] hover:flex-[1.05] border border-theme-border hover:border-theme-border-strong hover:brightness-105'
               }`}
             >
               {/* Event Background Image with Ken Burns Zoom & Mouse Parallax */}
@@ -238,100 +243,99 @@ export default function EventsStage({
                   fetchPriority={index === 0 ? 'high' : 'auto'}
                   loading={index === 0 ? 'eager' : 'lazy'}
                   className={`w-full h-full object-cover object-center transition-transform duration-[8000ms] ease-out ${
+                    isLight ? 'brightness-105' : ''
+                  } ${
                     isActive && !shouldPauseAmbient ? 'scale-105' : 'scale-100'
                   }`}
                 />
               </div>
 
-              {/* Natural Scrim Gradient Overlay (Tự nhiên như module bảo tàng, không ám xanh) */}
+              {/* Scrim Overlay: Light Mode giữ ảnh trong trẻo rõ nét (chỉ phủ mờ nhẹ ở chân chữ); Dark Mode phủ sâu hơn */}
               <div
                 className={`absolute inset-0 transition-opacity duration-500 ${
-                  isActive
-                    ? 'bg-gradient-to-t from-black/95 via-black/40 to-transparent'
-                    : 'bg-black/55 hover:bg-black/35'
+                  isLight
+                    ? isActive
+                      ? 'bg-gradient-to-t from-black/75 via-black/15 via-45% to-transparent'
+                      : 'bg-black/20 hover:bg-black/10'
+                    : isActive
+                      ? 'bg-gradient-to-t from-black/95 via-black/40 to-transparent'
+                      : 'bg-black/55 hover:bg-black/35'
                 }`}
               />
 
-              {/* INACTIVE SLAT VIEW (Index Numeral + Vertically Rotated Title) */}
+              {/* INACTIVE SLAT VIEW */}
               {!isActive && (
-                <div className="absolute inset-0 pt-20 pb-28 px-4 flex flex-col justify-between items-center text-white/80 z-20 pointer-events-none">
-                  {/* Top: Decimal Index */}
-                  <span className="font-mono text-xs tracking-widest text-[#D8D5CD] font-bold">
+                <div className="absolute inset-0 pt-20 pb-28 px-4 flex flex-col justify-between items-center text-white z-20 pointer-events-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+                  <span className="font-mono text-xs tracking-widest text-[#E2B657] font-bold">
                     0{index + 1}
                   </span>
 
-                  {/* Center: Vertically Rotated Title */}
-                  <div className="[writing-mode:vertical-rl] rotate-180 font-serif text-base tracking-wider text-white/90 whitespace-nowrap overflow-hidden text-ellipsis max-h-[50vh] leading-relaxed">
+                  <div className="[writing-mode:vertical-rl] rotate-180 font-serif text-base tracking-wider text-white whitespace-nowrap overflow-hidden text-ellipsis max-h-[50vh] leading-relaxed">
                     {lang === 'VI' ? event.title : event.titleEn}
                   </div>
 
-                  {/* Bottom: Tag / Code */}
                   <div className="flex flex-col items-center gap-1.5">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#D8D5CD] font-semibold text-center max-w-[80px] leading-tight">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#E2B657] font-semibold text-center max-w-[80px] leading-tight">
                       {event.museumCode}
                     </span>
                   </div>
                 </div>
               )}
 
-              {/* ACTIVE SLAT VIEW (Full Monumental Editorial Content) */}
+              {/* ACTIVE SLAT VIEW */}
               {isActive && (
                 <div className="absolute inset-0 pt-16 pb-28 lg:pb-32 px-8 lg:px-14 flex flex-col justify-end text-white z-20 max-w-3xl animate-fade-in">
-                  
-                  {/* Badge & Subtitle Row */}
                   <div className="flex items-center gap-3 mb-3 flex-wrap">
-                    <span className="inline-flex items-center px-3.5 py-1 rounded-full text-[11px] font-sans font-semibold uppercase tracking-wider backdrop-blur-md shadow-sm bg-[#1C2024]/80 text-[#D8D5CD] border border-[#D8D5CD]/40">
+                    <span className={`inline-flex items-center px-3.5 py-1 rounded-full text-[11px] font-sans font-semibold uppercase tracking-wider backdrop-blur-md shadow-sm border ${
+                      isLight
+                        ? 'bg-theme-accent text-theme-on-accent border-amber-300/60'
+                        : 'bg-[#1C2024]/80 text-[#E2B657] border-[#E2B657]/40'
+                    }`}>
                       <span>{lang === 'VI' ? event.tag : event.tagEn}</span>
                     </span>
 
-                    <span className="text-xs font-sans text-stone-200 tracking-wide font-medium">
+                    <span className="text-xs font-sans text-stone-100 tracking-wide font-medium drop-shadow">
                       {lang === 'VI' ? event.subtitle : event.subtitleEn}
                     </span>
                   </div>
 
-                  {/* Large Serif Title */}
                   <h1 className="font-serif font-bold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.1] drop-shadow-lg mb-3">
                     {lang === 'VI' ? event.title : event.titleEn}
                   </h1>
 
-                  {/* 1-Line Curatorial Blurb */}
-                  <p className="font-sans font-light text-sm sm:text-base text-stone-200 line-clamp-2 max-w-2xl leading-relaxed mb-6">
+                  <p className="font-sans font-light text-sm sm:text-base text-stone-100 line-clamp-2 max-w-2xl leading-relaxed mb-6 drop-shadow">
                     {lang === 'VI' ? event.blurb : event.blurbEn}
                   </p>
 
-                  {/* Museum & Location Meta + EXACTLY ONE CTA BUTTON */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-white/20">
-                    <div className="flex items-center gap-2 text-xs font-sans text-stone-200">
-                      <MapPin className="w-4 h-4 text-[#D8D5CD] shrink-0" />
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-white/25">
+                    <div className="flex items-center gap-2 text-xs font-sans text-stone-100 drop-shadow">
+                      <MapPin className="w-4 h-4 text-[#E2B657] shrink-0" />
                       <span>
                         <strong className="text-white font-medium">{event.museumName}</strong> — {event.location}
                       </span>
                     </div>
 
-                    {/* Action buttons: Primary (View Artifact Modal) + Secondary (More from this museum) */}
                     <div className="flex items-center gap-2.5 flex-wrap shrink-0">
                       <button
                         onClick={(e) => handleSlatAction(event, e)}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1C2024] hover:bg-[#0C1014] border border-[#D8D5CD]/40 active:scale-95 text-white font-sans font-semibold text-xs tracking-wider uppercase transition-all shadow-xl hover:shadow-[#1C2024]/40"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-theme-accent hover:bg-theme-accent-hover active:scale-95 text-theme-on-accent font-sans font-bold text-xs tracking-wider uppercase transition-all shadow-xl"
                       >
                         <span>{lang === 'VI' ? (event.ctaText || 'Xem hiện vật') : (event.ctaTextEn || 'View Artifact')}</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#D8D5CD]" />
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </button>
 
                       <button
                         onClick={(e) => handleMoreFromMuseum(event, e)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 active:scale-95 text-white font-sans font-medium text-xs tracking-wide transition-all backdrop-blur-sm"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-black/35 hover:bg-black/55 border border-white/35 active:scale-95 text-white font-sans font-medium text-xs tracking-wide transition-all backdrop-blur-sm"
                         title={lang === 'VI' ? 'Xem thêm hiện vật từ bảo tàng này' : 'View more artifacts from this museum'}
                       >
-                        <Compass className="w-3.5 h-3.5 text-[#D8D5CD]" />
+                        <Compass className="w-3.5 h-3.5 text-[#E2B657]" />
                         <span>{lang === 'VI' ? (event.secondaryCtaText || 'Xem thêm từ bảo tàng này') : (event.secondaryCtaTextEn || 'More from this museum')}</span>
                       </button>
                     </div>
                   </div>
-
                 </div>
               )}
-
             </div>
           );
         })}
@@ -363,49 +367,55 @@ export default function EventsStage({
                 <img
                   src={event.image}
                   alt={lang === 'VI' ? event.title : event.titleEn}
-                  className="w-full h-full object-cover object-center brightness-70"
+                  className={`w-full h-full object-cover object-center ${isLight ? 'brightness-105' : 'brightness-70'}`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent" />
+                <div className={`absolute inset-0 bg-gradient-to-t ${
+                  isLight ? 'from-black/75 via-black/20 to-transparent' : 'from-black/95 via-black/45 to-transparent'
+                }`} />
               </div>
 
               {/* Content */}
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-sans font-semibold uppercase tracking-wider backdrop-blur-md bg-[#1C2024]/80 text-[#D8D5CD] border border-[#D8D5CD]/40">
+                  <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-sans font-semibold uppercase tracking-wider backdrop-blur-md border ${
+                    isLight
+                      ? 'bg-theme-accent text-theme-on-accent border-amber-300/60'
+                      : 'bg-[#1C2024]/80 text-[#E2B657] border-[#E2B657]/40'
+                  }`}>
                     <span>{lang === 'VI' ? event.tag : event.tagEn}</span>
                   </span>
-                  <span className="text-[11px] font-sans text-stone-300">
+                  <span className="text-[11px] font-sans text-stone-200">
                     {lang === 'VI' ? event.subtitle : event.subtitleEn}
                   </span>
                 </div>
 
-                <h2 className="font-serif font-bold text-2xl sm:text-3xl text-white leading-tight">
+                <h2 className="font-serif font-bold text-2xl sm:text-3xl text-white leading-tight drop-shadow">
                   {lang === 'VI' ? event.title : event.titleEn}
                 </h2>
 
-                <p className="font-sans font-light text-xs text-stone-200 line-clamp-2">
+                <p className="font-sans font-light text-xs text-stone-100 line-clamp-2 drop-shadow">
                   {lang === 'VI' ? event.blurb : event.blurbEn}
                 </p>
 
-                <div className="text-[11px] font-sans text-stone-300 flex items-center gap-1.5 pt-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#D8D5CD] shrink-0" />
+                <div className="text-[11px] font-sans text-stone-200 flex items-center gap-1.5 pt-1">
+                  <MapPin className="w-3.5 h-3.5 text-[#E2B657] shrink-0" />
                   <span className="truncate">{event.museumName}</span>
                 </div>
 
                 <div className="pt-2 flex flex-col gap-2">
                   <button
                     onClick={(e) => handleSlatAction(event, e)}
-                    className="w-full py-2.5 rounded-full bg-[#1C2024] hover:bg-[#0C1014] border border-[#D8D5CD]/40 text-white font-sans font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg"
+                    className="w-full py-2.5 rounded-full bg-theme-accent hover:bg-theme-accent-hover text-theme-on-accent font-sans font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg"
                   >
                     <span>{lang === 'VI' ? (event.ctaText || 'Xem hiện vật') : (event.ctaTextEn || 'View Artifact')}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#D8D5CD]" />
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
 
                   <button
                     onClick={(e) => handleMoreFromMuseum(event, e)}
-                    className="w-full py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white font-sans font-medium text-xs tracking-wide flex items-center justify-center gap-1.5 backdrop-blur-sm"
+                    className="w-full py-2 rounded-full bg-black/35 hover:bg-black/55 border border-white/30 text-white font-sans font-medium text-xs tracking-wide flex items-center justify-center gap-1.5 backdrop-blur-sm"
                   >
-                    <Compass className="w-3.5 h-3.5 text-[#AED2E8]" />
+                    <Compass className="w-3.5 h-3.5 text-[#E2B657]" />
                     <span>{lang === 'VI' ? (event.secondaryCtaText || 'Xem thêm từ bảo tàng này') : (event.secondaryCtaTextEn || 'More from this museum')}</span>
                   </button>
                 </div>
@@ -421,7 +431,9 @@ export default function EventsStage({
           <span
             key={i}
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              activeSlat === i ? 'w-6 bg-[#D8D5CD]' : 'w-1.5 bg-white/40'
+              activeSlat === i
+                ? 'w-6 bg-theme-accent'
+                : isLight ? 'w-1.5 bg-theme-border-strong' : 'w-1.5 bg-white/40'
             }`}
           />
         ))}

@@ -82,46 +82,46 @@ export default function QuizPage({ quizId = 'quiz-01', navigate }) {
       <div className="flex items-center justify-between">
         <button
           onClick={() => navigate('education')}
-          className="text-xs font-semibold text-[#666666] hover:text-[#1C2024] flex items-center gap-1.5 transition-colors"
+          className="text-xs font-semibold text-theme-muted hover:text-theme-ink-strong flex items-center gap-1.5 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Quay lại Trung tâm học tập</span>
         </button>
 
         {!isFinished && (
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2DED5] text-[#1C2024] text-xs font-mono font-bold shadow-sm">
-            <Timer className="w-4 h-4 text-[#1C2024]" />
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-theme-card border border-theme-border text-theme-ink-strong text-xs font-mono font-bold shadow-sm">
+            <Timer className="w-4 h-4 text-theme-ink-strong" />
             <span>{minutes.toString().padStart(2, '0')}:{seconds.toString().padStart(2, '0')}</span>
           </div>
         )}
       </div>
 
       {!isFinished ? (
-        <div className="p-6 sm:p-10 rounded-3xl bg-white border border-[#E2DED5] shadow-sm space-y-6 animate-fade-in">
+        <div className="p-6 sm:p-10 rounded-3xl bg-theme-card border border-theme-border shadow-sm space-y-6 animate-fade-in">
 
           {/* Header & Progress */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs text-[#666666] font-bold uppercase tracking-wider">
-              <span className="text-[#1C2024]">{quiz.title}</span>
+            <div className="flex items-center justify-between text-xs text-theme-muted font-bold uppercase tracking-wider">
+              <span className="text-theme-accent">{quiz.title}</span>
               <span>Câu {currentIndex + 1} / {quiz.questions.length}</span>
             </div>
             {/* Progress bar */}
-            <div className="w-full h-2 rounded-full bg-[#ECE7DE] overflow-hidden">
+            <div className="w-full h-2 rounded-full bg-theme-surface overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#D8D5CD] to-[#1C2024] transition-all duration-300"
+                className="h-full bg-gradient-to-r from-amber-400 to-theme-accent transition-all duration-300"
                 style={{ width: `${((currentIndex + 1) / quiz.questions.length) * 100}%` }}
               />
             </div>
           </div>
 
           {/* Question Text */}
-          <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#242424] leading-snug">
+          <h2 className="font-serif font-bold text-xl sm:text-2xl text-theme-ink-strong leading-snug">
             {currentQ.question}
           </h2>
 
           {/* Optional Question Image */}
           {currentQ.image && (
-            <div className="h-48 sm:h-64 rounded-2xl overflow-hidden bg-[#ECE7DE] border border-[#E2DED5]">
+            <div className="h-48 sm:h-64 rounded-2xl overflow-hidden bg-theme-surface border border-theme-border">
               <img src={currentQ.image} alt="Question" className="w-full h-full object-cover" />
             </div>
           )}
@@ -132,7 +132,7 @@ export default function QuizPage({ quizId = 'quiz-01', navigate }) {
               const isSelected = selectedOptionId === opt.id;
               const isCorrect = opt.id === currentQ.correctOptionId;
 
-              let btnStyle = 'bg-[#FAF8F5] border-[#E2DED5] text-[#353535] hover:border-[#1C2024]/50';
+              let btnStyle = 'bg-theme-page border-theme-border text-theme-ink hover:border-theme-accent/50';
               if (isAnswered) {
                 if (isCorrect) {
                   btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-800 font-bold';
@@ -158,8 +158,8 @@ export default function QuizPage({ quizId = 'quiz-01', navigate }) {
 
           {/* Explanation Box */}
           {isAnswered && (
-            <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#1C2024]/20 text-xs sm:text-sm text-[#444444] leading-relaxed animate-fade-in space-y-1">
-              <strong className="text-[#1C2024] block">💡 Giải thích lịch sử:</strong>
+            <div className="p-4 rounded-2xl bg-theme-page border border-theme-accent/20 text-xs sm:text-sm text-theme-ink leading-relaxed animate-fade-in space-y-1">
+              <strong className="text-theme-ink-strong block">💡 Giải thích lịch sử:</strong>
               <p>{currentQ.explanation}</p>
             </div>
           )}
@@ -180,29 +180,29 @@ export default function QuizPage({ quizId = 'quiz-01', navigate }) {
         </div>
       ) : (
         /* Results Screen */
-        <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#E2DED5] shadow-sm text-center space-y-6 animate-fade-in">
-          <div className="w-20 h-20 mx-auto rounded-full bg-[#1C2024] flex items-center justify-center text-white shadow-md">
+        <div className="p-8 sm:p-12 rounded-3xl bg-theme-card border border-theme-border shadow-sm text-center space-y-6 animate-fade-in">
+          <div className="w-20 h-20 mx-auto rounded-full bg-theme-accent flex items-center justify-center text-white shadow-md">
             <Award className="w-10 h-10" />
           </div>
 
           <div className="space-y-2">
-            <span className="text-xs font-bold text-[#1C2024] uppercase tracking-widest">
+            <span className="text-xs font-bold text-theme-ink-strong uppercase tracking-widest">
               Hoàn Thành Thử Thách
             </span>
-            <h2 className="font-serif font-bold text-3xl text-[#242424]">
+            <h2 className="font-serif font-bold text-3xl text-theme-ink-strong">
               {scorePercent >= 80 ? '🎉 Xuất Sắc!' : scorePercent >= 50 ? '👏 Rất Tốt!' : '💪 Hãy Cố Gắng Thêm!'}
             </h2>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#FAF8F5] border border-[#E2DED5] max-w-sm mx-auto space-y-2">
-            <div className="text-xs text-[#666666]">Điểm số của bạn:</div>
-            <div className="font-serif font-bold text-5xl text-[#1C2024]">
+          <div className="p-6 rounded-2xl bg-theme-page border border-theme-border max-w-sm mx-auto space-y-2">
+            <div className="text-xs text-theme-muted">Điểm số của bạn:</div>
+            <div className="font-serif font-bold text-5xl text-theme-ink-strong">
               {score} / {quiz.questions.length}
             </div>
-            <div className="text-xs text-[#666666]">Đạt tỷ lệ chính xác {scorePercent}%</div>
+            <div className="text-xs text-theme-muted">Đạt tỷ lệ chính xác {scorePercent}%</div>
           </div>
 
-          <p className="text-sm text-[#555555] max-w-md mx-auto">
+          <p className="text-sm text-theme-muted max-w-md mx-auto">
             {scorePercent >= 80
               ? 'Bạn có vốn hiểu biết sâu sắc về lịch sử và di sản dân tộc. Hãy tiếp tục khám phá thêm các bộ câu hỏi khác nhé!'
               : 'Hãy xem lại các bài giảng chuyên đề trên Trung tâm học tập để củng cố thêm kiến thức lịch sử thú vị.'}
@@ -211,7 +211,7 @@ export default function QuizPage({ quizId = 'quiz-01', navigate }) {
           <div className="flex flex-wrap justify-center gap-4 pt-4">
             <button
               onClick={handleRestart}
-              className="px-6 py-2.5 rounded-full bg-[#FAF8F5] hover:bg-[#EAE5DC] text-[#353535] border border-[#E2DED5] font-semibold text-xs flex items-center gap-2 transition-all shadow-sm"
+              className="px-6 py-2.5 rounded-full bg-theme-page hover:bg-theme-surface text-theme-ink border border-theme-border font-semibold text-xs flex items-center gap-2 transition-all shadow-sm"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Làm Lại Quiz Này</span>

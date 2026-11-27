@@ -249,21 +249,21 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[180vh] sm:h-[250vh] md:h-[320vh] bg-[#0c141d]"
+      className="relative w-full h-[180vh] sm:h-[250vh] md:h-[320vh] bg-[#0c141d] light:bg-theme-page"
       id="museum-entrance-track"
     >
-      <div ref={stickyRef} className="sticky top-0 h-screen w-full overflow-hidden select-none bg-black">
+      <div ref={stickyRef} className="sticky top-0 h-screen w-full overflow-hidden select-none bg-black light:bg-theme-page">
 
         {/* =================================================================== */}
         {/* LAYER 1 (BACK): CANVAS IMAGE SEQUENCE                               */}
         {/* =================================================================== */}
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 w-full h-full block will-change-transform z-[1]"
+          className="absolute inset-0 w-full h-full block will-change-transform z-[1] light:brightness-115 light:saturate-105"
         />
 
         {/* Cinematic Vignette & Top Vignette for Navbar contrast */}
-        <div className="absolute inset-0 pointer-events-none z-[2] bg-[radial-gradient(circle_at_50%_50%,transparent_45%,rgba(0,0,0,0.6)_100%)]" />
+        <div className="absolute inset-0 pointer-events-none z-[2] bg-[radial-gradient(circle_at_50%_50%,transparent_45%,rgba(0,0,0,0.6)_100%)] light:bg-[linear-gradient(to_bottom,rgba(255,255,255,0.75)_0%,rgba(255,255,255,0.22)_42%,transparent_75%)]" />
         <div className="absolute top-0 inset-x-0 h-64 z-[3] pointer-events-none bg-gradient-to-b from-black/85 via-black/45 to-transparent" />
 
         {/* Ambient Golden Sparks Bokeh Particles */}
@@ -359,7 +359,7 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
         {/* =================================================================== */}
         <div
           ref={veilRef}
-          className="absolute inset-0 z-[20] pointer-events-none bg-gradient-to-t from-[#434343] via-[#434343]/50 to-transparent"
+          className="absolute inset-0 z-[20] pointer-events-none bg-gradient-to-t from-[#434343] via-[#434343]/50 to-transparent light:from-theme-page light:via-theme-page/50"
           style={{ opacity: 0 }}
         />
 

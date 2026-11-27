@@ -7,6 +7,25 @@ export default {
   theme: {
     extend: {
       colors: {
+        theme: {
+          page: 'rgb(var(--theme-page) / <alpha-value>)',
+          surface: 'rgb(var(--theme-surface) / <alpha-value>)',
+          'surface-soft': 'rgb(var(--theme-surface-soft) / <alpha-value>)',
+          card: 'rgb(var(--theme-card) / <alpha-value>)',
+          'section-dark': 'rgb(var(--theme-section-dark) / <alpha-value>)',
+          footer: 'rgb(var(--theme-footer) / <alpha-value>)',
+          ink: 'rgb(var(--theme-ink) / <alpha-value>)',
+          'ink-strong': 'rgb(var(--theme-ink-strong) / <alpha-value>)',
+          muted: 'rgb(var(--theme-muted) / <alpha-value>)',
+          border: 'rgb(var(--theme-border) / <alpha-value>)',
+          'border-strong': 'rgb(var(--theme-border-strong) / <alpha-value>)',
+          accent: 'rgb(var(--theme-accent) / <alpha-value>)',
+          'accent-hover': 'rgb(var(--theme-accent-hover) / <alpha-value>)',
+          'on-accent': 'rgb(var(--theme-on-accent) / <alpha-value>)',
+          'accent-ink': 'rgb(var(--theme-accent-ink) / <alpha-value>)',
+          'accent-soft': 'rgb(var(--theme-accent-soft) / <alpha-value>)',
+          scrim: 'rgb(var(--theme-scrim) / <alpha-value>)',
+        },
         primary: {
           DEFAULT: '#1C2024',
           dark: '#0C1014',
@@ -54,5 +73,10 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    function ({ addVariant }) {
+      addVariant('light', ':root[data-theme="light"] &');
+      addVariant('dark', ':root[data-theme="dark"] &');
+    },
+  ],
 };

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X, Compass, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { EXPLORE_I18N } from '../../data/exploreData';
+import { useTheme } from '../../context/ThemeContext';
 
 /**
  * DiscoverPanel:
@@ -23,6 +24,7 @@ export default function DiscoverPanel({
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
   const t = EXPLORE_I18N[lang] || EXPLORE_I18N.VI;
+  const { isLight } = useTheme();
 
   // Check scroll positions
   const checkScroll = () => {
@@ -153,28 +155,38 @@ export default function DiscoverPanel({
       data-lenis-prevent
       className="fixed inset-x-0 top-[68px] bottom-0 z-40 flex flex-col justify-end pointer-events-auto"
     >
-      {/* 1. TOP PEEK ZONE - BỐ CỤC 1 HÀNG NGANG SIÊU GỌN (CHỈ CAO ~92PX) */}
+      {/* 1. TOP PEEK ZONE - BỐ CỤC 1 HÀNG NGANG SIÊU GỌN */}
       <div
         onClick={onClose}
-        className="h-[150px] w-full relative bg-[#0C1014]/92 backdrop-blur-md cursor-pointer flex items-center px-4 sm:px-6 select-none"
+        className={`h-[150px] w-full relative backdrop-blur-md cursor-pointer flex items-center px-4 sm:px-6 select-none transition-colors ${
+          isLight
+            ? 'bg-theme-surface/95 border-b border-theme-border'
+            : 'bg-[#0C1014]/92'
+        }`}
         title="Bấm ra ngoài để đóng bảng khám phá"
       >
         <div
           className="max-w-7xl w-full mx-auto flex items-center justify-between gap-3 sm:gap-4 pointer-events-auto"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* TRÁI: SIDE LABEL "Khám phá theo" (Được đưa sang một bên gọn gàng) */}
-          <div className="shrink-0 flex items-center gap-2 pr-3 border-r border-white/20">
-            <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white/90 shrink-0">
-              <Compass className="w-4 h-4 text-amber-300" />
+          {/* TRÁI: SIDE LABEL "Khám phá theo" */}
+          <div className={`shrink-0 flex items-center gap-2 pr-3 border-r ${isLight ? 'border-theme-border-strong' : 'border-white/20'}`}>
+            <div className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${
+              isLight ? 'bg-theme-card border-theme-border text-theme-accent' : 'bg-white/10 border-white/20 text-white/90'
+            }`}>
+              <Compass className={`w-4 h-4 ${isLight ? 'text-theme-accent' : 'text-amber-300'}`} />
             </div>
             <div className="hidden sm:block">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-white/60 block font-semibold">
+              <span className={`text-[10px] font-mono uppercase tracking-widest block font-semibold ${
+                isLight ? 'text-theme-muted' : 'text-white/60'
+              }`}>
                 BỘ LỌC
               </span>
               <h2
                 id="discover-panel-title"
-                className="font-serif font-bold text-sm sm:text-base text-white tracking-tight whitespace-nowrap leading-tight"
+                className={`font-serif font-bold text-sm sm:text-base tracking-tight whitespace-nowrap leading-tight ${
+                  isLight ? 'text-theme-ink-strong' : 'text-white'
+                }`}
               >
                 {title}
               </h2>
@@ -187,7 +199,11 @@ export default function DiscoverPanel({
             <button
               type="button"
               onClick={() => handleScroll('left')}
-              className={`absolute left-0 z-20 w-8 h-8 rounded-full bg-[#1C2024]/85 hover:bg-[#1C2024] text-white border border-white/30 backdrop-blur-md flex items-center justify-center transition-all duration-200 shadow-lg ${canScrollLeft
+              className={`absolute left-0 z-20 w-8 h-8 rounded-full border backdrop-blur-md flex items-center justify-center transition-all duration-200 shadow-lg ${
+                isLight
+                  ? 'bg-theme-card/90 hover:bg-theme-accent text-theme-ink-strong hover:text-white border-theme-border-strong'
+                  : 'bg-[#1C2024]/85 hover:bg-[#1C2024] text-white border-white/30'
+              } ${canScrollLeft
                   ? 'opacity-90 hover:opacity-100 scale-100 pointer-events-auto'
                   : 'opacity-0 scale-75 pointer-events-none'
                 }`}
@@ -197,7 +213,7 @@ export default function DiscoverPanel({
               <ChevronLeft className="w-4 h-4" />
             </button>
 
-            {/* Container danh sách cuộn mượt, hỗ trợ lăn chuột ngang & kéo vuốt cảm ứng/tablet */}
+            {/* Container danh sách cuộn mượt */}
             <div
               ref={scrollContainerRef}
               data-lenis-prevent
@@ -220,7 +236,11 @@ export default function DiscoverPanel({
             <button
               type="button"
               onClick={() => handleScroll('right')}
-              className={`absolute right-0 z-20 w-8 h-8 rounded-full bg-[#1C2024]/85 hover:bg-[#1C2024] text-white border border-white/30 backdrop-blur-md flex items-center justify-center transition-all duration-200 shadow-lg ${canScrollRight
+              className={`absolute right-0 z-20 w-8 h-8 rounded-full border backdrop-blur-md flex items-center justify-center transition-all duration-200 shadow-lg ${
+                isLight
+                  ? 'bg-theme-card/90 hover:bg-theme-accent text-theme-ink-strong hover:text-white border-theme-border-strong'
+                  : 'bg-[#1C2024]/85 hover:bg-[#1C2024] text-white border-white/30'
+              } ${canScrollRight
                   ? 'opacity-90 hover:opacity-100 scale-100 pointer-events-auto'
                   : 'opacity-0 scale-75 pointer-events-none'
                 }`}
@@ -231,11 +251,15 @@ export default function DiscoverPanel({
             </button>
           </div>
 
-          {/* PHẢI: NÚT ĐÓNG (Gọn gàng ở góc bên phải) */}
+          {/* PHẢI: NÚT ĐÓNG */}
           <button
             ref={closeButtonRef}
             onClick={onClose}
-            className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-md text-xs font-sans tracking-wide transition-all shadow-sm"
+            className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border backdrop-blur-md text-xs font-sans tracking-wide transition-all shadow-sm ${
+              isLight
+                ? 'bg-theme-card hover:bg-theme-accent hover:text-white text-theme-ink-strong border-theme-border-strong'
+                : 'bg-white/15 hover:bg-white/25 text-white border-white/25'
+            }`}
             title={t.closeBtn || 'Đóng'}
             aria-label={t.closeBtn || 'Đóng'}
           >
@@ -246,9 +270,9 @@ export default function DiscoverPanel({
       </div>
 
       {/* 2. ĐƯỜNG KẺ STRIPE MỎNG */}
-      <div className="h-1.5 w-full bg-gradient-to-r from-[#1C2024] via-[#D8D5CD] to-[#1C2024] shadow-xs z-20 shrink-0" />
+      <div className="h-1.5 w-full bg-gradient-to-r from-theme-accent via-theme-border-strong to-theme-accent shadow-xs z-20 shrink-0" />
 
-      {/* 3. CONTENT ZONE: Nhường trọn vẹn toàn bộ màn hình phía dưới cho bộ sưu tập */}
+      {/* 3. CONTENT ZONE */}
       <motion.div
         ref={panelRef}
         data-lenis-prevent
@@ -256,7 +280,7 @@ export default function DiscoverPanel({
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 50, opacity: 0 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="h-[calc(100vh-68px-96px-6px)] w-full bg-[#FAF8F5] text-[#242424] overflow-y-auto overscroll-contain relative z-10"
+        className="h-[calc(100vh-68px-96px-6px)] w-full bg-theme-page text-theme-ink overflow-y-auto overscroll-contain relative z-10"
       >
         {children}
       </motion.div>

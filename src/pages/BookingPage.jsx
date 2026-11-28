@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Ticket, Calendar, Clock, User, Phone, Mail, CreditCard, QrCode, CheckCircle2, Download, Printer, ArrowLeft, ArrowRight, Sparkles, Headphones, Building2, Check, Search, UserCheck, MapPin, X } from 'lucide-react';
+import { Ticket, Calendar, Clock, User, Phone, Mail, CreditCard, QrCode, CheckCircle2, Download, Printer, ArrowLeft, ArrowRight, Headphones, Building2, Check, Search, UserCheck, MapPin, X } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useMuseum } from '../context/MuseumContext';
 import { useTheme } from '../context/ThemeContext';
@@ -1103,7 +1103,6 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
               {/* Dữ liệu mẫu tiện ích cho đồ án / demo */}
               <div className="p-3.5 rounded-2xl bg-theme-page border border-theme-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div className="flex items-center gap-1.5 text-xs text-theme-muted">
-                  <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
                   <span className="font-semibold text-theme-ink-strong">Dữ liệu mẫu thử nghiệm:</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">

@@ -8,7 +8,6 @@ import {
   ArrowRight,
   Ticket,
   Clock,
-  Sparkles,
   Building2,
   ArrowLeft,
   ExternalLink,
@@ -345,13 +344,12 @@ export default function Museum3DMap({ museums = [], navigate }) {
           {/* Ambient Coordinate HUD Overlay */}
           <div className="absolute top-3.5 left-4 z-20 pointer-events-none flex flex-col gap-1">
             <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold border backdrop-blur-md ${
+              className={`inline-flex items-center px-3 py-1 rounded-full text-[11px] font-mono font-bold border backdrop-blur-md ${
                 isLight
                   ? 'bg-white/80 border-stone-300 text-stone-700'
                   : 'bg-black/50 border-white/15 text-[#E2B657]'
               }`}
             >
-              <Sparkles className="w-3 h-3" />
               {viewMode === 'vietnam'
                 ? '3D HERITAGE TERRAIN • VIỆT NAM'
                 : '3D URBAN DISTRICT • TRUNG TÂM TP.HCM'}

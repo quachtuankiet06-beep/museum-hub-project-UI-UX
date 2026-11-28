@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { QrCode, CheckCircle2, Copy, Check, Clock, ShieldCheck, X, Loader2, Landmark, ArrowLeft, ChevronRight, Sparkles, Building2 } from 'lucide-react';
+import { QrCode, CheckCircle2, Copy, Check, Clock, ShieldCheck, X, Loader2, Landmark, ArrowLeft, ChevronRight, Building2 } from 'lucide-react';
 import qrImage from '../assets/qrcode_pay_ticket.png';
 import momoLogo from '../assets/MoMo_Logo_App.svg.webp';
 import visaMastercardLogo from '../assets/visa_mastercard.png';

@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { 
-  ArrowLeft, Compass, Sparkles, Volume2, MapPin, Clock, 
+  ArrowLeft, Compass, Volume2, MapPin, Clock, 
   Layers, ChevronRight, ChevronLeft, Info, Share2, Award, 
   BookOpen, Eye, ArrowRight, CornerDownRight, Landmark,
   Maximize2, Image as ImageIcon
@@ -200,7 +200,6 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
 
               {nationalTreasuresCount > 0 && (
                 <span className="flex items-center gap-1.5 font-semibold text-amber-300 bg-black/50 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-amber-400/30 shadow-sm">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                   <span>Bảo vật Quốc gia: <strong>{nationalTreasuresCount}</strong></span>
                 </span>
               )}
@@ -289,7 +288,6 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
 
             {nationalTreasuresCount > 0 && (
               <span className="flex items-center gap-1.5 font-semibold text-amber-700 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
-                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                 <span>Bảo vật Quốc gia: <strong>{nationalTreasuresCount}</strong> bảo vật</span>
               </span>
             )}
@@ -337,7 +335,6 @@ export default function ExhibitionDetailPage({ exhibitionId, museumSlug, navigat
                     : 'bg-theme-card hover:bg-amber-50 text-amber-700 border border-amber-200'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5" />
                 <span>Bảo vật ({nationalTreasuresCount})</span>
               </button>
             )}

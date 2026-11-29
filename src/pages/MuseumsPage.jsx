@@ -6,7 +6,6 @@ import {
   SlidersHorizontal, 
   ArrowRight, 
   ArrowLeft,
-  Sparkles, 
   Compass, 
   CheckCircle2, 
   X,
@@ -202,7 +201,6 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-theme-accent mb-1">
-              <Sparkles className="w-4 h-4 text-amber-500" />
               Tiêu Điểm Di Sản • Featured Destinations
             </div>
             <h2 className="font-serif font-bold text-2xl sm:text-3xl text-theme-ink-strong">

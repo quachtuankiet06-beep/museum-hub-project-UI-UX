@@ -40,7 +40,19 @@ export default function ExploreDock({
                 }`}
             >
               <Icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${isActive ? 'text-theme-on-accent' : 'text-theme-accent-ink'}`} />
-              <span className="truncate">{lens.label}</span>
+              {lens.id === 'museum' && lang === 'VI' ? (
+                <>
+                  <span className="sm:hidden truncate">Theo bảo tàng</span>
+                  <span className="hidden sm:inline truncate">{lens.label}</span>
+                </>
+              ) : lens.id === 'material' && lang === 'VI' ? (
+                <>
+                  <span className="sm:hidden truncate">Chất liệu</span>
+                  <span className="hidden sm:inline truncate">{lens.label}</span>
+                </>
+              ) : (
+                <span className="truncate">{lens.label}</span>
+              )}
             </button>
           );
         })}

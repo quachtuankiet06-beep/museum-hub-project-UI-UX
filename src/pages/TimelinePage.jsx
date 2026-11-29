@@ -419,7 +419,7 @@ export default function TimelinePage({ navigate }) {
           }`} />
 
           <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pb-8 pt-28 text-center sm:px-10">
-            <h1 className="font-extrabold uppercase text-white text-4xl sm:text-6xl lg:text-7xl leading-tight sm:leading-snug tracking-wider drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)] text-balance">
+            <h1 className="font-extrabold uppercase text-white text-3xl sm:text-5xl lg:text-7xl leading-snug sm:leading-[1.28] tracking-wider drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)] text-balance">
               Dòng chảy<br />di sản ngàn năm
             </h1>
             <p className="mt-5 max-w-3xl text-base sm:text-lg leading-relaxed text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)] text-pretty">
@@ -552,7 +552,7 @@ export default function TimelinePage({ navigate }) {
                         </span>
                       </div>
 
-                      <h1 className="mb-1.5 text-2xl font-bold uppercase leading-snug tracking-wide sm:text-4xl lg:text-[2.75rem] text-balance">
+                      <h1 className="mb-2.5 text-2xl font-bold uppercase leading-[1.38] tracking-wide sm:text-4xl sm:leading-[1.35] lg:text-[2.65rem] lg:leading-[1.32] text-balance">
                         {activeEra.name}
                       </h1>
 
@@ -601,10 +601,20 @@ export default function TimelinePage({ navigate }) {
                       {isLightMode ? (
                         <>
                           <div className="relative flex-1 min-h-0 overflow-hidden bg-theme-surface-soft">
+                            {currentImageSrc && (
+                              <img
+                                src={currentImageSrc}
+                                alt=""
+                                aria-hidden="true"
+                                className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-35 saturate-125 pointer-events-none"
+                              />
+                            )}
                             <SafeImage
                               src={currentImageSrc}
                               alt={currentArtifact.name}
-                              className="w-full h-full object-cover"
+                              objectFit="contain"
+                              className="relative w-full h-full p-4 sm:p-6"
+                              imgClassName="shadow-[0_14px_35px_rgba(28,32,36,0.16)] ring-1 ring-black/10"
                             />
                             {currentArtifact.isNationalTreasure && (
                               <span className="absolute top-4 left-4 inline-block rounded-full bg-theme-accent px-3 py-1 text-[11px] font-bold text-theme-on-accent shadow">
@@ -639,15 +649,25 @@ export default function TimelinePage({ navigate }) {
                         </>
                       ) : (
                         <>
-                          <div className="absolute inset-0">
+                          <div className="absolute inset-0 bg-[#171513] overflow-hidden">
+                            {currentImageSrc && (
+                              <img
+                                src={currentImageSrc}
+                                alt=""
+                                aria-hidden="true"
+                                className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-35 saturate-125 pointer-events-none"
+                              />
+                            )}
                             <SafeImage
                               src={currentImageSrc}
                               alt={currentArtifact.name}
-                              className="w-full h-full object-cover"
+                              objectFit="contain"
+                              className="relative w-full h-full p-4 sm:p-8 pb-28 sm:pb-32"
+                              imgClassName="shadow-[0_18px_45px_rgba(0,0,0,0.45)] ring-1 ring-white/15"
                             />
                           </div>
 
-                          <div className={`pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t transition-colors duration-300 ${scrim}`} />
+                          <div className={`pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t transition-colors duration-300 ${scrim}`} />
 
                           <div className="absolute bottom-0 left-0 max-w-[34rem] p-5 sm:p-7">
                             {currentArtifact.isNationalTreasure && (

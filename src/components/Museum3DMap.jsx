@@ -185,14 +185,14 @@ export default function Museum3DMap({ museums = [], navigate }) {
             : 'bg-[#22201D]/90 border-[#38342E]'
         }`}
       >
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#E2B755] text-stone-950 flex items-center justify-center shadow-sm">
+        <div className="flex items-start sm:items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-xl bg-[#E2B755] text-stone-950 flex items-center justify-center shadow-sm shrink-0">
             <Compass className="w-5 h-5" />
           </div>
-          <div>
-            <h3 className="font-black text-sm sm:text-base uppercase tracking-wider flex items-center gap-2">
+          <div className="min-w-0">
+            <h3 className="font-black text-sm sm:text-base uppercase tracking-wider flex flex-wrap items-center gap-2">
               <span>Bản Đồ 3D Phân Bố Bảo Tàng</span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E2B755]/20 text-[#B8860B] dark:text-[#E2B657] border border-[#E2B755]/40">
+              <span className="shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#E2B755]/20 text-[#B8860B] dark:text-[#E2B657] border border-[#E2B755]/40">
                 4 Điểm Trọng Tâm
               </span>
             </h3>
@@ -266,7 +266,7 @@ export default function Museum3DMap({ museums = [], navigate }) {
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* LEFT: 3D Interactive Stage OR Zoomed Google Maps (7 cols) */}
         {viewMode === 'google' ? (
-          <div className="lg:col-span-7 relative h-[470px] sm:h-[520px] bg-stone-200 overflow-hidden">
+          <div className="lg:col-span-7 relative h-[380px] sm:h-[460px] md:h-[520px] bg-stone-200 overflow-hidden">
             {/* Google Maps Zoomed Embed */}
             <iframe
               key={`${activeMuseum.id}-${googleMapType}`}
@@ -335,7 +335,7 @@ export default function Museum3DMap({ museums = [], navigate }) {
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
-          className={`lg:col-span-7 relative h-[470px] sm:h-[520px] overflow-hidden select-none cursor-grab active:cursor-grabbing flex items-center justify-center ${
+          className={`lg:col-span-7 relative h-[380px] sm:h-[460px] md:h-[520px] overflow-hidden select-none cursor-grab active:cursor-grabbing flex items-center justify-center ${
             isLight
               ? 'bg-[radial-gradient(circle_at_50%_45%,#FFFDF9_0%,#F2ECE0_65%,#E6DEC8_100%)]'
               : 'bg-[radial-gradient(circle_at_50%_45%,#2A2722_0%,#1A1815_65%,#11100E_100%)]'
@@ -360,7 +360,7 @@ export default function Museum3DMap({ museums = [], navigate }) {
 
           {/* 3D Rotatable Map Board */}
           <div
-            className={`relative w-[360px] h-[360px] sm:w-[440px] sm:h-[440px] transition-all ease-out ${
+            className={`relative w-[275px] h-[275px] sm:w-[380px] sm:h-[380px] md:w-[440px] md:h-[440px] transition-all ease-out ${
               isZooming ? 'duration-300 scale-150 opacity-0' : 'duration-150 scale-100 opacity-100'
             }`}
             style={{

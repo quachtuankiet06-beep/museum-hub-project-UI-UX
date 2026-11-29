@@ -9,7 +9,9 @@ export default function SafeImage({
   src,
   alt = 'Hiện vật bảo tàng',
   className = '',
+  imgClassName = '',
   aspectRatio = 'aspect-4/3',
+  objectFit = 'cover',
   category = 'artifact',
   priority = false,
   onClick,
@@ -22,10 +24,17 @@ export default function SafeImage({
   const effectiveSrc = isValidSrc && !hasError ? src.trim() : null;
 
   const isAuto = aspectRatio === 'auto' || !aspectRatio;
+  const fitClass = objectFit === 'contain' ? 'object-contain' : 'object-cover';
+  const sizeClass =
+    objectFit === 'contain'
+      ? `max-w-full max-h-full w-auto h-auto ${fitClass} rounded-2xl`
+      : isAuto
+        ? `w-full h-auto block ${fitClass}`
+        : `w-full h-full ${fitClass}`;
 
   return (
     <div 
-      className={`relative overflow-hidden bg-slate-100 flex items-center justify-center ${
+      className={`relative overflow-hidden ${objectFit === 'contain' ? 'bg-transparent' : 'bg-slate-100'} flex items-center justify-center ${
         isAuto ? 'w-full' : aspectRatio
       } ${!isLoaded && isAuto ? 'min-h-[220px]' : ''} ${className}`}
       onClick={onClick}
@@ -44,11 +53,9 @@ export default function SafeImage({
             loading={priority ? 'eager' : 'lazy'}
             onLoad={() => setIsLoaded(true)}
             onError={() => setHasError(true)}
-            className={`${
-              isAuto ? 'w-full h-auto block object-cover' : 'w-full h-full object-cover'
-            } transition-all duration-500 ${
+            className={`${sizeClass} transition-all duration-500 ${
               isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-            }`}
+            } ${imgClassName}`}
           />
         </>
       ) : (

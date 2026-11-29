@@ -950,12 +950,14 @@ export default function MuseumDetailPage({ slug, navigate }) {
                 
                 {/* Mục 1: Trưng Bày Thường Xuyên */}
                 <div className="space-y-4">
-                  <div className="flex items-center gap-3 pb-2 border-b-2 border-black">
-                    <span className="w-3 h-3 bg-[#1C2024]" />
-                    <h4 className="font-extrabold uppercase text-lg sm:text-xl text-black tracking-tight">
-                      1. Trưng Bày Thường Xuyên ({permanentExhibitions.length})
-                    </h4>
-                    <span className="ml-auto px-3 py-1 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-full">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b-2 border-black">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-3 h-3 bg-[#1C2024] shrink-0 rounded-xs" />
+                      <h4 className="font-extrabold uppercase text-base sm:text-xl text-black tracking-tight">
+                        1. Trưng Bày Thường Xuyên ({permanentExhibitions.length})
+                      </h4>
+                    </div>
+                    <span className="shrink-0 whitespace-nowrap px-3.5 py-1 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-full">
                       Thường trực
                     </span>
                   </div>
@@ -1020,12 +1022,14 @@ export default function MuseumDetailPage({ slug, navigate }) {
 
                 {/* Mục 2: Trưng Bày Không Thường Xuyên */}
                 <div className="space-y-4 pt-4">
-                  <div className="flex items-center gap-3 pb-2 border-b-2 border-black">
-                    <span className="w-3 h-3 bg-amber-500" />
-                    <h4 className="font-extrabold uppercase text-lg sm:text-xl text-black tracking-tight">
-                      2. Trưng Bày Không Thường Xuyên ({temporaryExhibitions.length})
-                    </h4>
-                    <span className="ml-auto px-3 py-1 bg-amber-500 text-black text-xs font-black uppercase tracking-wider rounded-full">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b-2 border-black">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-3 h-3 bg-amber-500 shrink-0 rounded-xs" />
+                      <h4 className="font-extrabold uppercase text-base sm:text-xl text-black tracking-tight">
+                        2. Trưng Bày Không Thường Xuyên ({temporaryExhibitions.length})
+                      </h4>
+                    </div>
+                    <span className="shrink-0 whitespace-nowrap px-3.5 py-1 bg-amber-500 text-black text-xs font-black uppercase tracking-wider rounded-full">
                       Chuyên đề & Tạm thời
                     </span>
                   </div>

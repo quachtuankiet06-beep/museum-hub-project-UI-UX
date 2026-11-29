@@ -123,7 +123,7 @@ export default function EventsPage({ navigate }) {
           <h2 className="font-serif font-bold text-2xl text-theme-ink-strong">Tin Tức & Tiêu Điểm Di Sản</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {news.map(item => (
             <div
               key={item.id}

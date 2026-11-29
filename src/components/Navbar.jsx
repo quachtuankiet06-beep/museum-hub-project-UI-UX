@@ -54,10 +54,10 @@ export default function Navbar({ currentRoute, navigate }) {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
           isLight
-            ? 'bg-white/95 backdrop-blur-xl border-b-2 border-[#D8CEBA] shadow-[0_4px_20px_rgba(0,0,0,0.06)] text-stone-900 py-2.5'
+            ? 'bg-white/75 backdrop-blur-xl backdrop-saturate-150 border-b border-stone-200/70 shadow-[0_8px_30px_rgba(0,0,0,0.05)] text-stone-900 py-2.5'
             : isTransparent
-              ? 'bg-transparent border-b border-transparent py-3 shadow-none text-white'
-              : 'bg-theme-card/95 backdrop-blur-md border-b border-theme-border py-2.5 shadow-sm text-theme-ink'
+              ? 'bg-black/15 backdrop-blur-md border-b border-white/10 py-3 shadow-none text-white'
+              : 'bg-[#141311]/70 backdrop-blur-xl backdrop-saturate-150 border-b border-white/10 py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.35)] text-theme-ink'
         } ${
           isVisible || mobileMenuOpen ? 'translate-y-0' : '-translate-y-full shadow-none pointer-events-none'
         }`}
@@ -69,10 +69,10 @@ export default function Navbar({ currentRoute, navigate }) {
             onClick={() => handleNav('home')}
             className={`flex items-center gap-3 pl-2.5 pr-4 py-1.5 rounded-2xl transition-all text-left shadow-sm group cursor-pointer ${
               isLight
-                ? 'bg-stone-50/90 hover:bg-stone-100/90 border border-stone-200/90 text-stone-900'
+                ? 'bg-white/60 hover:bg-white/85 backdrop-blur-md border border-stone-200/80 text-stone-900'
                 : isTransparent
-                  ? 'bg-black/45 backdrop-blur-xl border border-white/20 hover:bg-black/65 shadow-[0_4px_20px_rgba(0,0,0,0.25)]'
-                  : 'bg-theme-surface/90 backdrop-blur-md border border-theme-border hover:bg-theme-surface'
+                  ? 'bg-black/30 backdrop-blur-xl border border-white/20 hover:bg-black/50 shadow-[0_4px_20px_rgba(0,0,0,0.2)]'
+                  : 'bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/12'
             }`}
           >
             {!logoError ? (
@@ -123,10 +123,10 @@ export default function Navbar({ currentRoute, navigate }) {
                 onClick={toggleTheme}
                 className={`px-3 py-1 rounded-full font-semibold text-xs border transition-all flex items-center gap-1.5 cursor-pointer shadow-xs ${
                   isLight
-                    ? 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200/90'
+                    ? 'bg-amber-50/75 hover:bg-amber-100/90 backdrop-blur-md text-amber-900 border-amber-200/80'
                     : isTransparent
-                      ? 'bg-black/60 hover:bg-black/80 text-white border-white/25 backdrop-blur-md'
-                      : 'bg-theme-surface hover:bg-theme-card text-theme-ink-strong border-theme-border-strong'
+                      ? 'bg-black/35 hover:bg-black/55 text-white border-white/20 backdrop-blur-md'
+                      : 'bg-white/8 hover:bg-white/15 backdrop-blur-md text-theme-ink-strong border-white/15'
                 }`}
                 title={isLight ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng'}
                 aria-label={isLight ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng'}
@@ -192,10 +192,10 @@ export default function Navbar({ currentRoute, navigate }) {
                 onClick={() => handleNav('explore')}
                 className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ml-1 cursor-pointer shadow-xs ${
                   isLight
-                    ? 'bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-700 hover:text-stone-950'
+                    ? 'bg-white/65 hover:bg-white/90 backdrop-blur-md border border-stone-300/80 text-stone-700 hover:text-stone-950'
                     : isTransparent
-                      ? 'bg-white/15 border border-white/30 text-white hover:bg-white/25 shadow-xs'
-                      : 'bg-theme-surface border border-theme-border text-theme-ink-strong hover:border-theme-accent'
+                      ? 'bg-white/15 backdrop-blur-md border border-white/25 text-white hover:bg-white/25 shadow-xs'
+                      : 'bg-white/8 hover:bg-white/15 backdrop-blur-md border border-white/15 text-theme-ink-strong hover:border-theme-accent'
                 }`}
                 title="Tìm kiếm"
               >
@@ -246,8 +246,8 @@ export default function Navbar({ currentRoute, navigate }) {
         {mobileMenuOpen && (
           <div className={`lg:hidden border-t px-4 pt-3 pb-6 space-y-2 animate-fade-in shadow-2xl ${
             isLight
-              ? 'border-stone-200 bg-white/98 text-stone-900 backdrop-blur-xl'
-              : 'border-theme-border bg-theme-card text-theme-ink'
+              ? 'border-stone-200/70 bg-white/85 text-stone-900 backdrop-blur-2xl'
+              : 'border-white/10 bg-[#141311]/85 text-theme-ink backdrop-blur-2xl'
           }`}>
             {navItems.map((item) => {
               const isActive = currentRoute === item.id;

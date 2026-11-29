@@ -419,7 +419,7 @@ export default function TimelinePage({ navigate }) {
           }`} />
 
           <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pb-8 pt-28 text-center sm:px-10">
-            <h1 className="font-extrabold uppercase text-white text-3xl sm:text-5xl lg:text-7xl leading-snug sm:leading-[1.28] tracking-wider drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)] text-balance">
+            <h1 className="font-extrabold uppercase text-white text-3xl sm:text-5xl lg:text-7xl leading-[1.35] sm:leading-[1.32] lg:leading-[1.28] tracking-wider drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)] text-balance">
               Dòng chảy<br />di sản ngàn năm
             </h1>
             <p className="mt-5 max-w-3xl text-base sm:text-lg leading-relaxed text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)] text-pretty">

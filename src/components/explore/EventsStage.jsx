@@ -363,11 +363,11 @@ export default function EventsStage({
               className="w-[88vw] sm:w-[85vw] h-full shrink-0 snap-center relative overflow-hidden px-4 pt-24 pb-8 flex flex-col justify-end text-white border-r border-white/10"
             >
               {/* Event Image */}
-              <div className="absolute inset-0 -z-10">
+              <div className="absolute inset-0 z-0">
                 <img
                   src={event.image}
                   alt={lang === 'VI' ? event.title : event.titleEn}
-                  className={`w-full h-full object-cover object-center ${isLight ? 'brightness-105' : 'brightness-70'}`}
+                  className={`w-full h-full object-cover object-center ${isLight ? 'brightness-105' : 'brightness-75'}`}
                 />
                 <div className={`absolute inset-0 bg-gradient-to-t ${
                   isLight ? 'from-black/75 via-black/20 to-transparent' : 'from-black/95 via-black/45 to-transparent'
@@ -375,7 +375,7 @@ export default function EventsStage({
               </div>
 
               {/* Content */}
-              <div className="space-y-2.5">
+              <div className="relative z-10 space-y-2.5">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-sans font-semibold uppercase tracking-wider backdrop-blur-md border ${
                     isLight

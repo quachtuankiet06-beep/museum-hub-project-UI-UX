@@ -162,7 +162,7 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                 </span>
               </div>
 
-              <div className="flex gap-3 overflow-x-auto pb-1 pt-0.5">
+              <div className="flex gap-3 overflow-x-auto p-2 -mx-2">
                 {galleryImages.map((img, idx) => {
                   const isActive = activeImageIndex === idx;
                   return (
@@ -420,21 +420,6 @@ export default function ArtifactModal({ artifact, onClose, onNavigateTimeline })
                 </div>
               </div>
 
-            </div>
-
-            {/* HÀNH ĐỘNG ĐÁY MODAL (Bottom Actions) */}
-            <div className="pt-6 border-t border-theme-border flex flex-col sm:flex-row items-center gap-3">
-              {/* Nút Xem Trên Trục Thời Gian */}
-              <button
-                onClick={() => {
-                  onClose();
-                  if (onNavigateTimeline) onNavigateTimeline();
-                }}
-                className="w-full py-3 px-6 rounded-full bg-theme-accent hover:bg-theme-accent-hover text-theme-on-accent text-xs font-sans font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer"
-              >
-                <Clock className="w-4 h-4" />
-                <span>Xem Trên Trục Thời Gian</span>
-              </button>
             </div>
 
           </div>

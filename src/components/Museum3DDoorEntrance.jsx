@@ -313,13 +313,6 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
               </div>
             </div>
 
-            {/* 3. Description Line */}
-            <div className="mt-2.5 max-w-2xl text-center px-4">
-              <p className="text-xs sm:text-sm md:text-base text-white/95 font-medium tracking-wide leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-                Nền tảng số hóa kết nối các bảo tàng tiêu biểu và lưu giữ ngàn năm văn hiến
-              </p>
-            </div>
-
           </div>
         </div>
 

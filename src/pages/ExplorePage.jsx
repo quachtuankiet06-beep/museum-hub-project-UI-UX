@@ -5,7 +5,6 @@ import EventsStage from '../components/explore/EventsStage';
 import ExploreDock from '../components/explore/ExploreDock';
 import DiscoverPanel from '../components/explore/DiscoverPanel';
 import CollectionsContent from '../components/explore/CollectionsContent';
-import OnboardingCoachmark from '../components/explore/OnboardingCoachmark';
 import {
   EXPLORE_MUSEUMS,
   MATERIAL_GROUPS,
@@ -357,12 +356,6 @@ export default function ExplorePage({ filterMode = 'all', navigate }) {
           lang={lang}
         />
       )}
-
-      {/* Onboarding Coachmark */}
-      <OnboardingCoachmark
-        isPanelOpen={isPanelOpen}
-        lang={lang}
-      />
 
       {/* DISCOVER PANEL */}
       <DiscoverPanel

@@ -47,6 +47,8 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
   const [searchResult, setSearchResult] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
   const [viewingQRBooking, setViewingQRBooking] = useState(null);
+  const [formErrors, setFormErrors] = useState({});
+  const [lookupErrors, setLookupErrors] = useState({});
 
   // Kênh thanh toán: 'momo' | 'bank' và ngân hàng cụ thể được chọn
   const [paymentChannel, setPaymentChannel] = useState('momo');
@@ -137,10 +139,16 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
     const rawPhone = (phoneToSearch || '').trim();
     const rawEmail = (emailToSearch || '').trim();
 
-    if (!rawPhone || !rawEmail) {
+    const lErrors = {};
+    if (!rawPhone) lErrors.phone = 'Vui lòng nhập số điện thoại';
+    if (!rawEmail) lErrors.email = 'Vui lòng nhập địa chỉ email';
+
+    if (Object.keys(lErrors).length > 0) {
+      setLookupErrors(lErrors);
       showToast('Vui lòng điền đầy đủ Số điện thoại và Email để tra cứu vé!', 'warning');
       return;
     }
+    setLookupErrors({});
 
     const cleanPhone = rawPhone.replace(/\D/g, '');
     const cleanEmail = rawEmail.toLowerCase();
@@ -239,10 +247,25 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
       }
       setStep(3);
     } else if (step === 3) {
-      if (!customer.fullName || !customer.phone || !customer.email) {
-        showToast('Vui lòng điền đầy đủ thông tin liên hệ!', 'warning');
+      const errors = {};
+      if (!customer.fullName.trim()) {
+        errors.fullName = 'Vui lòng nhập họ và tên người nhận vé';
+      }
+      if (!customer.phone.trim()) {
+        errors.phone = 'Vui lòng nhập số điện thoại di động';
+      }
+      if (!customer.email.trim()) {
+        errors.email = 'Vui lòng nhập email nhận vé điện tử';
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email.trim())) {
+        errors.email = 'Địa chỉ email chưa đúng định dạng';
+      }
+
+      if (Object.keys(errors).length > 0) {
+        setFormErrors(errors);
+        showToast('Vui lòng điền đầy đủ các trường thông tin bắt buộc được tô đỏ!', 'warning');
         return;
       }
+      setFormErrors({});
       // Tạo mã đơn và booking data
       const code = `MH-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${Math.floor(1000 + Math.random() * 9000)}`;
 
@@ -664,42 +687,72 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-semibold text-theme-muted block mb-1">
+                <label className={`text-xs font-semibold block mb-1 ${formErrors.fullName ? 'text-red-500 font-bold' : 'text-theme-muted'}`}>
                   Họ và tên người nhận vé <span className="text-red-500 font-bold">*</span>:
                 </label>
                 <input
                   type="text"
                   placeholder="Ví dụ: Nguyễn Văn An"
                   value={customer.fullName}
-                  onChange={(e) => setCustomer({ ...customer, fullName: e.target.value })}
-                  className="w-full bg-theme-page border border-theme-border rounded-full px-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none focus:border-theme-accent"
+                  onChange={(e) => {
+                    setCustomer({ ...customer, fullName: e.target.value });
+                    if (formErrors.fullName) setFormErrors((prev) => ({ ...prev, fullName: undefined }));
+                  }}
+                  className={`w-full rounded-full px-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none border transition-all ${
+                    formErrors.fullName
+                      ? 'bg-red-500/5 border-red-500 ring-2 ring-red-500/20 focus:border-red-500'
+                      : 'bg-theme-page border-theme-border focus:border-theme-accent'
+                  }`}
                 />
+                {formErrors.fullName && (
+                  <p className="text-[11px] text-red-500 font-medium mt-1 pl-2">{formErrors.fullName}</p>
+                )}
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-theme-muted block mb-1">
+                <label className={`text-xs font-semibold block mb-1 ${formErrors.phone ? 'text-red-500 font-bold' : 'text-theme-muted'}`}>
                   Số điện thoại di động <span className="text-red-500 font-bold">*</span>:
                 </label>
                 <input
                   type="tel"
                   placeholder="Ví dụ: 0912 345 678"
                   value={customer.phone}
-                  onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
-                  className="w-full bg-theme-page border border-theme-border rounded-full px-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none focus:border-theme-accent"
+                  onChange={(e) => {
+                    setCustomer({ ...customer, phone: e.target.value });
+                    if (formErrors.phone) setFormErrors((prev) => ({ ...prev, phone: undefined }));
+                  }}
+                  className={`w-full rounded-full px-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none border transition-all ${
+                    formErrors.phone
+                      ? 'bg-red-500/5 border-red-500 ring-2 ring-red-500/20 focus:border-red-500'
+                      : 'bg-theme-page border-theme-border focus:border-theme-accent'
+                  }`}
                 />
+                {formErrors.phone && (
+                  <p className="text-[11px] text-red-500 font-medium mt-1 pl-2">{formErrors.phone}</p>
+                )}
               </div>
 
               <div className="sm:col-span-2">
-                <label className="text-xs font-semibold text-theme-muted block mb-1">
+                <label className={`text-xs font-semibold block mb-1 ${formErrors.email ? 'text-red-500 font-bold' : 'text-theme-muted'}`}>
                   Email nhận vé điện tử (QR Code) <span className="text-red-500 font-bold">*</span>:
                 </label>
                 <input
                   type="email"
                   placeholder="Ví dụ: nguyenvanan@gmail.com"
                   value={customer.email}
-                  onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
-                  className="w-full bg-theme-page border border-theme-border rounded-full px-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none focus:border-theme-accent"
+                  onChange={(e) => {
+                    setCustomer({ ...customer, email: e.target.value });
+                    if (formErrors.email) setFormErrors((prev) => ({ ...prev, email: undefined }));
+                  }}
+                  className={`w-full rounded-full px-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none border transition-all ${
+                    formErrors.email
+                      ? 'bg-red-500/5 border-red-500 ring-2 ring-red-500/20 focus:border-red-500'
+                      : 'bg-theme-page border-theme-border focus:border-theme-accent'
+                  }`}
                 />
+                {formErrors.email && (
+                  <p className="text-[11px] text-red-500 font-medium mt-1 pl-2">{formErrors.email}</p>
+                )}
               </div>
             </div>
 
@@ -1068,35 +1121,55 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
             <form onSubmit={handleLookupSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold text-theme-muted block mb-1.5">
+                  <label className={`text-xs font-semibold block mb-1.5 ${lookupErrors.phone ? 'text-red-500 font-bold' : 'text-theme-muted'}`}>
                     Số điện thoại đặt vé <span className="text-red-500 font-bold">*</span>:
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-theme-muted absolute left-4 top-1/2 -translate-y-1/2" />
+                    <Phone className={`w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 ${lookupErrors.phone ? 'text-red-500' : 'text-theme-muted'}`} />
                     <input
                       type="tel"
                       placeholder="Ví dụ: 0912 345 678"
                       value={searchPhone}
-                      onChange={(e) => setSearchPhone(e.target.value)}
-                      className="w-full bg-theme-page border border-theme-border rounded-full pl-11 pr-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none focus:border-theme-accent"
+                      onChange={(e) => {
+                        setSearchPhone(e.target.value);
+                        if (lookupErrors.phone) setLookupErrors((prev) => ({ ...prev, phone: undefined }));
+                      }}
+                      className={`w-full rounded-full pl-11 pr-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none border transition-all ${
+                        lookupErrors.phone
+                          ? 'bg-red-500/5 border-red-500 ring-2 ring-red-500/20 focus:border-red-500'
+                          : 'bg-theme-page border-theme-border focus:border-theme-accent'
+                      }`}
                     />
                   </div>
+                  {lookupErrors.phone && (
+                    <p className="text-[11px] text-red-500 font-medium mt-1 pl-2">{lookupErrors.phone}</p>
+                  )}
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-theme-muted block mb-1.5">
+                  <label className={`text-xs font-semibold block mb-1.5 ${lookupErrors.email ? 'text-red-500 font-bold' : 'text-theme-muted'}`}>
                     Email nhận vé điện tử <span className="text-red-500 font-bold">*</span>:
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-theme-muted absolute left-4 top-1/2 -translate-y-1/2" />
+                    <Mail className={`w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 ${lookupErrors.email ? 'text-red-500' : 'text-theme-muted'}`} />
                     <input
                       type="email"
                       placeholder="Ví dụ: nguyenvanan@gmail.com"
                       value={searchEmail}
-                      onChange={(e) => setSearchEmail(e.target.value)}
-                      className="w-full bg-theme-page border border-theme-border rounded-full pl-11 pr-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none focus:border-theme-accent"
+                      onChange={(e) => {
+                        setSearchEmail(e.target.value);
+                        if (lookupErrors.email) setLookupErrors((prev) => ({ ...prev, email: undefined }));
+                      }}
+                      className={`w-full rounded-full pl-11 pr-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none border transition-all ${
+                        lookupErrors.email
+                          ? 'bg-red-500/5 border-red-500 ring-2 ring-red-500/20 focus:border-red-500'
+                          : 'bg-theme-page border-theme-border focus:border-theme-accent'
+                      }`}
                     />
                   </div>
+                  {lookupErrors.email && (
+                    <p className="text-[11px] text-red-500 font-medium mt-1 pl-2">{lookupErrors.email}</p>
+                  )}
                 </div>
               </div>
 

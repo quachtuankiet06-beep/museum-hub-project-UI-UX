@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   Play, Pause, ChevronDown, ChevronUp, ArrowRight, Calendar, 
   BookOpen, HeartHandshake, Headphones, Globe2, Landmark, Award, Ticket, Heart
@@ -14,6 +14,17 @@ export default function HomePage({ navigate }) {
   const videoRef = useRef(null);
   const [isVideoPlaying, setIsPlaying] = useState(true);
   const [bgLastFrame, setBgLastFrame] = useState(null);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = (e) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   const toggleVideoPlay = () => {
     if (videoRef.current) {
@@ -49,16 +60,16 @@ export default function HomePage({ navigate }) {
       </div>
 
       {/* ========================================================================= */}
-      {/* SECTION 0 (TỐI): 3D DYNAMIC ENTRANCE PORTAL (Cổng 3D cuộn mượt mà)        */}
+      {/* SECTION 0 (TỐI): 3D DYNAMIC ENTRANCE PORTAL (Chỉ hiển thị trên Desktop) */}
       {/* ========================================================================= */}
-      <Museum3DDoorEntrance onLastFrameReady={setBgLastFrame} />
+      {isDesktop && <Museum3DDoorEntrance onLastFrameReady={setBgLastFrame} />}
 
       {/* ========================================================================= */}
       {/* SECTION 1 (TỐI THAN CHÌ NHẠT #434343): KHÔNG GIAN TIỀN SẢNH DI SẢN      */}
       {/* ========================================================================= */}
-      <section className="w-full bg-[#434343] pt-14 pb-16 text-left relative z-10 border-b border-white/15">
+      <section className="w-full bg-[#434343] pt-24 sm:pt-28 lg:pt-14 pb-12 sm:pb-16 text-left relative z-10 border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-[#2b2b2b] border border-white/20 p-8 sm:p-12 shadow-2xl overflow-hidden text-left relative">
+          <div className="rounded-2xl sm:rounded-3xl bg-[#2b2b2b] border border-white/20 p-5 sm:p-8 lg:p-12 shadow-2xl overflow-hidden text-left relative">
             
             <div className="absolute top-0 right-0 w-80 h-80 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent pointer-events-none" />
             
@@ -72,7 +83,7 @@ export default function HomePage({ navigate }) {
               </div>
 
               {/* Dignified Heading */}
-              <h2 className="font-extrabold text-3xl sm:text-4xl md:text-5xl text-white tracking-[0.03em] uppercase leading-tight text-left">
+              <h2 className="font-extrabold text-2xl sm:text-4xl md:text-5xl text-white tracking-[0.03em] uppercase leading-tight text-left">
                 BẢO TÀNG VÌ HÒA BÌNH & KÝ ỨC DÂN TỘC
               </h2>
 
@@ -86,6 +97,26 @@ export default function HomePage({ navigate }) {
               <p className="text-sm sm:text-base md:text-lg text-neutral-300 font-serif italic max-w-3xl leading-relaxed text-left">
                 "Cánh cửa mở ra hàng ngàn năm văn hiến, nơi quá khứ hào hùng soi sáng hiện tại và truyền đi thông điệp hòa bình bất diệt."
               </p>
+
+              {/* Quick CTA cho Mobile & Tablet khi bỏ Intro 3D */}
+              <div className="flex flex-wrap items-center gap-3 pt-1 lg:hidden">
+                <button
+                  type="button"
+                  onClick={() => navigate('museums')}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E2B755] hover:bg-[#d4a843] text-stone-950 font-bold text-xs sm:text-sm tracking-wide shadow-md active:scale-95 transition-all cursor-pointer"
+                >
+                  <span>Khám phá bảo tàng</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('booking')}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-xs sm:text-sm tracking-wide active:scale-95 transition-all cursor-pointer"
+                >
+                  <Ticket className="w-4 h-4 text-[#E2B755]" />
+                  <span>Đặt vé tham quan</span>
+                </button>
+              </div>
 
               {/* 3 Quick solemn feature cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 text-left">
@@ -128,7 +159,7 @@ export default function HomePage({ navigate }) {
       {/* ========================================================================= */}
       {/* SECTION 2 (SÁNG): HỆ THỐNG ĐA BẢO TÀNG SỐ HÓA                             */}
       {/* ========================================================================= */}
-      <section id="core-museums-section" className="w-full bg-[#FAF8F5] py-20 text-[#213547] relative overflow-hidden border-b border-[#E2DED5]">
+      <section id="core-museums-section" className="w-full bg-[#FAF8F5] py-12 sm:py-16 lg:py-20 text-[#213547] relative overflow-hidden border-b border-[#E2DED5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10 text-left">
           
           {/* Section Heading */}
@@ -217,7 +248,7 @@ export default function HomePage({ navigate }) {
       {/* ========================================================================= */}
       {/* SECTION 3 (TỐI): VỀ HỆ THỐNG BẢO TÀNG DI SẢN (Phong cách Charcoal)         */}
       {/* ========================================================================= */}
-      <section className="w-full bg-[#434343] py-20 text-white relative overflow-hidden border-b border-white/15 text-left">
+      <section className="w-full bg-[#434343] py-12 sm:py-16 lg:py-20 text-white relative overflow-hidden border-b border-white/15 text-left">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-[#242424] rounded-3xl border border-white/15 p-6 sm:p-10 lg:p-12 shadow-2xl space-y-10 text-left">
             
@@ -334,7 +365,7 @@ export default function HomePage({ navigate }) {
       {/* ========================================================================= */}
       {/* SECTION 4 (SÁNG): SỰ KIỆN & TỌA ĐÀM LỊCH SỬ (Có Bookmark Trái Tim)         */}
       {/* ========================================================================= */}
-      <section className="w-full bg-[#FAF8F5] py-20 text-[#213547] relative overflow-hidden border-b border-[#E2DED5] text-left">
+      <section className="w-full bg-[#FAF8F5] py-12 sm:py-16 lg:py-20 text-[#213547] relative overflow-hidden border-b border-[#E2DED5] text-left">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
           
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-left border-b border-[#E2DED5] pb-6">
@@ -359,7 +390,7 @@ export default function HomePage({ navigate }) {
           </div>
 
           {/* Grid 3 Sự kiện — Thẻ Sáng Hiện Đại có Nút Bookmark Trái Tim */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
             {upcomingEvents.map((event) => {
               const parentMuseum = museums.find(m => m.id === event.museumId);
               const isFavorited = favorites.includes(event.id);
@@ -448,14 +479,14 @@ export default function HomePage({ navigate }) {
       {/* ========================================================================= */}
       {/* SECTION 5 (TỐI): THƯỚC PHIM TƯ LIỆU DI SẢN (Cinema Theater)               */}
       {/* ========================================================================= */}
-      <section className="w-full bg-[#434343] py-20 text-white relative overflow-hidden border-b border-white/15 text-left">
+      <section className="w-full bg-[#434343] py-12 sm:py-16 lg:py-20 text-white relative overflow-hidden border-b border-white/15 text-left">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-left">
           
           <div className="space-y-2 text-left max-w-3xl">
             <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#38bdf8] block mb-1">
               CINEMATIC ARCHIVES
             </span>
-            <h2 className="font-extrabold text-3xl sm:text-4xl text-white uppercase tracking-wide text-balance leading-tight">
+            <h2 className="font-extrabold text-2xl sm:text-4xl text-white uppercase tracking-wide text-balance leading-tight">
               Thước Phim Di Sản & Ký Ức Vì Hòa Bình
             </h2>
             <p className="text-xs sm:text-sm text-neutral-200">
@@ -464,8 +495,8 @@ export default function HomePage({ navigate }) {
           </div>
 
           {/* Cinema Theater Frame */}
-          <div className="relative rounded-3xl overflow-hidden border border-white/20 bg-neutral-900 shadow-2xl">
-            <div className="relative h-72 sm:h-96 md:h-[450px] w-full overflow-hidden">
+          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-neutral-900 shadow-2xl">
+            <div className="relative h-[320px] sm:h-96 md:h-[450px] w-full overflow-hidden">
               <video
                 ref={videoRef}
                 autoPlay
@@ -487,8 +518,8 @@ export default function HomePage({ navigate }) {
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/60 pointer-events-none" />
 
               {/* Content overlay */}
-              <div className="absolute inset-0 p-6 sm:p-10 flex flex-col justify-between z-10 text-left">
-                <div className="flex items-center justify-between">
+              <div className="absolute inset-0 p-4 sm:p-8 lg:p-10 flex flex-col justify-between z-10 text-left">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-mono font-semibold uppercase tracking-widest">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] animate-pulse" />
                     <span>Thước Phim Di Sản Tư Liệu</span>
@@ -506,7 +537,7 @@ export default function HomePage({ navigate }) {
                 </div>
 
                 <div className="space-y-2 max-w-2xl text-left">
-                  <h3 className="font-extrabold text-2xl sm:text-3xl text-white leading-tight drop-shadow-md text-left">
+                  <h3 className="font-extrabold text-xl sm:text-3xl text-white leading-tight drop-shadow-md text-left">
                     Ký Ức Lịch Sử & Hành Trình Khát Vọng Vì Hòa Bình
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-200 font-light leading-relaxed drop-shadow-sm text-left">
@@ -523,7 +554,7 @@ export default function HomePage({ navigate }) {
       {/* ========================================================================= */}
       {/* SECTION 6 (SÁNG): CÂU HỎI THƯỜNG GẶP FAQ & ĐẶT VÉ (Kết nối mượt với Footer) */}
       {/* ========================================================================= */}
-      <section className="w-full bg-[#FAF8F5] py-20 text-[#213547] relative overflow-hidden border-t border-[#E2DED5] text-left">
+      <section className="w-full bg-[#FAF8F5] py-12 sm:py-16 lg:py-20 text-[#213547] relative overflow-hidden border-t border-[#E2DED5] text-left">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
           
           {/* Section Heading */}

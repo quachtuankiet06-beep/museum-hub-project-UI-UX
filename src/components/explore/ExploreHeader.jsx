@@ -58,7 +58,7 @@ export default function ExploreHeader({ navigate, lang = 'VI', onToggleLang }) {
 
   return (
     <>
-      <header className="absolute top-0 inset-x-0 z-40 h-24 px-4 sm:px-8 pt-2 flex items-center justify-between text-white select-none pointer-events-auto bg-gradient-to-b from-stone-950/90 via-stone-950/50 to-transparent">
+      <header className="absolute top-0 inset-x-0 z-40 h-24 px-4 sm:px-8 pt-2 flex items-center justify-between text-white select-none pointer-events-auto bg-gradient-to-b from-stone-950/65 via-stone-950/25 to-transparent">
         
         {/* Left: Home Return Pill */}
         <button

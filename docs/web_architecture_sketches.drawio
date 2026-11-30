@@ -1,0 +1,377 @@
+<mxfile host="65bd71144e">
+    <diagram id="diag_sitemap" name="1. Sơ Đồ Cấu Trúc Website (Sitemap Tree)">
+        <mxGraphModel dx="665" dy="587" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="101" value="&lt;h1 style=&quot;margin:0;font-size:22px;font-family:Segoe UI,Arial;color:#1A202C;&quot;&gt;🏛️ Museum Hub Vietnam — Sơ Đồ Cấu Trúc Website (Sitemap Tree)&lt;/h1&gt;&lt;p style=&quot;margin:4px 0 0;font-size:13px;color:#718096;&quot;&gt;Phân cấp kiến trúc điều hướng 4 cấp độ (Root &amp;rarr; Tính năng chính &amp;rarr; Chi tiết phân mục &amp;rarr; Phân nhánh / Sub-page)&lt;/p&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="20" width="1200" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_root" value="&lt;b style=&quot;font-size:13px;&quot;&gt;🏡 Trang Chủ (Home)&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;opacity:0.9;&quot;&gt;Route: / (hay #/home)&lt;/span&gt;" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#1E5631;strokeColor=#143d22;fontColor=#FFFFFF;align=center;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="680" y="110" width="220" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_museums" value="&lt;b style=&quot;font-size:13px;&quot;&gt;📑 Danh Sách Bảo Tàng&lt;br/&gt;(Museums Listing)&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;opacity:0.9;&quot;&gt;Route: /museums&lt;/span&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#1D4E89;strokeColor=#12345e;fontColor=#FFFFFF;align=center;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="110" y="250" width="210" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="107" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=2;endArrow=classic;endFill=1;" parent="1" source="node_root" target="node_museums" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_booking" value="&lt;b style=&quot;font-size:13px;&quot;&gt;🎟️ Đặt Vé&lt;br/&gt;(Booking)&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;opacity:0.9;&quot;&gt;Route: /booking&lt;/span&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#1D4E89;strokeColor=#12345e;fontColor=#FFFFFF;align=center;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="400" y="250" width="200" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="108" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=2;endArrow=classic;endFill=1;" parent="1" source="node_root" target="node_booking" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_explore" value="&lt;b style=&quot;font-size:13px;&quot;&gt;🔍 Khám Phá Hiện Vật&lt;br/&gt;(Explore Artifacts)&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;opacity:0.9;&quot;&gt;Route: /explore&lt;/span&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#1D4E89;strokeColor=#12345e;fontColor=#FFFFFF;align=center;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="690" y="250" width="200" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="109" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=2;endArrow=classic;endFill=1;" parent="1" source="node_root" target="node_explore" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_events" value="&lt;b style=&quot;font-size:13px;&quot;&gt;📰 Tin Tức &amp; Sự Kiện&lt;br/&gt;(News &amp; Events)&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;opacity:0.9;&quot;&gt;Route: /events&lt;/span&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#1D4E89;strokeColor=#12345e;fontColor=#FFFFFF;align=center;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="980" y="250" width="210" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="110" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=2;endArrow=classic;endFill=1;" parent="1" source="node_root" target="node_events" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_timeline" value="&lt;b style=&quot;font-size:13px;&quot;&gt;⏳ Trục Thời Gian&lt;br/&gt;(Timeline)&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;opacity:0.9;&quot;&gt;Route: /timeline&lt;/span&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#1D4E89;strokeColor=#12345e;fontColor=#FFFFFF;align=center;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="1280" y="250" width="210" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="111" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=2;endArrow=classic;endFill=1;" parent="1" source="node_root" target="node_timeline" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_museum_detail" value="&lt;b style=&quot;font-size:13px;&quot;&gt;🏛️ Chi Tiết Bảo Tàng&lt;br/&gt;(Museum Detail)&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;opacity:0.9;&quot;&gt;Route: /museum-detail?slug=:id&lt;/span&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#6A1B9A;strokeColor=#4a126d;fontColor=#FFFFFF;align=center;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="110" y="390" width="210" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="112" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=2;endArrow=classic;endFill=1;" parent="1" source="node_museums" target="node_museum_detail" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_booking_confirm" value="&lt;b style=&quot;font-size:13px;&quot;&gt;📋 Xác Nhận Đặt Vé&lt;br/&gt;(Booking Confirmation)&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;opacity:0.9;&quot;&gt;Route: /booking/confirmation&lt;/span&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#6A1B9A;strokeColor=#4a126d;fontColor=#FFFFFF;align=center;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="400" y="390" width="200" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="113" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=2;endArrow=classic;endFill=1;" parent="1" source="node_booking" target="node_booking_confirm" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_explore_coll" value="&lt;b style=&quot;font-size:13px;&quot;&gt;📦 Bộ Sưu Tập Hiện Vật&lt;br/&gt;(Artifact Collections)&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;opacity:0.9;&quot;&gt;Panel: Collections&lt;/span&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#6A1B9A;strokeColor=#4a126d;fontColor=#FFFFFF;align=center;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="690" y="390" width="200" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="114" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=2;endArrow=classic;endFill=1;" parent="1" source="node_explore" target="node_explore_coll" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_events_filter" value="&lt;b style=&quot;font-size:13px;&quot;&gt;🎯 Bộ Lọc Sự Kiện&lt;br/&gt;(BT / Tháng / Thể loại)&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;opacity:0.9;&quot;&gt;Sub-view: Filter Events&lt;/span&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#6A1B9A;strokeColor=#4a126d;fontColor=#FFFFFF;align=center;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="980" y="390" width="210" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="115" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=2;endArrow=classic;endFill=1;" parent="1" source="node_events" target="node_events_filter" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_timeline_era" value="&lt;b style=&quot;font-size:13px;&quot;&gt;⌛ Khám Phá Hiện Vật Theo Kỷ Nguyên&lt;br/&gt;(Artifacts by Era)&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;opacity:0.9;&quot;&gt;Interactive Era View&lt;/span&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#6A1B9A;strokeColor=#4a126d;fontColor=#FFFFFF;align=center;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="1280" y="390" width="210" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="116" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=2;endArrow=classic;endFill=1;" parent="1" source="node_timeline" target="node_timeline_era" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_museum_events" value="&lt;b style=&quot;font-size:13px;&quot;&gt;🗓️ Sự Kiện Bảo Tàng&lt;br/&gt;(Museum Events)&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;opacity:0.9;&quot;&gt;Section: Sự Kiện Nổi Bật&lt;/span&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#825A00;strokeColor=#593d00;fontColor=#FFFFFF;align=center;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="530" width="180" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="117" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=2;endArrow=classic;endFill=1;" parent="1" source="node_museum_detail" target="node_museum_events" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_museum_exhibitions" value="&lt;b style=&quot;font-size:13px;&quot;&gt;🖼️ Trưng Bày Thường Xuyên &amp; Chuyên Đề&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;opacity:0.9;&quot;&gt;Section: Không Gian Trưng Bày&lt;/span&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#825A00;strokeColor=#593d00;fontColor=#FFFFFF;align=center;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="220" y="530" width="200" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="118" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=2;endArrow=classic;endFill=1;" parent="1" source="node_museum_detail" target="node_museum_exhibitions" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_artifact_detail" value="&lt;b style=&quot;font-size:13px;&quot;&gt;🏺 Chi Tiết Hiện Vật&lt;br/&gt;(Artifact Detail Modal / Page)&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;opacity:0.9;&quot;&gt;Modal: ArtifactModal.jsx&lt;/span&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#825A00;strokeColor=#593d00;fontColor=#FFFFFF;align=center;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="680" y="530" width="220" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="119" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=2;endArrow=classic;endFill=1;" parent="1" source="node_explore_coll" target="node_artifact_detail" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="diag_home" name="2. Phác Thảo Trang Chủ (Home)">
+        <mxGraphModel dx="739" dy="652" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1600" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="201" value="&lt;h2 style=&quot;margin:0;&quot;&gt;PHÁC THẢO BỐ CỤC TRANG CHỦ (HOMEPAGE SKETCH — ĐỦ 7 SECTIONS)&lt;/h2&gt;&lt;p style=&quot;margin:2px 0 0;font-size:12px;font-weight:normal;color:#666;&quot;&gt;Bám sát 100% cấu trúc HomePage.jsx: Cổng 3D, Welcome Pavilion, 4 Bảo tàng, Giới thiệu hệ thống, Sự kiện, Video Cinema, FAQ&lt;/p&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="15" width="850" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="202" value="Background" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#A1A1AA;fontSize=12;rotation=-90;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="650" width="50" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="203" value="Background" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#A1A1AA;fontSize=12;rotation=-90;" parent="1" vertex="1">
+                    <mxGeometry x="1130" y="650" width="50" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="204" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F5;strokeColor=#D4D4D8;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="75" width="920" height="1480" as="geometry"/>
+                </mxCell>
+                <mxCell id="205" value="Logo&lt;br/&gt;BẢO TÀNG VIỆT NAM&lt;br/&gt;&lt;span style=&quot;font-size:10px;font-weight:normal;&quot;&gt;DI SẢN &amp; HÒA BÌNH&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="205" y="90" width="180" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="206" value="Navigation Menu&lt;br/&gt;Trang chủ &amp;nbsp;|&amp;nbsp; Bảo tàng &amp;nbsp;|&amp;nbsp; Khám phá &amp;nbsp;|&amp;nbsp; Trục thời gian &amp;nbsp;|&amp;nbsp; Đặt vé &amp;nbsp;|&amp;nbsp; Sự kiện &amp;nbsp;|&amp;nbsp; [🔍]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="395" y="90" width="520" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="207" value="Button&lt;br/&gt;ĐẶT VÉ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="925" y="90" width="170" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="208" value="SECTION 0 (TỐI): CỔNG TIỀN SẢNH BẢO TÀNG 3D (3D Dynamic Entrance Portal)&lt;br/&gt;&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;Chuỗi tương tác cánh cửa di sản mở ra khi người dùng cuộn chuột (Scroll-driven frame sequence)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1C2024;strokeColor=#0C1014;fontColor=#FFFFFF;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="205" y="155" width="890" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="209" value="SECTION 1 (SÁNG): SOLEMN HERITAGE WELCOME PAVILION&lt;br/&gt;&lt;b&gt;BẢO TÀNG VÌ HÒA BÌNH &amp; KÝ ỨC DÂN TỘC&lt;/b&gt;&lt;br/&gt;&lt;i&gt;&quot;Cánh cửa mở ra hàng ngàn năm văn hiến, nơi quá khứ hào hùng soi sáng hiện tại và truyền đi thông điệp hòa bình bất diệt.&quot;&lt;/i&gt;&lt;br/&gt;--------------------------------------------------------------------------------------------------------------------------------&lt;br/&gt;[ Card 1: Hệ Thống Đa Bảo Tàng ] &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; [ Card 2: Kho Di Sản Số Hóa ] &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; [ Card 3: Trải Nghiệm Tham Quan ]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A1A1AA;fontColor=#27272A;fontSize=11;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="205" y="280" width="890" height="115" as="geometry"/>
+                </mxCell>
+                <mxCell id="210" value="SECTION 2 (TỐI): HỆ THỐNG ĐA BẢO TÀNG SỐ HÓA — KHÔNG GIAN BẢO TÀNG TIÊU BIỂU" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="205" y="410" width="890" height="35" as="geometry"/>
+                </mxCell>
+                <mxCell id="211" value="Box 1: BT Chứng Tích Chiến Tranh&lt;br/&gt;Ảnh + Category Pill&lt;br/&gt;Mô tả ngắn &amp; Giờ mở cửa&lt;br/&gt;[Khám phá không gian &amp;rarr;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1C2024;strokeColor=#0C1014;fontColor=#FFFFFF;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="205" y="455" width="210" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="212" value="Box 2: BT Mỹ Thuật Việt Nam&lt;br/&gt;Ảnh + Category Pill&lt;br/&gt;Mô tả ngắn &amp; Giờ mở cửa&lt;br/&gt;[Khám phá không gian &amp;rarr;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1C2024;strokeColor=#0C1014;fontColor=#FFFFFF;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="430" y="455" width="210" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="213" value="Box 3: BT Lịch Sử TP.HCM&lt;br/&gt;Ảnh + Category Pill&lt;br/&gt;Mô tả ngắn &amp; Giờ mở cửa&lt;br/&gt;[Khám phá không gian &amp;rarr;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1C2024;strokeColor=#0C1014;fontColor=#FFFFFF;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="655" y="455" width="210" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="214" value="Box 4: BT Thành Phố Hồ Chí Minh&lt;br/&gt;Ảnh + Category Pill&lt;br/&gt;Mô tả ngắn &amp; Giờ mở cửa&lt;br/&gt;[Khám phá không gian &amp;rarr;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1C2024;strokeColor=#0C1014;fontColor=#FFFFFF;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="885" y="455" width="210" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="215" value="SECTION 3 (SÁNG): VỀ HỆ THỐNG BẢO TÀNG DI SẢN (SỨ MỆNH &amp; CHỈ SỐ BẢO CHỨNG)&lt;br/&gt;&lt;b&gt;BẢO TỒN KÝ ỨC LỊCH SỬ &amp; LAN TỎA THÔNG ĐIỆP VÌ HÒA BÌNH&lt;/b&gt;&lt;br/&gt;• Kế thừa tinh thần từ ICOM &amp; INMP: &quot;Chứng tích lịch sử là lời hiệu triệu cho lương tri nhân loại cùng gìn giữ hòa bình.&quot;&lt;br/&gt;• 3 Chỉ số bảo chứng: &lt;b&gt;[#1 Châu Á - Tripadvisor]&lt;/b&gt; &amp;nbsp;|&amp;nbsp; &lt;b&gt;[100.000+ Hiện vật &amp; Kỷ vật]&lt;/b&gt; &amp;nbsp;|&amp;nbsp; &lt;b&gt;[2M+ Du khách quốc tế/năm]&lt;/b&gt;&lt;br/&gt;• 3 Trụ cột hoạt động: [Trụ cột 1: Nghiên cứu &amp; Giám định] &amp;nbsp;|&amp;nbsp; [Trụ cột 2: Giáo dục di sản] &amp;nbsp;|&amp;nbsp; [Trụ cột 3: Công nghệ số hóa 3D]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A1A1AA;fontColor=#27272A;fontSize=11;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="205" y="620" width="890" height="155" as="geometry"/>
+                </mxCell>
+                <mxCell id="216" value="SECTION 4 (TỐI): SỰ KIỆN &amp; TỌA ĐÀM LỊCH SỬ (SỰ KIỆN SẮP DIỄN RA)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="205" y="790" width="890" height="35" as="geometry"/>
+                </mxCell>
+                <mxCell id="217" value="Sự kiện 1: Tọa đàm Ký ức&lt;br/&gt;Ảnh + Badge &quot;Sắp diễn ra&quot;&lt;br/&gt;Ngày: 20/11/2026 • 09:00&lt;br/&gt;Địa điểm: BT Chứng tích CT&lt;br/&gt;[Đăng ký tham gia &amp;rarr;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1C2024;strokeColor=#0C1014;fontColor=#FFFFFF;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="205" y="835" width="285" height="145" as="geometry"/>
+                </mxCell>
+                <mxCell id="218" value="Sự kiện 2: Triển lãm Mỹ thuật&lt;br/&gt;Ảnh + Badge &quot;Sắp diễn ra&quot;&lt;br/&gt;Ngày: 25/11/2026 • 14:00&lt;br/&gt;Địa điểm: BT Mỹ thuật VN&lt;br/&gt;[Đăng ký tham gia &amp;rarr;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1C2024;strokeColor=#0C1014;fontColor=#FFFFFF;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="505" y="835" width="285" height="145" as="geometry"/>
+                </mxCell>
+                <mxCell id="219" value="Sự kiện 3: Tour đêm Khảo cổ&lt;br/&gt;Ảnh + Badge &quot;Sắp diễn ra&quot;&lt;br/&gt;Ngày: 30/11/2026 • 18:30&lt;br/&gt;Địa điểm: BT Lịch sử TP.HCM&lt;br/&gt;[Đăng ký tham gia &amp;rarr;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1C2024;strokeColor=#0C1014;fontColor=#FFFFFF;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="805" y="835" width="290" height="145" as="geometry"/>
+                </mxCell>
+                <mxCell id="220" value="SECTION 5 (SÁNG): THƯỚC PHIM DI SẢN &amp; KÝ ỨC VÌ HÒA BÌNH (CINEMA THEATER FRAME)&lt;br/&gt;Khung video tư liệu lịch sử chạy ngầm (bgvideo.mp4) + Nút Tạm dừng / Phát tiếp&lt;br/&gt;&lt;i&gt;&quot;Thước phim ghi lại những khoảnh khắc sống động của hiện vật, không gian trưng bày và thông điệp hòa bình.&quot;&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="205" y="995" width="890" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="221" value="SECTION 6 (TỐI): CÂU HỎI THƯỜNG GẶP FAQ (Left 8 Cols)&lt;br/&gt;• Accordion 1: Giờ mở cửa &amp; Biểu phí tham quan các bảo tàng? (Đóng/Mở)&lt;br/&gt;• Accordion 2: Quy định chụp ảnh, quay phim và thuyết minh viên?&lt;br/&gt;• Accordion 3: Chính sách miễn giảm vé cho học sinh, sinh viên, người cao tuổi?&lt;br/&gt;• Accordion 4: Hướng dẫn đặt vé tham quan theo đoàn và liên hệ trước?" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1C2024;strokeColor=#0C1014;fontColor=#FFFFFF;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="205" y="1130" width="570" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="222" value="Box Hỗ Trợ &amp; Đặt Vé (Right 4 Cols)&lt;br/&gt;&lt;b&gt;VÉ THAM QUAN TRỰC TUYẾN&lt;/b&gt;&lt;br/&gt;Nhận mã QR không cần xếp hàng&lt;br/&gt;[ Mua vé trực tuyến ngay &amp;rarr; ]&lt;br/&gt;&lt;br/&gt;Hotline: (028) 3930 2112&lt;br/&gt;Hỗ trợ online: 1900 6886" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A1A1AA;fontColor=#27272A;fontSize=11;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="790" y="1130" width="305" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="223" value="Footer Area: Logo Bảo Tàng Việt Nam &amp;nbsp;|&amp;nbsp; Hệ thống bảo tàng &amp;nbsp;|&amp;nbsp; Bản quyền &amp;copy; 2026 Museum Hub Vietnam" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="205" y="1305" width="890" height="50" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="diag_museums" name="3. Phác Thảo Bảo Tàng (Listing &amp; Detail)">
+        <mxGraphModel dx="831" dy="734" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1600" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="224" value="&lt;h3 style=&quot;margin:0;&quot;&gt;1. PHÁC THẢO DANH SÁCH BẢO TÀNG (/museums — CÓ KHUNG TIÊU BIỂU ACCORDION)&lt;/h3&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="15" width="720" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="225" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F5;strokeColor=#D4D4D8;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="55" width="720" height="1200" as="geometry"/>
+                </mxCell>
+                <mxCell id="226" value="Logo &amp; Main Navbar" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="70" width="690" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="227" value="Header Section (Padding-top chống che chữ):&lt;br/&gt;&lt;b&gt;DI SẢN DÂN TỘC &amp; KHÔNG GIAN TRƯNG BÀY&lt;/b&gt;&lt;br/&gt;Hội tụ các bảo tàng cấp quốc gia và thành phố. Khám phá kho tàng bảo vật, lịch sử hào hùng, mỹ thuật đỉnh cao." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="125" width="690" height="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="228" value="SECTION 1: BẢO TÀNG TIÊU BIỂU NỔI BẬT (QATAR ACCORDION SHOWCASE)&lt;br/&gt;Subheading: ✦ TIÊU ĐIỂM DI SẢN • FEATURED DESTINATIONS&lt;br/&gt;-----------------------------------------------------------------------------------------------------------------------&lt;br/&gt;┌────────────┐ ┌───────────────────────────────────┐ ┌────────────┐ ┌────────────┐&lt;br/&gt;│ Slat 1:    │ │ Slat 2 (Active/Expanded):         │ │ Slat 3:    │ │ Slat 4:    │&lt;br/&gt;│ BT Chứng   │ │ BẢO TÀNG MỸ THUẬT VIỆT NAM        │ │ BT Lịch Sử │ │ BT TP.HCM  │&lt;br/&gt;│ Tích CT    │ │ • Ảnh kiệt tác sơn mài nền lớn    │ │ TP.HCM     │ │            │&lt;br/&gt;│ (Thu gọn)  │ │ • Tag: VIETNAM FINE ARTS MUSEUM   │ │ (Thu gọn)  │ │ (Thu gọn)  │&lt;br/&gt;│ [ &amp;rarr; ]        │ │ • [ Xem chi tiết bảo tàng &amp;rarr; ]       │ │ [ &amp;rarr; ]        │ │ [ &amp;rarr; ]        │&lt;br/&gt;└────────────┘ └───────────────────────────────────┘ └────────────┘ └────────────┘" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A1A1AA;fontColor=#27272A;fontSize=11;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="210" width="690" height="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="229" value="SECTION 2: DANH MỤC TẤT CẢ BẢO TÀNG (FRANS HALS SLIDER &amp; GRID)&lt;br/&gt;Title: BẢO TÀNG VIỆT NAM (DANH MỤC TOÀN DIỆN) • Sub: HỆ THỐNG DI SẢN LỊCH SỬ&lt;br/&gt;Search &amp; Filters: [ Tìm bảo tàng... ] &amp;nbsp;&amp;nbsp; [ Tất cả ] &amp;nbsp; [ Lịch sử-Chiến tranh ] &amp;nbsp; [ Mỹ thuật ] &amp;nbsp; [ Khảo cổ ]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="465" width="690" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="230" value="Thẻ 1: BT Chứng Tích Chiến Tranh&lt;br/&gt;Ảnh bìa lớn | Pill Chiến tranh&lt;br/&gt;28 Võ Văn Tần, Q.3, TP.HCM&lt;br/&gt;07:30 - 17:30 • 20.000 hiện vật&lt;br/&gt;[Khám phá không gian &amp;rarr;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="560" width="335" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="231" value="Thẻ 2: BT Mỹ Thuật Việt Nam&lt;br/&gt;Ảnh bìa lớn | Pill Mỹ thuật&lt;br/&gt;66 Nguyễn Thái Học, Ba Đình, Hà Nội&lt;br/&gt;08:30 - 17:00 • 20.000 hiện vật&lt;br/&gt;[Khám phá không gian &amp;rarr;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="420" y="560" width="335" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="232" value="Thẻ 3: BT Lịch Sử TP.HCM&lt;br/&gt;Ảnh bìa lớn | Pill Khảo cổ&lt;br/&gt;Số 2 Nguyễn Bỉnh Khiêm, Q.1, TP.HCM&lt;br/&gt;08:00 - 17:00 • 40.000 hiện vật&lt;br/&gt;[Khám phá không gian &amp;rarr;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="755" width="335" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="233" value="Thẻ 4: BT Thành Phố Hồ Chí Minh&lt;br/&gt;Ảnh bìa lớn | Pill Văn hóa đô thị&lt;br/&gt;65 Lý Tự Trọng, Q.1, TP.HCM&lt;br/&gt;07:30 - 17:00 • 25.000 hiện vật&lt;br/&gt;[Khám phá không gian &amp;rarr;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="420" y="755" width="335" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="234" value="Footer Area" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="955" width="690" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="235" value="&lt;h3 style=&quot;margin:0;&quot;&gt;2. PHÁC THẢO CHI TIẾT BẢO TÀNG (/museum-detail — 3 SECTIONS THỰC TẾ)&lt;/h3&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="800" y="15" width="750" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="236" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F5;strokeColor=#D4D4D8;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="800" y="55" width="750" height="1200" as="geometry"/>
+                </mxCell>
+                <mxCell id="237" value="Logo &amp; Main Navbar" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="815" y="70" width="720" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="238" value="HERO COVER BANNER:&lt;br/&gt;&lt;b&gt;TÊN BẢO TÀNG (PLAYFAIR DISPLAY)&lt;/b&gt; &amp;nbsp;|&amp;nbsp; &lt;i&gt;Tên Tiếng Anh&lt;/i&gt;&lt;br/&gt;Category Pill | Mô tả ngắn tổng quan di sản | Địa chỉ • Giờ mở cửa • Hotline&lt;br/&gt;[ 🎟️ Đặt vé tham quan ngay ] &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; [ 📋 Sao chép liên kết chia sẻ ]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1C2024;strokeColor=#0C1014;fontColor=#FFFFFF;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="815" y="125" width="720" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="239" value="SECTION 1: KHÔNG GIAN TRƯNG BÀY (STORIES SCROLLING FRAMES)&lt;br/&gt;HỆ THỐNG PHÒNG TRƯNG BÀY THƯỜNG XUYÊN &amp; CHUYÊN ĐỀ&lt;br/&gt;-----------------------------------------------------------------------------------------------------------------------&lt;br/&gt;Dải thẻ không gian trưng bày trượt ngang (khung ảnh bo góc rounded-2xl):&lt;br/&gt;┌───────────────────────────────────┐ ┌───────────────────────────────────┐&lt;br/&gt;│ [ Ảnh phòng trưng bày rounded-2xl ]│ │ [ Ảnh phòng trưng bày rounded-2xl ]│&lt;br/&gt;│ ┌───────────────────────────────┐ │ │ ┌───────────────────────────────┐ │&lt;br/&gt;│ │ Khung đè info (rounded-2xl)   │ │ │ │ Khung đè info (rounded-2xl)   │ │&lt;br/&gt;│ │ Phòng 1: Sự Thật Lịch Sử      │ │ │ │ Khu Vũ Khí Ngoài Trời         │ │&lt;br/&gt;│ │ 45 hiện vật • Tư liệu phóng viên│ │ │ │ Xe tăng M48, Pháo 175mm       │ │&lt;br/&gt;│ └───────────────────────────────┘ │ │ └───────────────────────────────┘ │&lt;br/&gt;└───────────────────────────────────┘ └───────────────────────────────────┘&lt;br/&gt;[ XEM TẤT CẢ KHÔNG GIAN (Nút bo tròn rounded-full) &amp;rarr; Mở Modal rounded-3xl ]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A1A1AA;fontColor=#27272A;fontSize=11;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="815" y="250" width="720" height="260" as="geometry"/>
+                </mxCell>
+                <mxCell id="240" value="SECTION 2 (NỀN TỐI #434343): LỘ TRÌNH THAM QUAN (TIMELINE SLIDER)&lt;br/&gt;HÀNH TRÌNH KHÁM PHÁ THEO THỜI LƯỢNG: [ Tour 45 Phút ] &amp;nbsp; [ Tour 60 Phút ] &amp;nbsp; [ Tour 90 Phút ]&lt;br/&gt;-----------------------------------------------------------------------------------------------------------------------&lt;br/&gt;Thanh trượt Carousel các trạm dừng chân tương tác (Interactive Stops):&lt;br/&gt;• Trạm 1: Xe tăng M48 Patton (15 phút) — Câu chuyện &amp; Mẹo quan sát — [ 🔊 Nghe Audio Guide ]&lt;br/&gt;• Trạm 2: Máy bay cường kích A-37B (15 phút) — Thuyết minh chiến dịch&lt;br/&gt;• Trạm 3: Chuồng cọp Côn Đảo (20 phút) — Ký ức lao tù &amp; Khát vọng hòa bình" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1C2024;strokeColor=#0C1014;fontColor=#FFFFFF;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="815" y="525" width="720" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="241" value="SECTION 3: SỰ KIỆN NỔI BẬT (SLIDER PHONG CÁCH OUR HIGHLIGHTS)&lt;br/&gt;HOẠT ĐỘNG, TRIỂN LÃM &amp; TỌA ĐÀM TẠI BẢO TÀNG&lt;br/&gt;-----------------------------------------------------------------------------------------------------------------------&lt;br/&gt;Slider thẻ sự kiện: [ Triển lãm chuyên đề ] &amp;nbsp;|&amp;nbsp; [ Tọa đàm nhân chứng ] &amp;nbsp;|&amp;nbsp; [ Workshop lịch sử ]&lt;br/&gt;Ảnh sự kiện, ngày giờ, địa điểm phòng hội thảo, trạng thái Sắp diễn ra, nút [ Đăng ký tham gia &amp;rarr; ]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="815" y="700" width="720" height="135" as="geometry"/>
+                </mxCell>
+                <mxCell id="242" value="Sub-view: MODAL TẤT CẢ KHÔNG GIAN TRƯNG BÀY (Hộp thoại bo góc rounded-3xl, khóa cuộn trang nền)&lt;br/&gt;Header tìm kiếm phòng | Lưới các phòng trưng bày | Lăn chuột cuộn mượt mà trực tiếp trong modal" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A1A1AA;fontColor=#27272A;fontSize=11;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="815" y="850" width="720" height="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="243" value="Footer Area: Liên hệ &amp; Bản quyền" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="815" y="940" width="720" height="45" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="diag_booking" name="4. Phác Thảo Đặt Vé &amp; Vé QR (Booking)">
+        <mxGraphModel dx="665" dy="587" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1400" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="244" value="&lt;h3 style=&quot;margin:0;&quot;&gt;1. PHÁC THẢO QUY TRÌNH ĐẶT VÉ TRỰC TUYẾN (/booking)&lt;/h3&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="20" width="650" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="245" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F5;strokeColor=#D4D4D8;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="60" width="700" height="800" as="geometry"/>
+                </mxCell>
+                <mxCell id="246" value="Logo &amp; Main Navigation Bar" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="75" width="670" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="247" value="Progress Stepper Bar:&lt;br/&gt;[1. Chọn bảo tàng &amp; ngày] &amp;rarr; [2. Chọn loại vé &amp; số lượng] &amp;rarr; [3. Thông tin &amp; Thanh toán]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="135" width="670" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="248" value="Body Area (Left 8 Cols):&lt;br/&gt;&lt;b&gt;BƯỚC 1: CHỌN ĐIỂM ĐẾN &amp; NGÀY&lt;/b&gt;&lt;br/&gt;• Dropdown: Chọn bảo tàng (4 bảo tàng)&lt;br/&gt;• Date Picker: Chọn ngày tham quan&lt;br/&gt;&lt;br/&gt;&lt;b&gt;BƯỚC 2: CHỌN LOẠI VÉ&lt;/b&gt;&lt;br/&gt;• Vé người lớn (40.000đ) [-] 2 [+]&lt;br/&gt;• Vé học sinh/sinh viên (20.000đ) [-] 1 [+]&lt;br/&gt;• Vé trẻ em / người khuyết tật (Miễn phí)&lt;br/&gt;&lt;br/&gt;&lt;b&gt;BƯỚC 3: THÔNG TIN KHÁCH HÀNG (KHÔNG CẦN LOGIN)&lt;/b&gt;&lt;br/&gt;• Họ và tên | SĐT | Email nhận vé&lt;br/&gt;• Phương thức: MoMo / Thẻ ATM / QR Code" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A1A1AA;fontColor=#27272A;fontSize=11;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="195" width="430" height="380" as="geometry"/>
+                </mxCell>
+                <mxCell id="249" value="Side Bar (Right 4 Cols):&lt;br/&gt;&lt;b&gt;HÓA ĐƠN TẠM TÍNH&lt;/b&gt;&lt;br/&gt;• Bảo tàng đã chọn&lt;br/&gt;• Ngày tham quan: 15/11/2026&lt;br/&gt;• 2x Vé người lớn: 80.000đ&lt;br/&gt;• 1x Vé sinh viên: 20.000đ&lt;br/&gt;---------------------------&lt;br/&gt;&lt;b&gt;TỔNG TIỀN: 100.000đ&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;[XÁC NHẬN THANH TOÁN &amp;rarr;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="510" y="195" width="225" height="380" as="geometry"/>
+                </mxCell>
+                <mxCell id="250" value="Footer Area" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="595" width="670" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="251" value="&lt;h3 style=&quot;margin:0;&quot;&gt;2. PHÁC THẢO VÉ ĐIỆN TỬ E-TICKET CHECK-IN (/booking/confirmation)&lt;/h3&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="800" y="20" width="650" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="252" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F5;strokeColor=#D4D4D8;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="800" y="60" width="650" height="800" as="geometry"/>
+                </mxCell>
+                <mxCell id="253" value="Logo &amp; Nav Bar" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="815" y="75" width="620" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="254" value="Header: XÁC NHẬN ĐẶT VÉ THÀNH CÔNG 🎉" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="815" y="135" width="620" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="255" value="&lt;b&gt;KHUNG VÉ ĐIỆN TỬ (E-TICKET CARD)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;[ KHUNG MÃ QR CODE THANH TOÁN / CHECK-IN ]&lt;br/&gt;Mã vé: &lt;b&gt;VN-MUSEUM-8921&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;• Bảo tàng: Bảo tàng Chứng tích Chiến tranh&lt;br/&gt;• Khách hàng: Nguyễn Văn A • 0912 345 678&lt;br/&gt;• Ngày tham quan: 15/11/2026 • 08:30 - 17:00&lt;br/&gt;• Số lượng: 03 vé (2 Người lớn, 1 Sinh viên)&lt;br/&gt;• Trạng thái: ĐÃ THANH TOÁN (PAID)&lt;br/&gt;&lt;br/&gt;[ 📥 Tải vé PDF ] &amp;nbsp;&amp;nbsp;&amp;nbsp; [ 🖨️ In vé điện tử ] &amp;nbsp;&amp;nbsp;&amp;nbsp; [ 🏠 Về trang chủ ]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A1A1AA;fontColor=#27272A;fontSize=11;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="860" y="200" width="530" height="360" as="geometry"/>
+                </mxCell>
+                <mxCell id="256" value="Footer: Hỗ trợ khách đặt vé hotline 1900 6886" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="815" y="595" width="620" height="45" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="diag_explore" name="5. Phác Thảo Khám Phá &amp; Hiện Vật (Explore)">
+        <mxGraphModel dx="1422" dy="850" grid="1" gridSize="10" page="1" pageWidth="1920" pageHeight="1400">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="257" value="&lt;h3 style=&quot;margin:0;&quot;&gt;1. SÂN KHẤU KHÁM PHÁ HIỆN VẬT (/explore) &amp; BỘ SƯU TẬP (Collections Panel)&lt;/h3&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;" vertex="1" parent="1">
+                    <mxGeometry x="50" y="20" width="800" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="258" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F5;strokeColor=#D4D4D8;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="50" y="60" width="750" height="850" as="geometry"/>
+                </mxCell>
+                <mxCell id="259" value="Logo &amp; Nav Bar" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="65" y="75" width="720" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="260" value="Interactive Stage (5 Slats Co Giãn Toàn Màn Hình — Không icon AI, Không box quote thừa):&lt;br/&gt;------------------------------------------------------------------------------------------------&lt;br/&gt;[ Slat 1: Mở rộng (Active) - BẢO VẬT TRANH EM THÚY ] | [Slat 2] | [Slat 3] | [Slat 4] | [Slat 5]&lt;br/&gt;• Ảnh kiệt tác nền toàn màn hình&lt;br/&gt;• Huy hiệu text-only &quot;Bảo vật Quốc gia&quot;&lt;br/&gt;• Tên hiện vật &amp; Xuất xứ bảo tàng&lt;br/&gt;• [Chiêm ngưỡng bảo vật / Xem hiện vật &amp;rarr;] &amp;nbsp;&amp;nbsp; [Xem thêm từ bảo tàng này &amp;rarr;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="65" y="135" width="720" height="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="261" value="Explore Dock (Nổi dưới đáy màn hình):&lt;br/&gt;[ 🏛️ Khám phá cổ vật bảo tàng ] &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; [ 🏺 Bộ lọc chất liệu ] &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; [ 🔍 Tìm nhanh ]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="65" y="370" width="720" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="262" value="&lt;b&gt;BỘ SƯU TẬP HIỆN VẬT (Collections Panel Trượt Lên)&lt;/b&gt;&lt;br/&gt;Header: Bộ lọc chất liệu (Kim loại, Gỗ, Gốm sứ, Sơn mài...) | Switch: Chỉ xem Bảo vật QG&lt;br/&gt;Lưới 4 Cột Thẻ Hiện Vật (Portrait Cards):&lt;br/&gt;┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐&lt;br/&gt;│  Ảnh (3:4)  │ │  Ảnh (3:4)  │ │  Ảnh (3:4)  │ │  Ảnh (3:4)  │&lt;br/&gt;│  [🔊 Nghe]  │ │  [🔊 Nghe]  │ │  [🔊 Nghe]  │ │  [🔊 Nghe]  │&lt;br/&gt;│ Tên hiện vật│ │ Tên hiện vật│ │ Tên hiện vật│ │ Tên hiện vật│&lt;br/&gt;│  Niên đại   │ │  Niên đại   │ │  Niên đại   │ │  Niên đại   │&lt;br/&gt;└─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A1A1AA;fontColor=#27272A;fontSize=11;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="65" y="440" width="720" height="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="263" value="&lt;h3 style=&quot;margin:0;&quot;&gt;2. PHÁC THẢO MODAL CHI TIẾT HIỆN VẬT (ArtifactModal.jsx)&lt;/h3&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;" vertex="1" parent="1">
+                    <mxGeometry x="830" y="20" width="650" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="264" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F5;strokeColor=#D4D4D8;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="830" y="60" width="650" height="850" as="geometry"/>
+                </mxCell>
+                <mxCell id="265" value="Backdrop Mờ (Dark Glass Blur Overlay)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="845" y="75" width="620" height="35" as="geometry"/>
+                </mxCell>
+                <mxCell id="266" value="&lt;b&gt;CỬA SỔ PHÓNG TO CHI TIẾT HIỆN VẬT (Artifact Modal Dialog - rounded-3xl)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="845" y="120" width="620" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="267" value="Cột Trái (Visual Showcase):&lt;br/&gt;&lt;br/&gt;[ KHUNG ẢNH LỚN HD CHÍNH ]&lt;br/&gt;Tỉ lệ 4:5 sắc nét&lt;br/&gt;Badge: BẢO VẬT QUỐC GIA&lt;br/&gt;&lt;br/&gt;[ Dải ảnh thumbnail đa góc độ ]&lt;br/&gt;Góc nhìn #1 | Góc nhìn #2 | Góc nhìn #3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A1A1AA;fontColor=#27272A;fontSize=11;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="855" y="175" width="285" height="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="268" value="Cột Phải (Story &amp; Audio Guide):&lt;br/&gt;&lt;br/&gt;&lt;b&gt;TÊN HIỆN VẬT SERIF LỚN&lt;/b&gt;&lt;br/&gt;Niên đại: Thế kỷ 17 • Xuất xứ bảo tàng&lt;br/&gt;&lt;br/&gt;&lt;b&gt;KHUNG PHÁT THUYẾT MINH AUDIO:&lt;/b&gt;&lt;br/&gt;[ ▶ Phát thuyết minh ] &amp;nbsp; [ 1x / 1.25x ]&lt;br/&gt;Thanh sóng âm tua thời gian 01:14 / 03:30&lt;br/&gt;&lt;br/&gt;&lt;b&gt;CÂU CHUYỆN LỊCH SỬ &amp; GIÁ TRỊ:&lt;/b&gt;&lt;br/&gt;Chi tiết xuất xứ, chứng tích thời đại và ý nghĩa nghệ thuật đặc sắc.&lt;br/&gt;&lt;br/&gt;[ ⏳ Khám phá trên Trục thời gian &amp;rarr; ]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="1155" y="175" width="300" height="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="269" value="Nút [ ✕ Đóng cửa sổ ] (Góc trên phải) &amp; Khóa cuộn trang chính khi mở" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="845" y="640" width="620" height="45" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="diag_timeline" name="6. Phác Thảo Trục Thời Gian Thực Tế (Timeline)">
+        <mxGraphModel dx="1422" dy="850" grid="1" gridSize="10" page="1" pageWidth="1920" pageHeight="1400">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="270" value="&lt;h3 style=&quot;margin:0;&quot;&gt;1. TRẠNG THÁI 1: SẢNH KỶ NGUYÊN (TIMELINE LANDING — !activeEraId)&lt;/h3&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;" vertex="1" parent="1">
+                    <mxGeometry x="50" y="15" width="700" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="271" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F5;strokeColor=#D4D4D8;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="50" y="55" width="700" height="780" as="geometry"/>
+                </mxCell>
+                <mxCell id="272" value="Logo &amp; Main Navbar" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="65" y="70" width="670" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="273" value="&lt;b&gt;FULLSCREEN HERO COVER BANNER:&lt;/b&gt;&lt;br/&gt;Ảnh nền di sản (background_header_timeline_module.jpg) + Lớp phủ tối điện ảnh&lt;br/&gt;&lt;br/&gt;&lt;b style=&quot;font-size:18px;&quot;&gt;DÒNG CHẢY DI SẢN NGÀN NĂM&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;i&gt;&quot;Hành trình du hành qua 5 kỷ nguyên hào hùng của dân tộc Việt Nam, kết nối trọn vẹn kho tàng bảo vật và chứng tích lịch sử từ các bảo tàng hàng đầu.&quot;&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1C2024;strokeColor=#0C1014;fontColor=#FFFFFF;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="65" y="130" width="670" height="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="274" value="&lt;b&gt;THANH NGANG CHỌN KỶ NGUYÊN KHÁM PHÁ (BOTTOM ERA NAVIGATOR - rounded-3xl):&lt;/b&gt;&lt;br/&gt;Dải thẻ kỷ nguyên bo góc lớn đặt tại chân màn hình sảnh:&lt;br/&gt;┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐&lt;br/&gt;│ 01 [Badge 8] │ │ 02 [Badge 7] │ │ 03 [Badge 9] │ │ 04 [Badge12] │ │ 05 [Badge 6] │&lt;br/&gt;│ Tiền Sử &amp;    │ │ Phong Kiến &amp; │ │ Đô Thị Sài   │ │ Kháng Chiến  │ │ Đương Đại &amp;  │&lt;br/&gt;│ Sơ Sử        │ │ Quân Chủ     │ │ Gòn Cận Đại  │ │ Vì Hòa Bình  │ │ Hội Nhập     │&lt;br/&gt;│ Trước TK X   │ │ TK X - XIX   │ │ Đầu TK XIX   │ │ 1945 - 1975  │ │ 1975 - Nay   │&lt;br/&gt;└──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘&lt;br/&gt;(Khi click vào 1 thẻ kỷ nguyên &amp;rarr; Chuyển sang Trạng thái 2: Du hành kỷ nguyên bên phải)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A1A1AA;fontColor=#27272A;fontSize=11;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="65" y="390" width="670" height="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="275" value="Footer Area" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="65" y="620" width="670" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="276" value="&lt;h3 style=&quot;margin:0;&quot;&gt;2. TRẠNG THÁI 2: DU HÀNH KỶ NGUYÊN &amp; HIỆN VẬT (ACTIVE ERA VIEW — activeEraId)&lt;/h3&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;" vertex="1" parent="1">
+                    <mxGeometry x="780" y="15" width="750" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="277" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F5;strokeColor=#D4D4D8;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="780" y="55" width="750" height="780" as="geometry"/>
+                </mxCell>
+                <mxCell id="278" value="&lt;b&gt;TASKBAR DỌC (Left Bar):&lt;/b&gt;&lt;br/&gt;[ 🏠 ] Về Sảnh&lt;br/&gt;-------&lt;br/&gt;[ 01 ] Tiền Sử&lt;br/&gt;[ 02 ] Phong Kiến&lt;br/&gt;&lt;b&gt;[ 03 ] Active&lt;/b&gt;&lt;br/&gt;[ 04 ] K.Chiến&lt;br/&gt;[ 05 ] Đương Đại&lt;br/&gt;&lt;i&gt;(Ray trượt indicator mượt mà)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1C2024;strokeColor=#0C1014;fontColor=#FFFFFF;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="795" y="70" width="120" height="580" as="geometry"/>
+                </mxCell>
+                <mxCell id="279" value="&lt;b&gt;KHUNG TRƯNG BÀY HIỆN VẬT TOÀN MÀN HÌNH (CENTRAL SHOWCASE FRAME):&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;[ Nút tròn Prev &amp;larr; ] &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; [ Nút tròn Next &amp;rarr; ]&lt;br/&gt;&lt;br/&gt;[ KHUNG ẢNH HIỆN VẬT LỚN CỦA KỶ NGUYÊN (Object-cover / Contain) ]&lt;br/&gt;&lt;br/&gt;&lt;b&gt;HIỆU ỨNG CHỮ GÕ TỰ ĐỘNG (TYPEWRITER OVERLAY):&lt;/b&gt;&lt;br/&gt;• Tên hiện vật gõ ra: &lt;i&gt;&quot;Bản đồ Sài Gòn thời Pháp thuộc&quot;&lt;/i&gt;&lt;br/&gt;• Dòng metadata gõ tiếp: &lt;i&gt;&quot;Hiện vật 3/9 • Cuối thế kỷ XIX • Bảo tàng TP.HCM&quot;&lt;/i&gt;&lt;br/&gt;• Nút xuất hiện: [ 📖 Đọc thêm &amp;rarr; ] (Mở Side Drawer bên phải)&lt;br/&gt;&lt;br/&gt;&lt;b&gt;DẢI CHIP MỐC HIỆN VẬT NGANG Ở ĐÁY (HORIZONTAL CHIP BAR):&lt;/b&gt;&lt;br/&gt;[ Chip 1: Ấn tín ] &amp;nbsp; [ Chip 2: Mô hình Dinh ] &amp;nbsp; &lt;b&gt;[ Chip 3: Bản đồ Sài Gòn (Active) ]&lt;/b&gt; &amp;nbsp; [ Chip 4: Đồ sứ ]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A1A1AA;fontColor=#27272A;fontSize=11;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="925" y="70" width="360" height="580" as="geometry"/>
+                </mxCell>
+                <mxCell id="280" value="&lt;b&gt;SIDE DRAWER CHI TIẾT (Slide-in Panel):&lt;/b&gt;&lt;br/&gt;Mở ra khi bấm &quot;Đọc thêm&quot;&lt;br/&gt;[ ✕ Đóng ]&lt;br/&gt;&lt;br/&gt;&lt;b&gt;TÊN HIỆN VẬT&lt;/b&gt;&lt;br/&gt;• Thời kỳ: Cuối TK XIX&lt;br/&gt;• Chất liệu: Giấy, Màu nước&lt;br/&gt;• Kích thước: 90 x 120 cm&lt;br/&gt;• Nơi lưu giữ: Bảo tàng TP.HCM&lt;br/&gt;&lt;br/&gt;&lt;b&gt;THUYẾT MINH LỊCH SỬ:&lt;/b&gt;&lt;br/&gt;Đoạn văn hiệu ứng chữ gõ tự động mô tả xuất xứ, bối cảnh lịch sử quy hoạch Sài Gòn - Gia Định thời kỳ Pháp thuộc.&lt;br/&gt;&lt;br/&gt;[ 🔊 Nghe Audio Guide ]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D4D4D8;strokeColor=#71717A;fontColor=#18181B;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="1295" y="70" width="220" height="580" as="geometry"/>
+                </mxCell>
+                <mxCell id="281" value="Footer Area: Điều khiển cuộn chuột (Mouse Wheel / Touch Swipe) chuyển mốc hiện vật" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A1A1AA;strokeColor=#52525B;fontColor=#09090B;fontStyle=1;fontSize=13;align=center;" vertex="1" parent="1">
+                    <mxGeometry x="795" y="665" width="720" height="40" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

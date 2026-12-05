@@ -1,14 +1,33 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Landmark, Ticket, Menu, X, Search, Sun, Moon } from 'lucide-react';
+import { Landmark, Ticket, Menu, X, Search, Sun, Moon, User, LogIn, LogOut, History, ChevronDown } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { useAuth } from '../context/AuthContext';
 
 export default function Navbar({ currentRoute, navigate }) {
   const { isLight, toggleTheme } = useTheme();
+  const { user, isAuthenticated, openAuthModal, logout } = useAuth();
   const [isVisible, setIsVisible] = useState(true);
   const [scrollY, setScrollY] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
   const lastScrollYRef = useRef(0);
+  const userMenuRef = useRef(null);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    setUserMenuOpen(false);
+  }, [currentRoute]);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target)) {
+        setUserMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -114,8 +133,8 @@ export default function Navbar({ currentRoute, navigate }) {
           {/* Right: 2-Tier Layout — Chuẩn bố cục theo ảnh mẫu */}
           <div className="hidden lg:flex flex-col items-end gap-1.5">
 
-            {/* Top Tier: Theme Toggle & Booking Button */}
-            <div className="flex items-center gap-3 text-xs">
+            {/* Top Tier: Theme Toggle, Auth Button & Booking Button */}
+            <div className="flex items-center gap-2.5 text-xs">
               
               {/* Theme Toggle Pill */}
               <button
@@ -143,6 +162,88 @@ export default function Navbar({ currentRoute, navigate }) {
                   </>
                 )}
               </button>
+
+              {/* Auth Pill: Đăng nhập hoặc Tài khoản đã đăng nhập */}
+              {isAuthenticated ? (
+                <div className="relative" ref={userMenuRef}>
+                  <button
+                    type="button"
+                    onClick={() => setUserMenuOpen((v) => !v)}
+                    className={`pl-1.5 pr-3 py-1 rounded-full font-semibold text-xs border transition-all flex items-center gap-1.5 cursor-pointer shadow-xs ${
+                      isLight
+                        ? 'bg-white/85 hover:bg-white text-stone-900 border-stone-300'
+                        : isTransparent
+                          ? 'bg-black/45 hover:bg-black/65 text-white border-white/25 backdrop-blur-md'
+                          : 'bg-white/10 hover:bg-white/15 text-theme-ink-strong border-white/20 backdrop-blur-md'
+                    }`}
+                  >
+                    <span className="w-5 h-5 rounded-full bg-[#E2B755] text-stone-950 font-black text-[10px] flex items-center justify-center shrink-0">
+                      {(user?.fullName || 'U').trim().charAt(0).toUpperCase()}
+                    </span>
+                    <span className="max-w-[120px] truncate">{user?.fullName}</span>
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${userMenuOpen ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {userMenuOpen && (
+                    <div className="absolute right-0 mt-2 w-60 rounded-2xl bg-theme-card border border-theme-border shadow-2xl overflow-hidden z-50 animate-fade-in">
+                      <div className="px-4 py-3 border-b border-theme-border bg-theme-surface/60">
+                        <p className="text-xs font-bold text-theme-ink-strong truncate">{user?.fullName}</p>
+                        <p className="text-xs text-theme-muted truncate">{user?.email}</p>
+                      </div>
+                      <div className="p-1.5 space-y-0.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setUserMenuOpen(false);
+                            handleNav('booking?tab=lookup');
+                          }}
+                          className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-theme-ink-strong hover:bg-theme-surface flex items-center gap-2 transition-colors cursor-pointer"
+                        >
+                          <History className="w-3.5 h-3.5 text-theme-accent-ink" />
+                          <span>Lịch sử đặt vé của tôi</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setUserMenuOpen(false);
+                            handleNav('booking');
+                          }}
+                          className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-theme-ink-strong hover:bg-theme-surface flex items-center gap-2 transition-colors cursor-pointer"
+                        >
+                          <Ticket className="w-3.5 h-3.5 text-theme-accent-ink" />
+                          <span>Đặt vé tham quan</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setUserMenuOpen(false);
+                            logout();
+                          }}
+                          className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-red-500 hover:bg-red-500/10 flex items-center gap-2 transition-colors cursor-pointer"
+                        >
+                          <LogOut className="w-3.5 h-3.5" />
+                          <span>Đăng xuất</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('login')}
+                  className={`px-3.5 py-1 rounded-full font-semibold text-xs border transition-all flex items-center gap-1.5 cursor-pointer shadow-xs ${
+                    isLight
+                      ? 'bg-white/80 hover:bg-white text-stone-900 border-stone-300'
+                      : isTransparent
+                        ? 'bg-black/40 hover:bg-black/60 text-white border-white/25 backdrop-blur-md'
+                        : 'bg-white/10 hover:bg-white/18 text-theme-ink-strong border-white/20 backdrop-blur-md'
+                  }`}
+                >
+                  <LogIn className="w-3.5 h-3.5 text-[#E2B755]" />
+                  <span>Đăng nhập</span>
+                </button>
+              )}
 
               {/* ĐẶT VÉ Button — Viên thuốc vàng hoàng kim chuẩn ảnh mẫu */}
               <button
@@ -265,6 +366,69 @@ export default function Navbar({ currentRoute, navigate }) {
                 </button>
               );
             })}
+
+            {/* Mobile Auth Section */}
+            <div className={`pt-3 mt-2 border-t space-y-2 ${isLight ? 'border-stone-200' : 'border-white/10'}`}>
+              {isAuthenticated ? (
+                <>
+                  <div className="px-4 py-2 rounded-xl bg-theme-surface/60 flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-full bg-[#E2B755] text-stone-950 font-black text-xs flex items-center justify-center shrink-0">
+                      {(user?.fullName || 'U').trim().charAt(0).toUpperCase()}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold truncate">{user?.fullName}</p>
+                      <p className="text-xs opacity-75 truncate">{user?.email}</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleNav('booking?tab=lookup')}
+                    className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors ${
+                      isLight ? 'text-stone-800 hover:bg-stone-100' : 'text-theme-ink hover:bg-theme-surface'
+                    }`}
+                  >
+                    <History className="w-4 h-4 text-[#E2B755]" />
+                    <span>Lịch sử đặt vé của tôi</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      logout();
+                    }}
+                    className="w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-red-500 hover:bg-red-500/10 flex items-center gap-2 transition-colors"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span>Đăng xuất</span>
+                  </button>
+                </>
+              ) : (
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      openAuthModal('login');
+                    }}
+                    className="px-4 py-2.5 rounded-xl text-xs font-bold border border-theme-border bg-theme-surface text-theme-ink-strong flex items-center justify-center gap-1.5"
+                  >
+                    <LogIn className="w-4 h-4 text-[#E2B755]" />
+                    <span>Đăng nhập</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      openAuthModal('register');
+                    }}
+                    className="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#E2B755] text-stone-950 flex items-center justify-center gap-1.5"
+                  >
+                    <User className="w-4 h-4" />
+                    <span>Đăng ký</span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         )}
 

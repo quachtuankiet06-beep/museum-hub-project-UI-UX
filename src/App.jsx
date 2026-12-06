@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { MuseumProvider, useMuseum } from './context/MuseumContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -29,6 +29,8 @@ function AppContent() {
     const hash = window.location.hash.replace(/^#\/?/, '');
     return hash || 'home';
   });
+  const [isTimelineEraView, setIsTimelineEraView] = useState(false);
+  const lenisRef = useRef(null);
 
   // Initialize Lenis buttery smooth scroll
   useEffect(() => {
@@ -37,6 +39,7 @@ function AppContent() {
       smoothWheel: true,
       wheelMultiplier: 0.95,
     });
+    lenisRef.current = lenis;
 
     let rafId;
     function raf(time) {
@@ -48,6 +51,7 @@ function AppContent() {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
@@ -113,7 +117,7 @@ function AppContent() {
         );
 
       case 'timeline':
-        return <TimelinePage navigate={navigate} />;
+        return <TimelinePage onEraViewChange={setIsTimelineEraView} />;
 
       case 'booking':
         return (
@@ -146,14 +150,31 @@ function AppContent() {
   };
 
   const isExplore = path === 'explore';
+  const isTimelineLocked = path === 'timeline' && isTimelineEraView;
+
+  useEffect(() => {
+    if (path !== 'timeline' && isTimelineEraView) {
+      setIsTimelineEraView(false);
+    }
+  }, [path, isTimelineEraView]);
+
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (isTimelineLocked) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [isTimelineLocked]);
 
   return (
-    <div className={`min-h-screen flex flex-col bg-theme-page text-theme-ink font-sans selection:bg-theme-accent selection:text-white transition-colors duration-300 ${isExplore ? 'h-screen overflow-hidden' : ''}`}>
+    <div className={`min-h-screen flex flex-col bg-theme-page text-theme-ink font-sans selection:bg-theme-accent selection:text-white transition-colors duration-300 ${isExplore ? 'h-screen overflow-hidden' : isTimelineLocked ? 'h-screen h-[100dvh] overflow-hidden' : ''}`}>
       {/* Sticky Navbar (Hiển thị đồng bộ trên toàn bộ các trang) */}
       <Navbar currentRoute={path} navigate={navigate} />
 
       {/* Main Content Area */}
-      <main className={`flex-1 ${isExplore ? 'h-[calc(100vh-68px)] mt-[68px] overflow-hidden' : ''}`}>
+      <main className={`flex-1 ${isExplore ? 'h-[calc(100vh-68px)] mt-[68px] overflow-hidden' : isTimelineLocked ? 'h-screen h-[100dvh] overflow-hidden' : ''}`}>
         {renderCurrentPage()}
       </main>
 
@@ -172,8 +193,8 @@ function AppContent() {
       {/* Global Toast Notification */}
       <Toast />
 
-      {/* Footer (Chỉ ẩn ở Explore để giữ trải nghiệm sân khấu tương tác toàn màn hình) */}
-      {!isExplore && <Footer navigate={navigate} />}
+      {/* Footer (Ẩn ở Explore và khi đang xem Kỷ nguyên trong Timeline để giữ sân khấu toàn màn hình) */}
+      {!isExplore && !isTimelineLocked && <Footer navigate={navigate} />}
     </div>
   );
 }

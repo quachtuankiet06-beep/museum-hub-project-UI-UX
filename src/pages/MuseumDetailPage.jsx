@@ -9,7 +9,6 @@ import {
   Calendar, 
   CheckCircle2, 
   Volume2, 
-  Sparkles, 
   Compass, 
   Share2, 
   ExternalLink, 

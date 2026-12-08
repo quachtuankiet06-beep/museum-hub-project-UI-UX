@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Timer, CheckCircle, XCircle, Award, ArrowRight, RotateCcw, ArrowLeft, Sparkles } from 'lucide-react';
+import { Timer, CheckCircle, XCircle, Award, ArrowRight, RotateCcw, ArrowLeft } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useMuseum } from '../context/MuseumContext';
 

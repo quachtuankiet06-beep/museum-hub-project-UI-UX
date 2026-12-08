@@ -19,7 +19,7 @@ export default function AboutPage({ navigate }) {
       showToast('Vui lòng điền đầy đủ các trường thông tin!', 'warning');
       return;
     }
-    showToast('✨ Cảm ơn bạn! Lời nhắn đã được gửi đến ban quản trị Museum Hub.');
+    showToast('Cảm ơn bạn! Lời nhắn đã được gửi đến ban quản trị Museum Hub.');
     setContactForm({ name: '', email: '', subject: '', message: '' });
   };
 

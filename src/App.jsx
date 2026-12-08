@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
 import { MuseumProvider, useMuseum } from './context/MuseumContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ArtifactModal from './components/ArtifactModal';
+import AuthModal from './components/AuthModal';
 import FloatingAudioBar from './components/FloatingAudioBar';
 import Toast from './components/Toast';
 
@@ -119,6 +121,7 @@ function AppContent() {
         return (
           <BookingPage
             initialMuseumSlug={queryParams.get('museum') || ''}
+            initialTab={queryParams.get('tab') || 'book'}
             navigate={navigate}
           />
         );
@@ -166,6 +169,9 @@ function AppContent() {
         />
       )}
 
+      {/* Global Auth Modal */}
+      <AuthModal />
+
       {/* Persistent Audio Guide Bar */}
       <FloatingAudioBar />
 
@@ -182,7 +188,9 @@ export default function App() {
   return (
     <ThemeProvider>
       <MuseumProvider>
-        <AppContent />
+        <AuthProvider>
+          <AppContent />
+        </AuthProvider>
       </MuseumProvider>
     </ThemeProvider>
   );

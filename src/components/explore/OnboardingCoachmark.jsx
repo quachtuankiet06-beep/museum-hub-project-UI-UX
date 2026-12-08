@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { HelpCircle, X, ChevronRight, Sparkles, Compass, Landmark, Layers } from 'lucide-react';
+import { HelpCircle, X, ChevronRight, Compass, Landmark, Layers } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EXPLORE_I18N } from '../../data/exploreData';
 
@@ -17,7 +17,7 @@ export default function OnboardingCoachmark({
     {
       title: lang === 'VI' ? '1. Sân khấu sự kiện 100dvh' : '1. 100dvh Events Stage',
       desc: t.stepStage,
-      icon: <Sparkles className="w-4 h-4 text-amber-500" />,
+      icon: <Landmark className="w-4 h-4 text-amber-500" />,
     },
     {
       title: lang === 'VI' ? '2. Thanh điều khiển trung tâm' : '2. Central Control Dock',

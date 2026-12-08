@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MapPin, ArrowRight, ExternalLink, Calendar, Landmark, Map as MapIcon, List, Sparkles } from 'lucide-react';
+import { MapPin, ArrowRight, ExternalLink, Calendar, Landmark, Map as MapIcon, List } from 'lucide-react';
 import { EXPLORE_MUSEUMS, EXPLORE_I18N } from '../../data/exploreData';
 
 export default function MuseumsContent({
@@ -222,8 +222,7 @@ export default function MuseumsContent({
                         {t.viewMuseumArtifacts}
                       </button>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF8F5] text-[#6F6B64] text-[10px] font-medium border border-[#E2DED5]">
-                        <Sparkles className="w-3 h-3 text-[#6F6B64]" />
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FAF8F5] text-[#6F6B64] text-[10px] font-medium border border-[#E2DED5]">
                         <span>{t.digitalizingBadge}</span>
                       </span>
                     )}

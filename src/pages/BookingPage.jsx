@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { Ticket, Calendar, Clock, User, Phone, Mail, CreditCard, QrCode, CheckCircle2, Download, Printer, ArrowLeft, ArrowRight, Sparkles, Headphones, Building2, Check, Search, UserCheck, MapPin, X } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Ticket, Calendar, Clock, User, Phone, Mail, CreditCard, QrCode, CheckCircle2, Download, Printer, ArrowLeft, ArrowRight, Headphones, Building2, Check, UserCheck, MapPin, X, LogIn, UserPlus, History, ShieldCheck, Lock } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useMuseum } from '../context/MuseumContext';
 import { useTheme } from '../context/ThemeContext';
+import { useAuth } from '../context/AuthContext';
 import PaymentQRModal from '../components/PaymentQRModal';
 import userBookingsData from '../data/user_bookings.json';
 
@@ -28,12 +29,19 @@ const SUPPORTED_BANKS = [
   { id: 'msb', name: 'MSB', fullName: 'Hàng Hải Việt Nam', shortName: 'MSB', accNo: '031010188899', color: 'bg-orange-600 text-white' },
 ];
 
-export default function BookingPage({ initialMuseumSlug = '', navigate }) {
+export default function BookingPage({ initialMuseumSlug = '', initialTab = 'book', navigate }) {
   const { museums, getTicketsByMuseum, showToast } = useMuseum();
   const { isLight } = useTheme();
+  const { user, isAuthenticated, openAuthModal } = useAuth();
 
-  // Tab điều hướng chính: 'book' (Đặt vé) | 'lookup' (Tra cứu vé)
-  const [activeTab, setActiveTab] = useState('book');
+  // Tab điều hướng chính: 'book' (Đặt vé) | 'lookup' (Lịch sử đặt vé)
+  const [activeTab, setActiveTab] = useState(initialTab === 'lookup' ? 'lookup' : 'book');
+
+  useEffect(() => {
+    if (initialTab === 'lookup' || initialTab === 'book') {
+      setActiveTab(initialTab);
+    }
+  }, [initialTab]);
 
   // Wizard state: 1 (Select), 2 (Tickets), 3 (Customer), 4 (Confirmation)
   const [step, setStep] = useState(1);
@@ -41,14 +49,9 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
   const [pendingBooking, setPendingBooking] = useState(null);
   const [audioGuideCount, setAudioGuideCount] = useState(0);
 
-  // State phục vụ Tra cứu thông tin vé đã đặt
-  const [searchPhone, setSearchPhone] = useState('');
-  const [searchEmail, setSearchEmail] = useState('');
-  const [searchResult, setSearchResult] = useState(null);
-  const [hasSearched, setHasSearched] = useState(false);
+  // Modal xem QR từ lịch sử vé
   const [viewingQRBooking, setViewingQRBooking] = useState(null);
   const [formErrors, setFormErrors] = useState({});
-  const [lookupErrors, setLookupErrors] = useState({});
 
   // Kênh thanh toán: 'momo' | 'bank' và ngân hàng cụ thể được chọn
   const [paymentChannel, setPaymentChannel] = useState('momo');
@@ -78,13 +81,31 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
     setTicketQuantities(init);
   }, [selectedMuseumId, activeMuseumTickets.length]);
 
-  // Customer state
+  // Customer state — tự động đồng bộ từ tài khoản đang đăng nhập
   const [customer, setCustomer] = useState({
-    fullName: '',
-    phone: '',
-    email: '',
+    fullName: user?.fullName || '',
+    phone: user?.phone || '',
+    email: user?.email || '',
     paymentMethod: 'transfer_momo',
   });
+
+  useEffect(() => {
+    if (user) {
+      setCustomer((prev) => ({
+        ...prev,
+        fullName: user.fullName || prev.fullName,
+        phone: user.phone || prev.phone,
+        email: user.email || prev.email,
+      }));
+    } else {
+      setCustomer((prev) => ({
+        ...prev,
+        fullName: '',
+        phone: '',
+        email: '',
+      }));
+    }
+  }, [user]);
 
   // Confirmed booking state
   const [confirmedBooking, setConfirmedBooking] = useState(null);
@@ -111,14 +132,18 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
   };
 
   const finalizeBooking = (bookingData) => {
-    setConfirmedBooking(bookingData);
+    const enrichedBooking = {
+      ...bookingData,
+      userId: user?.userId || null,
+    };
+    setConfirmedBooking(enrichedBooking);
     setStep(4);
     setIsQRModalOpen(false);
 
-    // Lưu đơn đặt vé vào localStorage để hỗ trợ tra cứu tức thời
+    // Lưu đơn đặt vé vào localStorage gắn với userId để hiển thị trong lịch sử tài khoản
     try {
       const existing = JSON.parse(localStorage.getItem('mh_user_bookings') || '[]');
-      existing.unshift(bookingData);
+      existing.unshift(enrichedBooking);
       localStorage.setItem('mh_user_bookings', JSON.stringify(existing));
     } catch (e) { }
 
@@ -134,104 +159,74 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
     showToast('🎉 Thanh toán thành công! Vé điện tử kèm mã QR đã sẵn sàng.');
   };
 
-  // Hàm xử lý tra cứu thông tin vé qua Số điện thoại và Email
-  const executeLookup = (phoneToSearch, emailToSearch) => {
-    const rawPhone = (phoneToSearch || '').trim();
-    const rawEmail = (emailToSearch || '').trim();
+  // Trích xuất toàn bộ lịch sử đặt vé theo tài khoản đang đăng nhập
+  const userBookingsProfile = useMemo(() => {
+    if (!user) return null;
 
-    const lErrors = {};
-    if (!rawPhone) lErrors.phone = 'Vui lòng nhập số điện thoại';
-    if (!rawEmail) lErrors.email = 'Vui lòng nhập địa chỉ email';
+    const cleanPhone = (user.phone || '').replace(/\D/g, '');
+    const cleanEmail = (user.email || '').trim().toLowerCase();
 
-    if (Object.keys(lErrors).length > 0) {
-      setLookupErrors(lErrors);
-      showToast('Vui lòng điền đầy đủ Số điện thoại và Email để tra cứu vé!', 'warning');
-      return;
-    }
-    setLookupErrors({});
-
-    const cleanPhone = rawPhone.replace(/\D/g, '');
-    const cleanEmail = rawEmail.toLowerCase();
-
-    // 1. Tìm trong mock data file user_bookings.json
-    let matchedUser = userBookingsData.find(u => {
+    // 1. Tìm lịch sử mẫu theo userId hoặc SĐT + Email trong user_bookings.json
+    const matchedUser = userBookingsData.find((u) => {
+      if (u.userId && user.userId && u.userId === user.userId) return true;
       const uPhone = (u.phone || '').replace(/\D/g, '');
       const uEmail = (u.email || '').trim().toLowerCase();
       return uPhone === cleanPhone && uEmail === cleanEmail;
     });
 
-    let combinedUser = matchedUser ? JSON.parse(JSON.stringify(matchedUser)) : null;
+    const combinedBookings = matchedUser ? [...(matchedUser.bookings || [])] : [];
 
-    // 2. Tìm thêm các vé người dùng mới đặt trong phiên hiện tại từ localStorage
+    // 2. Gom thêm các đơn đặt vé mới từ localStorage thuộc tài khoản này
     try {
       const localBookings = JSON.parse(localStorage.getItem('mh_user_bookings') || '[]');
-      const matchingLocal = localBookings.filter(b => {
+      const matchingLocal = localBookings.filter((b) => {
+        if (b.userId && user.userId && b.userId === user.userId) return true;
         const bPhone = (b.customer?.phone || '').replace(/\D/g, '');
         const bEmail = (b.customer?.email || '').trim().toLowerCase();
         return bPhone === cleanPhone && bEmail === cleanEmail;
       });
 
       if (matchingLocal.length > 0) {
-        const formattedLocal = matchingLocal.map(lb => ({
+        const formattedLocal = matchingLocal.map((lb) => ({
           bookingId: lb.bookingCode,
           bookingCode: lb.bookingCode,
           museumId: lb.museumId,
           museumName: lb.museumName,
-          museumAddress: museums.find(m => m.id === lb.museumId)?.address || '',
+          museumAddress: museums.find((m) => m.id === lb.museumId)?.address || '',
           visitDate: lb.visitDate,
           visitTime: lb.visitTime,
-          bookingCreatedAt: new Date().toISOString(),
+          bookingCreatedAt: lb.createdAt || new Date().toISOString(),
           paymentMethod: lb.customer?.paymentMethod || lb.paymentMethod || 'transfer_momo',
           paymentStatus: 'paid',
           totalAmount: lb.totalAmount,
           totalTickets: (lb.tickets || []).reduce((acc, t) => acc + (t.quantity || 0), 0) || 1,
-          ticketItems: (lb.tickets || []).map(t => ({
+          ticketItems: (lb.tickets || []).map((t) => ({
             ticketId: t.ticketId || t.id,
             ticketType: t.ticketType || 'standard',
             ticketName: t.name || t.ticketName,
             unitPrice: t.unitPrice || t.price || 0,
             quantity: t.quantity || 1,
             subtotal: t.subtotal || ((t.unitPrice || t.price || 0) * (t.quantity || 1)),
-          }))
+          })),
         }));
-
-        if (combinedUser) {
-          combinedUser.bookings = [...formattedLocal, ...(combinedUser.bookings || [])];
-          combinedUser.totalTicketsPurchased = (combinedUser.totalTicketsPurchased || 0) + formattedLocal.reduce((acc, b) => acc + b.totalTickets, 0);
-        } else {
-          const first = matchingLocal[0];
-          combinedUser = {
-            userId: `usr-${cleanPhone}`,
-            fullName: first.customer?.fullName || 'Khách hàng',
-            phone: first.customer?.phone || rawPhone,
-            email: first.customer?.email || rawEmail,
-            totalTicketsPurchased: formattedLocal.reduce((acc, b) => acc + b.totalTickets, 0),
-            bookings: formattedLocal,
-          };
-        }
+        combinedBookings.unshift(...formattedLocal);
       }
     } catch (e) { }
 
-    setHasSearched(true);
-    if (combinedUser) {
-      setSearchResult(combinedUser);
-      showToast('✅ Đã tìm thấy thông tin đơn đặt vé của quý khách!');
-    } else {
-      setSearchResult(null);
-      showToast('Không tìm thấy thông tin vé phù hợp với SĐT và Email này.', 'warning');
-    }
-  };
+    const totalTicketsPurchased = combinedBookings.reduce(
+      (acc, b) => acc + (b.totalTickets || (b.ticketItems || []).reduce((s, t) => s + (t.quantity || 0), 0)),
+      0
+    );
 
-  const handleLookupSubmit = (e) => {
-    e.preventDefault();
-    executeLookup(searchPhone, searchEmail);
-  };
-
-  const fillSampleUser = (sample) => {
-    setSearchPhone(sample.phone);
-    setSearchEmail(sample.email);
-    executeLookup(sample.phone, sample.email);
-  };
+    return {
+      userId: user.userId,
+      fullName: user.fullName,
+      phone: user.phone,
+      email: user.email,
+      totalTicketsPurchased,
+      bookings: combinedBookings,
+    };
+  }, [user, museums, confirmedBooking, activeTab]);
 
   const handleNextStep = () => {
     if (step === 1) {
@@ -245,8 +240,21 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
         showToast('Vui lòng chọn ít nhất 1 vé tham quan!', 'warning');
         return;
       }
+      if (!isAuthenticated) {
+        openAuthModal('login', {
+          message: 'Vui lòng đăng nhập hoặc đăng ký tài khoản để tiếp tục nhập thông tin nhận vé và thanh toán.',
+          onSuccess: () => setStep(3),
+        });
+        return;
+      }
       setStep(3);
     } else if (step === 3) {
+      if (!isAuthenticated) {
+        openAuthModal('login', {
+          message: 'Vui lòng đăng nhập tài khoản trước khi xác nhận đặt vé.',
+        });
+        return;
+      }
       const errors = {};
       if (!customer.fullName.trim()) {
         errors.fullName = 'Vui lòng nhập họ và tên người nhận vé';
@@ -348,24 +356,24 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
       <div className="text-center max-w-2xl mx-auto">
         <span className="text-xs font-bold text-theme-accent uppercase tracking-widest block mb-2">Hệ Thống Bán Vé Điện Tử</span>
         <h1 className="font-serif font-bold text-3xl sm:text-4xl text-theme-ink-strong">
-          {activeTab === 'book' ? 'Đặt Vé Tham Quan Bảo Tàng' : 'Tra Cứu Thông Tin Vé Điện Tử'}
+          {activeTab === 'book' ? 'Đặt Vé Tham Quan Bảo Tàng' : 'Lịch Sử Đặt Vé & Mã QR Điện Tử'}
         </h1>
         <p className="text-sm text-theme-muted mt-2 leading-relaxed">
           {activeTab === 'book'
             ? 'Thủ tục nhanh chóng, nhận vé mã QR vào cổng trực tiếp không cần xếp hàng mua vé giấy.'
-            : 'Kiểm tra thông tin vé, lịch sử các lần đặt vé và lấy mã QR vào cổng bằng Số điện thoại & Email.'}
+            : 'Quản lý toàn bộ vé đã đặt, chi tiết thanh toán và xuất trình mã QR vào cổng theo tài khoản của bạn.'}
         </p>
       </div>
 
-      {/* Navigation Tabs: Đặt vé mới vs Tra cứu thông tin vé */}
+      {/* Navigation Tabs: Đặt vé mới vs Lịch sử đặt vé */}
       <div className="flex justify-center">
         <div className="inline-flex p-1.5 rounded-full bg-theme-surface-soft border border-theme-border shadow-xs">
           <button
             type="button"
             onClick={() => setActiveTab('book')}
-            className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+            className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'book'
-                ? 'bg-theme-accent text-white shadow-sm'
+                ? 'bg-theme-accent text-theme-on-accent shadow-sm'
                 : 'text-theme-muted hover:text-theme-ink-strong'
             }`}
           >
@@ -374,15 +382,24 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
           </button>
           <button
             type="button"
-            onClick={() => setActiveTab('lookup')}
-            className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+            onClick={() => {
+              if (!isAuthenticated) {
+                openAuthModal('login', {
+                  message: 'Vui lòng đăng nhập tài khoản để xem lịch sử đặt vé và mã QR của bạn.',
+                  onSuccess: () => setActiveTab('lookup'),
+                });
+                return;
+              }
+              setActiveTab('lookup');
+            }}
+            className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'lookup'
-                ? 'bg-theme-accent text-white shadow-sm'
+                ? 'bg-theme-accent text-theme-on-accent shadow-sm'
                 : 'text-theme-muted hover:text-theme-ink-strong'
             }`}
           >
-            <Search className="w-4 h-4" />
-            <span>Tra Cứu Thông Tin Vé</span>
+            <History className="w-4 h-4" />
+            <span>Lịch Sử Đặt Vé</span>
           </button>
         </div>
       </div>
@@ -680,10 +697,64 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
         {/* STEP 3: Customer Information & Payment Method */}
         {step === 3 && (
           <div className="space-y-6 animate-fade-in">
-            <h3 className="font-serif font-bold text-xl text-theme-ink-strong flex items-center gap-2">
-              <User className="w-5 h-5 text-theme-ink-strong" />
-              <span>Bước 3: Thông Tin Khách Hàng & Thanh Toán</span>
-            </h3>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 className="font-serif font-bold text-xl text-theme-ink-strong flex items-center gap-2">
+                <User className="w-5 h-5 text-theme-ink-strong" />
+                <span>Bước 3: Thông Tin Khách Hàng & Thanh Toán</span>
+              </h3>
+              {isAuthenticated && (
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-semibold text-emerald-600">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Tài khoản: {user?.fullName}</span>
+                </div>
+              )}
+            </div>
+
+            {!isAuthenticated ? (
+              <div className="p-8 rounded-3xl bg-theme-surface border border-theme-border text-center space-y-4">
+                <div className="w-14 h-14 rounded-full bg-theme-accent-soft border border-theme-accent/30 text-theme-accent-ink flex items-center justify-center mx-auto">
+                  <Lock className="w-6 h-6" />
+                </div>
+                <div className="space-y-1.5 max-w-md mx-auto">
+                  <h4 className="font-bold text-lg text-theme-ink-strong">Yêu Cầu Đăng Nhập Để Đặt Vé</h4>
+                  <p className="text-xs sm:text-sm text-theme-muted leading-relaxed">
+                    Vui lòng đăng nhập hoặc tạo tài khoản mới để xác nhận thông tin người nhận vé và lưu trữ mã QR vào lịch sử tài khoản của bạn.
+                  </p>
+                </div>
+                <div className="flex flex-wrap justify-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal('login', {
+                      message: 'Đăng nhập để tiếp tục hoàn tất đơn đặt vé đang chọn.',
+                    })}
+                    className="px-6 py-2.5 rounded-full bg-[#E2B755] hover:bg-[#d4a843] text-stone-950 font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-sm cursor-pointer"
+                  >
+                    <LogIn className="w-4 h-4" />
+                    <span>Đăng Nhập Ngay</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal('register', {
+                      message: 'Tạo tài khoản mới chỉ mất 10 giây để đặt vé và lưu mã QR.',
+                    })}
+                    className="px-6 py-2.5 rounded-full bg-theme-card border border-theme-border text-theme-ink-strong hover:bg-theme-page font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+                  >
+                    <UserPlus className="w-4 h-4" />
+                    <span>Đăng Ký Tài Khoản</span>
+                  </button>
+                </div>
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setStep(2)}
+                    className="text-xs text-theme-muted hover:text-theme-ink-strong underline cursor-pointer"
+                  >
+                    ← Quay lại bước chọn vé
+                  </button>
+                </div>
+              </div>
+            ) : (
+            <>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -1005,6 +1076,8 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
                 )}
               </button>
             </div>
+            </>
+            )}
           </div>
         )}
 
@@ -1079,7 +1152,7 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
             <div className="pt-2 flex flex-wrap justify-center gap-3">
               <button
                 onClick={() => window.print()}
-                className="px-6 py-2.5 rounded-full bg-theme-page border border-theme-border text-theme-ink text-xs font-semibold flex items-center gap-2 hover:bg-theme-surface transition-all"
+                className="px-6 py-2.5 rounded-full bg-theme-page border border-theme-border text-theme-ink text-xs font-semibold flex items-center gap-2 hover:bg-theme-surface transition-all cursor-pointer"
               >
                 <Printer className="w-4 h-4 text-theme-ink-strong" />
                 <span>In Vé / Lưu PDF</span>
@@ -1087,10 +1160,22 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
 
               <button
                 onClick={() => {
+                  setConfirmedBooking(null);
+                  setStep(1);
+                  setActiveTab('lookup');
+                }}
+                className="px-6 py-2.5 rounded-full bg-theme-surface border border-theme-border text-theme-ink-strong text-xs font-semibold flex items-center gap-2 hover:bg-theme-page transition-all cursor-pointer"
+              >
+                <History className="w-4 h-4 text-theme-accent-ink" />
+                <span>Xem Lịch Sử Vé</span>
+              </button>
+
+              <button
+                onClick={() => {
                   setStep(1);
                   setConfirmedBooking(null);
                 }}
-                className="px-6 py-2.5 rounded-full bg-theme-accent text-theme-on-accent text-xs font-semibold shadow-sm hover:brightness-110 transition-all"
+                className="px-6 py-2.5 rounded-full bg-theme-accent text-theme-on-accent text-xs font-semibold shadow-sm hover:brightness-110 transition-all cursor-pointer"
               >
                 Đặt Thêm Vé Khác
               </button>
@@ -1103,289 +1188,203 @@ export default function BookingPage({ initialMuseumSlug = '', navigate }) {
       </div>
       )}
 
-      {/* TAB 2: TRA CỨU THÔNG TIN VÉ QUA SỐ ĐIỆN THOẠI & EMAIL */}
+      {/* TAB 2: LỊCH SỬ ĐẶT VÉ THEO TÀI KHOẢN ĐÃ ĐĂNG NHẬP */}
       {activeTab === 'lookup' && (
         <div className="space-y-8 animate-fade-in">
-          {/* Card Form Nhập Số Điện Thoại & Email */}
-          <div className="p-6 sm:p-10 rounded-3xl bg-theme-card border border-theme-border shadow-sm space-y-6">
-            <div className="pb-4 border-b border-theme-border">
-              <h3 className="font-serif font-bold text-xl sm:text-2xl text-theme-ink-strong flex items-center gap-2">
-                <Search className="w-5 h-5 text-theme-ink-strong" />
-                <span>Tra Cứu Vé & Lịch Sử Mua Hàng</span>
-              </h3>
-              <p className="text-xs sm:text-sm text-theme-muted mt-1">
-                Nhập chính xác Số điện thoại và Email quý khách đã sử dụng để mua vé trực tuyến. Hệ thống sẽ trích xuất mã vé, mã QR và chi tiết các loại vé đã mua.
-              </p>
-            </div>
-
-            <form onSubmit={handleLookupSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className={`text-xs font-semibold block mb-1.5 ${lookupErrors.phone ? 'text-red-500 font-bold' : 'text-theme-muted'}`}>
-                    Số điện thoại đặt vé <span className="text-red-500 font-bold">*</span>:
-                  </label>
-                  <div className="relative">
-                    <Phone className={`w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 ${lookupErrors.phone ? 'text-red-500' : 'text-theme-muted'}`} />
-                    <input
-                      type="tel"
-                      placeholder="Ví dụ: 0912 345 678"
-                      value={searchPhone}
-                      onChange={(e) => {
-                        setSearchPhone(e.target.value);
-                        if (lookupErrors.phone) setLookupErrors((prev) => ({ ...prev, phone: undefined }));
-                      }}
-                      className={`w-full rounded-full pl-11 pr-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none border transition-all ${
-                        lookupErrors.phone
-                          ? 'bg-red-500/5 border-red-500 ring-2 ring-red-500/20 focus:border-red-500'
-                          : 'bg-theme-page border-theme-border focus:border-theme-accent'
-                      }`}
-                    />
-                  </div>
-                  {lookupErrors.phone && (
-                    <p className="text-[11px] text-red-500 font-medium mt-1 pl-2">{lookupErrors.phone}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label className={`text-xs font-semibold block mb-1.5 ${lookupErrors.email ? 'text-red-500 font-bold' : 'text-theme-muted'}`}>
-                    Email nhận vé điện tử <span className="text-red-500 font-bold">*</span>:
-                  </label>
-                  <div className="relative">
-                    <Mail className={`w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 ${lookupErrors.email ? 'text-red-500' : 'text-theme-muted'}`} />
-                    <input
-                      type="email"
-                      placeholder="Ví dụ: nguyenvanan@gmail.com"
-                      value={searchEmail}
-                      onChange={(e) => {
-                        setSearchEmail(e.target.value);
-                        if (lookupErrors.email) setLookupErrors((prev) => ({ ...prev, email: undefined }));
-                      }}
-                      className={`w-full rounded-full pl-11 pr-4 py-2.5 text-sm text-theme-ink-strong focus:outline-none border transition-all ${
-                        lookupErrors.email
-                          ? 'bg-red-500/5 border-red-500 ring-2 ring-red-500/20 focus:border-red-500'
-                          : 'bg-theme-page border-theme-border focus:border-theme-accent'
-                      }`}
-                    />
-                  </div>
-                  {lookupErrors.email && (
-                    <p className="text-[11px] text-red-500 font-medium mt-1 pl-2">{lookupErrors.email}</p>
-                  )}
-                </div>
+          {!isAuthenticated ? (
+            <div className="p-8 sm:p-12 rounded-3xl bg-theme-card border border-theme-border shadow-sm text-center space-y-5">
+              <div className="w-16 h-16 rounded-full bg-theme-accent-soft border border-theme-accent/30 text-theme-accent-ink flex items-center justify-center mx-auto">
+                <Lock className="w-7 h-7" />
               </div>
-
-              {/* Dữ liệu mẫu tiện ích cho đồ án / demo */}
-              <div className="p-3.5 rounded-2xl bg-theme-page border border-theme-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <div className="flex items-center gap-1.5 text-xs text-theme-muted">
-                  <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span className="font-semibold text-theme-ink-strong">Dữ liệu mẫu thử nghiệm:</span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    { name: 'Nguyễn Văn An', phone: '0912 345 678', email: 'nguyenvanan@gmail.com' },
-                    { name: 'Lê Thị Mai', phone: '0988 776 655', email: 'lethimai@outlook.com' },
-                    { name: 'Trần Quốc Tuấn', phone: '0903 123 456', email: 'tran.quoc.tuan@yahoo.com' },
-                    { name: 'Phạm Thị Hoa', phone: '0934 567 890', email: 'phamthihoa.art@gmail.com' },
-                  ].map((s, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      onClick={() => fillSampleUser(s)}
-                      className="px-2.5 py-1 rounded-full bg-theme-card hover:bg-theme-surface border border-theme-border text-[11px] font-medium text-theme-ink-strong transition-colors"
-                    >
-                      {s.name}
-                    </button>
-                  ))}
-                </div>
+              <div className="space-y-2 max-w-md mx-auto">
+                <h3 className="font-serif font-bold text-xl sm:text-2xl text-theme-ink-strong">
+                  Đăng Nhập Để Xem Lịch Sử Đặt Vé
+                </h3>
+                <p className="text-xs sm:text-sm text-theme-muted leading-relaxed">
+                  Thông tin vé điện tử và mã QR được bảo mật theo từng tài khoản. Vui lòng đăng nhập hoặc đăng ký để xem toàn bộ lịch sử tham quan của bạn.
+                </p>
               </div>
-
-              <div className="flex justify-end pt-2">
+              <div className="flex flex-wrap justify-center gap-3 pt-1">
                 <button
-                  type="submit"
-                  className="px-8 py-3 rounded-full bg-theme-accent text-theme-on-accent hover:brightness-110 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+                  type="button"
+                  onClick={() => openAuthModal('login', {
+                    message: 'Đăng nhập để xem lịch sử đặt vé và mã QR vào cổng của bạn.',
+                  })}
+                  className="px-7 py-3 rounded-full bg-[#E2B755] hover:bg-[#d4a843] text-stone-950 font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-sm cursor-pointer"
                 >
-                  <Search className="w-4 h-4" />
-                  <span>Tra Cứu Thông Tin Vé</span>
+                  <LogIn className="w-4 h-4" />
+                  <span>Đăng Nhập Ngay</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('register', {
+                    message: 'Tạo tài khoản mới để lưu trữ vé điện tử và quản lý lịch sử đặt vé.',
+                  })}
+                  className="px-7 py-3 rounded-full bg-theme-surface border border-theme-border text-theme-ink-strong hover:bg-theme-page font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+                >
+                  <UserPlus className="w-4 h-4" />
+                  <span>Tạo Tài Khoản Mới</span>
                 </button>
               </div>
-            </form>
-          </div>
-
-          {/* KẾT QUẢ TRA CỨU */}
-          {hasSearched && (
+            </div>
+          ) : (
             <div className="space-y-6">
-              {searchResult ? (
-                <div className="space-y-6">
-                  {/* Khung Thông Tin Khách Hàng */}
-                  <div className="p-6 rounded-3xl bg-theme-card border border-theme-border shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full bg-theme-accent text-theme-on-accent flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
-                        <UserCheck className="w-6 h-6" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h4 className="font-serif font-bold text-lg text-theme-ink-strong">{searchResult.fullName}</h4>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                            Khách hàng đã xác thực
+              {/* Khung Thông Tin Khách Hàng */}
+              <div className="p-6 rounded-3xl bg-theme-card border border-theme-border shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-theme-accent text-theme-on-accent flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+                    <UserCheck className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h4 className="font-serif font-bold text-lg text-theme-ink-strong">{userBookingsProfile?.fullName}</h4>
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 border border-emerald-500/30">
+                        Tài khoản đã xác thực
+                      </span>
+                    </div>
+                    <div className="text-xs text-theme-muted flex flex-wrap items-center gap-2 mt-1">
+                      <span>SĐT: <strong>{userBookingsProfile?.phone}</strong></span>
+                      <span>•</span>
+                      <span>Email: <strong>{userBookingsProfile?.email}</strong></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4 self-start md:self-auto bg-theme-page px-5 py-2.5 rounded-2xl border border-theme-border">
+                  <div className="text-center">
+                    <span className="text-xs text-theme-muted uppercase font-bold block">Tổng số vé</span>
+                    <span className="text-base font-bold text-emerald-600">{userBookingsProfile?.totalTicketsPurchased || 0} vé</span>
+                  </div>
+                  <div className="w-px h-8 bg-theme-border" />
+                  <div className="text-center">
+                    <span className="text-xs text-theme-muted uppercase font-bold block">Số đơn đặt</span>
+                    <span className="text-base font-bold text-theme-ink-strong">{userBookingsProfile?.bookings?.length || 0} đơn</span>
+                  </div>
+                </div>
+              </div>
+
+              {userBookingsProfile?.bookings?.length > 0 ? (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-serif font-bold text-lg text-theme-ink-strong">
+                      Danh Sách Đơn Đặt Vé ({userBookingsProfile.bookings.length})
+                    </h4>
+                    <span className="text-xs text-theme-muted">Sắp xếp theo thời gian mới nhất</span>
+                  </div>
+
+                  {userBookingsProfile.bookings.map((b, idx) => (
+                    <div
+                      key={b.bookingCode || idx}
+                      className="p-6 rounded-3xl bg-theme-card border border-theme-border shadow-xs space-y-4 hover:border-theme-accent/40 transition-colors"
+                    >
+                      {/* Header Đơn Hàng */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-theme-border">
+                        <div className="flex items-center gap-2.5">
+                          <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-theme-page border border-theme-border text-theme-ink-strong">
+                            {b.bookingCode}
+                          </span>
+                          <span className="text-xs text-theme-muted">
+                            Ngày đặt: {b.bookingCreatedAt ? new Date(b.bookingCreatedAt).toLocaleDateString('vi-VN') : 'Gần đây'}
                           </span>
                         </div>
-                        <div className="text-xs text-theme-muted flex flex-wrap items-center gap-2 mt-1">
-                          <span>📞 SĐT: <strong>{searchResult.phone}</strong></span>
-                          <span>•</span>
-                          <span>✉️ Email: <strong>{searchResult.email}</strong></span>
+
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/30 text-xs font-bold">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span>Đã Thanh Toán Thành Công</span>
                         </div>
                       </div>
-                    </div>
 
-                    <div className="flex items-center gap-4 self-start md:self-auto bg-theme-page px-5 py-2.5 rounded-2xl border border-theme-border">
-                      <div className="text-center">
-                        <span className="text-[10px] text-theme-muted uppercase font-bold block">Tổng số vé đã mua</span>
-                        <span className="text-base font-bold text-emerald-700">{searchResult.totalTicketsPurchased} vé</span>
-                      </div>
-                      <div className="w-px h-8 bg-[#E2DED5]" />
-                      <div className="text-center">
-                        <span className="text-[10px] text-theme-muted uppercase font-bold block">Số lần đặt vé</span>
-                        <span className="text-base font-bold text-theme-ink-strong">{searchResult.bookings?.length || 0} đơn</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Danh Sách Các Đơn Đặt Vé */}
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-serif font-bold text-lg text-theme-ink-strong">
-                        Danh Sách Đơn Đặt Vé ({searchResult.bookings?.length || 0})
-                      </h4>
-                      <span className="text-xs text-theme-muted">Được sắp xếp theo thời gian mới nhất</span>
-                    </div>
-
-                    {searchResult.bookings.map((b, idx) => (
-                      <div
-                        key={idx}
-                        className="p-6 rounded-3xl bg-theme-card border border-theme-border shadow-xs space-y-4 hover:border-theme-accent/40 transition-colors"
-                      >
-                        {/* Header Đơn Hàng */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-theme-border">
-                          <div className="flex items-center gap-2.5">
-                            <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-theme-page border border-theme-border text-theme-ink-strong">
-                              {b.bookingCode}
-                            </span>
-                            <span className="text-xs text-theme-muted">
-                              Ngày đặt: {b.bookingCreatedAt ? new Date(b.bookingCreatedAt).toLocaleDateString('vi-VN') : 'Gần đây'}
-                            </span>
-                          </div>
-
-                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
-                            <CheckCircle2 className="w-3.5 h-3.5" />
-                            <span>Đã Thanh Toán Thành Công</span>
-                          </div>
-                        </div>
-
-                        {/* Thông tin Bảo Tàng & Lịch Trình */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          <div>
-                            <span className="text-[10px] text-theme-muted uppercase font-bold block">Địa điểm bảo tàng</span>
-                            <h5 className="font-serif font-bold text-base text-theme-ink-strong">{b.museumName}</h5>
-                            {b.museumAddress && (
-                              <p className="text-xs text-theme-muted mt-0.5 flex items-start gap-1">
-                                <MapPin className="w-3.5 h-3.5 text-theme-muted shrink-0 mt-0.5" />
-                                <span>{b.museumAddress}</span>
-                              </p>
-                            )}
-                          </div>
-
-                          <div>
-                            <span className="text-[10px] text-theme-muted uppercase font-bold block">Thời gian tham quan</span>
-                            <p className="text-xs font-semibold text-theme-ink-strong mt-1 flex items-center gap-2">
-                              <span>📅 Ngày: <strong>{b.visitDate}</strong></span>
-                              <span>•</span>
-                              <span>⏰ Khung giờ: <strong>{b.visitTime}</strong></span>
+                      {/* Thông tin Bảo Tàng & Lịch Trình */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <span className="text-xs text-theme-muted uppercase font-bold block">Địa điểm bảo tàng</span>
+                          <h5 className="font-serif font-bold text-base text-theme-ink-strong">{b.museumName}</h5>
+                          {b.museumAddress && (
+                            <p className="text-xs text-theme-muted mt-0.5 flex items-start gap-1">
+                              <MapPin className="w-3.5 h-3.5 text-theme-muted shrink-0 mt-0.5" />
+                              <span>{b.museumAddress}</span>
                             </p>
-                            <p className="text-[11px] text-theme-muted mt-1">
-                              Hình thức TT: <strong>{b.paymentMethod === 'visa_mastercard' ? 'Thẻ Quốc Tế (Visa/Mastercard)' : 'Chuyển khoản VietQR / MoMo'}</strong>
-                            </p>
-                          </div>
+                          )}
                         </div>
 
-                        {/* Bảng Chi Tiết Từng Loại Vé (Liên kết thực thể vé) */}
-                        <div className="rounded-2xl bg-theme-page border border-theme-border p-4 space-y-2">
-                          <div className="flex justify-between items-center text-[11px] font-bold text-theme-muted uppercase tracking-wider pb-1 border-b border-theme-border/60">
-                            <span>Loại vé & Dịch vụ</span>
-                            <span>Số lượng / Thành tiền</span>
-                          </div>
+                        <div>
+                          <span className="text-xs text-theme-muted uppercase font-bold block">Thời gian tham quan</span>
+                          <p className="text-xs font-semibold text-theme-ink-strong mt-1 flex items-center gap-2">
+                            <span>Ngày: <strong>{b.visitDate}</strong></span>
+                            <span>•</span>
+                            <span>Khung giờ: <strong>{b.visitTime}</strong></span>
+                          </p>
+                          <p className="text-xs text-theme-muted mt-1">
+                            Hình thức TT: <strong>{b.paymentMethod === 'visa_mastercard' || b.paymentMethod === 'card' ? 'Thẻ Quốc Tế (Visa/Mastercard)' : 'Chuyển khoản VietQR / MoMo'}</strong>
+                          </p>
+                        </div>
+                      </div>
 
-                          <div className="divide-y divide-[#E2DED5]/50 text-xs">
-                            {(b.ticketItems || []).map((t, tIdx) => (
-                              <div key={tIdx} className="py-2 flex items-center justify-between text-[#333333]">
-                                <div>
-                                  <span className="font-semibold text-theme-ink-strong block">{t.ticketName}</span>
-                                  <span className="text-[10px] text-theme-muted">
-                                    Mã vé: <code className="font-mono bg-theme-card px-1 py-0.5 rounded border border-theme-border">{t.ticketId}</code>
-                                    {t.ticketType && ` • Phân loại: ${t.ticketType}`}
-                                  </span>
-                                </div>
-                                <div className="text-right">
-                                  <span className="font-bold text-theme-ink-strong block">
-                                    {(t.subtotal || 0).toLocaleString('vi-VN')} đ
-                                  </span>
-                                  <span className="text-[10px] text-theme-muted">
-                                    {t.quantity} vé × {(t.unitPrice || 0).toLocaleString('vi-VN')} đ
-                                  </span>
-                                </div>
+                      {/* Bảng Chi Tiết Từng Loại Vé */}
+                      <div className="rounded-2xl bg-theme-page border border-theme-border p-4 space-y-2">
+                        <div className="flex justify-between items-center text-xs font-bold text-theme-muted uppercase tracking-wider pb-1 border-b border-theme-border/60">
+                          <span>Loại vé & Dịch vụ</span>
+                          <span>Số lượng / Thành tiền</span>
+                        </div>
+
+                        <div className="divide-y divide-theme-border/40 text-xs">
+                          {(b.ticketItems || []).map((t, tIdx) => (
+                            <div key={tIdx} className="py-2 flex items-center justify-between text-theme-ink">
+                              <div>
+                                <span className="font-semibold text-theme-ink-strong block">{t.ticketName}</span>
+                                <span className="text-xs text-theme-muted">
+                                  Mã vé: <code className="font-mono bg-theme-card px-1 py-0.5 rounded border border-theme-border">{t.ticketId}</code>
+                                  {t.ticketType && ` • Phân loại: ${t.ticketType}`}
+                                </span>
                               </div>
-                            ))}
-                          </div>
-
-                          <div className="pt-2.5 border-t border-theme-border flex justify-between items-center font-bold text-sm text-theme-ink-strong">
-                            <span>Tổng đơn hàng ({b.totalTickets || (b.ticketItems || []).reduce((a, c) => a + (c.quantity || 0), 0)} vé):</span>
-                            <span className="text-base text-emerald-700">{(b.totalAmount || 0).toLocaleString('vi-VN')} đ</span>
-                          </div>
+                              <div className="text-right">
+                                <span className="font-bold text-theme-ink-strong block">
+                                  {(t.subtotal || 0).toLocaleString('vi-VN')} đ
+                                </span>
+                                <span className="text-xs text-theme-muted">
+                                  {t.quantity} vé × {(t.unitPrice || 0).toLocaleString('vi-VN')} đ
+                                </span>
+                              </div>
+                            </div>
+                          ))}
                         </div>
 
-                        {/* Nút Tương Tác */}
-                        <div className="pt-2 flex flex-wrap items-center justify-end gap-2.5">
-                          <button
-                            type="button"
-                            onClick={() => setViewingQRBooking(b)}
-                            className="px-4 py-2 rounded-full bg-theme-accent text-theme-on-accent hover:brightness-110 text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all"
-                          >
-                            <QrCode className="w-3.5 h-3.5" />
-                            <span>Xem Mã QR Vào Cổng</span>
-                          </button>
+                        <div className="pt-2.5 border-t border-theme-border flex justify-between items-center font-bold text-sm text-theme-ink-strong">
+                          <span>Tổng đơn hàng ({b.totalTickets || (b.ticketItems || []).reduce((a, c) => a + (c.quantity || 0), 0)} vé):</span>
+                          <span className="text-base text-emerald-600">{(b.totalAmount || 0).toLocaleString('vi-VN')} đ</span>
                         </div>
                       </div>
-                    ))}
-                  </div>
+
+                      {/* Nút Tương Tác */}
+                      <div className="pt-2 flex flex-wrap items-center justify-end gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => setViewingQRBooking(b)}
+                          className="px-4 py-2 rounded-full bg-theme-accent text-theme-on-accent hover:brightness-110 text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer"
+                        >
+                          <QrCode className="w-3.5 h-3.5" />
+                          <span>Xem Mã QR Vào Cổng</span>
+                        </button>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               ) : (
                 <div className="p-10 rounded-3xl bg-theme-card border border-theme-border text-center space-y-4 shadow-sm">
-                  <div className="w-14 h-14 rounded-full bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center mx-auto">
-                    <Search className="w-7 h-7" />
+                  <div className="w-14 h-14 rounded-full bg-theme-accent-soft text-theme-accent-ink border border-theme-accent/30 flex items-center justify-center mx-auto">
+                    <Ticket className="w-7 h-7" />
                   </div>
-                  <h4 className="font-serif font-bold text-xl text-theme-ink-strong">Không Tìm Thấy Thông Tin Vé</h4>
-                  <p className="text-xs sm:text-sm text-theme-muted max-w-md mx-auto">
-                    Hệ thống không tìm thấy đơn đặt vé nào khớp với Số điện thoại <strong>{searchPhone}</strong> và Email <strong>{searchEmail}</strong>.
+                  <h4 className="font-serif font-bold text-xl text-theme-ink-strong">Bạn Chưa Có Đơn Đặt Vé Nào</h4>
+                  <p className="text-xs sm:text-sm text-theme-muted max-w-md mx-auto leading-relaxed">
+                    Hãy chọn bảo tàng yêu thích và đặt vé trực tuyến ngay để nhận mã QR tham quan tiện lợi.
                   </p>
-                  <p className="text-xs text-theme-muted max-w-sm mx-auto">
-                    Quý khách vui lòng kiểm tra lại chính xác số điện thoại và email đã nhập khi mua vé, hoặc thử với các dữ liệu mẫu đã lưu trong hệ thống.
-                  </p>
-                  <div className="pt-2 flex flex-wrap justify-center gap-3">
+                  <div className="pt-2">
                     <button
                       type="button"
                       onClick={() => setActiveTab('book')}
-                      className="px-6 py-2.5 rounded-full bg-theme-accent text-theme-on-accent text-xs font-semibold hover:brightness-110 transition-all"
+                      className="px-7 py-2.5 rounded-full bg-[#E2B755] hover:bg-[#d4a843] text-stone-950 text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer"
                     >
-                      Đặt Vé Mới Ngay
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearchPhone('0912 345 678');
-                        setSearchEmail('nguyenvanan@gmail.com');
-                        setTimeout(() => executeLookup('0912 345 678', 'nguyenvanan@gmail.com'), 50);
-                      }}
-                      className="px-6 py-2.5 rounded-full bg-theme-page border border-theme-border text-[#333333] text-xs font-semibold hover:bg-theme-surface transition-all"
-                    >
-                      Thử Với Dữ Liệu Mẫu (Nguyễn Văn An)
+                      Đặt Vé Tham Quan Ngay
                     </button>
                   </div>
                 </div>

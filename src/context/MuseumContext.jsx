@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import {
   museumDatasets,
   getAllMuseums,
@@ -161,13 +161,19 @@ export function MuseumProvider({ children }) {
     return getReviewsFromDs(museumId);
   };
 
-  const museums = getAllMuseums();
-  const artifacts = getAllArtifacts();
-  const exhibitions = getAllExhibitions();
-  const tickets = getAllTickets();
-  const tours = getAllTours();
-  const events = getAllEvents();
-  const news = getAllNews();
+  const museums = useMemo(() => getAllMuseums(), []);
+  const artifacts = useMemo(() => getAllArtifacts(), []);
+  const exhibitions = useMemo(() => getAllExhibitions(), []);
+  const tickets = useMemo(() => getAllTickets(), []);
+  const tours = useMemo(() => getAllTours(), []);
+  const events = useMemo(() => getAllEvents(), []);
+  const news = useMemo(() => getAllNews(), []);
+  const reviews = useMemo(() => aggregatedData.reviews || [], []);
+  const lessons = useMemo(() => aggregatedData.lessons || [], []);
+  const quizzes = useMemo(() => aggregatedData.quizzes || [], []);
+  const historicalPeriods = useMemo(() => aggregatedData.historical_periods || [], []);
+  const teamMembers = useMemo(() => aggregatedData.team_members || [], []);
+  const faqs = useMemo(() => aggregatedData.faq || [], []);
 
   return (
     <MuseumContext.Provider value={{
@@ -179,13 +185,13 @@ export function MuseumProvider({ children }) {
       artifacts,
       tours,
       events,
-      reviews: aggregatedData.reviews || [],
-      lessons: aggregatedData.lessons || [],
-      quizzes: aggregatedData.quizzes || [],
+      reviews,
+      lessons,
+      quizzes,
       news,
-      historicalPeriods: aggregatedData.historical_periods || [],
-      teamMembers: aggregatedData.team_members || [],
-      faqs: aggregatedData.faq || [],
+      historicalPeriods,
+      teamMembers,
+      faqs,
       favorites,
       toggleFavorite,
       selectedArtifact,

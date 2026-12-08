@@ -24,9 +24,18 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
   const framesCacheRef = useRef(new Map());
 
   const handleQuickEnter = () => {
+    const introSection = document.getElementById('home-intro-section');
+    if (introSection) {
+      const targetTop = introSection.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top: targetTop,
+        behavior: 'smooth'
+      });
+      return;
+    }
     if (!containerRef.current) return;
     window.scrollTo({
-      top: containerRef.current.offsetTop + containerRef.current.scrollHeight - window.innerHeight,
+      top: containerRef.current.offsetTop + containerRef.current.scrollHeight,
       behavior: 'smooth'
     });
   };
@@ -96,29 +105,31 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
       lastPaintedIndexRef.current = 1;
     }
 
-    // 2. Progressive preloading of all frames in priority order
-    // Priority: first 30 frames, then every 4th frame, then the rest
+    // 2. Progressive batched preloading so we don't saturate the network queue for DOM images
     let cancelPreload = false;
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const preloadAll = async () => {
-      // Step A: Load first 30 frames for instantaneous initial scrolling
-      for (let i = 2; i <= Math.min(30, TOTAL_FRAMES); i++) {
-        if (cancelPreload) return;
-        loadFrame(i);
+      const order = [];
+      const seen = new Set([1]);
+      for (let i = 2; i <= Math.min(24, TOTAL_FRAMES); i++) {
+        if (!seen.has(i)) { seen.add(i); order.push(i); }
+      }
+      for (let i = 25; i <= TOTAL_FRAMES; i += 3) {
+        if (!seen.has(i)) { seen.add(i); order.push(i); }
+      }
+      for (let i = 2; i <= TOTAL_FRAMES; i++) {
+        if (!seen.has(i)) { seen.add(i); order.push(i); }
       }
 
-      // Step B: Load key milestone frames across the sequence
-      for (let i = 31; i <= TOTAL_FRAMES; i += 3) {
+      const BATCH_SIZE = 8;
+      for (let i = 0; i < order.length; i += BATCH_SIZE) {
         if (cancelPreload) return;
-        loadFrame(i);
+        const batch = order.slice(i, i + BATCH_SIZE);
+        batch.forEach((idx) => loadFrame(idx));
+        await sleep(65);
       }
 
-      // Step C: Fill all remaining frames
-      for (let i = 1; i <= TOTAL_FRAMES; i++) {
-        if (cancelPreload) return;
-        loadFrame(i);
-      }
-
-      // Preload last frame and notify HomePage for ambient background
+      if (cancelPreload) return;
       const lastImg = loadFrame(TOTAL_FRAMES);
       lastImg.onload = () => {
         if (onLastFrameReady) onLastFrameReady(FRAME_PATH(TOTAL_FRAMES));
@@ -128,10 +139,11 @@ export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady
       }
     };
 
-    preloadAll();
+    const timerId = setTimeout(preloadAll, 120);
 
     return () => {
       cancelPreload = true;
+      clearTimeout(timerId);
       window.removeEventListener('resize', handleResize);
     };
   }, [loadFrame, paintFrame, onLastFrameReady]);

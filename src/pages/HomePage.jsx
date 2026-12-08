@@ -12,11 +12,34 @@ export default function HomePage({ navigate }) {
   const { museums, events, favorites, toggleFavorite } = useMuseum();
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
   const videoRef = useRef(null);
+  const videoSectionRef = useRef(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
   const [isVideoPlaying, setIsPlaying] = useState(true);
   const [bgLastFrame, setBgLastFrame] = useState(null);
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
   );
+
+  // Chỉ tải video 37MB khi người dùng cuộn tới gần Section Cinema Theater
+  useEffect(() => {
+    const el = videoSectionRef.current;
+    if (!el || shouldLoadVideo) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoadVideo(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoadVideo]);
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1024px)');
@@ -67,7 +90,7 @@ export default function HomePage({ navigate }) {
       {/* ========================================================================= */}
       {/* SECTION 1 (TỐI THAN CHÌ NHẠT #434343): KHÔNG GIAN TIỀN SẢNH DI SẢN      */}
       {/* ========================================================================= */}
-      <section className="w-full bg-[#434343] pt-24 sm:pt-28 lg:pt-14 pb-12 sm:pb-16 text-left relative z-10 border-b border-white/15">
+      <section id="home-intro-section" className="w-full bg-[#434343] pt-24 sm:pt-28 lg:pt-20 pb-12 sm:pb-16 text-left relative z-10 border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl sm:rounded-3xl bg-[#2b2b2b] border border-white/20 p-5 sm:p-8 lg:p-12 shadow-2xl overflow-hidden text-left relative">
             
@@ -403,7 +426,7 @@ export default function HomePage({ navigate }) {
                 >
                   <div className="relative h-48 overflow-hidden bg-stone-100">
                     <SafeImage
-                      src={event.coverImage || 'https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=1200&q=80'}
+                      src={event.coverImage || '/images/external/95e3a721cd3f.jpg'}
                       alt={event.title}
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       aspectRatio="h-full w-full"
@@ -495,18 +518,19 @@ export default function HomePage({ navigate }) {
           </div>
 
           {/* Cinema Theater Frame */}
-          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-neutral-900 shadow-2xl">
+          <div ref={videoSectionRef} className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-neutral-900 shadow-2xl">
             <div className="relative h-[320px] sm:h-96 md:h-[450px] w-full overflow-hidden">
               <video
                 ref={videoRef}
-                autoPlay
+                autoPlay={shouldLoadVideo}
                 loop
                 muted
                 playsInline
+                preload="none"
                 poster={backgroundHomepage}
                 className="w-full h-full object-cover scale-105 transition-transform duration-1000 ease-out brightness-90"
               >
-                <source src="/bgvideo.mp4" type="video/mp4" />
+                {shouldLoadVideo && <source src="/bgvideo.mp4" type="video/mp4" />}
                 <img
                   src={backgroundHomepage}
                   alt="Không gian bảo tàng di sản và hòa bình"

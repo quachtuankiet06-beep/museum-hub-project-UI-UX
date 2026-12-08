@@ -484,27 +484,12 @@ export default function Museum3DMap({ museums = [], navigate }) {
                     })}
                   </g>
 
-                  {/* Quần đảo Hoàng Sa & Trường Sa (Biển Đông) */}
-                  <g opacity="0.85">
+                  {/* Hệ thống Đảo & Quần đảo Việt Nam (Biển Đông & Vịnh Thái Lan) */}
+                  <g opacity="0.9">
                     {/* Quần đảo Hoàng Sa */}
-                    <circle
-                      cx="322"
-                      cy="196"
-                      r="2.8"
-                      fill={isLight ? '#9C7A40' : '#E2B657'}
-                    />
-                    <circle
-                      cx="332"
-                      cy="192"
-                      r="2.2"
-                      fill={isLight ? '#9C7A40' : '#E2B657'}
-                    />
-                    <circle
-                      cx="328"
-                      cy="203"
-                      r="2.5"
-                      fill={isLight ? '#9C7A40' : '#E2B657'}
-                    />
+                    <circle cx="322" cy="196" r="2.8" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <circle cx="332" cy="192" r="2.2" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <circle cx="328" cy="203" r="2.5" fill={isLight ? '#9C7A40' : '#E2B657'} />
                     <text
                       x="300"
                       y="182"
@@ -516,24 +501,9 @@ export default function Museum3DMap({ museums = [], navigate }) {
                     </text>
 
                     {/* Quần đảo Trường Sa */}
-                    <circle
-                      cx="316"
-                      cy="318"
-                      r="2.8"
-                      fill={isLight ? '#9C7A40' : '#E2B657'}
-                    />
-                    <circle
-                      cx="328"
-                      cy="328"
-                      r="3"
-                      fill={isLight ? '#9C7A40' : '#E2B657'}
-                    />
-                    <circle
-                      cx="306"
-                      cy="332"
-                      r="2.2"
-                      fill={isLight ? '#9C7A40' : '#E2B657'}
-                    />
+                    <circle cx="316" cy="318" r="2.8" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <circle cx="328" cy="328" r="3" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <circle cx="306" cy="332" r="2.2" fill={isLight ? '#9C7A40' : '#E2B657'} />
                     <text
                       x="295"
                       y="305"
@@ -542,6 +512,75 @@ export default function Museum3DMap({ museums = [], navigate }) {
                       fill={isLight ? '#78623C' : '#D5C9B6'}
                     >
                       QĐ. TRƯỜNG SA
+                    </text>
+
+                    {/* Đảo Cô Tô (Quảng Ninh) */}
+                    <circle cx="246" cy="86" r="1.7" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <circle cx="249" cy="84" r="1.1" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <text x="253" y="86" fontSize="5.4" fontWeight="600" fill={isLight ? '#78623C' : '#C7BBA8'}>
+                      Cô Tô
+                    </text>
+
+                    {/* Đảo Cát Bà (Hải Phòng) */}
+                    <circle cx="229" cy="92" r="1.8" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <text x="233" y="95" fontSize="5.4" fontWeight="600" fill={isLight ? '#78623C' : '#C7BBA8'}>
+                      Cát Bà
+                    </text>
+
+                    {/* Đảo Bạch Long Vĩ (Hải Phòng) */}
+                    <circle cx="248" cy="108" r="1.9" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <text x="252" y="110" fontSize="5.4" fontWeight="600" fill={isLight ? '#78623C' : '#C7BBA8'}>
+                      Bạch Long Vĩ
+                    </text>
+
+                    {/* Đảo Cồn Cỏ (Quảng Trị) */}
+                    <circle cx="242" cy="180" r="1.6" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <text x="246" y="182" fontSize="5.4" fontWeight="600" fill={isLight ? '#78623C' : '#C7BBA8'}>
+                      Cồn Cỏ
+                    </text>
+
+                    {/* Cù Lao Chàm (Quảng Nam) */}
+                    <circle cx="266" cy="204" r="1.7" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <text x="270" y="206" fontSize="5.4" fontWeight="600" fill={isLight ? '#78623C' : '#C7BBA8'}>
+                      Cù Lao Chàm
+                    </text>
+
+                    {/* Đảo Lý Sơn (Quảng Ngãi) */}
+                    <circle cx="280" cy="223" r="1.9" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <text x="284" y="225" fontSize="5.4" fontWeight="600" fill={isLight ? '#78623C' : '#C7BBA8'}>
+                      Lý Sơn
+                    </text>
+
+                    {/* Đảo Phú Quý (Bình Thuận) */}
+                    <circle cx="277" cy="336" r="2.0" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <text x="281" y="338" fontSize="5.4" fontWeight="600" fill={isLight ? '#78623C' : '#C7BBA8'}>
+                      Phú Quý
+                    </text>
+
+                    {/* Quần đảo Côn Đảo (Bà Rịa - Vũng Tàu) */}
+                    <circle cx="236" cy="374" r="2.4" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <circle cx="240" cy="371" r="1.3" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <circle cx="233" cy="378" r="1.2" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <text x="244" y="376" fontSize="5.8" fontWeight="700" fill={isLight ? '#78623C' : '#E2B657'}>
+                      Côn Đảo
+                    </text>
+
+                    {/* Đảo Hòn Khoai (Cà Mau) */}
+                    <circle cx="183" cy="383" r="1.7" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <text x="187" y="386" fontSize="5.4" fontWeight="600" fill={isLight ? '#78623C' : '#C7BBA8'}>
+                      Hòn Khoai
+                    </text>
+
+                    {/* Đảo Phú Quốc (Kiên Giang - đã có hình khối đảo trong vn-kg) */}
+                    <text x="128" y="350" fontSize="5.6" fontWeight="600" fill={isLight ? '#78623C' : '#C7BBA8'}>
+                      Phú Quốc
+                    </text>
+
+                    {/* Quần đảo Thổ Chu (Kiên Giang) */}
+                    <circle cx="140" cy="366" r="1.6" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <circle cx="143" cy="369" r="1.1" fill={isLight ? '#9C7A40' : '#E2B657'} />
+                    <text x="112" y="368" fontSize="5.4" fontWeight="600" fill={isLight ? '#78623C' : '#C7BBA8'}>
+                      Thổ Chu
                     </text>
                   </g>
 
@@ -566,8 +605,8 @@ export default function Museum3DMap({ museums = [], navigate }) {
                     HÀ NỘI
                   </text>
                   <text
-                    x="86"
-                    y="334"
+                    x="82"
+                    y="322"
                     fontSize="10.5"
                     fontWeight="900"
                     fill={isLight ? '#3E3220' : '#F5F0E6'}

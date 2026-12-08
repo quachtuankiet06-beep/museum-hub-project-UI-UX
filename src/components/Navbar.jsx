@@ -65,7 +65,6 @@ export default function Navbar({ currentRoute, navigate }) {
   const handleNav = (id) => {
     navigate(id);
     setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -95,18 +94,16 @@ export default function Navbar({ currentRoute, navigate }) {
             }`}
           >
             {!logoError ? (
-              <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 overflow-hidden transition-all ${
+              <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 overflow-hidden transition-all bg-[#FAF5EB] ${
                 !isLight
-                  ? 'bg-[#FAF5EB] p-0.5 border border-[#E2B657]/60 shadow-[0_2px_10px_rgba(226,182,87,0.25)]'
-                  : 'p-0.5'
+                  ? 'border border-[#E2B657]/60 shadow-[0_2px_10px_rgba(226,182,87,0.25)]'
+                  : 'border border-stone-200/80 shadow-xs'
               }`}>
                 <img
                   src="/logo.jpg"
                   alt="Logo Bảo Tàng Việt Nam"
                   onError={() => setLogoError(true)}
-                  className={`w-full h-full object-contain ${
-                    isTransparent && isLight ? 'brightness-95 contrast-125' : ''
-                  }`}
+                  className="w-full h-full object-cover"
                 />
               </div>
             ) : (

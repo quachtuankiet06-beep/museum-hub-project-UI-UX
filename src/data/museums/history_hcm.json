@@ -14,12 +14,12 @@
       "website": "https://www.baotanglichsutphcm.com.vn",
       "description": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh (tiền thân là Musée Blanchard de la Brosse) được thành lập năm 1929, là bảo tàng lâu đời nhất tại miền Nam. Tòa nhà được thiết kế bởi kiến trúc sư Pháp Auguste Delaval theo phong cách Đông Dương. Bảo tàng hiện lưu giữ hơn 40.000 hiện vật, trong đó có 12 Bảo vật Quốc gia, giới thiệu lịch sử và văn hóa Việt Nam từ thời nguyên thủy đến 1945, cùng các nền văn hóa Óc Eo, Champa và đặc trưng văn hóa Nam Bộ.",
       "shortDescription": "Bảo tàng lịch sử lâu đời nhất miền Nam, nơi lưu giữ hơn 40.000 hiện vật và 12 Bảo vật Quốc gia về lịch sử – văn hóa Việt Nam và châu Á.",
-      "coverImage": "https://static.vinwonders.com/production/lich-su-bao-tang-lich-su-tphcm.jpg",
+      "coverImage": "/images/museums/history-hcm.jpg",
       "galleryImages": [
-        "https://www.baotanglichsutphcm.com.vn/Data/Sites/1/Banner/ooh-resize-01.png",
-        "https://www.baotanglichsutphcm.com.vn/Data/Sites/1/Banner/inauguration-nous-les-fleuves-du-sud---site-web-28.05.png",
-        "https://static.vinwonders.com/production/lich-su-bao-tang-lich-su-tphcm.jpg",
-        "https://static.vinwonders.com/production/toa-nha-sau-bao-tang-lich-su-thanh-pho-ho-chi-minh.jpg"
+        "/images/external/0c8aa56f06d4.png",
+        "/images/external/7cca01249208.png",
+        "/images/museums/history-hcm.jpg",
+        "/images/external/d78f84cf70bb.jpg"
       ],
       "openingHours": {
         "weekday": "08:00 - 11:30 | 13:00 - 17:00",
@@ -120,7 +120,7 @@
       "endDate": null,
       "locationRoom": "Phòng 1-3 - Tầng 1",
       "description": "Trưng bày các hiện vật đá, gốm và đỉnh cao nghệ thuật đúc đồng Đông Sơn, cùng văn hóa Sa Huỳnh – minh chứng cho sự phát triển của cư dân Việt cổ.",
-      "coverImage": "https://nghiencuulichsu.com/wp-content/uploads/2013/03/20141119095316-1.jpg?w=500",
+      "coverImage": "/images/external/0c41962ade73.webp",
       "totalArtifacts": 380,
       "order": 1,
       "featured": true
@@ -139,7 +139,7 @@
       "endDate": null,
       "locationRoom": "Phòng 4-7 - Tầng 1",
       "description": "Bộ sưu tập điêu khắc đá, tượng thờ và đồ trang sức của văn hóa Óc Eo (Đồng bằng sông Cửu Long) và vương quốc Champa (miền Trung).",
-      "coverImage": "https://images.baoangiang.com.vn/image/fckeditor/upload/2023/20231207/images/Untitled-1.jpg",
+      "coverImage": "/images/external/824985fb3d5a.jpg",
       "totalArtifacts": 520,
       "order": 2,
       "featured": true
@@ -158,7 +158,7 @@
       "endDate": null,
       "locationRoom": "Phòng 8-12 - Tầng 2",
       "description": "Trưng bày hiện vật từ các triều đại Lý, Trần, Lê, Nguyễn: ấn tín, vũ khí, đồ gốm men ngọc, trang phục cung đình và đời sống dân gian.",
-      "coverImage": "https://img.lsvn.vn/vne-news/February2024/021.jpg",
+      "coverImage": "/images/external/176cccede0e2.jpg",
       "totalArtifacts": 680,
       "order": 3,
       "featured": true
@@ -177,7 +177,7 @@
       "endDate": null,
       "locationRoom": "Phòng 13-16 - Tầng 2",
       "description": "Giới thiệu trang phục, công cụ lao động, tín ngưỡng và nghệ thuật của các dân tộc sinh sống tại Nam Bộ, phản ánh sự đa dạng văn hóa vùng đất phương Nam.",
-      "coverImage": "https://zoomtravel.vn/upload/images/dan-toc-cham2.jpg",
+      "coverImage": "/images/external/d2d552dc094f.jpg",
       "totalArtifacts": 410,
       "order": 4,
       "featured": false
@@ -196,7 +196,7 @@
       "endDate": null,
       "locationRoom": "Phòng Bát giác - Trung tâm",
       "description": "Không gian trung tâm trưng bày 12 Bảo vật Quốc gia của bảo tàng, bao gồm tượng Phật Đồng Dương, tượng nữ thần Devi, ấn tín và các hiện vật Đông Sơn tiêu biểu.",
-      "coverImage": "https://www.baotanglichsutphcm.com.vn/Data/Sites/1/News/416/bvqg-12.png",
+      "coverImage": "/images/external/fd155e5c8566.png",
       "totalArtifacts": 12,
       "order": 5,
       "featured": true
@@ -220,9 +220,9 @@
       "description": "Tượng Phật thuộc văn hóa Champa, được công nhận Bảo vật Quốc gia. Tác phẩm thể hiện phong cách nghệ thuật Phật giáo Champa với nét mặt từ bi và tư thế thiền định trang nghiêm.",
       "shortDescription": "Bảo vật Quốc gia – kiệt tác điêu khắc Phật giáo Champa thế kỷ VIII-IX.",
       "images": [
-        "https://redsvn.net/wp-content/uploads/2022/03/Tuong-Phat-Dong-Duong-10.jpg"
+        "/images/external/bbe547de3eb0.jpg"
       ],
-      "thumbnailImage": "https://redsvn.net/wp-content/uploads/2022/03/Tuong-Phat-Dong-Duong-10.jpg",
+      "thumbnailImage": "/images/external/bbe547de3eb0.jpg",
       "audioGuideUrl": "/audio/art-hist-001.mp3",
       "isNationalTreasure": true,
       "tags": [
@@ -251,9 +251,9 @@
       "description": "Tượng nữ thần Devi (hóa thân của Parvati) thuộc nghệ thuật Champa, thể hiện vẻ đẹp uy nghi và quyền năng nữ thần trong tín ngưỡng Ấn Độ giáo.",
       "shortDescription": "Bảo vật Quốc gia – tượng nữ thần Devi văn hóa Champa.",
       "images": [
-        "https://www.baotanglichsutphcm.com.vn/Data/Sites/1/News/129/bvqg-9okk.jpg"
+        "/images/external/54655db091ba.jpg"
       ],
-      "thumbnailImage": "https://www.baotanglichsutphcm.com.vn/Data/Sites/1/News/129/bvqg-9okk.jpg",
+      "thumbnailImage": "/images/external/54655db091ba.jpg",
       "audioGuideUrl": "/audio/art-hist-002.mp3",
       "isNationalTreasure": true,
       "tags": [
@@ -282,9 +282,9 @@
       "description": "Trống đồng Đông Sơn với họa tiết mặt trời, chim lạc và hình người đang nhảy múa – biểu tượng văn hóa tiêu biểu của cư dân Việt cổ thời đại kim khí.",
       "shortDescription": "Biểu tượng văn hóa Đông Sơn – đỉnh cao nghệ thuật đúc đồng Việt cổ.",
       "images": [
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT56vKxeuJ7d133Cvnx39VgxQ6Pa_-SATJbw1UH7shd37F6JzYLmTP3DPX2&s=10"
+        "/images/external/745ed87ec55a.jpg"
       ],
-      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT56vKxeuJ7d133Cvnx39VgxQ6Pa_-SATJbw1UH7shd37F6JzYLmTP3DPX2&s=10",
+      "thumbnailImage": "/images/external/745ed87ec55a.jpg",
       "audioGuideUrl": "/audio/art-hist-003.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -313,9 +313,9 @@
       "description": "Tượng thần Vishnu thuộc văn hóa Óc Eo – nền văn hóa biển phát triển rực rỡ ở Đồng bằng sông Cửu Long, thể hiện sự giao thương với Ấn Độ cổ đại.",
       "shortDescription": "Tượng thần Vishnu – minh chứng giao lưu văn hóa Óc Eo với Ấn Độ.",
       "images": [
-        "https://www.baotanglichsutphcm.com.vn/Data/Sites/1/News/126/9.jpg"
+        "/images/external/b2e1c1fe252f.jpg"
       ],
-      "thumbnailImage": "https://www.baotanglichsutphcm.com.vn/Data/Sites/1/News/126/9.jpg",
+      "thumbnailImage": "/images/external/b2e1c1fe252f.jpg",
       "audioGuideUrl": null,
       "isNationalTreasure": false,
       "tags": [
@@ -344,9 +344,9 @@
       "description": "Ấn vàng dùng trong nghi lễ triều đình nhà Nguyễn, phản ánh quyền lực và nghi thức hành chính cấp cao thời phong kiến cuối cùng của Việt Nam.",
       "shortDescription": "Ấn vàng triều Nguyễn – biểu tượng quyền lực phong kiến.",
       "images": [
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9-iNx8ycdGaULCOmJHykCEz2_XxwF9b-Et6jtsbw2QTwBME8Ee5Rrt-Q&s=10"
+        "/images/external/f28b30f17308.jpg"
       ],
-      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9-iNx8ycdGaULCOmJHykCEz2_XxwF9b-Et6jtsbw2QTwBME8Ee5Rrt-Q&s=10",
+      "thumbnailImage": "/images/external/f28b30f17308.jpg",
       "audioGuideUrl": "/audio/art-hist-005.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -375,9 +375,9 @@
       "description": "Bộ trang phục truyền thống của người Khmer Nam Bộ với họa tiết thổ cẩm đặc trưng, phản ánh bản sắc văn hóa và tín ngưỡng Phật giáo Theravada.",
       "shortDescription": "Trang phục truyền thống người Khmer – nét đẹp văn hóa Nam Bộ.",
       "images": [
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc2QK8373zpJQkgEuEjRl9Mflsh1PGlh66PY3nYsO4bBJpdKxr4oqaA1eZ&s=10"
+        "/images/external/0ce235b6e9c9.jpg"
       ],
-      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc2QK8373zpJQkgEuEjRl9Mflsh1PGlh66PY3nYsO4bBJpdKxr4oqaA1eZ&s=10",
+      "thumbnailImage": "/images/external/0ce235b6e9c9.jpg",
       "audioGuideUrl": null,
       "isNationalTreasure": false,
       "tags": [
@@ -406,9 +406,9 @@
       "description": "Rìu đồng có họa tiết trang trí tinh xảo, vừa là công cụ lao động vừa là vật phẩm nghi lễ của cư dân Đông Sơn.",
       "shortDescription": "Rìu đồng Đông Sơn – công cụ và vật phẩm nghi lễ của người Việt cổ.",
       "images": [
-        "https://baotanglichsu.vn/DataFiles/2025/07/News/Tieng%20Viet/31.7.2025/Van%20hoa%20Dong%20Son%20Chien%20tranh%20va%20hoa%20binh%20ky%2011/2.png"
+        "/images/external/1b55d2e23268.png"
       ],
-      "thumbnailImage": "https://baotanglichsu.vn/DataFiles/2025/07/News/Tieng%20Viet/31.7.2025/Van%20hoa%20Dong%20Son%20Chien%20tranh%20va%20hoa%20binh%20ky%2011/2.png",
+      "thumbnailImage": "/images/external/1b55d2e23268.png",
       "audioGuideUrl": null,
       "isNationalTreasure": false,
       "tags": [
@@ -437,9 +437,9 @@
       "description": "Bình gốm men ngọc với màu xanh ngọc đặc trưng, thể hiện kỹ thuật nung và thẩm mỹ đỉnh cao của nghề gốm Việt Nam thời Lý – Trần.",
       "shortDescription": "Bình gốm men ngọc – tinh hoa nghề gốm thời Lý – Trần.",
       "images": [
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTT5S1I5N0J0hK4H4k-JY8sjBKm-1e6ItseexFPAD-GSQ&s=10"
+        "/images/external/cbff92083508.jpg"
       ],
-      "thumbnailImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9-iNx8ycdGaULCOmJHykCEz2_XxwF9b-Et6jtsbw2QTwBME8Ee5Rrt-Q&s=10",
+      "thumbnailImage": "/images/external/f28b30f17308.jpg",
       "audioGuideUrl": null,
       "isNationalTreasure": false,
       "tags": [
@@ -463,7 +463,7 @@
       "durationLabel": "Khoảng 60 phút",
       "targetAudience": "Du khách lần đầu, học sinh, sinh viên, người yêu di sản",
       "description": "Lộ trình tinh gọn tập trung vào không gian Bảo vật Quốc gia và các hiện vật tiêu biểu nhất của bảo tàng.",
-      "coverImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHnAEwlFAvCfCsfaioRTBGTvxPE_218VYMPbfwqZCM13FpwnUp-t7y-k0&s=10",
+      "coverImage": "/images/external/27c00d435cb9.jpg",
       "totalStops": 4,
       "highlights": [
         "Tượng Phật Đồng Dương",
@@ -522,7 +522,7 @@
       "durationLabel": "Khoảng 90 phút",
       "targetAudience": "Nhà nghiên cứu, người yêu lịch sử chuyên sâu",
       "description": "Hành trình xuyên suốt lịch sử Việt Nam từ thời kim khí đến văn hóa các dân tộc Nam Bộ.",
-      "coverImage": "https://dulichviet.net.vn/wp-content/uploads/2018/11/van-hoa-nam-bo.jpg",
+      "coverImage": "/images/external/a6a66b8b14ca.jpg",
       "totalStops": 5,
       "highlights": [
         "Văn hóa Đông Sơn",
@@ -588,7 +588,7 @@
       "title": "Trưng bày chuyên đề: 'Đồng vọng' – Văn hóa Đông Sơn",
       "shortDescription": "Triển lãm hơn 150 hiện vật về văn hóa Đông Sơn nhân dịp Xuân Bính Ngọ.",
       "description": "Trưng bày chuyên đề giới thiệu mặt cắt tiêu biểu về văn hóa Đông Sơn – đỉnh cao rực rỡ của thời đại kim khí, với sự phối hợp của Bảo tàng Gốm thời Dựng nước và các sưu tập tư nhân.",
-      "coverImage": "https://vanhoavaphattrien.vn/uploads/images/2021/08/29/van-hoa-dong-son-1630250170.jpg",
+      "coverImage": "/images/external/eda4b72d9a7e.jpg",
       "startDate": "2026-01-27T08:00:00Z",
       "endDate": "2026-05-04T17:00:00Z",
       "status": "ended",
@@ -607,7 +607,7 @@
       "title": "Workshop: 'Khám phá họa tiết trống đồng Đông Sơn'",
       "shortDescription": "Buổi trải nghiệm vẽ và tìm hiểu họa tiết trống đồng dành cho học sinh, sinh viên.",
       "description": "Người tham gia được hướng dẫn quan sát, phân tích và tái hiện các họa tiết đặc trưng trên trống đồng Đông Sơn.",
-      "coverImage": "https://file.hstatic.net/200000283705/file/mat-trong-dong-hien-dai-chat-lieu-dong-do_8b6c45f4726a493fa6b38bf7bf179c0d.jpg",
+      "coverImage": "/images/external/66418d48a01b.webp",
       "startDate": "2026-11-08T09:00:00Z",
       "endDate": "2026-11-08T11:30:00Z",
       "status": "upcoming",
@@ -628,7 +628,7 @@
       "slug": "lan-dau-trung-bay-17-bao-vat-quoc-gia",
       "excerpt": "Sự kiện quy tụ 17 Bảo vật Quốc gia từ các bảo tàng và sưu tập tư nhân trên địa bàn TP.HCM.",
       "content": "<p>Sáng 29/6/2025, Sở VHTT TP.HCM đã tổ chức lễ công bố và trưng bày chuyên đề 'Bảo vật Quốc gia – Những kiệt tác di sản tại TP.HCM' tại Bảo tàng Lịch sử. Đây là lần đầu tiên 17 Bảo vật Quốc gia được hội tụ tại một không gian.</p>",
-      "coverImage": "https://hnm.1cdn.vn/2025/06/29/bdfc13aba3/5.baovatquocgia29-6.jpg",
+      "coverImage": "/images/external/77972edb9ff4.jpg",
       "author": "Ban Truyền thông Bảo tàng",
       "publishedAt": "2025-06-29T10:00:00Z",
       "categoryLabel": "Tin tức bảo tàng",
@@ -643,7 +643,7 @@
       "slug": "gia-han-trung-bay-dong-vong",
       "excerpt": "Công chúng có thêm thời gian để khám phá hơn 150 hiện vật văn hóa Đông Sơn.",
       "content": "<p>Do nhu cầu tham quan cao, Bảo tàng Lịch sử TP.HCM quyết định gia hạn trưng bày chuyên đề 'Đồng vọng' đến hết ngày 04/5/2026.</p>",
-      "coverImage": "https://images2.thanhnien.vn/528068263637045248/2026/1/26/anh-182-17694396305501768079370.jpg",
+      "coverImage": "/images/external/1f20bab2494f.webp",
       "author": "Phòng Trưng bày",
       "publishedAt": "2026-03-15T09:00:00Z",
       "categoryLabel": "Triển lãm",
@@ -658,7 +658,7 @@
       "id": "rv-hist-001",
       "museumId": "lich-su-thanh-pho-ho-chi-minh",
       "authorName": "Lê Thị Hương",
-      "authorAvatar": "https://img.cnt.traveloka.com/tvlk/blog/2022/08/bao-tang-lich-su-viet-nam-13.jpeg",
+      "authorAvatar": "/images/external/d1ae406329bf.webp",
       "rating": 5,
       "title": "Bảo tàng lịch sử đẳng cấp với nhiều Bảo vật Quốc gia",
       "content": "Mình rất ấn tượng với không gian Bát giác và 12 Bảo vật Quốc gia. Tượng Phật Đồng Dương và trống đồng Đông Sơn đẹp xuất sắc. Giá vé 60k nhưng sinh viên được miễn phí.",
@@ -671,7 +671,7 @@
       "id": "rv-hist-002",
       "museumId": "lich-su-thanh-pho-ho-chi-minh",
       "authorName": "Michael Brown",
-      "authorAvatar": "https://media.baovanhoa.vn/zoom/1000/Uploaded/nguyenthithutrang/2024_08_29/10_ZQVE.jpg",
+      "authorAvatar": "/images/external/a52d9e0bbbbb.jpg",
       "rating": 5,
       "title": "One of the best history museums in Vietnam",
       "content": "The architecture is beautiful and the collection of Champa and Oc Eo artifacts is outstanding. Highly recommend the National Treasures gallery.",
@@ -684,7 +684,7 @@
       "id": "rv-hist-003",
       "museumId": "lich-su-thanh-pho-ho-chi-minh",
       "authorName": "Phạm Quốc Bảo",
-      "authorAvatar": "https://static1.cafeland.vn/cafelandnew/hinh-anh/2023/06/14/thao-cam-vien-o-dau-768x512.jpg",
+      "authorAvatar": "/images/external/29096abf06a2.jpg",
       "rating": 4,
       "title": "Nội dung phong phú, nằm cạnh Thảo Cầm Viên rất tiện",
       "content": "Mình kết hợp tham quan bảo tàng và Thảo Cầm Viên trong một buổi sáng. Hiện vật rất đa dạng, từ Đông Sơn đến Champa. Điểm trừ nhỏ là đóng cửa thứ Hai.",

@@ -233,7 +233,7 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
                     className="w-full h-full object-cover"
                     aspectRatio="h-full w-full"
                     category="museum"
-                    priority={isActive}
+                    priority={true}
                   />
                   {/* Gradients: Giảm tối đa độ mờ để ảnh sắc nét ở cả 2 chế độ */}
                   <div className={`absolute inset-0 transition-opacity duration-500 ${
@@ -334,6 +334,7 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
                         className="w-full h-full object-cover"
                         aspectRatio="h-full w-full"
                         category="museum"
+                        priority={true}
                       />
                     </div>
                     <div>
@@ -360,6 +361,7 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
                         className="w-full h-full object-cover"
                         aspectRatio="h-full w-full"
                         category="museum"
+                        priority={true}
                       />
                     </div>
 

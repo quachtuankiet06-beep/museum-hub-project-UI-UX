@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useLayoutEffect } from 'react';
 
 /**
  * SafeImage - Component hiển thị ảnh an toàn cho bảo tàng và hiện vật
@@ -16,12 +16,24 @@ export default function SafeImage({
   priority = false,
   onClick,
 }) {
+  const imgRef = useRef(null);
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
   // Kiểm tra src hợp lệ
   const isValidSrc = Boolean(src && typeof src === 'string' && src.trim().length > 5 && !src.startsWith('hhttps://'));
   const effectiveSrc = isValidSrc && !hasError ? src.trim() : null;
+
+  // Khi đổi src hoặc mount lại DOM: nếu ảnh đã nằm trong cache trình duyệt thì hiện ngay, không hiện skeleton trễ
+  useLayoutEffect(() => {
+    setHasError(false);
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setIsLoaded(true);
+    } else {
+      setIsLoaded(false);
+    }
+  }, [effectiveSrc]);
 
   const isAuto = aspectRatio === 'auto' || !aspectRatio;
   const fitClass = objectFit === 'contain' ? 'object-contain' : 'object-cover';
@@ -41,20 +53,23 @@ export default function SafeImage({
     >
       {effectiveSrc ? (
         <>
-          {/* Skeleton loading mờ trước khi ảnh tải xong */}
+          {/* Skeleton loading mờ trước khi ảnh tải xong (chỉ hiện khi ảnh chưa có trong cache) */}
           {!isLoaded && (
             <div className="absolute inset-0 bg-slate-200 animate-pulse flex items-center justify-center min-h-[220px]">
               <span className="text-xs text-slate-400">Đang tải tư liệu...</span>
             </div>
           )}
           <img
+            ref={imgRef}
             src={effectiveSrc}
             alt={alt}
             loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
+            fetchPriority={priority ? 'high' : 'auto'}
             onLoad={() => setIsLoaded(true)}
             onError={() => setHasError(true)}
-            className={`${sizeClass} transition-all duration-500 ${
-              isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+            className={`${sizeClass} transition-opacity duration-200 ${
+              isLoaded ? 'opacity-100' : 'opacity-0'
             } ${imgClassName}`}
           />
         </>

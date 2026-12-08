@@ -69,10 +69,7 @@ export default function Footer({ navigate }) {
               {museums.slice(0, 5).map(m => (
                 <li key={m.id}>
                   <button
-                    onClick={() => {
-                      navigate(`museum-detail?slug=${m.slug}`);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
+                    onClick={() => navigate(`museum-detail?slug=${m.slug}`)}
                     className={`transition-colors text-left flex items-center gap-1.5 ${
                       isLight ? 'text-stone-700 hover:text-amber-900 font-medium' : 'text-theme-muted hover:text-theme-accent-ink'
                     }`}
@@ -83,10 +80,7 @@ export default function Footer({ navigate }) {
               ))}
               <li>
                 <button
-                  onClick={() => {
-                    navigate('museums');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
+                  onClick={() => navigate('museums')}
                   className={`text-xs font-semibold hover:underline mt-1 inline-block ${
                     isLight ? 'text-amber-800 font-bold' : 'text-theme-accent-ink'
                   }`}
@@ -109,22 +103,22 @@ export default function Footer({ navigate }) {
               isLight ? 'text-stone-700 font-medium' : 'text-theme-muted'
             }`}>
               <li>
-                <button onClick={() => { navigate('explore'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`text-left flex items-center gap-1.5 ${isLight ? 'hover:text-amber-900' : 'hover:text-theme-accent-ink'}`}>
+                <button onClick={() => navigate('explore')} className={`text-left flex items-center gap-1.5 ${isLight ? 'hover:text-amber-900' : 'hover:text-theme-accent-ink'}`}>
                   <span className={isLight ? 'text-amber-700 font-bold' : 'text-theme-accent-ink'}>▸</span> Khám phá hiện vật số
                 </button>
               </li>
               <li>
-                <button onClick={() => { navigate('timeline'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`text-left flex items-center gap-1.5 ${isLight ? 'hover:text-amber-900' : 'hover:text-theme-accent-ink'}`}>
+                <button onClick={() => navigate('timeline')} className={`text-left flex items-center gap-1.5 ${isLight ? 'hover:text-amber-900' : 'hover:text-theme-accent-ink'}`}>
                   <span className={isLight ? 'text-amber-700 font-bold' : 'text-theme-accent-ink'}>▸</span> Trục thời gian lịch sử
                 </button>
               </li>
               <li>
-                <button onClick={() => { navigate('booking'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`text-left flex items-center gap-1.5 ${isLight ? 'hover:text-amber-900' : 'hover:text-theme-accent-ink'}`}>
+                <button onClick={() => navigate('booking')} className={`text-left flex items-center gap-1.5 ${isLight ? 'hover:text-amber-900' : 'hover:text-theme-accent-ink'}`}>
                   <span className={isLight ? 'text-amber-700 font-bold' : 'text-theme-accent-ink'}>▸</span> Đặt vé tham quan trực tuyến
                 </button>
               </li>
               <li>
-                <button onClick={() => { navigate('events'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`text-left flex items-center gap-1.5 ${isLight ? 'hover:text-amber-900' : 'hover:text-theme-accent-ink'}`}>
+                <button onClick={() => navigate('events')} className={`text-left flex items-center gap-1.5 ${isLight ? 'hover:text-amber-900' : 'hover:text-theme-accent-ink'}`}>
                   <span className={isLight ? 'text-amber-700 font-bold' : 'text-theme-accent-ink'}>▸</span> Triển lãm & Sự kiện mới
                 </button>
               </li>

@@ -17,7 +17,7 @@
       "coverImage": "https://images.unsplash.com/photo-1572947650440-e8a97eb06153?auto=format&fit=crop&w=1200&q=80",
       "galleryImages": [
         "https://images.unsplash.com/photo-1572947650440-e8a97eb06153?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80",
+        "/images/external/8f5f686e5edd.jpg",
         "https://images.unsplash.com/photo-1518998053401-87893ebefce0?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1590483563965-0d41eb3f33cc?auto=format&fit=crop&w=800&q=80"
       ],
@@ -55,16 +55,16 @@
       "website": "https://baotanglichsutphcm.com.vn",
       "description": "Quần thể di sản lịch sử hàng đầu phương Nam gồm hai không gian kiến trúc tiêu biểu: Tòa nhà Dinh Gia Long cổ kính (65 Lý Tự Trọng) tái hiện lịch sử hình thành đô thị Sài Gòn, thương cảng Bến Nghé và các phong trào đấu tranh cách mạng kiên cường; cùng không gian Bảo tàng Lịch sử (Thảo Cầm Viên) lưu giữ kho tàng khảo cổ học vô giá với hơn 43.000 hiện vật văn hóa Óc Eo - Phù Nam, Champa, điêu khắc Phật giáo và cổ vật các triều đại phong kiến Việt Nam.",
       "shortDescription": "Quần thể di sản ngàn năm kết nối khảo cổ học Óc Eo, văn hóa phương Nam và lịch sử đấu tranh đô thị Sài Gòn - TP.HCM.",
-      "coverImage": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/5bc696198588.jpg",
       "galleryImages": [
         "https://images.unsplash.com/photo-1590483563965-0d41eb3f33cc?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80",
+        "/images/external/8f5f686e5edd.jpg",
         "https://images.unsplash.com/photo-1572947650440-e8a97eb06153?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1518998053401-87893ebefce0?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=800&q=80"
+        "/images/external/ed293bb44793.jpg",
+        "/images/external/1fdebe04d02c.jpg",
+        "/images/external/7e97e8847f9b.jpg",
+        "/images/external/c62bb06eec08.jpg"
       ],
       "openingHours": {
         "weekday": "08:00 - 11:30, 13:00 - 17:00",
@@ -101,12 +101,12 @@
       "website": "https://baotangphunu.com",
       "description": "Bảo tàng Phụ nữ Nam Bộ được thành lập ngày 29/4/1985 (tiền thân là Nhà truyền thống Phụ nữ Nam Bộ), là bảo tàng chuyên biệt đầu tiên về phụ nữ tại Việt Nam. Bảo tàng lưu giữ hơn 31.000 hiện vật, tư liệu về truyền thống đấu tranh cách mạng, lao động sáng tạo và bản sắc văn hóa của phụ nữ miền Nam qua các thời kỳ lịch sử. Đây là nơi tôn vinh phẩm chất 'Anh hùng – Bất khuất – Trung hậu – Đảm đang' của phụ nữ Việt Nam.",
       "shortDescription": "Bảo tàng chuyên biệt tôn vinh truyền thống cách mạng, văn hóa và phẩm chất của phụ nữ miền Nam Việt Nam.",
-      "coverImage": "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/fc859a148c4b.jpg",
       "galleryImages": [
-        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+        "/images/external/46785cc0a87d.jpg",
+        "/images/external/d17c2fdaf699.jpg",
+        "/images/external/fa5ad9065519.jpg",
+        "/images/external/e150d21924df.jpg"
       ],
       "openingHours": {
         "weekday": "07:30 - 11:30 | 13:30 - 17:00",
@@ -143,13 +143,13 @@
       "website": "https://baotangchungtichchientranh.vn",
       "description": "Bảo tàng Chứng tích Chiến tranh được thành lập ngày 04/09/1975, ban đầu mang tên 'Nhà trưng bày tội ác Mỹ - Ngụy'. Nơi đây là trung tâm nghiên cứu, sưu tầm, lưu trữ, bảo quản và trưng bày các tư liệu, hình ảnh, hiện vật về những chứng tích tội ác và hậu quả của các cuộc chiến tranh xâm lược mà các thế lực thực dân, đế quốc đã gây ra cho nhân dân Việt Nam. Qua đó, Bảo tàng giáo dục truyền thống yêu nước, tinh thần đấu tranh bất khuất bảo vệ độc lập tự do của Tổ quốc, đồng thời nâng cao ý thức chống chiến tranh phi nghĩa, bảo vệ hòa bình và tinh thần đoàn kết hữu nghị giữa các dân tộc trên thế giới.",
       "shortDescription": "Bảo tàng lưu giữ chứng tích lịch sử và bài học vô giá về cái giá của chiến tranh và giá trị của hòa bình.",
-      "coverImage": "https://res.cloudinary.com/dy5out5mn/image/upload/v1762469439/plan_visit_bg_33805f627c.png",
+      "coverImage": "/images/external/367b783b9ab8.png",
       "galleryImages": [
-        "https://baotangchungtichchientranh.vn/uploads/WRM_2026_2_eddc307d1c.webp",
-        "https://baotangchungtichchientranh.vn/uploads/DSC_09608_f9ce62badf.jpg",
-        "https://baotangchungtichchientranh.vn/uploads/611162728_1564250001766632_5862557928873643130_n_75ee8b2d73.jpg",
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763955915/50nam_6_137f55495d.jpg",
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763915952/Helena_Worrthen_1_fe244605be.jpg"
+        "/images/external/81f7c0ee81f5.webp",
+        "/images/museums/war-remnants.jpg",
+        "/images/external/6c8384d3a52e.jpg",
+        "/images/external/c5cbe58da55c.jpg",
+        "/images/external/9ba88997820d.jpg"
       ],
       "openingHours": {
         "weekday": "07:30 - 17:30",
@@ -528,7 +528,7 @@
       "endDate": null,
       "locationRoom": "Tầng 1 - Tòa nhà chính",
       "description": "Trưng bày các tác phẩm nghệ thuật điêu khắc gỗ, đá, gốm men ngọc, men rạn qua các triều đại Lý, Trần, Lê, Mạc, Nguyễn. Không gian làm nổi bật sự phát triển của nghệ thuật Phật giáo và kiến trúc đình làng Việt Nam.",
-      "coverImage": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/c2e7b9844207.jpg",
       "totalArtifacts": 450,
       "order": 2,
       "featured": true
@@ -604,7 +604,7 @@
       "endDate": null,
       "locationRoom": "Phòng 4-7 - Tầng 1",
       "description": "Bộ sưu tập điêu khắc đá, tượng thờ và đồ trang sức của văn hóa Óc Eo (Đồng bằng sông Cửu Long) và vương quốc Champa (miền Trung).",
-      "coverImage": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/c2e7b9844207.jpg",
       "totalArtifacts": 520,
       "order": 2,
       "featured": true
@@ -661,7 +661,7 @@
       "endDate": null,
       "locationRoom": "Phòng Bát giác - Trung tâm",
       "description": "Không gian trung tâm trưng bày 12 Bảo vật Quốc gia của bảo tàng, bao gồm tượng Phật Đồng Dương, tượng nữ thần Devi, ấn tín và các hiện vật Đông Sơn tiêu biểu.",
-      "coverImage": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/c2e7b9844207.jpg",
       "totalArtifacts": 12,
       "order": 5,
       "featured": true
@@ -680,7 +680,7 @@
       "endDate": null,
       "locationRoom": "Tầng 1 - Tòa nhà chính",
       "description": "Trưng bày tổng quan quá trình khai phá, mở mang và phát triển của vùng đất Sài Gòn từ thời các chúa Nguyễn, qua thời Pháp thuộc, đến giai đoạn kháng chiến và xây dựng thành phố sau 1975.",
-      "coverImage": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/5bc696198588.jpg",
       "totalArtifacts": 320,
       "order": 1,
       "featured": true
@@ -699,7 +699,7 @@
       "endDate": null,
       "locationRoom": "Tầng 2 - Tòa nhà chính",
       "description": "Không gian tái hiện kiến trúc Pháp – Việt giao thoa, đời sống cư dân, nghề thủ công và văn hóa đô thị đặc trưng của Sài Gòn thời thuộc địa và cộng hòa.",
-      "coverImage": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/1998abfccf57.jpg",
       "totalArtifacts": 280,
       "order": 2,
       "featured": true
@@ -718,7 +718,7 @@
       "endDate": null,
       "locationRoom": "Tầng 1 - Khu phụ",
       "description": "Trưng bày các hiện vật, tư liệu về phong trào yêu nước, các phong trào đấu tranh chính trị, vũ trang và sự kiện giải phóng Sài Gòn ngày 30/4/1975.",
-      "coverImage": "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/fc859a148c4b.jpg",
       "totalArtifacts": 450,
       "order": 3,
       "featured": true
@@ -737,7 +737,7 @@
       "endDate": null,
       "locationRoom": "Tầng 2 - Khu trưng bày hiện đại",
       "description": "Giới thiệu quá trình xây dựng và phát triển thành phố sau ngày thống nhất, các thành tựu kinh tế – xã hội, văn hóa và định hướng phát triển đến năm 2030 – 2045.",
-      "coverImage": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/69397253c0c5.jpg",
       "totalArtifacts": 210,
       "order": 4,
       "featured": false
@@ -756,7 +756,7 @@
       "endDate": null,
       "locationRoom": "Tầng 1 - Phòng 1-3",
       "description": "Trưng bày các hiện vật, tư liệu về phong trào đấu tranh chính trị, vũ trang, binh vận và ngoại giao của phụ nữ miền Nam trong kháng chiến chống Pháp và chống Mỹ.",
-      "coverImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/bbdec97ed844.jpg",
       "totalArtifacts": 450,
       "order": 1,
       "featured": true
@@ -775,7 +775,7 @@
       "endDate": null,
       "locationRoom": "Tầng 1 - Phòng trung tâm",
       "description": "Không gian đặc biệt tôn vinh 'Đội quân tóc dài' – lực lượng phụ nữ miền Nam tham gia đấu tranh chính trị, vũ trang với tinh thần bất khuất, góp phần làm nên chiến thắng.",
-      "coverImage": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/d9644ae35c8e.jpg",
       "totalArtifacts": 280,
       "order": 2,
       "featured": true
@@ -794,7 +794,7 @@
       "endDate": null,
       "locationRoom": "Tầng 2 - Phòng 4-5",
       "description": "Tôn vinh những người mẹ đã hy sinh con cái cho sự nghiệp giải phóng dân tộc, với các kỷ vật, hình ảnh và câu chuyện cảm động về tấm lòng người mẹ Việt Nam.",
-      "coverImage": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/0c5008aea0d8.jpg",
       "totalArtifacts": 320,
       "order": 3,
       "featured": true
@@ -813,7 +813,7 @@
       "endDate": null,
       "locationRoom": "Tầng 2 - Phòng 6-8",
       "description": "Giới thiệu bộ sưu tập áo dài qua các thời kỳ, trang phục các dân tộc, trang sức và các nghề thủ công truyền thống do phụ nữ miền Nam gìn giữ và phát triển.",
-      "coverImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/253a2aadc014.jpg",
       "totalArtifacts": 510,
       "order": 4,
       "featured": true
@@ -832,7 +832,7 @@
       "endDate": null,
       "locationRoom": "Tầng 3",
       "description": "Trưng bày thành tựu của phụ nữ miền Nam trong lao động sản xuất, khoa học kỹ thuật, văn hóa nghệ thuật và hội nhập quốc tế sau ngày thống nhất.",
-      "coverImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/bbdec97ed844.jpg",
       "totalArtifacts": 240,
       "order": 5,
       "featured": false
@@ -851,7 +851,7 @@
       "endDate": null,
       "locationRoom": "Phòng Trưng bày số 1 - Tầng 1",
       "description": "Khái quát toàn bộ tiến trình lịch sử kháng chiến chống Mỹ cứu nước, các hiệp định quốc tế (Hiệp định Genève 1954, Paris 1973) cùng hệ thống tài liệu chứng minh tính phi nghĩa của chiến tranh xâm lược.",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/DSC_09608_f9ce62badf.jpg",
+      "coverImage": "/images/museums/war-remnants.jpg",
       "totalArtifacts": 4,
       "order": 1,
       "featured": true
@@ -870,7 +870,7 @@
       "endDate": null,
       "locationRoom": "Sân trước và khuôn viên trung tâm Bảo tàng",
       "description": "Tập hợp các loại vũ khí và khí tài quân sự hạng nặng được quân đội Mỹ sử dụng trong các chiến dịch chiến tranh Việt Nam, bao gồm xe tăng chiến đấu M48, máy bay cường kích phản lực A-37, trực thăng vũ trang UH-1 và bom khổng lồ Daisy Cutter BLU-82/B.",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/WRM_2026_2_eddc307d1c.webp",
+      "coverImage": "/images/external/81f7c0ee81f5.webp",
       "totalArtifacts": 4,
       "order": 2,
       "featured": true
@@ -888,7 +888,7 @@
       "endDate": null,
       "locationRoom": "Khuôn viên Ngoài trời & Cụm Chuồng Cọp Côn Đảo",
       "description": "Mô phỏng hệ thống nhà tù thực dân và đế quốc khét tiếng như Nhà tù Côn Đảo, Trại giam Phú Quốc, tiêu biểu là khu phục dựng Chuồng Cọp kẽm gai, phòng biệt giam, cỗ máy chém thời Ngô Đình Diệm theo Luật 10/59 cùng các kỷ vật của tù chính trị kiên trung.",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/WRM_2026_37_2505bce36c.webp",
+      "coverImage": "/images/external/34f5fb6bf769.webp",
       "totalArtifacts": 4,
       "order": 3,
       "featured": true
@@ -907,7 +907,7 @@
       "endDate": null,
       "locationRoom": "Phòng Trưng bày số 2 - Tầng 2",
       "description": "Trưng bày các hiện vật, tài liệu và hình ảnh tư liệu ghi lại hậu quả tàn phá khốc liệt của các chiến dịch oanh kích, vũ khí sát thương hàng loạt như bom chùm nhiệt áp CBU-55 và hủy diệt cơ sở hạ tầng dân sự.",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/DSC_09590_b117f53b5c.jpg",
+      "coverImage": "/images/external/fe00a962d203.jpg",
       "totalArtifacts": 1,
       "order": 4,
       "featured": true
@@ -926,7 +926,7 @@
       "endDate": null,
       "locationRoom": "Phòng Trưng bày số 3 - Tầng 2",
       "description": "Không gian trưng bày xúc động về chiến dịch rải chất độc khai quang hóa học (Operation Ranch Hand) với hơn 80 triệu lít chất độc làm ô nhiễm môi trường và để lại di chứng tàn tật qua nhiều thế hệ nạn nhân.",
-      "coverImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763872013/Hauqua_banner_605a1e1055.jpg",
+      "coverImage": "/images/external/92f8d07c37eb.jpg",
       "totalArtifacts": 1,
       "order": 5,
       "featured": true
@@ -945,7 +945,7 @@
       "endDate": null,
       "locationRoom": "Phòng Trưng bày số 4 - Tầng 2",
       "description": "Khu vực trưng bày những hình ảnh và kỷ vật tác nghiệp vô giá của các phóng viên, nhà báo chiến trường quốc tế và Việt Nam đã hy sinh trong khi thực hiện nhiệm vụ ghi lại sự thật về cuộc chiến tranh Việt Nam.",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/WRM_2026_19_73d0dd4d1d.webp",
+      "coverImage": "/images/external/dac202799cdf.webp",
       "totalArtifacts": 1,
       "order": 6,
       "featured": false
@@ -964,7 +964,7 @@
       "endDate": "2026-12-31T23:59:59Z",
       "locationRoom": "Phòng trưng bày Chuyên đề Tầng trệt",
       "description": "Giới thiệu các áp phích, biểu ngữ, kỷ vật và hình ảnh về phong trào phản chiến rầm rộ của nhân dân tiến bộ trên toàn thế giới và các cựu chiến binh Mỹ đòi chấm dứt chiến tranh tại Việt Nam.",
-      "coverImage": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1200&auto=format&fit=crop&q=80",
+      "coverImage": "/images/external/b2766a952ab4.jpg",
       "totalArtifacts": 45,
       "order": 7,
       "featured": false
@@ -988,9 +988,9 @@
       "description": "Tác phẩm điêu khắc gỗ cổ vĩ đại bậc nhất Việt Nam, do nghệ nhân Trương tiên sinh tạc năm 1656. Bức tượng thể hiện triết lý nhà Phật sâu sắc với hàng nghìn cánh tay xòe ra như hào quang, mỗi bàn tay có một con mắt, tượng trưng cho khả năng thấu hiểu và cứu độ chúng sinh.",
       "shortDescription": "Kiệt tác điêu khắc gỗ thời Lê Trung Hưng, biểu tượng nghệ thuật Phật giáo Việt Nam.",
       "images": [
-        "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80"
+        "/images/external/8f5f686e5edd.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/af2ca61b2b5b.jpg",
       "audioGuideUrl": "/audio/art-vnfam-001.mp3",
       "isNationalTreasure": true,
       "tags": [
@@ -1050,9 +1050,9 @@
       "description": "Bức chân dung xuất sắc bậc nhất của mỹ thuật Việt Nam hiện đại. Họa sĩ Trần Văn Cẩn đã mượn hình ảnh người cháu gái 8 tuổi để lột tả một cách tinh tế nội tâm trong trẻo, ngây thơ nhưng phảng phất nỗi buồn man mác của người Việt Nam trong giai đoạn giao thời.",
       "shortDescription": "Bức chân dung sơn dầu nổi tiếng của họa sĩ Trần Văn Cẩn, thể hiện vẻ đẹp trong trẻo phảng phất nét buồn.",
       "images": [
-        "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=800&q=80"
+        "/images/external/178174832e5d.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/b86b5d296101.jpg",
       "audioGuideUrl": "/audio/art-vnfam-003.mp3",
       "isNationalTreasure": true,
       "tags": [
@@ -1081,9 +1081,9 @@
       "description": "Một bản hùng ca bằng hội họa sơn mài. Tác phẩm tái hiện chân thực không khí căng thẳng nhưng hào hùng của một buổi lễ kết nạp Đảng ngay tại chiến hào Điện Biên Phủ, với các tông màu son, then, vàng, bạc rực rỡ đặc trưng của sơn mài Việt Nam.",
       "shortDescription": "Bức tranh sơn mài khổ lớn, bản hùng ca về ý chí cách mạng tại chiến trường Điện Biên Phủ.",
       "images": [
-        "https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?auto=format&fit=crop&w=800&q=80"
+        "/images/external/83df80fe1ce3.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/33bbad27e4cb.jpg",
       "audioGuideUrl": "/audio/art-vnfam-004.mp3",
       "isNationalTreasure": true,
       "tags": [
@@ -1174,9 +1174,9 @@
       "description": "Hai cánh cửa nguyên bản được tháo dỡ từ Chùa Keo (Thái Bình) mang về lưu giữ, chạm nổi đề tài 'Long vân khánh hội' (Rồng gặp mây). Hình tượng rồng thời Lê Trung Hưng được khắc họa dữ dội, uy nghi, uốn lượn mạnh mẽ, minh chứng cho bàn tay tài hoa của thợ mộc Việt cổ.",
       "shortDescription": "Cánh cửa gỗ chạm nổi hình rồng mây tinh xảo từ thế kỷ 17.",
       "images": [
-        "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80"
+        "/images/external/8f5f686e5edd.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/af2ca61b2b5b.jpg",
       "audioGuideUrl": null,
       "isNationalTreasure": true,
       "tags": [
@@ -1205,9 +1205,9 @@
       "description": "Một trong những bức tranh lụa đẹp nhất vẽ về Chủ tịch Hồ Chí Minh. Họa sĩ Nguyễn Thụ dùng bút pháp mềm mại, mờ ảo của tranh lụa để miêu tả hình ảnh Bác Hồ đang cưỡi ngựa qua suối trên chiến khu Việt Bắc giữa khung cảnh sương sơm êm đềm.",
       "shortDescription": "Tác phẩm tranh lụa mềm mại, thơ mộng khắc họa hình ảnh Chủ tịch Hồ Chí Minh tại Việt Bắc.",
       "images": [
-        "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=800&q=80"
+        "/images/external/178174832e5d.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/b86b5d296101.jpg",
       "audioGuideUrl": null,
       "isNationalTreasure": false,
       "tags": [
@@ -1236,9 +1236,9 @@
       "description": "Tượng Phật thuộc văn hóa Champa, được công nhận Bảo vật Quốc gia. Tác phẩm thể hiện phong cách nghệ thuật Phật giáo Champa với nét mặt từ bi và tư thế thiền định trang nghiêm.",
       "shortDescription": "Bảo vật Quốc gia – kiệt tác điêu khắc Phật giáo Champa thế kỷ VIII-IX.",
       "images": [
-        "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80"
+        "/images/external/8f5f686e5edd.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/af2ca61b2b5b.jpg",
       "audioGuideUrl": "/audio/art-hist-001.mp3",
       "isNationalTreasure": true,
       "tags": [
@@ -1267,9 +1267,9 @@
       "description": "Tượng nữ thần Devi (hóa thân của Parvati) thuộc nghệ thuật Champa, thể hiện vẻ đẹp uy nghi và quyền năng nữ thần trong tín ngưỡng Ấn Độ giáo.",
       "shortDescription": "Bảo vật Quốc gia – tượng nữ thần Devi văn hóa Champa.",
       "images": [
-        "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80"
+        "/images/external/8f5f686e5edd.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/af2ca61b2b5b.jpg",
       "audioGuideUrl": "/audio/art-hist-002.mp3",
       "isNationalTreasure": true,
       "tags": [
@@ -1329,9 +1329,9 @@
       "description": "Tượng thần Vishnu thuộc văn hóa Óc Eo – nền văn hóa biển phát triển rực rỡ ở Đồng bằng sông Cửu Long, thể hiện sự giao thương với Ấn Độ cổ đại.",
       "shortDescription": "Tượng thần Vishnu – minh chứng giao lưu văn hóa Óc Eo với Ấn Độ.",
       "images": [
-        "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80"
+        "/images/external/8f5f686e5edd.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/af2ca61b2b5b.jpg",
       "audioGuideUrl": null,
       "isNationalTreasure": false,
       "tags": [
@@ -1484,9 +1484,9 @@
       "description": "Ấn tín bằng đồng thau thời các chúa Nguyễn, phản ánh quyền lực hành chính trên vùng đất mới khai phá phương Nam. Hiện vật là minh chứng cho quá trình mở mang lãnh thổ và tổ chức quản lý của nhà Nguyễn tại Gia Định.",
       "shortDescription": "Ấn tín đồng thau thời chúa Nguyễn gắn với lịch sử khai phá Sài Gòn – Gia Định.",
       "images": [
-        "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=80"
+        "/images/external/ed293bb44793.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/7d36bc637890.jpg",
       "audioGuideUrl": "/audio/art-hcmc-001.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -1515,9 +1515,9 @@
       "description": "Mô hình tỉ mỉ tái hiện tòa nhà dinh Thống đốc Nam Kỳ – công trình kiến trúc Gothic giao thoa Á – Âu do kiến trúc sư Pháp thiết kế, nay chính là trụ sở của Bảo tàng Thành phố Hồ Chí Minh.",
       "shortDescription": "Mô hình trung thực của tòa nhà di tích kiến trúc nghệ thuật quốc gia.",
       "images": [
-        "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=800&q=80"
+        "/images/external/1fdebe04d02c.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/1bae33a5dd20.jpg",
       "audioGuideUrl": "/audio/art-hcmc-002.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -1546,9 +1546,9 @@
       "description": "Tờ lịch ghi dấu ngày lịch sử giải phóng miền Nam, thống nhất đất nước. Đây là kỷ vật đời thường nhưng mang giá trị lịch sử đặc biệt, phản ánh không khí vui mừng của nhân dân Sài Gòn trong ngày 30 tháng 4 năm 1975.",
       "shortDescription": "Kỷ vật đời thường ghi dấu ngày giải phóng Sài Gòn 30/4/1975.",
       "images": [
-        "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80"
+        "/images/external/7e97e8847f9b.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/9975b82a892e.jpg",
       "audioGuideUrl": "/audio/art-hcmc-003.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -1577,9 +1577,9 @@
       "description": "Bộ sưu tập đồ sứ ký kiểu mang họa tiết đặc trưng của giới thượng lưu Sài Gòn đầu thế kỷ XX, phản ánh gu thẩm mỹ và đời sống vật chất của tầng lớp thị dân.",
       "shortDescription": "Đồ sứ ký kiểu tinh xảo phản ánh đời sống thượng lưu Sài Gòn xưa.",
       "images": [
-        "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=800&q=80"
+        "/images/external/c62bb06eec08.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/d5009b69371d.jpg",
       "audioGuideUrl": null,
       "isNationalTreasure": false,
       "tags": [
@@ -1608,9 +1608,9 @@
       "description": "Lá cờ giải phóng được treo tại một vị trí trọng yếu của Sài Gòn trong ngày 30/4/1975, biểu tượng cho chiến thắng hoàn toàn của quân và dân Việt Nam.",
       "shortDescription": "Lá cờ lịch sử gắn liền với ngày giải phóng Sài Gòn.",
       "images": [
-        "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80"
+        "/images/external/7e97e8847f9b.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/9975b82a892e.jpg",
       "audioGuideUrl": "/audio/art-hcmc-005.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -1639,9 +1639,9 @@
       "description": "Bản đồ chi tiết thành phố Sài Gòn thời thuộc địa, thể hiện quy hoạch đường phố, các công trình công cộng và khu vực người Việt – người Hoa – người Pháp sinh sống.",
       "shortDescription": "Bản đồ quý giá phản ánh quy hoạch đô thị Sài Gòn thời thuộc địa.",
       "images": [
-        "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=80"
+        "/images/external/ed293bb44793.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/7d36bc637890.jpg",
       "audioGuideUrl": null,
       "isNationalTreasure": false,
       "tags": [
@@ -1670,9 +1670,9 @@
       "description": "Mô hình hiện đại thể hiện định hướng phát triển không gian đô thị, hệ thống giao thông và các khu vực chức năng của Thành phố Hồ Chí Minh đến năm 2030 – 2045.",
       "shortDescription": "Mô hình quy hoạch định hướng phát triển TP.HCM đến năm 2030.",
       "images": [
-        "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=800&q=80"
+        "/images/external/c62bb06eec08.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/d5009b69371d.jpg",
       "audioGuideUrl": null,
       "isNationalTreasure": false,
       "tags": [
@@ -1701,9 +1701,9 @@
       "description": "Chiếc máy đánh chữ được sử dụng để in ấn truyền đơn, tài liệu tuyên truyền của lực lượng cách mạng hoạt động bí mật trong lòng Sài Gòn thời chống Mỹ.",
       "shortDescription": "Kỷ vật của phong trào đấu tranh chính trị nội thành Sài Gòn.",
       "images": [
-        "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80"
+        "/images/external/7e97e8847f9b.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/9975b82a892e.jpg",
       "audioGuideUrl": "/audio/art-hcmc-008.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -1732,9 +1732,9 @@
       "description": "Chiếc áo bà ba đen giản dị từng được nữ chiến sĩ mặc trong các hoạt động đấu tranh chính trị và vũ trang, biểu tượng của tinh thần bất khuất của 'Đội quân tóc dài'.",
       "shortDescription": "Áo bà ba – biểu tượng của nữ chiến sĩ miền Nam thời kháng chiến.",
       "images": [
-        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80"
+        "/images/external/d17c2fdaf699.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/5a6d0772ed70.jpg",
       "audioGuideUrl": "/audio/art-women-001.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -1763,9 +1763,9 @@
       "description": "Chiếc khăn tang giản dị nhưng chứa đựng nỗi đau và niềm tự hào của người mẹ đã hy sinh con cái cho Tổ quốc. Hiện vật là minh chứng cho sự hy sinh thầm lặng của hàng vạn bà mẹ Việt Nam.",
       "shortDescription": "Khăn tang – kỷ vật xúc động về sự hy sinh của Bà Mẹ Việt Nam Anh hùng.",
       "images": [
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80"
+        "/images/external/fa5ad9065519.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/0c04cb9ea234.jpg",
       "audioGuideUrl": "/audio/art-women-002.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -1794,9 +1794,9 @@
       "description": "Áo dài ngũ thân truyền thống với kỹ thuật thêu tay tinh xảo, phản ánh thẩm mỹ và địa vị xã hội của phụ nữ quý tộc thời Nguyễn ở miền Nam.",
       "shortDescription": "Áo dài ngũ thân – tinh hoa trang phục truyền thống phụ nữ Việt.",
       "images": [
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+        "/images/external/e150d21924df.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/b57088dbe27f.jpg",
       "audioGuideUrl": "/audio/art-women-003.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -1825,9 +1825,9 @@
       "description": "Chiếc máy chữ được nữ cán bộ sử dụng để soạn thảo truyền đơn, tài liệu tuyên truyền trong lòng địch, thể hiện vai trò quan trọng của phụ nữ trong công tác tuyên truyền cách mạng.",
       "shortDescription": "Máy chữ – công cụ tuyên truyền thầm lặng của nữ cán bộ cách mạng.",
       "images": [
-        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80"
+        "/images/external/46785cc0a87d.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/e7e855964a74.jpg",
       "audioGuideUrl": null,
       "isNationalTreasure": false,
       "tags": [
@@ -1856,9 +1856,9 @@
       "description": "Bộ trang sức bạc truyền thống của phụ nữ Khmer Nam Bộ, mang họa tiết đặc trưng và ý nghĩa tâm linh trong đời sống tín ngưỡng.",
       "shortDescription": "Trang sức bạc – nét đẹp văn hóa của phụ nữ Khmer Nam Bộ.",
       "images": [
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+        "/images/external/e150d21924df.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/b57088dbe27f.jpg",
       "audioGuideUrl": null,
       "isNationalTreasure": false,
       "tags": [
@@ -1887,9 +1887,9 @@
       "description": "Huy hiệu được trao cho những phụ nữ có thành tích xuất sắc trong phong trào thi đua 'Phụ nữ quyết thắng', khích lệ tinh thần đóng góp của phụ nữ trong kháng chiến.",
       "shortDescription": "Huy hiệu thi đua – biểu tượng tinh thần quyết thắng của phụ nữ.",
       "images": [
-        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80"
+        "/images/external/d17c2fdaf699.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/5a6d0772ed70.jpg",
       "audioGuideUrl": null,
       "isNationalTreasure": false,
       "tags": [
@@ -1918,9 +1918,9 @@
       "description": "Chiếc nón lá được phụ nữ miền Nam đội trong lao động và đời sống hàng ngày, vừa là vật dụng thiết thực vừa là biểu tượng văn hóa dân gian.",
       "shortDescription": "Nón lá – vật dụng và biểu tượng văn hóa của phụ nữ miền Nam.",
       "images": [
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+        "/images/external/e150d21924df.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/b57088dbe27f.jpg",
       "audioGuideUrl": null,
       "isNationalTreasure": false,
       "tags": [
@@ -1949,9 +1949,9 @@
       "description": "Giải thưởng khoa học kỹ thuật được trao cho nữ trí thức có công trình nghiên cứu xuất sắc, minh chứng cho sự đóng góp của phụ nữ trong lĩnh vực khoa học sau ngày thống nhất.",
       "shortDescription": "Giải thưởng – thành tựu của nữ trí thức trong xây dựng đất nước.",
       "images": [
-        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80"
+        "/images/external/46785cc0a87d.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
+      "thumbnailImage": "/images/external/e7e855964a74.jpg",
       "audioGuideUrl": null,
       "isNationalTreasure": false,
       "tags": [
@@ -1980,11 +1980,11 @@
       "description": "Xe tăng hạng trung hiện đại nhất của quân đội viễn chinh Mỹ tại Việt Nam, trang bị pháo nòng 90mm và súng máy đồng trục. Chiến xa này từng tham gia nhiều chiến dịch càn quét quy mô lớn trước khi bị quân giải phóng thu giữ nguyên vẹn.",
       "shortDescription": "Chiến xa bọc thép chủ lực của quân đội Mỹ tại chiến trường miền Nam Việt Nam.",
       "images": [
-        "https://baotangchungtichchientranh.vn/uploads/02a_Xe_tang_M48_b546f5e2ab.jpg",
-        "https://baotangchungtichchientranh.vn/uploads/02c_Xe_tang_M48_7d8f00602f.jpg",
-        "https://baotangchungtichchientranh.vn/uploads/02d_Xe_tang_M48_693faa1839.jpg"
+        "/images/external/f38f3b31c47a.jpg",
+        "/images/external/713611903bc3.jpg",
+        "/images/external/a46b55cf6340.jpg"
       ],
-      "thumbnailImage": "https://baotangchungtichchientranh.vn/uploads/02a_Xe_tang_M48_b546f5e2ab.jpg",
+      "thumbnailImage": "/images/external/f38f3b31c47a.jpg",
       "audioGuideUrl": "/audio/art-wrm-001.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2013,10 +2013,10 @@
       "description": "Máy bay cường kích hạng nhẹ phản lực hai động cơ của Không quân Mỹ. Đáng chú ý, đây chính là dòng máy bay được phi đội Quyết Thắng của Không quân Nhân dân Việt Nam sử dụng trong trận oanh kích sân bay Tân Sơn Nhất chiều ngày 28/4/1975.",
       "shortDescription": "Máy bay phản lực cường kích mặt đất gắn liền với trận tập kích Tân Sơn Nhất 1975.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914949/96a_May_bay_A37_B_82fa8dadd9.jpg",
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914951/96b_May_bay_A37_B_8f33b0fe78.jpg"
+        "/images/external/0c55a3caae48.jpg",
+        "/images/external/b67771a06a74.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914949/96a_May_bay_A37_B_82fa8dadd9.jpg",
+      "thumbnailImage": "/images/external/0c55a3caae48.jpg",
       "audioGuideUrl": "/audio/art-wrm-002.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2045,10 +2045,10 @@
       "description": "Biểu tượng nhận diện tiêu biểu nhất cho học thuyết chiến thuật 'Trực thăng vận' của quân đội Mỹ trong chiến tranh Việt Nam, được dùng cho đổ bộ, trinh sát, cứu thương và yểm trợ hỏa lực súng máy hạng nặng.",
       "shortDescription": "Chiếc trực thăng biểu tượng trong chiến thuật trực thăng vận thời chiến tranh Việt Nam.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914950/125a_May_bay_UH_1_H_so_125_0c5ccc5f77.jpg",
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914951/125b_May_bay_UH_1_H_so_125_4eafffec5d.jpg"
+        "/images/external/5f65346b5de4.jpg",
+        "/images/external/b1dcd43f6c18.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914950/125a_May_bay_UH_1_H_so_125_0c5ccc5f77.jpg",
+      "thumbnailImage": "/images/external/5f65346b5de4.jpg",
       "audioGuideUrl": "/audio/art-wrm-003.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2077,11 +2077,11 @@
       "description": "Loại bom thông thường có sức công phá phi hạt nhân lớn nhất từng được quân đội Mỹ thả tại chiến trường Việt Nam. Quả bom được kích nổ cách mặt đất khoảng 1-2 mét nhằm tạo sóng xung kích cực lớn xóa sạch diện tích rừng nhiệt đới làm bãi đáp trực thăng.",
       "shortDescription": "Loại bom phá hủy phi hạt nhân nặng gần 7 tấn từng được Mỹ sử dụng tại Việt Nam.",
       "images": [
-        "https://baotangchungtichchientranh.vn/uploads/Bom_7_tan_2_03e465d096.JPG",
-        "https://baotangchungtichchientranh.vn/uploads/Bai_bom_02_3_98211a131e.jpg",
-        "https://baotangchungtichchientranh.vn/uploads/BLU_82_Bomb_Crater_bc388ee164.jpg"
+        "/images/external/3dbeaa4a67e8.jpg",
+        "/images/external/c2446bcc3118.jpg",
+        "/images/external/256596745b4d.jpg"
       ],
-      "thumbnailImage": "https://baotangchungtichchientranh.vn/uploads/Bom_7_tan_2_03e465d096.JPG",
+      "thumbnailImage": "/images/external/3dbeaa4a67e8.jpg",
       "audioGuideUrl": "/audio/art-wrm-004.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2110,10 +2110,10 @@
       "description": "Vũ khí nhiệt áp hút sạch oxy trên một diện tích rộng lớn, gây ngạt thở và áp suất hủy diệt nội tạng đối với sinh lực trong hầm trú ẩn. Loại bom này từng được thả tại mặt trận Xuân Lộc trong những ngày cuối cùng của chiến dịch giải phóng Sài Gòn.",
       "shortDescription": "Vũ khí nhiệt áp hút oxy cực kỳ sát thương được Mỹ sử dụng tại mặt trận Xuân Lộc.",
       "images": [
-        "https://baotangchungtichchientranh.vn/uploads/6e_Bom_CBU_55_B_80c8bca7d3.jpg",
-        "https://baotangchungtichchientranh.vn/uploads/6c_Bom_CBU_55_B_a3cffd360b.jpg"
+        "/images/external/0e70f80fb06f.jpg",
+        "/images/external/1200cf593d4e.jpg"
       ],
-      "thumbnailImage": "https://baotangchungtichchientranh.vn/uploads/6e_Bom_CBU_55_B_80c8bca7d3.jpg",
+      "thumbnailImage": "/images/external/0e70f80fb06f.jpg",
       "audioGuideUrl": "/audio/art-wrm-005.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2142,10 +2142,10 @@
       "description": "Hệ thống giam giữ tàn bạo bậc nhất lịch sử do thực dân Pháp xây dựng từ năm 1940 và chính quyền Sài Gòn tiếp tục sử dụng để tra tấn dã man các chiến sĩ cách mạng, các nhà hoạt động yêu nước và học sinh sinh viên phản chiến.",
       "shortDescription": "Khu biệt giam tra tấn tù chính trị khét tiếng tại nhà tù Côn Đảo.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763901332/LT_thumbnail_4e3964b336.webp",
-        "https://baotangchungtichchientranh.vn/uploads/WRM_2026_37_2505bce36c.webp"
+        "/images/external/5b23ad6393a1.webp",
+        "/images/external/34f5fb6bf769.webp"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763901332/LT_thumbnail_4e3964b336.webp",
+      "thumbnailImage": "/images/external/5b23ad6393a1.webp",
       "audioGuideUrl": "/audio/art-wrm-006.mp3",
       "isNationalTreasure": true,
       "tags": [
@@ -2174,9 +2174,9 @@
       "description": "Cỗ máy chém thực tế được chính quyền Ngô Đình Diệm kéo lê khắp miền Nam sau khi ban hành Luật 10/59 khét tiếng 'đặt những người cộng sản ra ngoài vòng pháp luật', thi hành các bản án tử hình tàn nhẫn đối với những người yêu nước.",
       "shortDescription": "Cỗ máy chém di động gieo rắc kinh hoàng dưới thời chính quyền Ngô Đình Diệm.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763871323/LT_1_ad7b73cbfa.jpg"
+        "/images/external/f28ac3f72e3e.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763871323/LT_1_ad7b73cbfa.jpg",
+      "thumbnailImage": "/images/external/f28ac3f72e3e.jpg",
       "audioGuideUrl": "/audio/art-wrm-007.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2205,9 +2205,9 @@
       "description": "Huy hiệu mang dòng chữ 'Đừng giết người' bằng tiếng Nhật (Korosu-na) do tổ chức Beheiren phát hành, trở thành biểu tượng phản chiến mạnh mẽ tại Nhật Bản và trên toàn thế giới kêu gọi binh lính Mỹ bỏ ngũ và phản đối cuộc chiến phi nghĩa tại Việt Nam.",
       "shortDescription": "Chiếc huy hiệu biểu tượng phản đối chiến tranh của nhân dân Nhật Bản.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914979/12430_Huy_hieu_phan_chien_a382182322.jpg"
+        "/images/external/55140bba75fc.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914979/12430_Huy_hieu_phan_chien_a382182322.jpg",
+      "thumbnailImage": "/images/external/55140bba75fc.jpg",
       "audioGuideUrl": "/audio/art-wrm-008.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2236,9 +2236,9 @@
       "description": "Chiếc huy hiệu với chữ 'SOS' lồng ghép hình ảnh lá cờ hòa bình, thể hiện tiếng kêu cứu cho lương tâm nước Mỹ và phản đối việc đẩy thanh niên Mỹ vào chiến trường phi nghĩa tại Đông Dương.",
       "shortDescription": "Kỷ vật từ phong trào phản chiến rầm rộ của chính các cựu chiến binh Mỹ.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914979/15342_Huy_hieu_SOS_e5bf56f1ce.jpg"
+        "/images/external/3d1ead9624b1.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914979/15342_Huy_hieu_SOS_e5bf56f1ce.jpg",
+      "thumbnailImage": "/images/external/3d1ead9624b1.jpg",
       "audioGuideUrl": "/audio/art-wrm-009.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2267,9 +2267,9 @@
       "description": "Chiếc mũ nằm trong bộ quân phục y tá Hải quân Mỹ. Sau khi chứng kiến tận mắt những mất mát khủng khiếp tại bệnh viện dã chiến, người y tá đã giữ gìn kỷ vật này suốt nửa thế kỷ trước khi trực tiếp quay lại Việt Nam trao tặng Bảo tàng như một lời xin lỗi và thông điệp hàn gắn vết thương chiến tranh.",
       "shortDescription": "Chiếc mũ y tá Hải quân Mỹ mang câu chuyện hàn gắn vượt nửa thế kỷ.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763918863/muhaiquan_3_b122d9e304.webp"
+        "/images/external/5e42b9bf1e98.webp"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763918863/muhaiquan_3_b122d9e304.webp",
+      "thumbnailImage": "/images/external/5e42b9bf1e98.webp",
       "audioGuideUrl": "/audio/art-wrm-010.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2298,9 +2298,9 @@
       "description": "Chiếc khăn thêu do người đồng đội trong tù tặng Anh hùng Lực lượng Vũ trang Nhân dân Nguyễn Văn Thương – người bị kẻ thù cưa chân 6 lần nhưng vẫn một lòng kiên trung, giữ vững khí tiết người chiến sĩ cách mạng.",
       "shortDescription": "Kỷ vật kiên trung của Anh hùng Tình báo Nguyễn Văn Thương trong ngục tù.",
       "images": [
-        "https://baotangchungtichchientranh.vn/uploads/Khan_theu_3a6a85059e.png"
+        "/images/external/c3500cd731f6.png"
       ],
-      "thumbnailImage": "https://baotangchungtichchientranh.vn/uploads/Khan_theu_3a6a85059e.png",
+      "thumbnailImage": "/images/external/c3500cd731f6.png",
       "audioGuideUrl": "/audio/art-wrm-011.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2329,9 +2329,9 @@
       "description": "Chiếc máy đánh chữ cơ Olivetti Lettera 32 gắn liền với những bài phóng sự chiến trường chân thực của nhà báo người Argentina Ignacio Ezcurra trước khi ông hy sinh trong đợt tác nghiệp tại Sài Gòn ngày 08/05/1968.",
       "shortDescription": "Kỷ vật tác nghiệp của phóng viên chiến trường quốc tế hy sinh tại Việt Nam.",
       "images": [
-        "https://baotangchungtichchientranh.vn/uploads/May_danh_chu_fee1af84a5.png"
+        "/images/external/2702a01badae.png"
       ],
-      "thumbnailImage": "https://baotangchungtichchientranh.vn/uploads/May_danh_chu_fee1af84a5.png",
+      "thumbnailImage": "/images/external/2702a01badae.png",
       "audioGuideUrl": "/audio/art-wrm-012.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2360,9 +2360,9 @@
       "description": "Bức thư chan chứa tình cảm gia đình, niềm tin son sắt vào ngày toàn thắng của dân tộc được vị tướng chỉ huy vận tải gửi từ trọng điểm Trường Sơn về cho người vợ hiền nơi hậu phương.",
       "shortDescription": "Bức thư đầy xúc động từ tuyến lửa Trường Sơn gửi về hậu phương.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914909/03_ea77b8cdd5.jpg"
+        "/images/external/e9c930b21e5c.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914909/03_ea77b8cdd5.jpg",
+      "thumbnailImage": "/images/external/e9c930b21e5c.jpg",
       "audioGuideUrl": "/audio/art-wrm-013.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2391,10 +2391,10 @@
       "description": "Bộ tác phẩm nhiếp ảnh ghi lại nỗi đau thể xác và nghị lực sống phi thường của các nạn nhân chịu ảnh hưởng dioxin qua nhiều thế hệ, thức tỉnh lương tri nhân loại về hậu quả tàn khốc kéo dài của chiến tranh hóa học.",
       "shortDescription": "Bộ ảnh chấn động thức tỉnh thế giới về thảm họa dioxin tại Việt Nam.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763872131/GORO_3_2483302fda.jpg",
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763872125/GORO_4_3c5d056b99.jpg"
+        "/images/external/446dbb9a2d04.jpg",
+        "/images/external/515db2525ae0.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763872131/GORO_3_2483302fda.jpg",
+      "thumbnailImage": "/images/external/446dbb9a2d04.jpg",
       "audioGuideUrl": "/audio/art-wrm-014.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2423,9 +2423,9 @@
       "description": "Họa sĩ Lê Phong Điều (Lê Điều) đã bí mật vẽ bức tranh hoa sen trắng trên phiến vỏ cây giữa chốn ngục tù khổ sai Côn Đảo năm 1967 để gửi tặng bà Tống Thị Ba - người vợ tào khang nơi quê nhà. Bức tranh mang dòng thơ hẹn định kiên trung, bất khuất của người tù chính trị.",
       "shortDescription": "Bức tranh hoa sen trắng vẽ trên phiến gỗ giữa ngục tù Côn Đảo tặng vợ.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763916571/13969a_Tranh_Hoa_sen_704bbbb4af.jpg"
+        "/images/external/86c14f608a58.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763916571/13969a_Tranh_Hoa_sen_704bbbb4af.jpg",
+      "thumbnailImage": "/images/external/86c14f608a58.jpg",
       "audioGuideUrl": "/audio/art-wrm-015.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2455,9 +2455,9 @@
       "description": "Bức ảnh đoạt giải Pulitzer ghi lại khoảnh khắc cô bé Phan Thị Kim Phúc 9 tuổi bị bỏng nặng do bom napalm cháy xém quần áo, khóc thảm thiết chạy trên quốc lộ gần Trảng Bàng, Tây Ninh. Tác phẩm đã làm rúng động toàn thế giới và thổi bùng phong trào phản chiến.",
       "shortDescription": "Tác phẩm nhiếp ảnh đoạt giải Pulitzer thay đổi góc nhìn thế giới về chiến tranh Việt Nam.",
       "images": [
-        "https://upload.wikimedia.org/wikipedia/commons/6/61/The_Terror_of_War_%28hi-res%29.jpg"
+        "/images/external/1cfa14632143.jpg"
       ],
-      "thumbnailImage": "https://upload.wikimedia.org/wikipedia/commons/6/61/The_Terror_of_War_%28hi-res%29.jpg",
+      "thumbnailImage": "/images/external/1cfa14632143.jpg",
       "audioGuideUrl": "/audio/art-wrm-016.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2487,9 +2487,9 @@
       "description": "Thùng kim loại chứa hóa chất phát quang mang vạch vôi màu cam được Quân đội Mỹ sử dụng trong Chiến dịch Ranch Hand để phun rải hơn 80 triệu lít chất độc xuống các cánh rừng và nguồn nước miền Nam Việt Nam.",
       "shortDescription": "Thùng chứa chất độc khai quang da cam trong Chiến dịch Ranch Hand.",
       "images": [
-        "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&auto=format&fit=crop&q=80"
+        "/images/external/8f6fcfc5fd04.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&auto=format&fit=crop&q=80",
+      "thumbnailImage": "/images/external/8f6fcfc5fd04.jpg",
       "audioGuideUrl": "/audio/art-wrm-017.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2518,9 +2518,9 @@
       "description": "Khẩu pháo tự hành có tầm bắn xa nhất của quân đội Mỹ tham chiến tại Việt Nam, từng được mệnh danh là 'Vua chiến trường' chuyên bắn phá uy hiếp các vùng căn cứ và tuyến đường Trường Sơn.",
       "shortDescription": "Khẩu pháo hạng nặng tầm xa 175mm mệnh danh Vua chiến trường.",
       "images": [
-        "https://upload.wikimedia.org/wikipedia/commons/6/64/Ho_Chi_Minh_City%2C_Vietnam%2C_M107_175_mm_self-propelled_gun.jpg"
+        "/images/external/5e15fac04c21.jpg"
       ],
-      "thumbnailImage": "https://upload.wikimedia.org/wikipedia/commons/6/64/Ho_Chi_Minh_City%2C_Vietnam%2C_M107_175_mm_self-propelled_gun.jpg",
+      "thumbnailImage": "/images/external/5e15fac04c21.jpg",
       "audioGuideUrl": "/audio/art-wrm-018.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -2593,7 +2593,7 @@
       "durationLabel": "Khoảng 90 phút",
       "targetAudience": "Nhà nghiên cứu, người say mê văn hóa lịch sử chuyên sâu",
       "description": "Trải nghiệm chuyên sâu đưa bạn đi xuyên qua các kỷ nguyên nghệ thuật để tận mắt chiêm ngưỡng và hiểu rõ câu chuyện phía sau các tác phẩm được nhà nước công nhận là Bảo vật Quốc gia.",
-      "coverImage": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/c2e7b9844207.jpg",
       "totalStops": 4,
       "highlights": [
         "Thạp đồng Đào Thịnh",
@@ -2652,7 +2652,7 @@
       "durationLabel": "Khoảng 60 phút",
       "targetAudience": "Du khách lần đầu, học sinh, sinh viên, người yêu di sản",
       "description": "Lộ trình tinh gọn tập trung vào không gian Bảo vật Quốc gia và các hiện vật tiêu biểu nhất của bảo tàng.",
-      "coverImage": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/c2e7b9844207.jpg",
       "totalStops": 4,
       "highlights": [
         "Tượng Phật Đồng Dương",
@@ -2779,7 +2779,7 @@
       "durationLabel": "Khoảng 60 phút",
       "targetAudience": "Du khách lần đầu, học sinh, sinh viên, người yêu lịch sử đô thị",
       "description": "Lộ trình tinh gọn giúp du khách nắm bắt nhanh lịch sử hình thành, kiến trúc đặc sắc và những sự kiện quan trọng của Sài Gòn – Thành phố Hồ Chí Minh.",
-      "coverImage": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/5bc696198588.jpg",
       "totalStops": 4,
       "highlights": [
         "Tòa nhà dinh Thống đốc Nam Kỳ",
@@ -2838,7 +2838,7 @@
       "durationLabel": "Khoảng 90 phút",
       "targetAudience": "Người yêu lịch sử cách mạng, nhà nghiên cứu, đoàn học tập",
       "description": "Hành trình chuyên sâu về phong trào yêu nước và kháng chiến của quân dân Sài Gòn – Gia Định qua hai cuộc kháng chiến chống thực dân và đế quốc.",
-      "coverImage": "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/fc859a148c4b.jpg",
       "totalStops": 5,
       "highlights": [
         "Máy đánh chữ cơ sở cách mạng",
@@ -2906,7 +2906,7 @@
       "durationLabel": "Khoảng 60 phút",
       "targetAudience": "Du khách lần đầu, học sinh, sinh viên, phụ nữ các lứa tuổi",
       "description": "Lộ trình tập trung vào tinh thần bất khuất của phụ nữ miền Nam qua chuyên đề 'Đội quân tóc dài' và không gian Bà Mẹ Việt Nam Anh hùng.",
-      "coverImage": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/d9644ae35c8e.jpg",
       "totalStops": 4,
       "highlights": [
         "Áo bà ba của nữ chiến sĩ",
@@ -2965,7 +2965,7 @@
       "durationLabel": "Khoảng 90 phút",
       "targetAudience": "Người yêu lịch sử, nhà nghiên cứu, đoàn học tập",
       "description": "Hành trình toàn diện về vai trò của phụ nữ miền Nam từ thời kháng chiến đến công cuộc xây dựng và hội nhập.",
-      "coverImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/bbdec97ed844.jpg",
       "totalStops": 5,
       "highlights": [
         "Đội quân tóc dài",
@@ -3033,7 +3033,7 @@
       "durationLabel": "Khoảng 60 phút",
       "targetAudience": "Du khách lần đầu đến bảo tàng, học sinh, sinh viên, người yêu lịch sử",
       "description": "Lộ trình tinh gọn chọn lọc 5 hiện vật và cụm chứng tích mang tính biểu tượng cao nhất giúp du khách cảm nhận trọn vẹn thông điệp lịch sử và khát vọng hòa bình.",
-      "coverImage": "https://res.cloudinary.com/dy5out5mn/image/upload/v1762469439/plan_visit_bg_33805f627c.png",
+      "coverImage": "/images/external/367b783b9ab8.png",
       "totalStops": 4,
       "highlights": [
         "Chiến xa hạng trung M48 Patton",
@@ -3092,7 +3092,7 @@
       "durationLabel": "Khoảng 45 phút",
       "targetAudience": "Khách du lịch quốc tế bận rộn, đoàn học sinh tham quan nhanh",
       "description": "Chuyến đi nhanh qua các điểm nhấn quân sự lớn nhất khuôn viên ngoài trời và phòng trưng bày hình ảnh chứng tích đắt giá nhất.",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/WRM_2026_2_eddc307d1c.webp",
+      "coverImage": "/images/external/81f7c0ee81f5.webp",
       "totalStops": 3,
       "highlights": [
         "Máy bay A-37B Dragonfly",
@@ -3141,7 +3141,7 @@
       "durationLabel": "120 Phút",
       "targetAudience": "Các nhà nghiên cứu lịch sử, sinh viên ngành xã hội, đoàn du khách chuyên sâu",
       "description": "Lộ trình tham quan toàn diện đi qua tất cả các phòng trưng bày chuyên đề trong nhà và khuôn viên khí tài ngoài trời cùng thuyết minh viên chuyên nghiệp.",
-      "coverImage": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1200&auto=format&fit=crop&q=80",
+      "coverImage": "/images/external/b2766a952ab4.jpg",
       "totalStops": 5,
       "highlights": [
         "Toàn bộ khí tài quân sự ngoài trời (Xe tăng M48, Pháo M107, Trực thăng UH-1)",
@@ -3208,7 +3208,7 @@
       "title": "Workshop: Trải nghiệm Nghệ thuật làm Tranh dân gian Đông Hồ",
       "shortDescription": "Tự tay in ấn và tìm hiểu quy trình làm tranh dân gian truyền thống cùng các nghệ nhân.",
       "description": "Một buổi workshop thực hành mang đến cho người tham dự cơ hội trực tiếp trải nghiệm các công đoạn làm nên một bức tranh Đông Hồ: từ việc quét điệp, pha màu tự nhiên đến kỹ thuật in ván gỗ.",
-      "coverImage": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/c2e7b9844207.jpg",
       "startDate": "2026-11-15T08:30:00Z",
       "endDate": "2026-11-15T11:30:00Z",
       "status": "upcoming",
@@ -3227,7 +3227,7 @@
       "title": "Khai mạc Triển lãm Chuyên đề: 'Sắc màu Sơn mài Việt Nam - Hành trình thế kỷ'",
       "shortDescription": "Sự kiện quy tụ hơn 100 tác phẩm sơn mài xuất sắc nhất từ bộ sưu tập cá nhân và bảo tàng.",
       "description": "Lễ khai mạc triển lãm nhằm tôn vinh chất liệu sơn mài truyền thống độc đáo của Việt Nam. Công chúng sẽ được nghe các chuyên gia phân tích về kỹ thuật mài sơn, dán vàng quỳ và thưởng thức các tiết mục âm nhạc dân tộc đương đại.",
-      "coverImage": "https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/d54e0f351f00.jpg",
       "startDate": "2026-12-05T18:00:00Z",
       "endDate": "2026-12-05T20:30:00Z",
       "status": "upcoming",
@@ -3284,7 +3284,7 @@
       "title": "Triển lãm chuyên đề: 'Thành phố Hồ Chí Minh – Tầm vóc thời đại, kiến tạo tương lai'",
       "shortDescription": "Triển lãm quy mô lớn giới thiệu thành tựu phát triển và định hướng của TP.HCM.",
       "description": "Sự kiện trưng bày các tư liệu, hiện vật và mô hình quy hoạch nhằm tôn vinh tầm vóc của Thành phố Hồ Chí Minh trong công cuộc đổi mới và hội nhập quốc tế.",
-      "coverImage": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/69397253c0c5.jpg",
       "startDate": "2026-11-20T08:00:00Z",
       "endDate": "2027-01-15T17:00:00Z",
       "status": "upcoming",
@@ -3303,7 +3303,7 @@
       "title": "Workshop: 'Khám phá kiến trúc Sài Gòn xưa qua kỹ thuật vẽ phác thảo'",
       "shortDescription": "Buổi trải nghiệm vẽ phác thảo kiến trúc cổ dành cho học sinh, sinh viên và người yêu nghệ thuật.",
       "description": "Người tham gia sẽ được hướng dẫn quan sát và phác thảo các chi tiết kiến trúc đặc sắc của tòa nhà bảo tàng dưới sự hướng dẫn của họa sĩ chuyên nghiệp.",
-      "coverImage": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/1998abfccf57.jpg",
       "startDate": "2026-12-10T09:00:00Z",
       "endDate": "2026-12-10T12:00:00Z",
       "status": "upcoming",
@@ -3322,7 +3322,7 @@
       "title": "Tọa đàm: 'Ký ức Đội quân tóc dài' – Gặp gỡ nhân chứng lịch sử",
       "shortDescription": "Giao lưu với các nữ cựu chiến binh từng tham gia Đội quân tóc dài.",
       "description": "Chương trình tọa đàm đặc biệt mang đến cơ hội lắng nghe câu chuyện chân thực từ những người trong cuộc về tinh thần bất khuất của phụ nữ miền Nam.",
-      "coverImage": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/d9644ae35c8e.jpg",
       "startDate": "2026-11-20T08:30:00Z",
       "endDate": "2026-11-20T11:30:00Z",
       "status": "upcoming",
@@ -3341,7 +3341,7 @@
       "title": "Workshop: 'Trải nghiệm thêu tay truyền thống trên áo dài'",
       "shortDescription": "Buổi trải nghiệm kỹ thuật thêu tay truyền thống dành cho phụ nữ và các bạn trẻ.",
       "description": "Người tham gia được hướng dẫn các mũi thêu cơ bản và tạo nên sản phẩm nhỏ mang đậm bản sắc văn hóa.",
-      "coverImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/253a2aadc014.jpg",
       "startDate": "2026-12-05T09:00:00Z",
       "endDate": "2026-12-05T12:00:00Z",
       "status": "upcoming",
@@ -3360,7 +3360,7 @@
       "title": "Kỷ niệm 50 năm thành lập Bảo tàng Chứng tích Chiến tranh (1975 - 2025)",
       "shortDescription": "Chuỗi hoạt động kỷ niệm nửa thế kỷ gìn giữ ký ức lịch sử, tôn vinh hòa bình và mở rộng giao lưu quốc tế.",
       "description": "Lễ kỷ niệm đánh dấu chặng đường 50 năm thành lập và phát triển của Bảo tàng Chứng tích Chiến tranh, khẳng định vị thế là điểm đến văn hóa - lịch sử hàng đầu của TP. Hồ Chí Minh và cả nước trong việc lan tỏa thông điệp vì hòa bình.",
-      "coverImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763955915/50nam_6_137f55495d.jpg",
+      "coverImage": "/images/external/c5cbe58da55c.jpg",
       "startDate": "2025-09-04T08:00:00Z",
       "endDate": "2025-09-04T12:00:00Z",
       "status": "ended",
@@ -3379,7 +3379,7 @@
       "title": "Tọa đàm Gặp gỡ Nhân chứng Lịch sử: Ký ức Chuồng Cọp Côn Đảo",
       "shortDescription": "Giao lưu xúc động cùng các cựu tù chính trị từng bị giam cầm tại hệ thống nhà tù Côn Đảo.",
       "description": "Chương trình tọa đàm đặc biệt mang đến cơ hội cho thế hệ trẻ gặp gỡ, đối thoại trực tiếp với các nhân chứng lịch sử kiên trung, lắng nghe những ký ức chân thực về tinh thần bất khuất trong chốn lao tù khốc liệt.",
-      "coverImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763956024/conference_2808_4_9a91150078.jpg",
+      "coverImage": "/images/external/5b8303c617ba.jpg",
       "startDate": "2026-10-15T08:30:00Z",
       "endDate": "2026-10-15T11:30:00Z",
       "status": "upcoming",
@@ -3398,7 +3398,7 @@
       "title": "Triển lãm Chuyên đề: 'Khát vọng Hòa bình và Tình Hữu nghị'",
       "shortDescription": "Trưng bày 150 tư liệu, bức ảnh quý giá kỷ niệm Ngày Quốc tế Hòa bình.",
       "description": "Chương trình giao lưu tọa đàm đặc biệt giữa du khách trẻ, học sinh sinh viên với các nhân chứng lịch sử, nạn nhân chất độc da cam và các nhà hoạt động hòa bình quốc tế đến từ Mỹ, Nhật Bản và Pháp.",
-      "coverImage": "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/ac917e89b4af.jpg",
       "startDate": "2026-09-21T08:30:00Z",
       "endDate": "2026-10-20T17:00:00Z",
       "status": "upcoming",
@@ -3417,7 +3417,7 @@
       "title": "Chương trình Giáo dục Di sản: 'Gieo hạt mầm Hòa bình'",
       "shortDescription": "Hoạt động trải nghiệm sáng tác tranh vẽ và giao lưu lịch sử cho thiếu nhi.",
       "description": "Chương trình ngoại khóa tương tác dành cho học sinh tiểu học và trung học cơ sở nhằm giáo dục ý thức trân trọng hòa bình qua các hoạt động vẽ tranh, viết thư gửi thiếu nhi thế giới.",
-      "coverImage": "https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/00aa655f0f48.jpg",
       "startDate": "2026-11-10T08:00:00Z",
       "endDate": "2026-11-10T11:30:00Z",
       "status": "upcoming",
@@ -3438,7 +3438,7 @@
       "categoryLabel": "Tour Trải Nghiệm",
       "shortDescription": "Hành trình khám phá dinh thự cổ Dinh Gia Long về đêm kết hợp trình chiếu ánh sáng và kể chuyện lịch sử.",
       "description": "Tour trải nghiệm đặc biệt đưa du khách khám phá kiến trúc Pháp cổ kính của Bảo tàng TP.HCM dưới ánh đèn nghệ thuật, lắng nghe các câu chuyện lịch sử sống động qua từng gian phòng.",
-      "coverImage": "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/48c0d0b8939f.jpg",
       "startDate": "2026-10-25T18:30:00Z",
       "endDate": "2026-10-25T20:30:00Z",
       "status": "upcoming",
@@ -3472,7 +3472,7 @@
       "slug": "tiep-nhan-bo-suu-tap-tranh-quy-tu-phap",
       "excerpt": "Hơn 20 tác phẩm ký họa, phác thảo quý hiếm của các danh họa Đông Dương đã chính thức hồi hương và được hiến tặng cho Bảo tàng.",
       "content": "<p>Sáng nay, tại đại sảnh Bảo tàng, lễ tiếp nhận bộ sưu tập nghệ thuật hiến tặng từ một nhà sưu tập ẩn danh người Pháp đã diễn ra trang trọng. Các tác phẩm bao gồm nhiều phác thảo than chì của Lê Phổ, Vũ Cao Đàm, hứa hẹn sẽ được bảo quản và trưng bày trong thời gian tới.</p>",
-      "coverImage": "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/8d1b82de1c24.jpg",
       "author": "Phòng Trưng bày & Sưu tầm",
       "publishedAt": "2026-09-15T14:00:00Z",
       "categoryLabel": "Di sản hồi hương",
@@ -3487,7 +3487,7 @@
       "slug": "lan-dau-trung-bay-17-bao-vat-quoc-gia",
       "excerpt": "Sự kiện quy tụ 17 Bảo vật Quốc gia từ các bảo tàng và sưu tập tư nhân trên địa bàn TP.HCM.",
       "content": "<p>Sáng 29/6/2025, Sở VHTT TP.HCM đã tổ chức lễ công bố và trưng bày chuyên đề 'Bảo vật Quốc gia – Những kiệt tác di sản tại TP.HCM' tại Bảo tàng Lịch sử. Đây là lần đầu tiên 17 Bảo vật Quốc gia được hội tụ tại một không gian.</p>",
-      "coverImage": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/c2e7b9844207.jpg",
       "author": "Ban Truyền thông Bảo tàng",
       "publishedAt": "2025-06-29T10:00:00Z",
       "categoryLabel": "Tin tức bảo tàng",
@@ -3517,7 +3517,7 @@
       "slug": "cong-bo-bao-vat-quoc-gia-moi",
       "excerpt": "Hai hiện vật quý giá của bảo tàng chính thức được công nhận là Bảo vật Quốc gia.",
       "content": "<p>Sáng nay, tại lễ công bố, Bảo tàng Thành phố Hồ Chí Minh đã chính thức tiếp nhận quyết định công nhận Bảo vật Quốc gia đối với hai hiện vật thuộc bộ sưu tập lịch sử đô thị. Đây là sự kiện quan trọng khẳng định giá trị di sản của bảo tàng.</p>",
-      "coverImage": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/5bc696198588.jpg",
       "author": "Ban Truyền thông Bảo tàng",
       "publishedAt": "2026-09-20T10:00:00Z",
       "categoryLabel": "Tin tức bảo tàng",
@@ -3532,7 +3532,7 @@
       "slug": "ra-mat-khong-gian-trai-nghiem-so-3d",
       "excerpt": "Du khách có thể tham quan ảo các không gian lịch sử Sài Gòn xưa với công nghệ thực tế ảo.",
       "content": "<p>Bảo tàng vừa ra mắt không gian trải nghiệm số 3D, cho phép người xem 'bước vào' các không gian lịch sử của Sài Gòn đầu thế kỷ XX thông qua kính VR và màn hình tương tác.</p>",
-      "coverImage": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/1998abfccf57.jpg",
       "author": "Phòng Công nghệ số",
       "publishedAt": "2026-08-15T14:00:00Z",
       "categoryLabel": "Công nghệ & Đổi mới",
@@ -3547,7 +3547,7 @@
       "slug": "don-nhan-danh-hieu-bao-tang-hang-i",
       "excerpt": "Bảo tàng chính thức được Bộ VHTTDL công nhận là Bảo tàng hạng I.",
       "content": "<p>Trong năm 2024, Bảo tàng Phụ nữ Nam Bộ đã được công nhận là Bảo tàng hạng I, khẳng định vị thế là thiết chế văn hóa quan trọng trong hệ thống bảo tàng Việt Nam về chủ đề phụ nữ.</p>",
-      "coverImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/bbdec97ed844.jpg",
       "author": "Ban Truyền thông Bảo tàng",
       "publishedAt": "2024-12-15T10:00:00Z",
       "categoryLabel": "Tin tức bảo tàng",
@@ -3562,7 +3562,7 @@
       "slug": "khai-mac-trung-bay-luu-dong",
       "excerpt": "Triển lãm lưu động đưa câu chuyện phụ nữ miền Nam đến với nhiều tỉnh thành.",
       "content": "<p>Bảo tàng vừa khai mạc trưng bày lưu động tại các tỉnh Đồng bằng sông Cửu Long, nhằm lan tỏa giá trị lịch sử và văn hóa của phụ nữ miền Nam đến đông đảo công chúng.</p>",
-      "coverImage": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/d9644ae35c8e.jpg",
       "author": "Phòng Trưng bày & Giáo dục",
       "publishedAt": "2026-09-10T14:00:00Z",
       "categoryLabel": "Triển lãm lưu động",
@@ -3577,7 +3577,7 @@
       "slug": "khai-mac-hoi-thao-quoc-te-BTCTCT-Bao-tang-vi-hoa-binh",
       "excerpt": "Hội thảo quốc tế thu hút các học giả, chuyên gia bảo tàng và nhà nghiên cứu lịch sử từ nhiều quốc gia đến thảo luận về vai trò của bảo tàng trong giáo dục hòa bình.",
       "content": "<p>Sáng ngày 28/8, Hội thảo Quốc tế “Bảo tàng Chứng tích Chiến tranh – Bảo tàng vì Hòa bình” đã chính thức diễn ra tại TP. Hồ Chí Minh với sự tham dự của hơn 100 đại biểu trong và ngoài nước.</p><p>Các tham luận tập trung làm rõ giá trị di sản của các hiện vật chiến tranh và cách tiếp cận giáo dục lịch sử nhân văn trong kỷ nguyên số.</p>",
-      "coverImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763956024/conference_2808_4_9a91150078.jpg",
+      "coverImage": "/images/external/5b8303c617ba.jpg",
       "author": "Ban Truyền thông Bảo tàng",
       "publishedAt": "2026-08-28T09:00:00Z",
       "categoryLabel": "Tin tức bảo tàng",
@@ -3592,7 +3592,7 @@
       "slug": "bao-tang-chung-tich-chien-tranh-cap-ben-metro-so-1",
       "excerpt": "Không gian trưng bày hình ảnh và hiện vật tiêu biểu của bảo tàng xuất hiện tại không gian công cộng hiện đại của ga Metro Nhà hát Thành phố.",
       "content": "<p>Nhằm đưa di sản lịch sử đến gần hơn với đông đảo người dân và du khách quốc tế, Bảo tàng Chứng tích Chiến tranh đã phối hợp tổ chức không gian triển lãm đặc sắc ngay tại ga Metro Nhà hát Thành phố.</p><p>Triển lãm đã thu hút hàng ngàn lượt khách tham quan mỗi ngày trải nghiệm quét mã QR tìm hiểu câu chuyện hiện vật.</p>",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/WRM_2026_19_73d0dd4d1d.webp",
+      "coverImage": "/images/external/dac202799cdf.webp",
       "author": "Phòng Trưng bày & Giáo dục",
       "publishedAt": "2026-09-12T14:30:00Z",
       "categoryLabel": "Triển lãm lưu động",
@@ -3607,7 +3607,7 @@
       "slug": "don-vi-khach-thu-25-trieu",
       "excerpt": "Cột mốc lịch sử đánh dấu sự lan tỏa mạnh mẽ của bảo tàng trên bản đồ di sản văn hóa thế giới.",
       "content": "<p>Sáng nay, Bảo tàng Chứng tích Chiến tranh đã trang trọng tổ chức lễ đón vị khách tham quan thứ 25 triệu. Đây là một dấu mốc lịch sử có ý nghĩa quan trọng, khẳng định sức hút và tầm ảnh hưởng của bảo tàng trong việc lan tỏa thông điệp hòa bình.</p><p>Vị khách đặc biệt là ông Thomas Miller, quốc tịch Úc. Đại diện Ban Giám đốc bảo tàng đã trao tặng hoa, quà kỷ niệm cùng thẻ tham quan danh dự trọn đời cho vị khách này.</p>",
-      "coverImage": "https://upload.wikimedia.org/wikipedia/commons/3/3c/WAR_REMNANTS_MUSEUM_SAIGON_JAN_2012_%286820552702%29.jpg",
+      "coverImage": "/images/external/03e3ded11c61.jpg",
       "author": "Ban Truyền thông Bảo tàng",
       "publishedAt": "2026-06-15T09:00:00Z",
       "categoryLabel": "Sự kiện Nổi bật",
@@ -3622,7 +3622,7 @@
       "slug": "nang-cap-he-thong-audio-guide",
       "excerpt": "Ứng dụng công nghệ định vị GPS trong nhà giúp nâng cao trải nghiệm cho du khách quốc tế.",
       "content": "<p>Bảo tàng Chứng tích Chiến tranh chính thức đưa vào sử dụng hệ thống tai nghe thuyết minh tự động thế hệ mới tích hợp 12 ngôn ngữ phổ biến. Hệ thống mới giúp du khách dễ dàng lắng nghe câu chuyện chi tiết của từng hiện vật chỉ qua thao tác quét mã đơn giản.</p>",
-      "coverImage": "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/e6def67e0e68.jpg",
       "author": "Phòng Công nghệ & Sưu tầm",
       "publishedAt": "2026-08-01T10:30:00Z",
       "categoryLabel": "Thông báo",
@@ -3637,7 +3637,7 @@
       "id": "rv-vnfam-001",
       "museumId": "my-thuat-viet-nam",
       "authorName": "Trần Thanh Thủy",
-      "authorAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/28672cb95136.jpg",
       "rating": 5,
       "title": "Tuyệt vời cho người yêu nghệ thuật",
       "content": "Bảo tàng rất đẹp, không gian kiến trúc Pháp cổ kính yên tĩnh. Bộ sưu tập tranh sơn mài và điêu khắc gỗ cực kỳ đồ sộ. Mình đã dành cả buổi chiều ở đây mà vẫn muốn quay lại.",
@@ -3650,7 +3650,7 @@
       "id": "rv-vnfam-002",
       "museumId": "my-thuat-viet-nam",
       "authorName": "David Robinson",
-      "authorAvatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/ec483571fd60.jpg",
       "rating": 5,
       "title": "A hidden gem in Hanoi",
       "content": "Absolutely stunning collection of Vietnamese lacquer and silk paintings. The audio guide was very informative and helped me understand the historical context behind the Dong Duong fine arts school. Highly recommended!",
@@ -3663,7 +3663,7 @@
       "id": "rv-vnfam-003",
       "museumId": "my-thuat-viet-nam",
       "authorName": "Nguyễn Hoàng Nam",
-      "authorAvatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/30ce609557a6.jpg",
       "rating": 4,
       "title": "Giá vé sinh viên hợp lý, không gian yên tĩnh",
       "content": "Mình là sinh viên Kiến trúc nên hay lên đây để sketch tĩnh vật. Ánh sáng trong bảo tàng khá tốt cho việc xem tranh. Giá vé 20k cho sinh viên là quá hời. Điểm trừ nhỏ là bãi gửi xe hơi chật vào cuối tuần.",
@@ -3676,7 +3676,7 @@
       "id": "rv-hist-001",
       "museumId": "bao-tang-ho-chi-minh",
       "authorName": "Lê Thị Hương",
-      "authorAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/28672cb95136.jpg",
       "rating": 5,
       "title": "Bảo tàng lịch sử đẳng cấp với nhiều Bảo vật Quốc gia",
       "content": "Mình rất ấn tượng với không gian Bát giác và 12 Bảo vật Quốc gia. Tượng Phật Đồng Dương và trống đồng Đông Sơn đẹp xuất sắc. Giá vé 60k nhưng sinh viên được miễn phí.",
@@ -3689,7 +3689,7 @@
       "id": "rv-hist-002",
       "museumId": "bao-tang-ho-chi-minh",
       "authorName": "Michael Brown",
-      "authorAvatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/ec483571fd60.jpg",
       "rating": 5,
       "title": "One of the best history museums in Vietnam",
       "content": "The architecture is beautiful and the collection of Champa and Oc Eo artifacts is outstanding. Highly recommend the National Treasures gallery.",
@@ -3702,7 +3702,7 @@
       "id": "rv-hist-003",
       "museumId": "bao-tang-ho-chi-minh",
       "authorName": "Phạm Quốc Bảo",
-      "authorAvatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/30ce609557a6.jpg",
       "rating": 4,
       "title": "Nội dung phong phú, nằm cạnh Thảo Cầm Viên rất tiện",
       "content": "Mình kết hợp tham quan bảo tàng và Thảo Cầm Viên trong một buổi sáng. Hiện vật rất đa dạng, từ Đông Sơn đến Champa. Điểm trừ nhỏ là đóng cửa thứ Hai.",
@@ -3715,7 +3715,7 @@
       "id": "rv-hcmc-001",
       "museumId": "bao-tang-ho-chi-minh",
       "authorName": "Nguyễn Minh Anh",
-      "authorAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/28672cb95136.jpg",
       "rating": 5,
       "title": "Tòa nhà đẹp và nội dung phong phú",
       "content": "Mình rất ấn tượng với kiến trúc của bảo tàng. Không gian trưng bày về Sài Gòn xưa rất chi tiết và dễ hiểu. Giá vé 60k cũng hợp lý, sinh viên được miễn phí nữa.",
@@ -3728,7 +3728,7 @@
       "id": "rv-hcmc-002",
       "museumId": "bao-tang-ho-chi-minh",
       "authorName": "James Carter",
-      "authorAvatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/ec483571fd60.jpg",
       "rating": 4,
       "title": "Great insight into Saigon's history",
       "content": "The building itself is a masterpiece. The permanent exhibitions give a solid overview of the city's development. Would recommend combining with a visit to the nearby sites.",
@@ -3741,7 +3741,7 @@
       "id": "rv-hcmc-003",
       "museumId": "bao-tang-ho-chi-minh",
       "authorName": "Trần Hoàng Long",
-      "authorAvatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/30ce609557a6.jpg",
       "rating": 5,
       "title": "Nơi lý tưởng để hiểu về Sài Gòn",
       "content": "Mình đưa cả nhà đến và mọi người đều thích. Đặc biệt ấn tượng với tờ lịch 30/4 và mô hình quy hoạch. Nhân viên nhiệt tình, không gian sạch sẽ.",
@@ -3754,7 +3754,7 @@
       "id": "rv-women-001",
       "museumId": "phu-nu-nam-bo",
       "authorName": "Nguyễn Thị Mai",
-      "authorAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/28672cb95136.jpg",
       "rating": 5,
       "title": "Nơi tôn vinh vẻ đẹp và sức mạnh của phụ nữ miền Nam",
       "content": "Mình rất xúc động khi xem chuyên đề Bà Mẹ Việt Nam Anh hùng. Không gian nhỏ nhưng chứa đựng biết bao câu chuyện lớn. Giá vé rất hợp lý, sinh viên được miễn phí.",
@@ -3767,7 +3767,7 @@
       "id": "rv-women-002",
       "museumId": "phu-nu-nam-bo",
       "authorName": "Emily Nguyen",
-      "authorAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/6c7e5ee36a73.jpg",
       "rating": 5,
       "title": "A powerful tribute to Southern Vietnamese women",
       "content": "This museum tells important stories that are often overlooked. The Long-Haired Army exhibition is particularly moving. Highly recommended for anyone interested in women's history.",
@@ -3780,7 +3780,7 @@
       "id": "rv-women-003",
       "museumId": "phu-nu-nam-bo",
       "authorName": "Trần Văn Hùng",
-      "authorAvatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/30ce609557a6.jpg",
       "rating": 4,
       "title": "Bảo tàng ý nghĩa, nên kết hợp với Bảo tàng Chứng tích Chiến tranh",
       "content": "Bảo tàng nằm gần Bảo tàng Chứng tích Chiến tranh nên rất tiện để đi cùng lúc. Nội dung về phụ nữ rất sâu sắc, đặc biệt là phần Đội quân tóc dài.",
@@ -3793,7 +3793,7 @@
       "id": "rv-wrm-001",
       "museumId": "chung-tich-chien-tranh",
       "authorName": "Đặng Hoàng Nam",
-      "authorAvatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/30ce609557a6.jpg",
       "rating": 5,
       "title": "Trải nghiệm vô cùng xúc động và đáng suy ngẫm!",
       "content": "Một bảo tàng mang lại cảm xúc mạnh mẽ nhất mà tôi từng ghé thăm. Từng bức ảnh về chất độc da cam và gian trưng bày Chuồng Cọp khiến tôi thực sự nghẹn ngào. Mọi thế hệ người Việt và bạn bè quốc tế đều nên đến đây ít nhất một lần để thấy được giá trị vô giá của nền hòa bình hôm nay.",
@@ -3801,14 +3801,14 @@
       "createdAt": "2026-09-20T14:30:00Z",
       "helpful": 48,
       "images": [
-        "https://baotangchungtichchientranh.vn/uploads/DSC_09608_f9ce62badf.jpg"
+        "/images/museums/war-remnants.jpg"
       ]
     },
     {
       "id": "rv-wrm-002",
       "museumId": "chung-tich-chien-tranh",
       "authorName": "Sarah Jenkins",
-      "authorAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/28672cb95136.jpg",
       "rating": 5,
       "title": "A deeply moving and sobering experience",
       "content": "The War Remnants Museum tells painful truths with dignity and respect. The Requiem exhibition showing photos taken by journalists who lost their lives on both sides touched my heart deeply. The audio guide is top notch!",
@@ -3821,7 +3821,7 @@
       "id": "rv-wrm-003",
       "museumId": "chung-tich-chien-tranh",
       "authorName": "Lê Minh Trí",
-      "authorAvatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/ec483571fd60.jpg",
       "rating": 5,
       "title": "Chính sách miễn vé cho sinh viên rất tuyệt vời",
       "content": "Nhóm sinh viên trường mình vừa có chuyến đi thực tế tại bảo tàng. Thủ tục quét thẻ sinh viên vào cổng miễn phí rất nhanh gọn. Hệ thống máy bay, xe tăng ngoài sân cực kỳ ấn tượng.",
@@ -3967,7 +3967,7 @@
       "id": "tm-01",
       "name": "Nguyễn Thành Đạt",
       "role": "Trưởng nhóm & Lead UI/UX Designer",
-      "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=300&q=80",
+      "avatar": "/images/external/87611eb581c5.jpg",
       "bio": "Đam mê thiết kế trải nghiệm người dùng, phong cách hiện đại kết hợp văn hóa di sản truyền thống Việt Nam.",
       "socialLinks": {
         "github": "https://github.com",
@@ -3979,7 +3979,7 @@
       "id": "tm-02",
       "name": "Lê Thị Mai Hương",
       "role": "Frontend Developer & Interactive Timeline",
-      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80",
+      "avatar": "/images/external/81fe9ec852a3.jpg",
       "bio": "Chuyên gia phát triển giao diện tương tác cao với CSS Animation, GSAP và thư viện biểu đồ trực quan hóa dữ liệu.",
       "socialLinks": {
         "github": "https://github.com",
@@ -3991,7 +3991,7 @@
       "id": "tm-03",
       "name": "Trần Quốc Bảo",
       "role": "Frontend Developer & Data Mock Architect",
-      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+      "avatar": "/images/external/dc46747e87cd.jpg",
       "bio": "Tối ưu hóa kiến trúc dữ liệu frontend, thu thập tư liệu bảo tàng và xây dựng các luồng đặt vé trực tuyến mượt mà.",
       "socialLinks": {
         "github": "https://github.com",
@@ -4003,7 +4003,7 @@
       "id": "tm-04",
       "name": "Phạm Quỳnh Chi",
       "role": "Nghiên cứu Nội dung & Giáo dục Di sản",
-      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
+      "avatar": "/images/external/fa1c6814a9b2.jpg",
       "bio": "Biên tập tư liệu lịch sử, khảo cổ và xây dựng bộ câu hỏi tương tác thú vị cho người học trẻ tuổi.",
       "socialLinks": {
         "github": "https://github.com",

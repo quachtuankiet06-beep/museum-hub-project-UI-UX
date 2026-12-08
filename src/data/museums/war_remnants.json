@@ -14,13 +14,13 @@
       "website": "https://baotangchungtichchientranh.vn",
       "description": "Bảo tàng Chứng tích Chiến tranh được thành lập ngày 04/09/1975, ban đầu mang tên 'Nhà trưng bày tội ác Mỹ - Ngụy'. Nơi đây là trung tâm nghiên cứu, sưu tầm, lưu trữ, bảo quản và trưng bày các tư liệu, hình ảnh, hiện vật về những chứng tích tội ác và hậu quả của các cuộc chiến tranh xâm lược mà các thế lực thực dân, đế quốc đã gây ra cho nhân dân Việt Nam. Qua đó, Bảo tàng giáo dục truyền thống yêu nước, tinh thần đấu tranh bất khuất bảo vệ độc lập tự do của Tổ quốc, đồng thời nâng cao ý thức chống chiến tranh phi nghĩa, bảo vệ hòa bình và tinh thần đoàn kết hữu nghị giữa các dân tộc trên thế giới.",
       "shortDescription": "Bảo tàng lưu giữ chứng tích lịch sử và bài học vô giá về cái giá của chiến tranh và giá trị của hòa bình.",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/DSC_09608_f9ce62badf.jpg",
+      "coverImage": "/images/museums/war-remnants.jpg",
       "galleryImages": [
-        "https://baotangchungtichchientranh.vn/uploads/WRM_2026_2_eddc307d1c.webp",
-        "https://baotangchungtichchientranh.vn/uploads/DSC_09608_f9ce62badf.jpg",
-        "https://baotangchungtichchientranh.vn/uploads/611162728_1564250001766632_5862557928873643130_n_75ee8b2d73.jpg",
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763955915/50nam_6_137f55495d.jpg",
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763915952/Helena_Worrthen_1_fe244605be.jpg"
+        "/images/external/81f7c0ee81f5.webp",
+        "/images/museums/war-remnants.jpg",
+        "/images/external/6c8384d3a52e.jpg",
+        "/images/external/c5cbe58da55c.jpg",
+        "/images/external/9ba88997820d.jpg"
       ],
       "openingHours": {
         "weekday": "07:30 - 17:30",
@@ -140,7 +140,7 @@
       "endDate": null,
       "locationRoom": "Phòng Trưng bày số 1 - Tầng 1",
       "description": "Khái quát toàn bộ tiến trình lịch sử kháng chiến chống Mỹ cứu nước, các hiệp định quốc tế (Hiệp định Genève 1954, Paris 1973) cùng hệ thống tài liệu chứng minh tính phi nghĩa của chiến tranh xâm lược.",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/DSC_09608_f9ce62badf.jpg",
+      "coverImage": "/images/museums/war-remnants.jpg",
       "totalArtifacts": 4,
       "order": 1,
       "featured": true
@@ -159,7 +159,7 @@
       "endDate": null,
       "locationRoom": "Sân trước và khuôn viên trung tâm Bảo tàng",
       "description": "Tập hợp các loại vũ khí và khí tài quân sự hạng nặng được quân đội Mỹ sử dụng trong các chiến dịch chiến tranh Việt Nam, bao gồm xe tăng chiến đấu M48, máy bay cường kích phản lực A-37, trực thăng vũ trang UH-1 và bom khổng lồ Daisy Cutter BLU-82/B.",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/WRM_2026_2_eddc307d1c.webp",
+      "coverImage": "/images/external/81f7c0ee81f5.webp",
       "totalArtifacts": 4,
       "order": 2,
       "featured": true
@@ -177,7 +177,7 @@
       "endDate": null,
       "locationRoom": "Khuôn viên Ngoài trời & Cụm Chuồng Cọp Côn Đảo",
       "description": "Mô phỏng hệ thống nhà tù thực dân và đế quốc khét tiếng như Nhà tù Côn Đảo, Trại giam Phú Quốc, tiêu biểu là khu phục dựng Chuồng Cọp kẽm gai, phòng biệt giam, cỗ máy chém thời Ngô Đình Diệm theo Luật 10/59 cùng các kỷ vật của tù chính trị kiên trung.",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/WRM_2026_37_2505bce36c.webp",
+      "coverImage": "/images/external/34f5fb6bf769.webp",
       "totalArtifacts": 4,
       "order": 3,
       "featured": true
@@ -196,7 +196,7 @@
       "endDate": null,
       "locationRoom": "Phòng Trưng bày số 2 - Tầng 2",
       "description": "Trưng bày các hiện vật, tài liệu và hình ảnh tư liệu ghi lại hậu quả tàn phá khốc liệt của các chiến dịch oanh kích, vũ khí sát thương hàng loạt như bom chùm nhiệt áp CBU-55 và hủy diệt cơ sở hạ tầng dân sự.",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/DSC_09590_b117f53b5c.jpg",
+      "coverImage": "/images/external/fe00a962d203.jpg",
       "totalArtifacts": 1,
       "order": 4,
       "featured": true
@@ -215,7 +215,7 @@
       "endDate": null,
       "locationRoom": "Phòng Trưng bày số 3 - Tầng 2",
       "description": "Không gian trưng bày xúc động về chiến dịch rải chất độc khai quang hóa học (Operation Ranch Hand) với hơn 80 triệu lít chất độc làm ô nhiễm môi trường và để lại di chứng tàn tật qua nhiều thế hệ nạn nhân.",
-      "coverImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763872013/Hauqua_banner_605a1e1055.jpg",
+      "coverImage": "/images/external/92f8d07c37eb.jpg",
       "totalArtifacts": 1,
       "order": 5,
       "featured": true
@@ -234,7 +234,7 @@
       "endDate": null,
       "locationRoom": "Phòng Trưng bày số 4 - Tầng 2",
       "description": "Khu vực trưng bày những hình ảnh và kỷ vật tác nghiệp vô giá của các phóng viên, nhà báo chiến trường quốc tế và Việt Nam đã hy sinh trong khi thực hiện nhiệm vụ ghi lại sự thật về cuộc chiến tranh Việt Nam.",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/WRM_2026_19_73d0dd4d1d.webp",
+      "coverImage": "/images/external/dac202799cdf.webp",
       "totalArtifacts": 1,
       "order": 6,
       "featured": false
@@ -253,7 +253,7 @@
       "endDate": "2026-12-31T23:59:59Z",
       "locationRoom": "Phòng trưng bày Chuyên đề Tầng trệt",
       "description": "Giới thiệu các áp phích, biểu ngữ, kỷ vật và hình ảnh về phong trào phản chiến rầm rộ của nhân dân tiến bộ trên toàn thế giới và các cựu chiến binh Mỹ đòi chấm dứt chiến tranh tại Việt Nam.",
-      "coverImage": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1200&auto=format&fit=crop&q=80",
+      "coverImage": "/images/external/b2766a952ab4.jpg",
       "totalArtifacts": 45,
       "order": 7,
       "featured": false
@@ -277,11 +277,11 @@
       "description": "Xe tăng hạng trung hiện đại nhất của quân đội viễn chinh Mỹ tại Việt Nam, trang bị pháo nòng 90mm và súng máy đồng trục. Chiến xa này từng tham gia nhiều chiến dịch càn quét quy mô lớn trước khi bị quân giải phóng thu giữ nguyên vẹn.",
       "shortDescription": "Chiến xa bọc thép chủ lực của quân đội Mỹ tại chiến trường miền Nam Việt Nam.",
       "images": [
-        "https://baotangchungtichchientranh.vn/uploads/02a_Xe_tang_M48_b546f5e2ab.jpg",
-        "https://baotangchungtichchientranh.vn/uploads/02c_Xe_tang_M48_7d8f00602f.jpg",
-        "https://baotangchungtichchientranh.vn/uploads/02d_Xe_tang_M48_693faa1839.jpg"
+        "/images/external/f38f3b31c47a.jpg",
+        "/images/external/713611903bc3.jpg",
+        "/images/external/a46b55cf6340.jpg"
       ],
-      "thumbnailImage": "https://baotangchungtichchientranh.vn/uploads/02a_Xe_tang_M48_b546f5e2ab.jpg",
+      "thumbnailImage": "/images/external/f38f3b31c47a.jpg",
       "audioGuideUrl": "/audio/art-wrm-001.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -310,10 +310,10 @@
       "description": "Máy bay cường kích hạng nhẹ phản lực hai động cơ của Không quân Mỹ. Đáng chú ý, đây chính là dòng máy bay được phi đội Quyết Thắng của Không quân Nhân dân Việt Nam sử dụng trong trận oanh kích sân bay Tân Sơn Nhất chiều ngày 28/4/1975.",
       "shortDescription": "Máy bay phản lực cường kích mặt đất gắn liền với trận tập kích Tân Sơn Nhất 1975.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914949/96a_May_bay_A37_B_82fa8dadd9.jpg",
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914951/96b_May_bay_A37_B_8f33b0fe78.jpg"
+        "/images/external/0c55a3caae48.jpg",
+        "/images/external/b67771a06a74.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914949/96a_May_bay_A37_B_82fa8dadd9.jpg",
+      "thumbnailImage": "/images/external/0c55a3caae48.jpg",
       "audioGuideUrl": "/audio/art-wrm-002.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -342,10 +342,10 @@
       "description": "Biểu tượng nhận diện tiêu biểu nhất cho học thuyết chiến thuật 'Trực thăng vận' của quân đội Mỹ trong chiến tranh Việt Nam, được dùng cho đổ bộ, trinh sát, cứu thương và yểm trợ hỏa lực súng máy hạng nặng.",
       "shortDescription": "Chiếc trực thăng biểu tượng trong chiến thuật trực thăng vận thời chiến tranh Việt Nam.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914950/125a_May_bay_UH_1_H_so_125_0c5ccc5f77.jpg",
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914951/125b_May_bay_UH_1_H_so_125_4eafffec5d.jpg"
+        "/images/external/5f65346b5de4.jpg",
+        "/images/external/b1dcd43f6c18.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914950/125a_May_bay_UH_1_H_so_125_0c5ccc5f77.jpg",
+      "thumbnailImage": "/images/external/5f65346b5de4.jpg",
       "audioGuideUrl": "/audio/art-wrm-003.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -374,11 +374,11 @@
       "description": "Loại bom thông thường có sức công phá phi hạt nhân lớn nhất từng được quân đội Mỹ thả tại chiến trường Việt Nam. Quả bom được kích nổ cách mặt đất khoảng 1-2 mét nhằm tạo sóng xung kích cực lớn xóa sạch diện tích rừng nhiệt đới làm bãi đáp trực thăng.",
       "shortDescription": "Loại bom phá hủy phi hạt nhân nặng gần 7 tấn từng được Mỹ sử dụng tại Việt Nam.",
       "images": [
-        "https://baotangchungtichchientranh.vn/uploads/Bom_7_tan_2_03e465d096.JPG",
-        "https://baotangchungtichchientranh.vn/uploads/Bai_bom_02_3_98211a131e.jpg",
-        "https://baotangchungtichchientranh.vn/uploads/BLU_82_Bomb_Crater_bc388ee164.jpg"
+        "/images/external/3dbeaa4a67e8.jpg",
+        "/images/external/c2446bcc3118.jpg",
+        "/images/external/256596745b4d.jpg"
       ],
-      "thumbnailImage": "https://baotangchungtichchientranh.vn/uploads/Bom_7_tan_2_03e465d096.JPG",
+      "thumbnailImage": "/images/external/3dbeaa4a67e8.jpg",
       "audioGuideUrl": "/audio/art-wrm-004.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -407,10 +407,10 @@
       "description": "Vũ khí nhiệt áp hút sạch oxy trên một diện tích rộng lớn, gây ngạt thở và áp suất hủy diệt nội tạng đối với sinh lực trong hầm trú ẩn. Loại bom này từng được thả tại mặt trận Xuân Lộc trong những ngày cuối cùng của chiến dịch giải phóng Sài Gòn.",
       "shortDescription": "Vũ khí nhiệt áp hút oxy cực kỳ sát thương được Mỹ sử dụng tại mặt trận Xuân Lộc.",
       "images": [
-        "https://baotangchungtichchientranh.vn/uploads/6e_Bom_CBU_55_B_80c8bca7d3.jpg",
-        "https://baotangchungtichchientranh.vn/uploads/6c_Bom_CBU_55_B_a3cffd360b.jpg"
+        "/images/external/0e70f80fb06f.jpg",
+        "/images/external/1200cf593d4e.jpg"
       ],
-      "thumbnailImage": "https://baotangchungtichchientranh.vn/uploads/6e_Bom_CBU_55_B_80c8bca7d3.jpg",
+      "thumbnailImage": "/images/external/0e70f80fb06f.jpg",
       "audioGuideUrl": "/audio/art-wrm-005.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -439,10 +439,10 @@
       "description": "Hệ thống giam giữ tàn bạo bậc nhất lịch sử do thực dân Pháp xây dựng từ năm 1940 và chính quyền Sài Gòn tiếp tục sử dụng để tra tấn dã man các chiến sĩ cách mạng, các nhà hoạt động yêu nước và học sinh sinh viên phản chiến.",
       "shortDescription": "Khu biệt giam tra tấn tù chính trị khét tiếng tại nhà tù Côn Đảo.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763901332/LT_thumbnail_4e3964b336.webp",
-        "https://baotangchungtichchientranh.vn/uploads/WRM_2026_37_2505bce36c.webp"
+        "/images/external/5b23ad6393a1.webp",
+        "/images/external/34f5fb6bf769.webp"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763901332/LT_thumbnail_4e3964b336.webp",
+      "thumbnailImage": "/images/external/5b23ad6393a1.webp",
       "audioGuideUrl": "/audio/art-wrm-006.mp3",
       "isNationalTreasure": true,
       "tags": [
@@ -471,9 +471,9 @@
       "description": "Cỗ máy chém thực tế được chính quyền Ngô Đình Diệm kéo lê khắp miền Nam sau khi ban hành Luật 10/59 khét tiếng 'đặt những người cộng sản ra ngoài vòng pháp luật', thi hành các bản án tử hình tàn nhẫn đối với những người yêu nước.",
       "shortDescription": "Cỗ máy chém di động gieo rắc kinh hoàng dưới thời chính quyền Ngô Đình Diệm.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763871323/LT_1_ad7b73cbfa.jpg"
+        "/images/external/f28ac3f72e3e.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763871323/LT_1_ad7b73cbfa.jpg",
+      "thumbnailImage": "/images/external/f28ac3f72e3e.jpg",
       "audioGuideUrl": "/audio/art-wrm-007.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -502,9 +502,9 @@
       "description": "Huy hiệu mang dòng chữ 'Đừng giết người' bằng tiếng Nhật (Korosu-na) do tổ chức Beheiren phát hành, trở thành biểu tượng phản chiến mạnh mẽ tại Nhật Bản và trên toàn thế giới kêu gọi binh lính Mỹ bỏ ngũ và phản đối cuộc chiến phi nghĩa tại Việt Nam.",
       "shortDescription": "Chiếc huy hiệu biểu tượng phản đối chiến tranh của nhân dân Nhật Bản.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914979/12430_Huy_hieu_phan_chien_a382182322.jpg"
+        "/images/external/55140bba75fc.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914979/12430_Huy_hieu_phan_chien_a382182322.jpg",
+      "thumbnailImage": "/images/external/55140bba75fc.jpg",
       "audioGuideUrl": "/audio/art-wrm-008.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -533,9 +533,9 @@
       "description": "Chiếc huy hiệu với chữ 'SOS' lồng ghép hình ảnh lá cờ hòa bình, thể hiện tiếng kêu cứu cho lương tâm nước Mỹ và phản đối việc đẩy thanh niên Mỹ vào chiến trường phi nghĩa tại Đông Dương.",
       "shortDescription": "Kỷ vật từ phong trào phản chiến rầm rộ của chính các cựu chiến binh Mỹ.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914979/15342_Huy_hieu_SOS_e5bf56f1ce.jpg"
+        "/images/external/3d1ead9624b1.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914979/15342_Huy_hieu_SOS_e5bf56f1ce.jpg",
+      "thumbnailImage": "/images/external/3d1ead9624b1.jpg",
       "audioGuideUrl": "/audio/art-wrm-009.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -564,9 +564,9 @@
       "description": "Chiếc mũ nằm trong bộ quân phục y tá Hải quân Mỹ. Sau khi chứng kiến tận mắt những mất mát khủng khiếp tại bệnh viện dã chiến, người y tá đã giữ gìn kỷ vật này suốt nửa thế kỷ trước khi trực tiếp quay lại Việt Nam trao tặng Bảo tàng như một lời xin lỗi và thông điệp hàn gắn vết thương chiến tranh.",
       "shortDescription": "Chiếc mũ y tá Hải quân Mỹ mang câu chuyện hàn gắn vượt nửa thế kỷ.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763918863/muhaiquan_3_b122d9e304.webp"
+        "/images/external/5e42b9bf1e98.webp"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763918863/muhaiquan_3_b122d9e304.webp",
+      "thumbnailImage": "/images/external/5e42b9bf1e98.webp",
       "audioGuideUrl": "/audio/art-wrm-010.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -595,9 +595,9 @@
       "description": "Chiếc khăn thêu do người đồng đội trong tù tặng Anh hùng Lực lượng Vũ trang Nhân dân Nguyễn Văn Thương – người bị kẻ thù cưa chân 6 lần nhưng vẫn một lòng kiên trung, giữ vững khí tiết người chiến sĩ cách mạng.",
       "shortDescription": "Kỷ vật kiên trung của Anh hùng Tình báo Nguyễn Văn Thương trong ngục tù.",
       "images": [
-        "https://baotangchungtichchientranh.vn/uploads/Khan_theu_3a6a85059e.png"
+        "/images/external/c3500cd731f6.png"
       ],
-      "thumbnailImage": "https://baotangchungtichchientranh.vn/uploads/Khan_theu_3a6a85059e.png",
+      "thumbnailImage": "/images/external/c3500cd731f6.png",
       "audioGuideUrl": "/audio/art-wrm-011.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -626,9 +626,9 @@
       "description": "Chiếc máy đánh chữ cơ Olivetti Lettera 32 gắn liền với những bài phóng sự chiến trường chân thực của nhà báo người Argentina Ignacio Ezcurra trước khi ông hy sinh trong đợt tác nghiệp tại Sài Gòn ngày 08/05/1968.",
       "shortDescription": "Kỷ vật tác nghiệp của phóng viên chiến trường quốc tế hy sinh tại Việt Nam.",
       "images": [
-        "https://baotangchungtichchientranh.vn/uploads/May_danh_chu_fee1af84a5.png"
+        "/images/external/2702a01badae.png"
       ],
-      "thumbnailImage": "https://baotangchungtichchientranh.vn/uploads/May_danh_chu_fee1af84a5.png",
+      "thumbnailImage": "/images/external/2702a01badae.png",
       "audioGuideUrl": "/audio/art-wrm-012.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -657,9 +657,9 @@
       "description": "Bức thư chan chứa tình cảm gia đình, niềm tin son sắt vào ngày toàn thắng của dân tộc được vị tướng chỉ huy vận tải gửi từ trọng điểm Trường Sơn về cho người vợ hiền nơi hậu phương.",
       "shortDescription": "Bức thư đầy xúc động từ tuyến lửa Trường Sơn gửi về hậu phương.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914909/03_ea77b8cdd5.jpg"
+        "/images/external/e9c930b21e5c.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763914909/03_ea77b8cdd5.jpg",
+      "thumbnailImage": "/images/external/e9c930b21e5c.jpg",
       "audioGuideUrl": "/audio/art-wrm-013.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -688,10 +688,10 @@
       "description": "Bộ tác phẩm nhiếp ảnh ghi lại nỗi đau thể xác và nghị lực sống phi thường của các nạn nhân chịu ảnh hưởng dioxin qua nhiều thế hệ, thức tỉnh lương tri nhân loại về hậu quả tàn khốc kéo dài của chiến tranh hóa học.",
       "shortDescription": "Bộ ảnh chấn động thức tỉnh thế giới về thảm họa dioxin tại Việt Nam.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763872131/GORO_3_2483302fda.jpg",
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763872125/GORO_4_3c5d056b99.jpg"
+        "/images/external/446dbb9a2d04.jpg",
+        "/images/external/515db2525ae0.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763872131/GORO_3_2483302fda.jpg",
+      "thumbnailImage": "/images/external/446dbb9a2d04.jpg",
       "audioGuideUrl": "/audio/art-wrm-014.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -720,9 +720,9 @@
       "description": "Họa sĩ Lê Phong Điều (Lê Điều) đã bí mật vẽ bức tranh hoa sen trắng trên phiến vỏ cây giữa chốn ngục tù khổ sai Côn Đảo năm 1967 để gửi tặng bà Tống Thị Ba - người vợ tào khang nơi quê nhà. Bức tranh mang dòng thơ hẹn định kiên trung, bất khuất của người tù chính trị.",
       "shortDescription": "Bức tranh hoa sen trắng vẽ trên phiến gỗ giữa ngục tù Côn Đảo tặng vợ.",
       "images": [
-        "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763916571/13969a_Tranh_Hoa_sen_704bbbb4af.jpg"
+        "/images/external/86c14f608a58.jpg"
       ],
-      "thumbnailImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763916571/13969a_Tranh_Hoa_sen_704bbbb4af.jpg",
+      "thumbnailImage": "/images/external/86c14f608a58.jpg",
       "audioGuideUrl": "/audio/art-wrm-015.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -752,9 +752,9 @@
       "description": "Bức ảnh đoạt giải Pulitzer ghi lại khoảnh khắc cô bé Phan Thị Kim Phúc 9 tuổi bị bỏng nặng do bom napalm cháy xém quần áo, khóc thảm thiết chạy trên quốc lộ gần Trảng Bàng, Tây Ninh. Tác phẩm đã làm rúng động toàn thế giới và thổi bùng phong trào phản chiến.",
       "shortDescription": "Tác phẩm nhiếp ảnh đoạt giải Pulitzer thay đổi góc nhìn thế giới về chiến tranh Việt Nam.",
       "images": [
-        "https://upload.wikimedia.org/wikipedia/commons/6/61/The_Terror_of_War_%28hi-res%29.jpg"
+        "/images/external/1cfa14632143.jpg"
       ],
-      "thumbnailImage": "https://upload.wikimedia.org/wikipedia/commons/6/61/The_Terror_of_War_%28hi-res%29.jpg",
+      "thumbnailImage": "/images/external/1cfa14632143.jpg",
       "audioGuideUrl": "/audio/art-wrm-016.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -784,9 +784,9 @@
       "description": "Thùng kim loại chứa hóa chất phát quang mang vạch vôi màu cam được Quân đội Mỹ sử dụng trong Chiến dịch Ranch Hand để phun rải hơn 80 triệu lít chất độc xuống các cánh rừng và nguồn nước miền Nam Việt Nam.",
       "shortDescription": "Thùng chứa chất độc khai quang da cam trong Chiến dịch Ranch Hand.",
       "images": [
-        "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&auto=format&fit=crop&q=80"
+        "/images/external/8f6fcfc5fd04.jpg"
       ],
-      "thumbnailImage": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&auto=format&fit=crop&q=80",
+      "thumbnailImage": "/images/external/8f6fcfc5fd04.jpg",
       "audioGuideUrl": "/audio/art-wrm-017.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -815,9 +815,9 @@
       "description": "Khẩu pháo tự hành có tầm bắn xa nhất của quân đội Mỹ tham chiến tại Việt Nam, từng được mệnh danh là 'Vua chiến trường' chuyên bắn phá uy hiếp các vùng căn cứ và tuyến đường Trường Sơn.",
       "shortDescription": "Khẩu pháo hạng nặng tầm xa 175mm mệnh danh Vua chiến trường.",
       "images": [
-        "https://upload.wikimedia.org/wikipedia/commons/6/64/Ho_Chi_Minh_City%2C_Vietnam%2C_M107_175_mm_self-propelled_gun.jpg"
+        "/images/external/5e15fac04c21.jpg"
       ],
-      "thumbnailImage": "https://upload.wikimedia.org/wikipedia/commons/6/64/Ho_Chi_Minh_City%2C_Vietnam%2C_M107_175_mm_self-propelled_gun.jpg",
+      "thumbnailImage": "/images/external/5e15fac04c21.jpg",
       "audioGuideUrl": "/audio/art-wrm-018.mp3",
       "isNationalTreasure": false,
       "tags": [
@@ -841,7 +841,7 @@
       "durationLabel": "Khoảng 60 phút",
       "targetAudience": "Du khách lần đầu đến bảo tàng, học sinh, sinh viên, người yêu lịch sử",
       "description": "Lộ trình tinh gọn chọn lọc 5 hiện vật và cụm chứng tích mang tính biểu tượng cao nhất giúp du khách cảm nhận trọn vẹn thông điệp lịch sử và khát vọng hòa bình.",
-      "coverImage": "https://res.cloudinary.com/dy5out5mn/image/upload/v1762469439/plan_visit_bg_33805f627c.png",
+      "coverImage": "/images/external/367b783b9ab8.png",
       "totalStops": 4,
       "highlights": [
         "Chiến xa hạng trung M48 Patton",
@@ -900,7 +900,7 @@
       "durationLabel": "Khoảng 45 phút",
       "targetAudience": "Khách du lịch quốc tế bận rộn, đoàn học sinh tham quan nhanh",
       "description": "Chuyến đi nhanh qua các điểm nhấn quân sự lớn nhất khuôn viên ngoài trời và phòng trưng bày hình ảnh chứng tích đắt giá nhất.",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/WRM_2026_2_eddc307d1c.webp",
+      "coverImage": "/images/external/81f7c0ee81f5.webp",
       "totalStops": 3,
       "highlights": [
         "Máy bay A-37B Dragonfly",
@@ -949,7 +949,7 @@
       "durationLabel": "120 Phút",
       "targetAudience": "Các nhà nghiên cứu lịch sử, sinh viên ngành xã hội, đoàn du khách chuyên sâu",
       "description": "Lộ trình tham quan toàn diện đi qua tất cả các phòng trưng bày chuyên đề trong nhà và khuôn viên khí tài ngoài trời cùng thuyết minh viên chuyên nghiệp.",
-      "coverImage": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1200&auto=format&fit=crop&q=80",
+      "coverImage": "/images/external/b2766a952ab4.jpg",
       "totalStops": 5,
       "highlights": [
         "Toàn bộ khí tài quân sự ngoài trời (Xe tăng M48, Pháo M107, Trực thăng UH-1)",
@@ -1016,7 +1016,7 @@
       "title": "Triển lãm Quốc tế: 'Hòa Bình – Di Sản Nhân Loại' tại War Remnants Museum",
       "shortDescription": "Triển lãm ảnh tư liệu quốc tế về hậu quả chiến tranh và khát vọng hòa bình bền vững của nhân dân Việt Nam.",
       "description": "Hơn 200 bức ảnh tư liệu quý hiếm từ các phóng viên chiến trường và nhà hoạt động hòa bình quốc tế ghi lại hành trình 51 năm Việt Nam tái thiết và vươn lên, gửi thông điệp mạnh mẽ về giá trị của hòa bình tới thế giới.",
-      "coverImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763955915/50nam_6_137f55495d.jpg",
+      "coverImage": "/images/external/c5cbe58da55c.jpg",
       "startDate": "2026-09-04T08:00:00Z",
       "endDate": "2026-10-31T17:00:00Z",
       "status": "ongoing",
@@ -1035,7 +1035,7 @@
       "title": "Tọa đàm Gặp gỡ Nhân chứng Lịch sử: Ký ức Chuồng Cọp Côn Đảo",
       "shortDescription": "Giao lưu xúc động cùng các cựu tù chính trị từng bị giam cầm tại hệ thống nhà tù Côn Đảo.",
       "description": "Chương trình tọa đàm đặc biệt mang đến cơ hội cho thế hệ trẻ gặp gỡ, đối thoại trực tiếp với các nhân chứng lịch sử kiên trung, lắng nghe những ký ức chân thực về tinh thần bất khuất trong chốn lao tù khốc liệt.",
-      "coverImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763956024/conference_2808_4_9a91150078.jpg",
+      "coverImage": "/images/external/5b8303c617ba.jpg",
       "startDate": "2026-10-15T08:30:00Z",
       "endDate": "2026-10-15T11:30:00Z",
       "status": "ended",
@@ -1054,7 +1054,7 @@
       "title": "Triển lãm Chuyên đề: 'Khát vọng Hòa bình và Tình Hữu nghị'",
       "shortDescription": "Trưng bày 150 tư liệu, bức ảnh quý giá kỷ niệm Ngày Quốc tế Hòa bình.",
       "description": "Chương trình giao lưu tọa đàm đặc biệt giữa du khách trẻ, học sinh sinh viên với các nhân chứng lịch sử, nạn nhân chất độc da cam và các nhà hoạt động hòa bình quốc tế đến từ Mỹ, Nhật Bản và Pháp.",
-      "coverImage": "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/ac917e89b4af.jpg",
       "startDate": "2026-09-21T08:30:00Z",
       "endDate": "2026-10-20T17:00:00Z",
       "status": "ongoing",
@@ -1073,7 +1073,7 @@
       "title": "Chương trình Giáo dục Di sản: 'Gieo hạt mầm Hòa bình'",
       "shortDescription": "Hoạt động trải nghiệm sáng tác tranh vẽ và giao lưu lịch sử cho thiếu nhi.",
       "description": "Chương trình ngoại khóa tương tác dành cho học sinh tiểu học và trung học cơ sở nhằm giáo dục ý thức trân trọng hòa bình qua các hoạt động vẽ tranh, viết thư gửi thiếu nhi thế giới.",
-      "coverImage": "https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/00aa655f0f48.jpg",
       "startDate": "2026-11-10T08:00:00Z",
       "endDate": "2026-11-10T11:30:00Z",
       "status": "upcoming",
@@ -1094,7 +1094,7 @@
       "slug": "khai-mac-hoi-thao-quoc-te-BTCTCT-Bao-tang-vi-hoa-binh",
       "excerpt": "Hội thảo quốc tế thu hút các học giả, chuyên gia bảo tàng và nhà nghiên cứu lịch sử từ nhiều quốc gia đến thảo luận về vai trò của bảo tàng trong giáo dục hòa bình.",
       "content": "<p>Sáng ngày 28/8, Hội thảo Quốc tế “Bảo tàng Chứng tích Chiến tranh – Bảo tàng vì Hòa bình” đã chính thức diễn ra tại TP. Hồ Chí Minh với sự tham dự của hơn 100 đại biểu trong và ngoài nước.</p><p>Các tham luận tập trung làm rõ giá trị di sản của các hiện vật chiến tranh và cách tiếp cận giáo dục lịch sử nhân văn trong kỷ nguyên số.</p>",
-      "coverImage": "https://res.cloudinary.com/dqoitnjnk/image/upload/v1763956024/conference_2808_4_9a91150078.jpg",
+      "coverImage": "/images/external/5b8303c617ba.jpg",
       "author": "Ban Truyền thông Bảo tàng",
       "publishedAt": "2026-08-28T09:00:00Z",
       "categoryLabel": "Tin tức bảo tàng",
@@ -1109,7 +1109,7 @@
       "slug": "bao-tang-chung-tich-chien-tranh-cap-ben-metro-so-1",
       "excerpt": "Không gian trưng bày hình ảnh và hiện vật tiêu biểu của bảo tàng xuất hiện tại không gian công cộng hiện đại của ga Metro Nhà hát Thành phố.",
       "content": "<p>Nhằm đưa di sản lịch sử đến gần hơn với đông đảo người dân và du khách quốc tế, Bảo tàng Chứng tích Chiến tranh đã phối hợp tổ chức không gian triển lãm đặc sắc ngay tại ga Metro Nhà hát Thành phố.</p><p>Triển lãm đã thu hút hàng ngàn lượt khách tham quan mỗi ngày trải nghiệm quét mã QR tìm hiểu câu chuyện hiện vật.</p>",
-      "coverImage": "https://baotangchungtichchientranh.vn/uploads/WRM_2026_19_73d0dd4d1d.webp",
+      "coverImage": "/images/external/dac202799cdf.webp",
       "author": "Phòng Trưng bày & Giáo dục",
       "publishedAt": "2026-09-12T14:30:00Z",
       "categoryLabel": "Triển lãm lưu động",
@@ -1124,7 +1124,7 @@
       "slug": "don-vi-khach-thu-25-trieu",
       "excerpt": "Cột mốc lịch sử đánh dấu sự lan tỏa mạnh mẽ của bảo tàng trên bản đồ di sản văn hóa thế giới.",
       "content": "<p>Sáng nay, Bảo tàng Chứng tích Chiến tranh đã trang trọng tổ chức lễ đón vị khách tham quan thứ 25 triệu. Đây là một dấu mốc lịch sử có ý nghĩa quan trọng, khẳng định sức hút và tầm ảnh hưởng của bảo tàng trong việc lan tỏa thông điệp hòa bình.</p><p>Vị khách đặc biệt là ông Thomas Miller, quốc tịch Úc. Đại diện Ban Giám đốc bảo tàng đã trao tặng hoa, quà kỷ niệm cùng thẻ tham quan danh dự trọn đời cho vị khách này.</p>",
-      "coverImage": "https://upload.wikimedia.org/wikipedia/commons/3/3c/WAR_REMNANTS_MUSEUM_SAIGON_JAN_2012_%286820552702%29.jpg",
+      "coverImage": "/images/external/03e3ded11c61.jpg",
       "author": "Ban Truyền thông Bảo tàng",
       "publishedAt": "2026-06-15T09:00:00Z",
       "categoryLabel": "Sự kiện Nổi bật",
@@ -1139,7 +1139,7 @@
       "slug": "nang-cap-he-thong-audio-guide",
       "excerpt": "Ứng dụng công nghệ định vị GPS trong nhà giúp nâng cao trải nghiệm cho du khách quốc tế.",
       "content": "<p>Bảo tàng Chứng tích Chiến tranh chính thức đưa vào sử dụng hệ thống tai nghe thuyết minh tự động thế hệ mới tích hợp 12 ngôn ngữ phổ biến. Hệ thống mới giúp du khách dễ dàng lắng nghe câu chuyện chi tiết của từng hiện vật chỉ qua thao tác quét mã đơn giản.</p>",
-      "coverImage": "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1200&q=80",
+      "coverImage": "/images/external/e6def67e0e68.jpg",
       "author": "Phòng Công nghệ & Sưu tầm",
       "publishedAt": "2026-08-01T10:30:00Z",
       "categoryLabel": "Thông báo",
@@ -1154,7 +1154,7 @@
       "id": "rv-wrm-001",
       "museumId": "chung-tich-chien-tranh",
       "authorName": "Đặng Hoàng Nam",
-      "authorAvatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/30ce609557a6.jpg",
       "rating": 5,
       "title": "Trải nghiệm vô cùng xúc động và đáng suy ngẫm!",
       "content": "Một bảo tàng mang lại cảm xúc mạnh mẽ nhất mà tôi từng ghé thăm. Từng bức ảnh về chất độc da cam và gian trưng bày Chuồng Cọp khiến tôi thực sự nghẹn ngào. Mọi thế hệ người Việt và bạn bè quốc tế đều nên đến đây ít nhất một lần để thấy được giá trị vô giá của nền hòa bình hôm nay.",
@@ -1162,14 +1162,14 @@
       "createdAt": "2026-09-20T14:30:00Z",
       "helpful": 48,
       "images": [
-        "https://baotangchungtichchientranh.vn/uploads/DSC_09608_f9ce62badf.jpg"
+        "/images/museums/war-remnants.jpg"
       ]
     },
     {
       "id": "rv-wrm-002",
       "museumId": "chung-tich-chien-tranh",
       "authorName": "Sarah Jenkins",
-      "authorAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/28672cb95136.jpg",
       "rating": 5,
       "title": "A deeply moving and sobering experience",
       "content": "The War Remnants Museum tells painful truths with dignity and respect. The Requiem exhibition showing photos taken by journalists who lost their lives on both sides touched my heart deeply. The audio guide is top notch!",
@@ -1182,7 +1182,7 @@
       "id": "rv-wrm-003",
       "museumId": "chung-tich-chien-tranh",
       "authorName": "Lê Minh Trí",
-      "authorAvatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&q=80",
+      "authorAvatar": "/images/external/ec483571fd60.jpg",
       "rating": 5,
       "title": "Chính sách miễn vé cho sinh viên rất tuyệt vời",
       "content": "Nhóm sinh viên trường mình vừa có chuyến đi thực tế tại bảo tàng. Thủ tục quét thẻ sinh viên vào cổng miễn phí rất nhanh gọn. Hệ thống máy bay, xe tăng ngoài sân cực kỳ ấn tượng.",

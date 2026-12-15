@@ -1,8 +1,14 @@
-import warRemnantsData from './museums/war_remnants.json';
-import fineArtsData from './museums/fine_arts.json';
-import historyHcmData from './museums/history_hcm.json';
-import cityHcmData from './museums/city_hcm.json';
+import warRemnantsDataRaw from './museums/war_remnants.json';
+import fineArtsDataRaw from './museums/fine_arts.json';
+import historyHcmDataRaw from './museums/history_hcm.json';
+import cityHcmDataRaw from './museums/city_hcm.json';
 import userBookingsData from './user_bookings.json';
+import { normalizeAssetPaths } from '../utils/assetPath.js';
+
+const warRemnantsData = normalizeAssetPaths(warRemnantsDataRaw);
+const fineArtsData = normalizeAssetPaths(fineArtsDataRaw);
+const historyHcmData = normalizeAssetPaths(historyHcmDataRaw);
+const cityHcmData = normalizeAssetPaths(cityHcmDataRaw);
 
 // Quản lý từng bảo tàng độc lập theo file riêng biệt
 export const museumDatasets = {

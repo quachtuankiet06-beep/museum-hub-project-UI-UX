@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Landmark, Ticket, Menu, X, Search, Sun, Moon, User, LogIn, LogOut, History, ChevronDown } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { assetUrl } from '../utils/assetPath';
 import { useAuth } from '../context/AuthContext';
 
 export default function Navbar({ currentRoute, navigate }) {
@@ -100,7 +101,7 @@ export default function Navbar({ currentRoute, navigate }) {
                   : 'border border-stone-200/80 shadow-xs'
               }`}>
                 <img
-                  src="/logo.jpg"
+                  src={assetUrl('/logo.jpg')}
                   alt="Logo Bảo Tàng Việt Nam"
                   onError={() => setLogoError(true)}
                   className="w-full h-full object-cover"

@@ -3,6 +3,7 @@ import { ArrowRight, MapPin, Calendar, BookOpen, Quote, Compass } from 'lucide-r
 import { useMuseum } from '../../context/MuseumContext';
 import { useTheme } from '../../context/ThemeContext';
 import { EXPLORE_EVENTS, EXPLORE_I18N } from '../../data/exploreData';
+import { assetUrl } from '../../utils/assetPath';
 
 export default function EventsStage({
   navigate,
@@ -238,7 +239,7 @@ export default function EventsStage({
                 }}
               >
                 <img
-                  src={event.image}
+                  src={assetUrl(event.image)}
                   alt={lang === 'VI' ? event.title : event.titleEn}
                   fetchPriority={index === 0 ? 'high' : 'auto'}
                   loading={index === 0 ? 'eager' : 'lazy'}
@@ -365,7 +366,7 @@ export default function EventsStage({
               {/* Event Image */}
               <div className="absolute inset-0 z-0">
                 <img
-                  src={event.image}
+                  src={assetUrl(event.image)}
                   alt={lang === 'VI' ? event.title : event.titleEn}
                   className={`w-full h-full object-cover object-center ${isLight ? 'brightness-105' : 'brightness-75'}`}
                 />

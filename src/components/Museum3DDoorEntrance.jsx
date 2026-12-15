@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useCallback } from 'react';
 import { ChevronDown, Compass } from 'lucide-react';
+import { assetUrl } from '../utils/assetPath';
 
 const TOTAL_FRAMES = 161;
-const FRAME_PATH = (index) => `/entrance-sequence/frame_${String(index).padStart(4, '0')}.webp`;
+const FRAME_PATH = (index) => assetUrl(`/entrance-sequence/frame_${String(index).padStart(4, '0')}.webp`);
 
 export default function Museum3DDoorEntrance({ onEnterComplete, onLastFrameReady }) {
   const containerRef = useRef(null);

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useLayoutEffect } from 'react';
+import { assetUrl } from '../utils/assetPath';
 
 /**
  * SafeImage - Component hiển thị ảnh an toàn cho bảo tàng và hiện vật
@@ -20,9 +21,9 @@ export default function SafeImage({
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Kiểm tra src hợp lệ
+  // Kiểm tra src hợp lệ & chuẩn hóa đường dẫn theo BASE_URL
   const isValidSrc = Boolean(src && typeof src === 'string' && src.trim().length > 5 && !src.startsWith('hhttps://'));
-  const effectiveSrc = isValidSrc && !hasError ? src.trim() : null;
+  const effectiveSrc = isValidSrc && !hasError ? assetUrl(src.trim()) : null;
 
   // Khi đổi src hoặc mount lại DOM: nếu ảnh đã nằm trong cache trình duyệt thì hiện ngay, không hiện skeleton trễ
   useLayoutEffect(() => {

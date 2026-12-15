@@ -7,6 +7,7 @@ import { useMuseum } from '../context/MuseumContext';
 import SafeImage from '../components/SafeImage';
 import Museum3DDoorEntrance from '../components/Museum3DDoorEntrance';
 import backgroundHomepage from '../assets/background_homepage.jpg';
+import { assetUrl } from '../utils/assetPath';
 
 export default function HomePage({ navigate }) {
   const { museums, events, favorites, toggleFavorite } = useMuseum();
@@ -75,7 +76,7 @@ export default function HomePage({ navigate }) {
       {/* ========================================================================= */}
       <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
         <img
-          src={bgLastFrame || '/entrance-sequence/frame_0161.webp'}
+          src={bgLastFrame || assetUrl('/entrance-sequence/frame_0161.webp')}
           alt="Không gian sảnh bảo tàng làm nền"
           className="w-full h-full object-cover filter blur-2xl scale-105 opacity-30 brightness-85 transition-all duration-1000"
         />
@@ -530,7 +531,7 @@ export default function HomePage({ navigate }) {
                 poster={backgroundHomepage}
                 className="w-full h-full object-cover scale-105 transition-transform duration-1000 ease-out brightness-90"
               >
-                {shouldLoadVideo && <source src="/bgvideo.mp4" type="video/mp4" />}
+                {shouldLoadVideo && <source src={assetUrl('/bgvideo.mp4')} type="video/mp4" />}
                 <img
                   src={backgroundHomepage}
                   alt="Không gian bảo tàng di sản và hòa bình"

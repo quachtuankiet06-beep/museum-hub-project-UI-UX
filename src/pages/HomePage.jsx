@@ -711,12 +711,6 @@ export default function HomePage({ navigate }) {
                     <span className="text-sky-800 font-medium font-mono">contact@museumhub.vn</span>
                   </div>
                 </div>
-                <button
-                  onClick={() => navigate('contact')}
-                  className="w-full mt-2 py-2.5 rounded-full border border-stone-300 text-stone-800 hover:bg-[#1C2024] hover:text-white hover:border-[#1C2024] font-semibold text-xs transition-all cursor-pointer font-sans"
-                >
-                  Gửi câu hỏi cho chúng tôi
-                </button>
               </div>
 
             </div>

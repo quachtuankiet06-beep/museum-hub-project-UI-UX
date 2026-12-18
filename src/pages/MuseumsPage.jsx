@@ -412,17 +412,6 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
                 <MapIcon className="w-3.5 h-3.5" />
                 <span>{showMap ? 'Ẩn bản đồ' : 'Bản đồ di sản'}</span>
               </button>
-
-              <button
-                onClick={() => {
-                  setCategory('all');
-                  setCity('all');
-                  setSearch('');
-                }}
-                className="px-6 py-2.5 rounded-full border-2 border-theme-ink-strong hover:bg-theme-accent hover:border-theme-accent hover:text-white text-theme-ink-strong font-black text-xs uppercase tracking-wider transition-all duration-200 shadow-xs cursor-pointer"
-              >
-                DISCOVER OUR COLLECTION
-              </button>
             </div>
           </div>
 

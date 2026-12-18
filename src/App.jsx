@@ -18,9 +18,7 @@ const ExplorePage = lazy(() => import('./pages/ExplorePage'));
 const TimelinePage = lazy(() => import('./pages/TimelinePage'));
 const BookingPage = lazy(() => import('./pages/BookingPage'));
 const EducationPage = lazy(() => import('./pages/EducationPage'));
-const QuizPage = lazy(() => import('./pages/QuizPage'));
 const EventsPage = lazy(() => import('./pages/EventsPage'));
-const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ExhibitionDetailPage = lazy(() => import('./pages/ExhibitionDetailPage'));
 
 function PageFallback() {
@@ -159,19 +157,8 @@ function AppContent() {
       case 'education':
         return <EducationPage navigate={navigate} />;
 
-      case 'quiz':
-        return (
-          <QuizPage
-            quizId={queryParams.get('id') || 'quiz-01'}
-            navigate={navigate}
-          />
-        );
-
       case 'events':
         return <EventsPage navigate={navigate} />;
-
-      case 'about':
-        return <AboutPage navigate={navigate} />;
 
       default:
         return <HomePage navigate={navigate} />;

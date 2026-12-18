@@ -415,7 +415,14 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
             </div>
           </div>
 
-          {/* Thanh Bộ Lọc & Tìm Kiếm Tinh Giản (Modern Minimalist Filter Bar) */}
+          {/* Interactive 3D Heritage Map Mode */}
+          {showMap ? (
+            <div className="animate-fadeIn">
+              <Museum3DMap museums={museums} navigate={navigate} />
+            </div>
+          ) : (
+            <>
+              {/* Thanh Bộ Lọc & Tìm Kiếm Tinh Giản (Modern Minimalist Filter Bar) */}
           <div className="flex flex-col md:flex-row gap-4 justify-between items-center">
             
             {/* Search Input */}
@@ -483,13 +490,6 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
             </div>
 
           </div>
-
-          {/* Interactive 3D Heritage Map Mode */}
-          {showMap && (
-            <div className="animate-fadeIn">
-              <Museum3DMap museums={museums} navigate={navigate} />
-            </div>
-          )}
 
           {/* SLIDER CHÍNH DẠNG CỬA TRƯỢT FRANS HALS MUSEUM */}
           {filteredMuseums.length === 0 ? (
@@ -616,6 +616,8 @@ export default function MuseumsPage({ navigate, initialFilter = {} }) {
               </div>
 
             </div>
+          )}
+            </>
           )}
 
         </div>

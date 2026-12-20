@@ -592,112 +592,60 @@ export default function TimelinePage({ navigate }) {
                     <div
                       key={currentArtifact.id}
                       ref={frameRef}
-                      className={`relative h-full max-h-[min(620px,calc(100vh-220px))] w-full max-w-5xl overflow-hidden rounded-3xl shadow-2xl ${
-                        isLightMode
-                          ? 'bg-theme-card border border-theme-border flex flex-col'
-                          : 'bg-[#222]'
-                      }`}
+                      className="relative h-full max-h-[min(620px,calc(100vh-220px))] w-full max-w-5xl overflow-hidden rounded-3xl shadow-2xl bg-theme-card border border-theme-border flex flex-col"
                     >
-                      {isLightMode ? (
-                        <>
-                          <div className="relative flex-1 min-h-0 overflow-hidden bg-theme-surface-soft">
-                            {currentImageSrc && (
-                              <img
-                                src={currentImageSrc}
-                                alt=""
-                                aria-hidden="true"
-                                className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-35 saturate-125 pointer-events-none"
-                              />
-                            )}
-                            <SafeImage
-                              src={currentImageSrc}
-                              alt={currentArtifact.name}
-                              objectFit="contain"
-                              className="relative w-full h-full p-4 sm:p-6"
-                              imgClassName="shadow-[0_14px_35px_rgba(28,32,36,0.16)] ring-1 ring-black/10"
-                            />
-                            {currentArtifact.isNationalTreasure && (
-                              <span className="absolute top-4 left-4 inline-block rounded-full bg-theme-accent px-3 py-1 text-[11px] font-bold text-theme-on-accent shadow">
-                                Bảo vật Quốc gia
-                              </span>
-                            )}
-                          </div>
-                          <div className="shrink-0 bg-theme-card border-t border-theme-border px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div className="min-w-0 flex-1">
-                              <h2 className="font-serif font-bold text-base sm:text-lg lg:text-xl leading-tight line-clamp-2 text-theme-ink-strong min-h-[1.5em]">
-                                {overlayName}
-                                {overlayName.length > 0 &&
-                                  overlayName.length < (currentArtifact.name || '').length && (
-                                    <span className="inline-block w-[2px] h-[0.9em] bg-current ml-0.5 align-middle animate-pulse" />
-                                  )}
-                              </h2>
-                              <p className="mt-1 text-xs sm:text-sm text-theme-muted min-h-[1.25em]">
-                                {overlayMeta}
-                              </p>
-                            </div>
-                            {showReadMore && (
-                              <button
-                                type="button"
-                                onClick={() => setIsDetailOpen(true)}
-                                className="shrink-0 inline-flex items-center gap-2 rounded-full bg-theme-accent hover:bg-theme-accent-hover text-theme-on-accent px-5 py-2.5 text-sm font-bold shadow-md outline-none focus-visible:ring-4 focus-visible:ring-theme-accent/40 animate-fade-ltr"
-                              >
-                                Đọc thêm
-                                <span aria-hidden="true">›</span>
-                              </button>
-                            )}
-                          </div>
-                        </>
-                      ) : (
-                        <>
-                          <div className="absolute inset-0 bg-[#171513] overflow-hidden">
-                            {currentImageSrc && (
-                              <img
-                                src={currentImageSrc}
-                                alt=""
-                                aria-hidden="true"
-                                className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-35 saturate-125 pointer-events-none"
-                              />
-                            )}
-                            <SafeImage
-                              src={currentImageSrc}
-                              alt={currentArtifact.name}
-                              objectFit="contain"
-                              className="relative w-full h-full p-4 sm:p-8 pb-28 sm:pb-32"
-                              imgClassName="shadow-[0_18px_45px_rgba(0,0,0,0.45)] ring-1 ring-white/15"
-                            />
-                          </div>
-
-                          <div className={`pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t transition-colors duration-300 ${scrim}`} />
-
-                          <div className="absolute bottom-0 left-0 max-w-[34rem] p-5 sm:p-7">
-                            {currentArtifact.isNationalTreasure && (
-                              <span className="mb-2 inline-block rounded-full bg-amber-500 px-3 py-1 text-[11px] font-bold text-white shadow">
-                                Bảo vật Quốc gia
-                              </span>
-                            )}
-                            <h2 className={`font-serif font-bold text-base sm:text-lg lg:text-xl leading-tight line-clamp-3 transition-colors duration-300 min-h-[1.5em] ${textMain}`}>
-                              {overlayName}
-                              {overlayName.length > 0 &&
-                                overlayName.length < (currentArtifact.name || '').length && (
-                                  <span className="inline-block w-[2px] h-[0.9em] bg-current ml-0.5 align-middle animate-pulse" />
-                                )}
-                            </h2>
-                            <p className={`mt-2 text-sm transition-colors duration-300 min-h-[1.25em] ${textSub}`}>
-                              {overlayMeta}
-                            </p>
-                            {showReadMore && (
-                              <button
-                                type="button"
-                                onClick={() => setIsDetailOpen(true)}
-                                className={`mt-4 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold shadow-lg outline-none focus-visible:ring-4 focus-visible:ring-sky-400 animate-fade-ltr ${readBtn}`}
-                              >
-                                Đọc thêm
-                                <span aria-hidden="true">›</span>
-                              </button>
-                            )}
-                          </div>
-                        </>
-                      )}
+                      <div className={`relative flex-1 min-h-0 overflow-hidden ${
+                        isLightMode ? 'bg-theme-surface-soft' : 'bg-[#171513]'
+                      }`}>
+                        {currentImageSrc && (
+                          <img
+                            src={currentImageSrc}
+                            alt=""
+                            aria-hidden="true"
+                            className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-35 saturate-125 pointer-events-none"
+                          />
+                        )}
+                        <SafeImage
+                          src={currentImageSrc}
+                          alt={currentArtifact.name}
+                          objectFit="contain"
+                          className="relative w-full h-full p-4 sm:p-6"
+                          imgClassName={
+                            isLightMode
+                              ? 'shadow-[0_14px_35px_rgba(28,32,36,0.16)] ring-1 ring-black/10'
+                              : 'shadow-[0_18px_45px_rgba(0,0,0,0.45)] ring-1 ring-white/15'
+                          }
+                        />
+                        {currentArtifact.isNationalTreasure && (
+                          <span className="absolute top-4 left-4 inline-block rounded-full bg-theme-accent px-3 py-1 text-[11px] font-bold text-theme-on-accent shadow">
+                            Bảo vật Quốc gia
+                          </span>
+                        )}
+                      </div>
+                      <div className="shrink-0 bg-theme-card border-t border-theme-border px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="min-w-0 flex-1">
+                          <h2 className="font-serif font-bold text-base sm:text-lg lg:text-xl leading-tight line-clamp-2 text-theme-ink-strong min-h-[1.5em]">
+                            {overlayName}
+                            {overlayName.length > 0 &&
+                              overlayName.length < (currentArtifact.name || '').length && (
+                                <span className="inline-block w-[2px] h-[0.9em] bg-current ml-0.5 align-middle animate-pulse" />
+                              )}
+                          </h2>
+                          <p className="mt-1 text-xs sm:text-sm text-theme-muted min-h-[1.25em]">
+                            {overlayMeta}
+                          </p>
+                        </div>
+                        {showReadMore && (
+                          <button
+                            type="button"
+                            onClick={() => setIsDetailOpen(true)}
+                            className="shrink-0 self-start sm:self-center inline-flex items-center gap-2 rounded-full bg-theme-accent hover:bg-theme-accent-hover text-theme-on-accent px-5 py-2.5 text-sm font-bold shadow-md outline-none focus-visible:ring-4 focus-visible:ring-theme-accent/40 animate-fade-ltr cursor-pointer"
+                          >
+                            Đọc thêm
+                            <span aria-hidden="true">›</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>

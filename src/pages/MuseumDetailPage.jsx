@@ -572,6 +572,13 @@ export default function MuseumDetailPage({ slug, navigate }) {
           >
             {(activeTour?.stops || []).map((stop, sIdx) => {
               const stopArtifact = museumArtifacts.find(a => a.id === stop.artifactId);
+              const stopAudioTarget = stopArtifact || {
+                id: `tour-stop-${activeTour?.id || 'tour'}-${sIdx}`,
+                name: stop.name,
+                thumbnailImage: activeTour?.coverImage,
+                shortDescription: stop.story,
+                description: stop.story,
+              };
 
               return (
                 <div
@@ -619,15 +626,13 @@ export default function MuseumDetailPage({ slug, navigate }) {
                         <span className="text-theme-muted text-xs uppercase font-medium">Trạm không gian</span>
                       )}
 
-                      {stopArtifact?.audioGuideUrl && (
-                        <button
-                          onClick={() => playAudio(stopArtifact)}
-                          className="px-3.5 py-1.5 rounded-full font-bold flex items-center gap-1.5 transition-all cursor-pointer font-mono text-xs shadow-sm bg-theme-accent text-theme-on-accent hover:bg-theme-accent-hover"
-                        >
-                          <Volume2 className="w-3.5 h-3.5" />
-                          <span>Nghe thuyết minh</span>
-                        </button>
-                      )}
+                      <button
+                        onClick={() => playAudio(stopAudioTarget)}
+                        className="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full font-bold flex items-center gap-1.5 transition-all cursor-pointer font-mono text-xs shadow-sm bg-theme-accent text-theme-on-accent hover:bg-theme-accent-hover"
+                      >
+                        <Volume2 className="w-3.5 h-3.5" />
+                        <span>Nghe thuyết minh</span>
+                      </button>
                     </div>
 
                   </div>

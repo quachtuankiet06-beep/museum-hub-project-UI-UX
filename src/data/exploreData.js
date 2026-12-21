@@ -3,8 +3,10 @@
  * Clean, verified data structures adhering strictly to user guidelines
  */
 
+import { normalizeAssetPaths } from '../utils/assetPath.js';
+
 // 1. DỮ LIỆU 4 BẢO TÀNG TRỌNG ĐIỂM (Khớp 100% cơ sở dữ liệu hệ thống)
-export const EXPLORE_MUSEUMS = [
+export const EXPLORE_MUSEUMS = normalizeAssetPaths([
   {
     id: 'chung-tich-chien-tranh',
     slug: 'chung-tich-chien-tranh',
@@ -77,10 +79,10 @@ export const EXPLORE_MUSEUMS = [
     highlight: 'Di tích kiến trúc nghệ thuật Dinh Thống đốc Nam Kỳ, ký ức Sài Gòn xưa và hầm bí mật Dinh Gia Long.',
     highlightEn: 'Former Governor Palace heritage architecture, Old Saigon memories and secret tunnels.',
   },
-];
+]);
 
 // 2. DỮ LIỆU 5 SLIDES HIỆN VẬT TIÊU BIỂU (1 Bảo vật Quốc gia + 4 Hiện vật đặc trưng của 4 bảo tàng)
-export const EXPLORE_EVENTS = [
+export const EXPLORE_EVENTS = normalizeAssetPaths([
   {
     id: 'slat-masterpiece-01',
     type: 'masterpiece',
@@ -206,7 +208,7 @@ export const EXPLORE_EVENTS = [
     secondaryCtaText: 'Xem thêm từ bảo tàng này',
     secondaryCtaTextEn: 'More from this museum',
   },
-];
+]);
 
 // 3. CHUẨN HÓA 7 NHÓM CHẤT LIỆU (Material Groups with Round Color/Texture Swatches)
 export const MATERIAL_GROUPS = [
@@ -394,7 +396,7 @@ export const getPeriodGroupOfArtifact = (artifact) => {
 };
 
 // 5. BỘ SƯU TẬP LIÊN MINH (Curated Alliances)
-export const CURATED_ALLIANCES = [
+export const CURATED_ALLIANCES = normalizeAssetPaths([
   {
     id: 'col-kien-cuong',
     allianceCode: '01',
@@ -434,7 +436,7 @@ export const CURATED_ALLIANCES = [
     coverImage: '/images/external/14e26097b2cc.webp',
     filterTarget: 'col-sai-gon',
   },
-];
+]);
 
 // 6. 6 TAG "TÌM NHIỀU" (Mỗi tag trả về ≥ 1 hiện vật thật trong data)
 export const TRENDING_SEARCH_TAGS = [

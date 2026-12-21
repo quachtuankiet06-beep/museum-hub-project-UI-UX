@@ -61,9 +61,9 @@ export default function EventsPage({ navigate }) {
             return (
               <div
                 key={e.id}
-                className="rounded-3xl bg-theme-card border border-theme-border hover:border-theme-accent/50 p-6 flex flex-col sm:flex-row gap-6 transition-all hover:shadow-lg group"
+                className="rounded-3xl bg-theme-card border border-theme-border hover:border-theme-accent/50 p-6 md:p-5 xl:p-6 flex flex-col sm:flex-row md:flex-col xl:flex-row gap-6 md:gap-4 xl:gap-6 transition-all hover:shadow-lg group overflow-hidden"
               >
-                <div className="w-full sm:w-48 h-40 rounded-2xl overflow-hidden flex-shrink-0 bg-theme-surface relative">
+                <div className="w-full sm:w-48 md:w-full xl:w-48 h-40 md:h-48 xl:h-40 rounded-2xl overflow-hidden flex-shrink-0 bg-theme-surface relative">
                   <SafeImage
                     src={e.coverImage}
                     alt={e.title}
@@ -77,13 +77,13 @@ export default function EventsPage({ navigate }) {
                   </div>
                 </div>
 
-                <div className="flex-1 flex flex-col justify-between">
+                <div className="flex-1 min-w-0 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[10px] font-bold text-theme-ink-strong uppercase tracking-wider">
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="text-[10px] font-bold text-theme-ink-strong uppercase tracking-wider truncate">
                         {e.categoryLabel}
                       </span>
-                      <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                      <span className={`shrink-0 whitespace-nowrap text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
                         e.status === 'ongoing' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-sky-50 text-sky-700 border border-sky-200'
                       }`}>
                         {e.status === 'ongoing' ? 'Đang diễn ra' : 'Sắp diễn ra'}
@@ -99,11 +99,11 @@ export default function EventsPage({ navigate }) {
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-theme-border flex items-center justify-between text-xs">
-                    <span className="text-theme-muted truncate max-w-[180px]">📍 {e.location}</span>
+                  <div className="pt-3 border-t border-theme-border flex items-center justify-between gap-2 text-xs">
+                    <span className="text-theme-muted truncate min-w-0">📍 {e.location}</span>
                     <button
                       onClick={() => navigate('booking')}
-                      className="text-theme-ink-strong font-bold hover:underline flex items-center gap-1"
+                      className="shrink-0 whitespace-nowrap text-theme-ink-strong font-bold hover:underline flex items-center gap-1"
                     >
                       <span>Tham gia</span>
                       <ArrowRight className="w-3.5 h-3.5" />

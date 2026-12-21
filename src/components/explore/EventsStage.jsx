@@ -197,7 +197,7 @@ export default function EventsStage({
       {/* DESKTOP STAGE (≥1024px): 5 VERTICAL SLATS ACCORDION                        */}
       {/* ========================================================================= */}
       <div
-        className="hidden lg:flex gap-3 w-full h-full p-3 bg-theme-page relative select-none transition-colors duration-300"
+        className="hidden xl:flex gap-3 w-full h-full p-3 bg-theme-page relative select-none transition-colors duration-300"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => {
           setIsHovered(false);
@@ -355,7 +355,7 @@ export default function EventsStage({
             setActiveSlat(newIdx);
           }
         }}
-        className="flex lg:hidden w-full h-full overflow-x-auto snap-x snap-mandatory scrollbar-none pb-[calc(96px+env(safe-area-inset-bottom))]"
+        className="flex xl:hidden w-full h-full overflow-x-auto snap-x snap-mandatory scrollbar-none pb-[calc(96px+env(safe-area-inset-bottom))]"
       >
         {EXPLORE_EVENTS.map((event) => {
           return (
@@ -426,8 +426,8 @@ export default function EventsStage({
         })}
       </div>
 
-      {/* Mobile Dot Indicators */}
-      <div className="lg:hidden absolute bottom-[calc(90px+env(safe-area-inset-bottom))] inset-x-0 flex justify-center items-center gap-1.5 z-20 pointer-events-none">
+      {/* Mobile & Tablet Dot Indicators */}
+      <div className="xl:hidden absolute bottom-[calc(90px+env(safe-area-inset-bottom))] inset-x-0 flex justify-center items-center gap-1.5 z-20 pointer-events-none">
         {EXPLORE_EVENTS.map((_, i) => (
           <span
             key={i}

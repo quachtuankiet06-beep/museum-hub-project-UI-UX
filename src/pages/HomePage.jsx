@@ -18,7 +18,7 @@ export default function HomePage({ navigate }) {
   const [isVideoPlaying, setIsPlaying] = useState(true);
   const [bgLastFrame, setBgLastFrame] = useState(null);
   const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1280px)').matches : true
   );
 
   // Chỉ tải video 37MB khi người dùng cuộn tới gần Section Cinema Theater
@@ -43,7 +43,7 @@ export default function HomePage({ navigate }) {
   }, [shouldLoadVideo]);
 
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
+    const mq = window.matchMedia('(min-width: 1280px)');
     const update = (e) => setIsDesktop(e.matches);
     setIsDesktop(mq.matches);
     mq.addEventListener('change', update);
@@ -91,7 +91,7 @@ export default function HomePage({ navigate }) {
       {/* ========================================================================= */}
       {/* SECTION 1 (TỐI THAN CHÌ NHẠT #434343): KHÔNG GIAN TIỀN SẢNH DI SẢN      */}
       {/* ========================================================================= */}
-      <section id="home-intro-section" className="w-full bg-[#434343] pt-24 sm:pt-28 lg:pt-20 pb-12 sm:pb-16 text-left relative z-10 border-b border-white/15">
+      <section id="home-intro-section" className="w-full bg-[#434343] pt-24 sm:pt-28 xl:pt-20 pb-12 sm:pb-16 text-left relative z-10 border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl sm:rounded-3xl bg-[#2b2b2b] border border-white/20 p-5 sm:p-8 lg:p-12 shadow-2xl overflow-hidden text-left relative">
             
@@ -123,7 +123,7 @@ export default function HomePage({ navigate }) {
               </p>
 
               {/* Quick CTA cho Mobile & Tablet khi bỏ Intro 3D */}
-              <div className="flex flex-wrap items-center gap-3 pt-1 lg:hidden">
+              <div className="flex flex-wrap items-center gap-3 pt-1 xl:hidden">
                 <button
                   type="button"
                   onClick={() => navigate('museums')}
@@ -407,7 +407,7 @@ export default function HomePage({ navigate }) {
 
             <button
               onClick={() => navigate('events')}
-              className="px-5 py-2.5 rounded-full bg-white hover:bg-stone-100 text-[#1C2024] border border-[#E2DED5] text-xs font-bold font-mono uppercase tracking-wider transition-all self-start sm:self-auto shadow-xs active:scale-95 cursor-pointer"
+              className="shrink-0 whitespace-nowrap px-5 py-2.5 rounded-full bg-white hover:bg-stone-100 text-[#1C2024] border border-[#E2DED5] text-xs font-bold font-mono uppercase tracking-wider transition-all self-start sm:self-auto shadow-xs active:scale-95 cursor-pointer"
             >
               Tất cả sự kiện &rarr;
             </button>

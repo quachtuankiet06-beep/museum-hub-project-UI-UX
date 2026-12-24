@@ -107,7 +107,7 @@ export default function HomePage({ navigate }) {
               </div>
 
               {/* Dignified Heading */}
-              <h2 className="font-extrabold text-2xl sm:text-4xl md:text-5xl text-white tracking-[0.03em] uppercase leading-tight text-left">
+              <h2 className="font-extrabold text-2xl sm:text-4xl md:text-5xl text-white tracking-[0.03em] uppercase leading-[1.32] sm:leading-[1.32] md:leading-[1.32] text-left">
                 BẢO TÀNG VÌ HÒA BÌNH & KÝ ỨC DÂN TỘC
               </h2>
 

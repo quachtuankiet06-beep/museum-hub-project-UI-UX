@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { ArrowRight, MapPin, Calendar, BookOpen, Quote, Compass } from 'lucide-react';
+import { ArrowRight, MapPin, Calendar, BookOpen, Quote, Compass, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useMuseum } from '../../context/MuseumContext';
 import { useTheme } from '../../context/ThemeContext';
 import { EXPLORE_EVENTS, EXPLORE_I18N } from '../../data/exploreData';
@@ -20,6 +20,9 @@ export default function EventsStage({
   const [canHover, setCanHover] = useState(true);
   const [isDesktopStage, setIsDesktopStage] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1280px)').matches : true
+  );
+  const [isMobileStage, setIsMobileStage] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
   );
 
   const t = EXPLORE_I18N[lang] || EXPLORE_I18N.VI;
@@ -62,10 +65,16 @@ export default function EventsStage({
     const handleDesktopChange = (e) => setIsDesktopStage(e.matches);
     desktopQuery.addEventListener('change', handleDesktopChange);
 
+    const mobileQuery = window.matchMedia('(max-width: 767px)');
+    setIsMobileStage(mobileQuery.matches);
+    const handleMobileChange = (e) => setIsMobileStage(e.matches);
+    mobileQuery.addEventListener('change', handleMobileChange);
+
     return () => {
       motionQuery.removeEventListener('change', handleMotionChange);
       hoverQuery.removeEventListener('change', handleHoverChange);
       desktopQuery.removeEventListener('change', handleDesktopChange);
+      mobileQuery.removeEventListener('change', handleMobileChange);
       if (scrollRafRef.current) cancelAnimationFrame(scrollRafRef.current);
     };
   }, []);
@@ -359,9 +368,106 @@ export default function EventsStage({
       )}
 
       {/* ========================================================================= */}
-      {/* MOBILE & TABLET STAGE (<1280px): HORIZONTAL SWIPE CAROUSEL                */}
+      {/* MOBILE STAGE (<768px): SINGLE CARD + LEFT/RIGHT ARROW BUTTONS             */}
       {/* ========================================================================= */}
-      {!isDesktopStage && (
+      {isMobileStage && (() => {
+        const event = EXPLORE_EVENTS[activeSlat] || EXPLORE_EVENTS[0];
+        const handlePrev = () => setActiveSlat((curr) => (curr - 1 + EXPLORE_EVENTS.length) % EXPLORE_EVENTS.length);
+        const handleNext = () => setActiveSlat((curr) => (curr + 1) % EXPLORE_EVENTS.length);
+
+        return (
+          <div className="relative w-full h-full overflow-hidden pb-[calc(96px+env(safe-area-inset-bottom))]">
+            <div
+              key={event.id}
+              className="w-full h-full relative overflow-hidden px-4 pt-20 pb-8 flex flex-col justify-end text-white"
+            >
+              {/* Event Image */}
+              <div className="absolute inset-0 z-0">
+                <img
+                  src={assetUrl(event.image)}
+                  alt={lang === 'VI' ? event.title : event.titleEn}
+                  decoding="async"
+                  className={`w-full h-full object-cover object-center ${isLight ? 'brightness-105' : 'brightness-75'}`}
+                />
+                <div className={`absolute inset-0 bg-gradient-to-t ${
+                  isLight ? 'from-black/75 via-black/20 to-transparent' : 'from-black/95 via-black/45 to-transparent'
+                }`} />
+              </div>
+
+              {/* Left / Right Arrow Controls (Chỉ dành cho Mobile) */}
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Hiện vật trước"
+                className="absolute left-3 top-[34%] -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/55 active:scale-90 border border-white/35 text-white flex items-center justify-center shadow-lg transition-transform"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Hiện vật tiếp theo"
+                className="absolute right-3 top-[34%] -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/55 active:scale-90 border border-white/35 text-white flex items-center justify-center shadow-lg transition-transform"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+
+              {/* Content */}
+              <div className="relative z-10 space-y-2.5">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-sans font-semibold uppercase tracking-wider border ${
+                    isLight
+                      ? 'bg-theme-accent text-theme-on-accent border-amber-300/60'
+                      : 'bg-[#1C2024]/90 text-[#E2B657] border-[#E2B657]/40'
+                  }`}>
+                    <span>{lang === 'VI' ? event.tag : event.tagEn}</span>
+                  </span>
+                  <span className="text-[11px] font-sans text-stone-200">
+                    {lang === 'VI' ? event.subtitle : event.subtitleEn}
+                  </span>
+                </div>
+
+                <h2 className="font-serif font-bold text-2xl text-white leading-tight drop-shadow">
+                  {lang === 'VI' ? event.title : event.titleEn}
+                </h2>
+
+                <p className="font-sans font-light text-xs text-stone-100 line-clamp-2 drop-shadow">
+                  {lang === 'VI' ? event.blurb : event.blurbEn}
+                </p>
+
+                <div className="text-[11px] font-sans text-stone-200 flex items-center gap-1.5 pt-1">
+                  <MapPin className="w-3.5 h-3.5 text-[#E2B657] shrink-0" />
+                  <span className="truncate">{event.museumName}</span>
+                </div>
+
+                <div className="pt-2 flex flex-col gap-2">
+                  <button
+                    onClick={(e) => handleSlatAction(event, e)}
+                    className="w-full py-2.5 rounded-full bg-theme-accent hover:bg-theme-accent-hover active:scale-98 text-theme-on-accent font-sans font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg"
+                  >
+                    <span>{lang === 'VI' ? (event.ctaText || 'Xem hiện vật') : (event.ctaTextEn || 'View Artifact')}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+
+                  <button
+                    onClick={(e) => handleMoreFromMuseum(event, e)}
+                    className="w-full py-2 rounded-full bg-black/60 hover:bg-black/75 active:scale-98 border border-white/30 text-white font-sans font-medium text-xs tracking-wide flex items-center justify-center gap-1.5"
+                  >
+                    <Compass className="w-3.5 h-3.5 text-[#E2B657]" />
+                    <span>{lang === 'VI' ? (event.secondaryCtaText || 'Xem thêm từ bảo tàng này') : (event.secondaryCtaTextEn || 'More from this museum')}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* ========================================================================= */}
+      {/* TABLET STAGE (768px - 1279px): HORIZONTAL SWIPE CAROUSEL                  */}
+      {/* ========================================================================= */}
+      {!isDesktopStage && !isMobileStage && (
       <div
         ref={mobileScrollRef}
         onScroll={handleMobileScroll}
@@ -442,10 +548,13 @@ export default function EventsStage({
 
       {/* Mobile & Tablet Dot Indicators */}
       {!isDesktopStage && (
-      <div className="absolute bottom-[calc(90px+env(safe-area-inset-bottom))] inset-x-0 flex justify-center items-center gap-1.5 z-20 pointer-events-none">
+      <div className={`absolute bottom-[calc(90px+env(safe-area-inset-bottom))] inset-x-0 flex justify-center items-center gap-1.5 z-20 ${isMobileStage ? 'pointer-events-auto' : 'pointer-events-none'}`}>
         {EXPLORE_EVENTS.map((_, i) => (
-          <span
+          <button
             key={i}
+            type="button"
+            onClick={isMobileStage ? () => setActiveSlat(i) : undefined}
+            aria-label={`Chuyển đến hiện vật ${i + 1}`}
             className={`h-1.5 rounded-full transition-all duration-300 ${
               activeSlat === i
                 ? 'w-6 bg-theme-accent'

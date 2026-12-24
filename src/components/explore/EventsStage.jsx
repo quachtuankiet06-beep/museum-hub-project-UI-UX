@@ -14,16 +14,18 @@ export default function EventsStage({
   const { artifacts, setSelectedArtifact } = useMuseum();
   const { isLight } = useTheme();
   const [activeSlat, setActiveSlat] = useState(0);
-  const [progress, setProgress] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
   const [isReducedMotion, setIsReducedMotion] = useState(false);
   const [canHover, setCanHover] = useState(true);
+  const [isDesktopStage, setIsDesktopStage] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1280px)').matches : true
+  );
 
   const t = EXPLORE_I18N[lang] || EXPLORE_I18N.VI;
-  const progressTimerRef = useRef(null);
   const hoverDebounceTimerRef = useRef(null);
   const mobileScrollRef = useRef(null);
+  const scrollRafRef = useRef(null);
 
   // Debounced hover handler for smoother deliberate slat expansion
   const handleSlatMouseEnter = (index) => {
@@ -55,32 +57,29 @@ export default function EventsStage({
     const handleHoverChange = (e) => setCanHover(e.matches);
     hoverQuery.addEventListener('change', handleHoverChange);
 
+    const desktopQuery = window.matchMedia('(min-width: 1280px)');
+    setIsDesktopStage(desktopQuery.matches);
+    const handleDesktopChange = (e) => setIsDesktopStage(e.matches);
+    desktopQuery.addEventListener('change', handleDesktopChange);
+
     return () => {
       motionQuery.removeEventListener('change', handleMotionChange);
       hoverQuery.removeEventListener('change', handleHoverChange);
+      desktopQuery.removeEventListener('change', handleDesktopChange);
+      if (scrollRafRef.current) cancelAnimationFrame(scrollRafRef.current);
     };
   }, []);
 
-  // 7s Autoplay timer with progress bar
+  // 7s Autoplay timer (chỉ chạy trên Desktop để không gây re-render hay giật khi vuốt trên Mobile/Tablet)
   useEffect(() => {
-    if (isPanelOpen || isHovered) {
-      setProgress(0);
-      return;
-    }
+    if (!isDesktopStage || isPanelOpen || isHovered) return;
 
-    const intervalTime = 70; // 100 steps over 7000ms = 70ms per 1%
-    progressTimerRef.current = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          setActiveSlat((curr) => (curr + 1) % EXPLORE_EVENTS.length);
-          return 0;
-        }
-        return prev + 1;
-      });
-    }, intervalTime);
+    const timer = setTimeout(() => {
+      setActiveSlat((curr) => (curr + 1) % EXPLORE_EVENTS.length);
+    }, 7000);
 
-    return () => clearInterval(progressTimerRef.current);
-  }, [isPanelOpen, isHovered, activeSlat]);
+    return () => clearTimeout(timer);
+  }, [isDesktopStage, isPanelOpen, isHovered, activeSlat]);
 
   // Handle desktop mouse parallax (±8px)
   const handleMouseMove = (e) => {
@@ -154,20 +153,35 @@ export default function EventsStage({
     }));
   }, []);
 
-  const shouldPauseAmbient = isPanelOpen || isReducedMotion;
+  const shouldPauseAmbient = !isDesktopStage || isPanelOpen || isReducedMotion;
+
+  const handleMobileScroll = (e) => {
+    const el = e.currentTarget;
+    if (scrollRafRef.current) return;
+    scrollRafRef.current = requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      const width = el.offsetWidth || 1;
+      const newIdx = Math.round(el.scrollLeft / width);
+      if (newIdx >= 0 && newIdx < EXPLORE_EVENTS.length) {
+        setActiveSlat((prev) => (prev === newIdx ? prev : newIdx));
+      }
+    });
+  };
 
   return (
     <div
-      onMouseMove={handleMouseMove}
+      onMouseMove={isDesktopStage ? handleMouseMove : undefined}
       className="relative w-full h-full overflow-hidden bg-theme-page select-none transition-colors duration-300"
     >
-      {/* Autoplay Progress Line (Top Bar) */}
-      <div className="absolute top-0 inset-x-0 z-40 h-[2px] bg-black/10">
-        <div
-          className="h-full bg-theme-accent transition-all duration-75 ease-linear shadow-[0_0_8px_rgba(180,83,9,0.3)]"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
+      {/* Autoplay Progress Line (Top Bar — CSS GPU animation trên Desktop, 0 re-render) */}
+      {isDesktopStage && !isPanelOpen && !isHovered && (
+        <div className="absolute top-0 inset-x-0 z-40 h-[2px] bg-black/10 overflow-hidden">
+          <div
+            key={activeSlat}
+            className="h-full w-full origin-left bg-theme-accent shadow-[0_0_8px_rgba(180,83,9,0.3)] animate-[exploreProgress_7s_linear_forwards]"
+          />
+        </div>
+      )}
 
       {/* AMBIENT EFFECTS LAYER (Paused when panel is open or reduced-motion) */}
       {!shouldPauseAmbient && (
@@ -194,10 +208,11 @@ export default function EventsStage({
       )}
 
       {/* ========================================================================= */}
-      {/* DESKTOP STAGE (≥1024px): 5 VERTICAL SLATS ACCORDION                        */}
+      {/* DESKTOP STAGE (≥1280px): 5 VERTICAL SLATS ACCORDION                       */}
       {/* ========================================================================= */}
+      {isDesktopStage && (
       <div
-        className="hidden xl:flex gap-3 w-full h-full p-3 bg-theme-page relative select-none transition-colors duration-300"
+        className="flex gap-3 w-full h-full p-3 bg-theme-page relative select-none transition-colors duration-300"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => {
           setIsHovered(false);
@@ -341,23 +356,19 @@ export default function EventsStage({
           );
         })}
       </div>
+      )}
 
       {/* ========================================================================= */}
-      {/* MOBILE STAGE (<1024px): HORIZONTAL SWIPE CAROUSEL (CSS SCROLL SNAP)       */}
+      {/* MOBILE & TABLET STAGE (<1280px): HORIZONTAL SWIPE CAROUSEL                */}
       {/* ========================================================================= */}
+      {!isDesktopStage && (
       <div
         ref={mobileScrollRef}
-        onScroll={(e) => {
-          const scrollLeft = e.currentTarget.scrollLeft;
-          const width = e.currentTarget.offsetWidth;
-          const newIdx = Math.round(scrollLeft / width);
-          if (newIdx !== activeSlat && newIdx >= 0 && newIdx < EXPLORE_EVENTS.length) {
-            setActiveSlat(newIdx);
-          }
-        }}
-        className="flex xl:hidden w-full h-full overflow-x-auto snap-x snap-mandatory scrollbar-none pb-[calc(96px+env(safe-area-inset-bottom))]"
+        onScroll={handleMobileScroll}
+        className="flex w-full h-full overflow-x-auto snap-x snap-mandatory touch-pan-x scrollbar-none pb-[calc(96px+env(safe-area-inset-bottom))]"
+        style={{ WebkitOverflowScrolling: 'touch' }}
       >
-        {EXPLORE_EVENTS.map((event) => {
+        {EXPLORE_EVENTS.map((event, idx) => {
           return (
             <div
               key={event.id}
@@ -368,6 +379,8 @@ export default function EventsStage({
                 <img
                   src={assetUrl(event.image)}
                   alt={lang === 'VI' ? event.title : event.titleEn}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
                   className={`w-full h-full object-cover object-center ${isLight ? 'brightness-105' : 'brightness-75'}`}
                 />
                 <div className={`absolute inset-0 bg-gradient-to-t ${
@@ -378,10 +391,10 @@ export default function EventsStage({
               {/* Content */}
               <div className="relative z-10 space-y-2.5">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-sans font-semibold uppercase tracking-wider backdrop-blur-md border ${
+                  <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-sans font-semibold uppercase tracking-wider sm:backdrop-blur-md border ${
                     isLight
                       ? 'bg-theme-accent text-theme-on-accent border-amber-300/60'
-                      : 'bg-[#1C2024]/80 text-[#E2B657] border-[#E2B657]/40'
+                      : 'bg-[#1C2024]/90 text-[#E2B657] border-[#E2B657]/40'
                   }`}>
                     <span>{lang === 'VI' ? event.tag : event.tagEn}</span>
                   </span>
@@ -414,7 +427,7 @@ export default function EventsStage({
 
                   <button
                     onClick={(e) => handleMoreFromMuseum(event, e)}
-                    className="w-full py-2 rounded-full bg-black/35 hover:bg-black/55 border border-white/30 text-white font-sans font-medium text-xs tracking-wide flex items-center justify-center gap-1.5 backdrop-blur-sm"
+                    className="w-full py-2 rounded-full bg-black/60 hover:bg-black/75 sm:bg-black/35 sm:backdrop-blur-sm border border-white/30 text-white font-sans font-medium text-xs tracking-wide flex items-center justify-center gap-1.5"
                   >
                     <Compass className="w-3.5 h-3.5 text-[#E2B657]" />
                     <span>{lang === 'VI' ? (event.secondaryCtaText || 'Xem thêm từ bảo tàng này') : (event.secondaryCtaTextEn || 'More from this museum')}</span>
@@ -425,9 +438,11 @@ export default function EventsStage({
           );
         })}
       </div>
+      )}
 
       {/* Mobile & Tablet Dot Indicators */}
-      <div className="xl:hidden absolute bottom-[calc(90px+env(safe-area-inset-bottom))] inset-x-0 flex justify-center items-center gap-1.5 z-20 pointer-events-none">
+      {!isDesktopStage && (
+      <div className="absolute bottom-[calc(90px+env(safe-area-inset-bottom))] inset-x-0 flex justify-center items-center gap-1.5 z-20 pointer-events-none">
         {EXPLORE_EVENTS.map((_, i) => (
           <span
             key={i}
@@ -439,6 +454,7 @@ export default function EventsStage({
           />
         ))}
       </div>
+      )}
     </div>
   );
 }

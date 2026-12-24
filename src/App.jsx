@@ -166,12 +166,12 @@ function AppContent() {
   };
 
   return (
-    <div className={`min-h-screen flex flex-col bg-theme-page text-theme-ink font-sans selection:bg-theme-accent selection:text-white transition-colors duration-300 ${isExplore ? 'h-screen overflow-hidden' : ''}`}>
+    <div className={`min-h-screen flex flex-col bg-theme-page text-theme-ink font-sans selection:bg-theme-accent selection:text-white transition-colors duration-300 ${isExplore ? 'h-[100dvh] overflow-hidden' : ''}`}>
       {/* Sticky Navbar (Hiển thị đồng bộ trên toàn bộ các trang) */}
       <Navbar currentRoute={path} navigate={navigate} />
 
       {/* Main Content Area */}
-      <main className={`flex-1 ${isExplore ? 'h-[calc(100vh-68px)] mt-[68px] overflow-hidden' : ''}`}>
+      <main className={`flex-1 ${isExplore ? 'h-[calc(100dvh-68px)] mt-[68px] overflow-hidden' : ''}`}>
         <Suspense fallback={<PageFallback />}>
           {renderCurrentPage()}
         </Suspense>

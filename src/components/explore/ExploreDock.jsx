@@ -23,7 +23,7 @@ export default function ExploreDock({
       aria-label="Khám phá nhanh"
       className="fixed bottom-5 inset-x-0 z-40 flex justify-center items-center pointer-events-none px-4 select-none"
     >
-      <div className="pointer-events-auto flex items-center justify-between overflow-x-auto p-1.5 sm:p-2 h-14 sm:h-16 rounded-full bg-theme-card/95 backdrop-blur-2xl border border-theme-border shadow-[0_8px_30px_rgba(28,32,36,0.18)] max-w-2xl w-full sm:w-auto gap-1 sm:gap-2 no-scrollbar">
+      <div className="pointer-events-auto flex items-center justify-between overflow-x-auto p-1.5 sm:p-2 h-14 sm:h-16 rounded-full bg-theme-card/98 sm:bg-theme-card/95 sm:backdrop-blur-2xl border border-theme-border shadow-[0_8px_30px_rgba(28,32,36,0.18)] max-w-2xl w-full sm:w-auto gap-1 sm:gap-2 no-scrollbar">
 
         {/* Nhóm nút chính: Bảo tàng, Thời kỳ, Chất liệu */}
         {mainLenses.map((lens) => {

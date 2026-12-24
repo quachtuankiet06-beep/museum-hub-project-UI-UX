@@ -71,7 +71,7 @@ export default function Navbar({ currentRoute, navigate }) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 right-0 w-full max-w-[100vw] overflow-x-clip z-50 transition-all duration-300 ease-in-out ${
           isLight
             ? 'bg-white/75 backdrop-blur-xl backdrop-saturate-150 border-b border-stone-200/70 shadow-[0_8px_30px_rgba(0,0,0,0.05)] text-stone-900 py-2.5'
             : isTransparent
@@ -81,12 +81,12 @@ export default function Navbar({ currentRoute, navigate }) {
           isVisible || mobileMenuOpen ? 'translate-y-0' : '-translate-y-full shadow-none pointer-events-none'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 box-border">
 
           {/* Left: Brand Logo — Chuẩn khung kính mờ bo tròn theo mẫu */}
           <button
             onClick={() => handleNav('home')}
-            className={`flex items-center gap-3 pl-2.5 pr-4 py-1.5 rounded-2xl transition-all text-left shadow-sm group cursor-pointer ${
+            className={`flex items-center gap-2 sm:gap-3 pl-1.5 pr-2.5 sm:pl-2.5 sm:pr-4 py-1 sm:py-1.5 rounded-2xl transition-all text-left shadow-sm group cursor-pointer min-w-0 shrink ${
               isLight
                 ? 'bg-white/60 hover:bg-white/85 backdrop-blur-md border border-stone-200/80 text-stone-900'
                 : isTransparent
@@ -95,7 +95,7 @@ export default function Navbar({ currentRoute, navigate }) {
             }`}
           >
             {!logoError ? (
-              <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 overflow-hidden transition-all bg-[#FAF5EB] ${
+              <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center shrink-0 overflow-hidden transition-all bg-[#FAF5EB] ${
                 !isLight
                   ? 'border border-[#E2B657]/60 shadow-[0_2px_10px_rgba(226,182,87,0.25)]'
                   : 'border border-stone-200/80 shadow-xs'
@@ -108,19 +108,19 @@ export default function Navbar({ currentRoute, navigate }) {
                 />
               </div>
             ) : (
-              <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+              <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center shrink-0 ${
                 isLight ? 'bg-[#E2B755] text-stone-950' : (isTransparent ? 'bg-white/20 text-white border border-white/20' : 'bg-theme-accent text-theme-on-accent')
               }`}>
-                <Landmark className="w-5 h-5" />
+                <Landmark className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
             )}
-            <div>
-              <span className={`font-black text-sm tracking-wider block uppercase leading-tight ${
+            <div className="min-w-0">
+              <span className={`font-black text-[11px] sm:text-sm tracking-wide sm:tracking-wider block uppercase leading-tight truncate ${
                 isLight ? 'text-stone-950' : (isTransparent ? 'text-white drop-shadow-sm' : 'text-theme-ink-strong')
               }`}>
                 BẢO TÀNG VIỆT NAM
               </span>
-              <span className={`text-xs tracking-widest uppercase font-bold block ${
+              <span className={`text-[9px] sm:text-xs tracking-wider sm:tracking-widest uppercase font-bold block truncate ${
                 isLight ? 'text-amber-800' : (isTransparent ? 'text-white/80' : 'text-theme-muted')
               }`}>
                 DI SẢN & HÒA BÌNH
@@ -305,11 +305,11 @@ export default function Navbar({ currentRoute, navigate }) {
           </div>
 
           {/* Mobile Right: Theme + Booking + Menu button */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2 lg:hidden">
             <button
               type="button"
               onClick={toggleTheme}
-              className={`p-2 rounded-full border transition-colors ${
+              className={`w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full border shrink-0 transition-colors ${
                 isLight
                   ? 'bg-amber-50 border-amber-200 text-amber-800'
                   : 'bg-black/60 border-white/25 text-[#E2B657]'
@@ -321,21 +321,22 @@ export default function Navbar({ currentRoute, navigate }) {
             </button>
             <button
               onClick={() => handleNav('booking')}
-              className="px-3.5 py-1 rounded-full text-xs font-black shadow-sm transition-all bg-[#E2B755] text-stone-950"
+              className="px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-black whitespace-nowrap shrink-0 shadow-sm transition-all bg-[#E2B755] text-stone-950"
             >
               ĐẶT VÉ
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`p-2 rounded-xl transition-colors cursor-pointer ${
+              className={`w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl shrink-0 transition-colors cursor-pointer ${
                 isLight
                   ? 'text-stone-900 hover:bg-stone-100'
                   : isTransparent
                     ? 'text-white hover:bg-white/10'
                     : 'text-theme-ink-strong hover:bg-theme-surface'
               }`}
+              aria-label="Mở menu điều hướng"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
             </button>
           </div>
 

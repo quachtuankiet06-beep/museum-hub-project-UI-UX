@@ -205,3 +205,12 @@ p, span, a, label, strong, em, b, i,
 .animate-eq-5 {
   animation: eqWave 1.0s ease-in-out infinite 0.3s;
 }
+
+@keyframes exploreProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

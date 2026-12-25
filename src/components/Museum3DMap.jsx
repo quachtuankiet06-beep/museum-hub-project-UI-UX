@@ -362,7 +362,6 @@ export default function Museum3DMap({ museums = [], navigate }) {
               ? 'bg-[radial-gradient(circle_at_50%_45%,#FFFDF9_0%,#F2ECE0_65%,#E6DEC8_100%)]'
               : 'bg-[radial-gradient(circle_at_50%_45%,#2A2722_0%,#1A1815_65%,#11100E_100%)]'
           }`}
-          style={{ perspective: '1150px' }}
         >
           {/* Ambient Coordinate HUD Overlay */}
           <div className="absolute top-3.5 left-4 z-20 pointer-events-none flex flex-col gap-1">
@@ -379,6 +378,11 @@ export default function Museum3DMap({ museums = [], navigate }) {
             </span>
           </div>
 
+          {/* Isolated 3D Perspective Wrapper so 3D slab never overlaps 2D HUD/pills on iOS WebKit */}
+          <div
+            className="relative z-10 flex items-center justify-center"
+            style={{ perspective: '1150px' }}
+          >
           {/* 3D Rotatable Map Board */}
           <div
             className={`relative -mt-20 sm:mt-0 w-[250px] h-[250px] sm:w-[380px] sm:h-[380px] md:w-[440px] md:h-[440px] transition-all ease-out ${
@@ -741,12 +745,10 @@ export default function Museum3DMap({ museums = [], navigate }) {
               );
             })}
           </div>
+          </div>
 
           {/* Quick Bottom Museum Selector Pills inside 3D Viewport */}
-          <div
-            className="absolute bottom-3 inset-x-3 z-30 flex flex-wrap items-center justify-center gap-1.5"
-            style={{ transform: 'translateZ(200px)' }}
-          >
+          <div className="absolute bottom-3 inset-x-3 z-30 flex flex-wrap items-center justify-center gap-1.5">
             {enrichedMuseums.map((m) => {
               const isSelected = selectedId === m.id;
               return (

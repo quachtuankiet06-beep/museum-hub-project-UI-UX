@@ -357,7 +357,7 @@ export default function Museum3DMap({ museums = [], navigate }) {
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
-          className={`lg:col-span-7 relative h-[380px] sm:h-[460px] md:h-[520px] overflow-hidden select-none cursor-grab active:cursor-grabbing flex items-center justify-center ${
+          className={`lg:col-span-7 relative h-[440px] sm:h-[460px] md:h-[520px] overflow-hidden select-none cursor-grab active:cursor-grabbing flex items-center justify-center ${
             isLight
               ? 'bg-[radial-gradient(circle_at_50%_45%,#FFFDF9_0%,#F2ECE0_65%,#E6DEC8_100%)]'
               : 'bg-[radial-gradient(circle_at_50%_45%,#2A2722_0%,#1A1815_65%,#11100E_100%)]'
@@ -381,7 +381,7 @@ export default function Museum3DMap({ museums = [], navigate }) {
 
           {/* 3D Rotatable Map Board */}
           <div
-            className={`relative w-[275px] h-[275px] sm:w-[380px] sm:h-[380px] md:w-[440px] md:h-[440px] transition-all ease-out ${
+            className={`relative -mt-20 sm:mt-0 w-[250px] h-[250px] sm:w-[380px] sm:h-[380px] md:w-[440px] md:h-[440px] transition-all ease-out ${
               isZooming ? 'duration-300 scale-150 opacity-0' : 'duration-150 scale-100 opacity-100'
             }`}
             style={{
@@ -743,7 +743,10 @@ export default function Museum3DMap({ museums = [], navigate }) {
           </div>
 
           {/* Quick Bottom Museum Selector Pills inside 3D Viewport */}
-          <div className="absolute bottom-3 inset-x-3 z-20 flex flex-wrap items-center justify-center gap-1.5">
+          <div
+            className="absolute bottom-3 inset-x-3 z-30 flex flex-wrap items-center justify-center gap-1.5"
+            style={{ transform: 'translateZ(200px)' }}
+          >
             {enrichedMuseums.map((m) => {
               const isSelected = selectedId === m.id;
               return (

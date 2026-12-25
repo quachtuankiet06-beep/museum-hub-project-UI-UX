@@ -379,7 +379,7 @@ export default function EventsStage({
           <div className="relative w-full h-full overflow-hidden">
             <div
               key={event.id}
-              className="w-full h-full relative overflow-hidden px-4 pt-6 pb-[calc(108px+env(safe-area-inset-bottom))] flex flex-col justify-end text-white"
+              className="w-full h-full relative overflow-hidden px-4 pt-6 pb-[calc(128px+env(safe-area-inset-bottom))] flex flex-col justify-end text-white"
             >
               {/* Event Image */}
               <div className="absolute inset-0 z-0">
@@ -548,7 +548,7 @@ export default function EventsStage({
 
       {/* Mobile & Tablet Dot Indicators */}
       {!isDesktopStage && (
-      <div className={`absolute bottom-[calc(86px+env(safe-area-inset-bottom))] inset-x-0 flex justify-center items-center gap-1.5 z-20 ${isMobileStage ? 'pointer-events-auto' : 'pointer-events-none'}`}>
+      <div className={`absolute bottom-[calc(94px+env(safe-area-inset-bottom))] inset-x-0 flex justify-center items-center gap-1.5 z-20 ${isMobileStage ? 'pointer-events-auto' : 'pointer-events-none'}`}>
         {EXPLORE_EVENTS.map((_, i) => (
           <button
             key={i}

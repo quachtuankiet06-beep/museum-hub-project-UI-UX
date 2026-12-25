@@ -407,7 +407,7 @@ export default function MuseumDetailPage({ slug, navigate }) {
           </div>
 
           {/* Cột Bên Phải (w-full lg:w-1/2): Ảnh bảo tàng chiếm trọn 50% tràn viền không bo góc, không frame nhỏ */}
-          <div className="w-full lg:w-1/2 min-h-[360px] lg:min-h-full relative overflow-hidden bg-slate-100 flex-shrink-0">
+          <div className="w-full lg:w-1/2 h-[240px] sm:h-[340px] lg:h-auto lg:min-h-full relative overflow-hidden bg-theme-surface flex-shrink-0">
             <SafeImage
               src={museum.coverImage}
               alt={museum.name}

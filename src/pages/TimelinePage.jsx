@@ -240,14 +240,16 @@ export default function TimelinePage({ navigate }) {
     };
   }, [currentImageSrc]);
 
-  // Typing trên ảnh: tên → meta → nút Đọc thêm (fade L→R)
+  // Typing trên ảnh: tên → meta → nút Đọc thêm (bỏ chạy chữ trên Mobile & Tablet < 1280px)
   useEffect(() => {
     clearOverlayTimers();
-    setOverlayName('');
-    setOverlayMeta('');
-    setShowReadMore(false);
 
-    if (displayIndex < 0 || !currentArtifact) return;
+    if (displayIndex < 0 || !currentArtifact) {
+      setOverlayName('');
+      setOverlayMeta('');
+      setShowReadMore(false);
+      return;
+    }
 
     const name = currentArtifact.name || '';
     const metaParts = [
@@ -255,6 +257,20 @@ export default function TimelinePage({ navigate }) {
       currentArtifact.period || currentArtifact.approxYear || null,
     ].filter(Boolean);
     const meta = metaParts.join(' • ');
+
+    const isCompactViewport =
+      typeof window !== 'undefined' && window.matchMedia('(max-width: 1279px)').matches;
+
+    if (isCompactViewport) {
+      setOverlayName(name);
+      setOverlayMeta(meta);
+      setShowReadMore(true);
+      return;
+    }
+
+    setOverlayName('');
+    setOverlayMeta('');
+    setShowReadMore(false);
 
     const run = async () => {
       await typeText(name, setOverlayName, 36, overlayTimersRef);
@@ -267,32 +283,52 @@ export default function TimelinePage({ navigate }) {
     return () => clearOverlayTimers();
   }, [displayIndex, currentArtifact]);
 
-  // Typing trong panel chi tiết
+  // Typing trong panel chi tiết (bỏ chạy chữ trên Mobile & Tablet < 1280px)
   useEffect(() => {
     clearAllTimers();
+
+    if (!isDetailOpen || displayIndex < 0 || !currentArtifact) {
+      setTypedName('');
+      setTypedSpecs({ period: '', material: '', size: '', place: '' });
+      setTypedDesc('');
+      return;
+    }
+
+    const fullName = currentArtifact.name || '';
+    const fullSpecs = {
+      period: currentArtifact.period || currentArtifact.approxYear || '—',
+      material: currentArtifact.material || currentArtifact.materials || '—',
+      size: currentArtifact.dimensions || currentArtifact.size || '—',
+      place: getMuseumName(currentArtifact),
+    };
+    const desc =
+      currentArtifact.description ||
+      currentArtifact.shortDescription ||
+      currentArtifact.historicalSignificance ||
+      'Đang cập nhật thông tin.';
+
+    const isCompactViewport =
+      typeof window !== 'undefined' && window.matchMedia('(max-width: 1279px)').matches;
+
+    if (isCompactViewport) {
+      setTypedName(fullName);
+      setTypedSpecs(fullSpecs);
+      setTypedDesc(desc);
+      return;
+    }
+
     setTypedName('');
     setTypedSpecs({ period: '', material: '', size: '', place: '' });
     setTypedDesc('');
 
-    if (!isDetailOpen || displayIndex < 0 || !currentArtifact) return;
-
     const run = async () => {
-      await typeText(currentArtifact.name || '', setTypedName, 32);
+      await typeText(fullName, setTypedName, 32);
       await Promise.all([
-        typeText(currentArtifact.period || currentArtifact.approxYear || '—', (v) =>
-          setTypedSpecs((s) => ({ ...s, period: v })), 24),
-        typeText(currentArtifact.material || currentArtifact.materials || '—', (v) =>
-          setTypedSpecs((s) => ({ ...s, material: v })), 24),
-        typeText(currentArtifact.dimensions || currentArtifact.size || '—', (v) =>
-          setTypedSpecs((s) => ({ ...s, size: v })), 24),
-        typeText(getMuseumName(currentArtifact), (v) =>
-          setTypedSpecs((s) => ({ ...s, place: v })), 24),
+        typeText(fullSpecs.period, (v) => setTypedSpecs((s) => ({ ...s, period: v })), 24),
+        typeText(fullSpecs.material, (v) => setTypedSpecs((s) => ({ ...s, material: v })), 24),
+        typeText(fullSpecs.size, (v) => setTypedSpecs((s) => ({ ...s, size: v })), 24),
+        typeText(fullSpecs.place, (v) => setTypedSpecs((s) => ({ ...s, place: v })), 24),
       ]);
-      const desc =
-        currentArtifact.description ||
-        currentArtifact.shortDescription ||
-        currentArtifact.historicalSignificance ||
-        'Đang cập nhật thông tin.';
       await typeText(desc, setTypedDesc, 18);
     };
 
@@ -658,17 +694,30 @@ export default function TimelinePage({ navigate }) {
               </div>
 
               {/* Thanh chip */}
-              <div className="shrink-0 border-t border-theme-border px-3 py-3 sm:px-5" data-no-wheel>
+              <div className="shrink-0 border-t border-theme-border px-2.5 py-2.5 md:px-5 md:py-3" data-no-wheel>
                 <div className="flex items-center gap-2">
-                  <div className="md:hidden h-9 w-9 shrink-0">
-                    {showPrev && <ArrowButton dir="prev" onClick={goPrev} label="Slide trước" className="h-9 w-9" />}
+                  <div className="md:hidden h-8 w-8 shrink-0">
+                    {showPrev && <ArrowButton dir="prev" onClick={goPrev} label="Slide trước" className="h-8 w-8" />}
                   </div>
 
+                  {/* Mobile (<768px): Hiện duy nhất 1 pill hiện tại căn giữa, không bao giờ bị cắt khung */}
+                  <div className="flex md:hidden flex-1 min-w-0 justify-center">
+                    <span
+                      title={displayIndex === -1 ? 'Sơ lược kỷ nguyên' : `${displayIndex + 1}. ${currentArtifact?.name || ''}`}
+                      className="max-w-full truncate rounded-full bg-theme-accent px-4 py-2 text-xs font-semibold text-theme-on-accent shadow-md"
+                    >
+                      {displayIndex === -1
+                        ? 'Sơ lược kỷ nguyên'
+                        : `${displayIndex + 1}. ${currentArtifact?.name || ''}`}
+                    </span>
+                  </div>
+
+                  {/* Tablet & Desktop (>=768px): Thanh chip trượt ngang nguyên bản */}
                   <div
                     ref={chipBarRef}
                     role="tablist"
                     aria-label="Chọn trang trong kỷ nguyên"
-                    className="relative flex flex-1 gap-2 overflow-x-auto no-scrollbar py-1"
+                    className="hidden md:flex relative flex-1 min-w-0 gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden py-1"
                   >
                     <span
                       aria-hidden="true"
@@ -715,8 +764,8 @@ export default function TimelinePage({ navigate }) {
                     ))}
                   </div>
 
-                  <div className="md:hidden h-9 w-9 shrink-0">
-                    {showNext && <ArrowButton dir="next" onClick={goNext} label="Slide sau" className="h-9 w-9" />}
+                  <div className="md:hidden h-8 w-8 shrink-0">
+                    {showNext && <ArrowButton dir="next" onClick={goNext} label="Slide sau" className="h-8 w-8" />}
                   </div>
                 </div>
               </div>
@@ -782,7 +831,14 @@ export default function TimelinePage({ navigate }) {
                   </h3>
                   <p className="min-h-[80px] text-sm leading-relaxed text-theme-ink">
                     {typedDesc}
-                    {typedDesc.length > 0 && (
+                    {typedDesc.length > 0 &&
+                      typedDesc.length <
+                        (
+                          currentArtifact.description ||
+                          currentArtifact.shortDescription ||
+                          currentArtifact.historicalSignificance ||
+                          'Đang cập nhật thông tin.'
+                        ).length && (
                       <span className="inline-block w-[2px] h-4 bg-theme-accent ml-0.5 animate-pulse" />
                     )}
                   </p>

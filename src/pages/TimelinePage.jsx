@@ -446,7 +446,7 @@ export default function TimelinePage({ navigate }) {
                     key={era.id}
                     type="button"
                     onClick={() => handleSelectEra(era.id)}
-                    className={`group relative flex h-[76px] md:h-auto md:min-h-[84px] xl:h-[76px] xl:min-h-0 min-w-[170px] md:min-w-[230px] xl:min-w-[170px] flex-1 items-center gap-3 rounded-2xl px-3 pb-2.5 md:py-2.5 xl:py-0 xl:pb-2.5 text-left
+                    className={`group relative flex h-auto min-h-[80px] md:min-h-[84px] xl:h-[76px] xl:min-h-0 min-w-[225px] md:min-w-[230px] xl:min-w-[170px] flex-1 items-center gap-3 rounded-2xl px-3 py-2.5 xl:py-0 xl:pb-2.5 text-left
                       transition-colors duration-200 outline-none focus-visible:ring-4 focus-visible:ring-theme-accent/50 ${
                         isLightMode ? 'hover:bg-theme-accent-soft/80' : 'hover:bg-white/20'
                       }`}

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   MapPin,
   Compass,
@@ -103,6 +103,24 @@ export default function Museum3DMap({ museums = [], navigate }) {
   const [hoveredId, setHoveredId] = useState(null);
   const [googleMapType, setGoogleMapType] = useState('m'); // 'm' (street) | 'k' (satellite)
   const [isZooming, setIsZooming] = useState(false);
+  const [iframeResizeKey, setIframeResizeKey] = useState(0);
+
+  // Tự động vẽ lại iframe Google Maps khi đổi kích thước màn hình / xoay ngang dọc trên mobile
+  useEffect(() => {
+    if (viewMode !== 'google') return;
+    let timer;
+    const handleResize = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        setIframeResizeKey((k) => k + 1);
+      }, 280);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [viewMode]);
 
   // Góc xoay 3D tương tác (pitch = rotateX, yaw = rotateZ)
   const [tilt, setTilt] = useState({ x: 52, z: -12 });
@@ -265,15 +283,18 @@ export default function Museum3DMap({ museums = [], navigate }) {
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* LEFT: 3D Interactive Stage OR Zoomed Google Maps (7 cols) */}
         {viewMode === 'google' ? (
-          <div className="lg:col-span-7 relative h-[380px] sm:h-[460px] md:h-[520px] bg-stone-200 overflow-hidden">
+          <div className="lg:col-span-7 relative w-full h-[400px] sm:h-[460px] md:h-[520px] bg-stone-200 overflow-hidden">
             {/* Google Maps Zoomed Embed */}
             <iframe
-              key={`${activeMuseum.id}-${googleMapType}`}
+              key={`${activeMuseum.id}-${googleMapType}-${iframeResizeKey}`}
               title={`Bản đồ Google Maps - ${activeMuseum.fullName}`}
               src={`https://maps.google.com/maps?q=${encodeURIComponent(
                 activeMuseum.mapQuery
               )}&t=${googleMapType}&z=17&ie=UTF8&iwloc=&output=embed`}
-              className="w-full h-full border-0"
+              width="100%"
+              height="100%"
+              className="absolute inset-0 block w-full h-full min-w-full min-h-full border-0"
+              style={{ width: '100%', height: '100%' }}
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
@@ -284,10 +305,11 @@ export default function Museum3DMap({ museums = [], navigate }) {
               <button
                 type="button"
                 onClick={() => setViewMode('vietnam')}
-                className="pointer-events-auto px-3.5 py-2 rounded-full bg-white/95 hover:bg-white text-stone-950 font-bold text-xs shadow-lg border border-stone-200 flex items-center gap-1.5 cursor-pointer transition-all active:scale-95"
+                className="pointer-events-auto px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/95 hover:bg-white text-stone-950 font-bold text-[11px] sm:text-xs whitespace-nowrap shadow-lg border border-stone-200 flex items-center gap-1.5 cursor-pointer transition-all active:scale-95"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Toàn cảnh 3D Việt Nam</span>
+                <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+                <span className="sm:hidden">Toàn cảnh 3D</span>
+                <span className="hidden sm:inline">Toàn cảnh 3D Việt Nam</span>
               </button>
 
               <a
@@ -296,10 +318,11 @@ export default function Museum3DMap({ museums = [], navigate }) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pointer-events-auto px-3.5 py-2 rounded-full bg-[#E2B755] hover:bg-[#d4a843] text-stone-950 font-black text-xs shadow-lg flex items-center gap-1.5 transition-all active:scale-95"
+                className="pointer-events-auto px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-[#E2B755] hover:bg-[#d4a843] text-stone-950 font-black text-[11px] sm:text-xs whitespace-nowrap shadow-lg flex items-center gap-1.5 transition-all active:scale-95"
               >
-                <span>Mở Google Maps</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <span className="sm:hidden">Google Maps</span>
+                <span className="hidden sm:inline">Mở Google Maps</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               </a>
             </div>
 
@@ -654,6 +677,8 @@ export default function Museum3DMap({ museums = [], navigate }) {
                     onClick={() => handleSelectMuseum(m)}
                     onMouseEnter={() => setHoveredId(m.id)}
                     onMouseLeave={() => setHoveredId(null)}
+                    aria-label={m.shortName}
+                    title={m.shortName}
                     className="group absolute bottom-0 left-0 cursor-pointer focus:outline-none flex flex-col items-center"
                     style={{
                       transformOrigin: '50% 100%',
@@ -663,9 +688,9 @@ export default function Museum3DMap({ museums = [], navigate }) {
                       transition: 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)',
                     }}
                   >
-                    {/* Floating Label Card (Staggered in Vietnam view to avoid overlap) */}
+                    {/* Floating Label Card (Ẩn trên mobile để tránh bị che chữ, giữ nguyên từ md trở lên) */}
                     <div
-                      className={`px-2 py-0.5 rounded-lg text-[10px] font-bold whitespace-nowrap shadow-lg border transition-all flex items-center gap-1.5 ${
+                      className={`hidden md:flex px-2 py-0.5 rounded-lg text-[10px] font-bold whitespace-nowrap shadow-lg border transition-all items-center gap-1.5 ${
                         viewMode === 'vietnam'
                           ? m.labelSide === 'left'
                             ? 'absolute right-full mr-2 bottom-3'

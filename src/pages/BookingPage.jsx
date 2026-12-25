@@ -1330,12 +1330,17 @@ export default function BookingPage({ initialMuseumSlug = '', initialTab = 'book
                         <div className="divide-y divide-theme-border/40 text-xs">
                           {(b.ticketItems || []).map((t, tIdx) => (
                             <div key={tIdx} className="py-2 flex items-center justify-between text-theme-ink">
-                              <div>
-                                <span className="font-semibold text-theme-ink-strong block">{t.ticketName}</span>
-                                <span className="text-xs text-theme-muted">
-                                  Mã vé: <code className="font-mono bg-theme-card px-1 py-0.5 rounded border border-theme-border">{t.ticketId}</code>
-                                  {t.ticketType && ` • Phân loại: ${t.ticketType}`}
-                                </span>
+                              <div className="min-w-0 space-y-1">
+                                <span className="font-semibold text-theme-ink-strong block leading-snug">{t.ticketName}</span>
+                                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-theme-muted leading-normal">
+                                  <span className="inline-flex items-center gap-1 flex-wrap">
+                                    <span>Mã vé:</span>
+                                    <code className="font-mono bg-theme-card px-1.5 py-0.5 rounded border border-theme-border leading-none">{t.ticketId}</code>
+                                  </span>
+                                  {t.ticketType && (
+                                    <span className="whitespace-nowrap">• Phân loại: {t.ticketType}</span>
+                                  )}
+                                </div>
                               </div>
                               <div className="text-right">
                                 <span className="font-bold text-theme-ink-strong block">
